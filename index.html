@@ -59,9 +59,19 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    <button id="signupBtn" class="secondary" type="button">Создать аккаунт</button>
   </div>
  </form>
- <div class="actions"><button id="appleBtn" class="secondary" type="button">Продолжить с Apple</button></div>
+ <div class="actions"><button id="appleBtn" class="secondary" type="button">Продолжить с Apple</button><button id="forgotBtn" class="secondary" type="button">Забыли пароль?</button></div>
  <div id="authStatus" class="status" role="status"></div>
  <p class="muted">При регистрации Supabase может отправить письмо для подтверждения адреса.</p>
+</section>
+<section id="passwordPanel" class="panel hidden">
+ <h2>Новый пароль</h2>
+ <p class="muted">Придумай новый пароль для своего аккаунта VEYLO.</p>
+ <form id="passwordForm">
+  <input id="newPassword" type="password" autocomplete="new-password" placeholder="Новый пароль (минимум 6 символов)" minlength="6" required>
+  <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Повтори новый пароль" minlength="6" required>
+  <div class="actions"><button id="savePasswordBtn" type="submit">Сохранить пароль</button></div>
+ </form>
+ <div id="passwordStatus" class="status" role="status"></div>
 </section>
 <section id="appPanel" class="hidden">
  <section class="panel">
@@ -96,6 +106,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  let client = null;
  let currentUser = null;
  let busy = false;
+ let recoveryMode = false;
 
  function status(id, message, kind='') {
    const el = $(id); el.textContent = message; el.className = 'status' + (kind ? ' ' + kind : '');
@@ -111,8 +122,17 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    ['loginBtn','signupBtn','appleBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
  }
  function showAuth() {
+   recoveryMode = false;
    $('authPanel').classList.remove('hidden');
+   $('passwordPanel').classList.add('hidden');
    $('appPanel').classList.add('hidden');
+ }
+ function showPasswordReset() {
+   recoveryMode = true;
+   $('authPanel').classList.add('hidden');
+   $('appPanel').classList.add('hidden');
+   $('passwordPanel').classList.remove('hidden');
+   status('passwordStatus','Введи новый пароль два раза.');
  }
  function showApp(user) {
    currentUser = user;
@@ -214,6 +234,30 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    });
    $('authForm').addEventListener('submit',e=>{e.preventDefault();signIn('login');});
    $('signupBtn').addEventListener('click',()=>signIn('signup'));
+   $('forgotBtn').addEventListener('click',async()=>{
+     const email=$('email').value.trim();
+     if(!email){status('authStatus','Сначала введи свою электронную почту.','error');return;}
+     setBusy(true);status('authStatus','Отправляем ссылку для восстановления…');
+     const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+     setBusy(false);
+     if(result.error){status('authStatus','Не удалось отправить письмо: '+result.error.message,'error');return;}
+     status('authStatus','Ссылка для смены пароля отправлена на почту. Открой её на этом устройстве.','success');
+   });
+   $('passwordForm').addEventListener('submit',async e=>{
+     e.preventDefault();
+     const password=$('newPassword').value;
+     const confirmation=$('confirmPassword').value;
+     if(password.length<6){status('passwordStatus','Пароль должен содержать минимум 6 символов.','error');return;}
+     if(password!==confirmation){status('passwordStatus','Пароли не совпадают.','error');return;}
+     $('savePasswordBtn').disabled=true;status('passwordStatus','Сохраняем новый пароль…');
+     const result=await client.auth.updateUser({password});
+     $('savePasswordBtn').disabled=false;
+     if(result.error){status('passwordStatus','Не удалось изменить пароль: '+result.error.message,'error');return;}
+     recoveryMode=false;
+     $('newPassword').value='';$('confirmPassword').value='';
+     status('passwordStatus','Пароль успешно изменён. Открываем хранилище…','success');
+     if(result.data.user) showApp(result.data.user);
+   });
    $('appleBtn').addEventListener('click',async()=>{
      const result=await client.auth.signInWithOAuth({provider:'apple',options:{redirectTo:window.location.origin}});
      if(result.error) status('authStatus',result.error.message,'error');
@@ -228,12 +272,15 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      for(const file of selected) await uploadFile(file);
      e.target.value='';
    });
-   client.auth.onAuthStateChange((_event,session)=>{
-     if(session?.user) showApp(session.user); else {currentUser=null;showAuth();}
+   client.auth.onAuthStateChange((event,session)=>{
+     if(event==='PASSWORD_RECOVERY'){showPasswordReset();return;}
+     if(session?.user){if(!recoveryMode)showApp(session.user);}
+     else {currentUser=null;showAuth();}
    });
    const {data,error}=await client.auth.getSession();
    if(error) status('authStatus',error.message,'error');
-   if(data.session?.user) showApp(data.session.user); else showAuth();
+   if(window.location.hash.includes('type=recovery')) showPasswordReset();
+   else if(data.session?.user) showApp(data.session.user); else showAuth();
  }
  init().catch(error=>{console.error(error);status('authStatus','Ошибка запуска: '+error.message,'error');});
 })();

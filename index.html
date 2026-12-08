@@ -31,6 +31,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
 .stat{display:flex;justify-content:space-between;gap:10px;margin-top:17px}.progress{height:7px;background:#293047;border-radius:9px;margin-top:15px;overflow:hidden}
 .bar{height:100%;width:0;background:linear-gradient(90deg,#927fff,#75d9b2);border-radius:9px;transition:width .2s}
 .note{color:#bcb4eb;background:#8b79ff12;border:1px solid #554b89;border-radius:13px;padding:13px;font-size:12px;line-height:1.5}
+.install-panel{margin-top:16px;padding:17px;border:1px solid #554b89;border-radius:16px;background:#17152a}.install-link{display:inline-block;margin-top:12px;padding:13px 17px;border-radius:12px;background:linear-gradient(120deg,#75d9b2,#3a9d80);color:#07150f;text-decoration:none;font-weight:800;font-size:14px}
 .status{min-height:20px;margin-top:12px;font-size:13px;color:var(--muted)}.status.error{color:#ff9eae}.status.success{color:var(--green)}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .account{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
@@ -87,6 +88,20 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    <input id="picker" type="file" accept=".ipa,application/octet-stream">
    <div id="uploadStatus" class="status" role="status"></div>
   </div>
+  <section id="installerPanel" class="install-panel hidden">
+   <h2>Установщик IPA</h2>
+   <p class="muted" id="installerFileName">Выбранный IPA-файл</p>
+   <p class="note">Установка через Safari работает только с приложениями, подготовленными для поддерживаемого Apple способа распространения и подписанными доверенным сертификатом. Обычный или неподписанный IPA установить таким способом нельзя.</p>
+   <form id="installerForm">
+    <input id="installTitle" type="text" placeholder="Название приложения" required maxlength="80">
+    <input id="installBundle" type="text" placeholder="Bundle ID, например com.example.app" required maxlength="200">
+    <input id="installVersion" type="text" placeholder="Версия, например 1.0" required maxlength="40">
+    <div class="actions"><button id="makeInstallLinkBtn" type="submit">Подготовить установку</button><button id="cancelInstallerBtn" class="secondary" type="button">Отмена</button></div>
+   </form>
+   <div id="installerStatus" class="status" role="status"></div>
+   <a id="startInstallLink" class="install-link hidden" href="#">Установить на iPhone</a>
+   <p class="muted">Ссылка действительна 1 час. Открывай её в Safari на iPhone.</p>
+  </section>
   <div id="filelist" class="files"><p class="muted">Загрузка списка файлов…</p></div>
   <div id="appStatus" class="status" role="status"></div>
  </section>
@@ -108,6 +123,8 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  let currentUser = null;
  let busy = false;
  let recoveryMode = false;
+ let selectedInstallPath = null;
+ let selectedInstallName = null;
 
  function status(id, message, kind='') {
    const el = $(id); el.textContent = message; el.className = 'status' + (kind ? ' ' + kind : '');
@@ -171,6 +188,21 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      const size = document.createElement('div'); size.className='filesize'; size.textContent=formatBytes(Number(file.metadata?.size || 0));
      info.append(name,size);
      const actions = document.createElement('div'); actions.className='actions';
+     if (file.name.toLowerCase().endsWith('.ipa')) {
+       const install = document.createElement('button'); install.className='secondary'; install.type='button'; install.textContent='Установить';
+       install.addEventListener('click', () => {
+         selectedInstallPath = path;
+         selectedInstallName = file.name;
+         $('installerFileName').textContent = 'Файл: ' + file.name;
+         $('installTitle').value = file.name.replace(/\\.ipa$/i,'');
+         $('installerStatus').textContent = 'Укажи данные приложения из его Info.plist.';
+         $('installerStatus').className = 'status';
+         $('startInstallLink').classList.add('hidden');
+         $('installerPanel').classList.remove('hidden');
+         $('installerPanel').scrollIntoView({behavior:'smooth',block:'center'});
+       });
+       actions.append(install);
+     }
      const download = document.createElement('button'); download.className='secondary'; download.type='button'; download.textContent='Скачать';
      download.addEventListener('click', async () => {
        download.disabled=true;
@@ -268,6 +300,42 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      if(result.error) status('appStatus',result.error.message,'error');
    });
    $('chooseBtn').addEventListener('click',()=>$('picker').click());
+   $('cancelInstallerBtn').addEventListener('click',()=>{
+     $('installerPanel').classList.add('hidden');
+     $('startInstallLink').classList.add('hidden');
+     selectedInstallPath=null; selectedInstallName=null;
+   });
+   $('installerForm').addEventListener('submit',async e=>{
+     e.preventDefault();
+     if(!client || !currentUser || !selectedInstallPath) return;
+     const title=$('installTitle').value.trim();
+     const bundle=$('installBundle').value.trim();
+     const version=$('installVersion').value.trim();
+     if(!title || !/^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(bundle) || !version){
+       status('installerStatus','Проверь название, Bundle ID и версию. Bundle ID должен выглядеть как com.example.app.','error');return;
+     }
+     const button=$('makeInstallLinkBtn'); button.disabled=true;
+     $('startInstallLink').classList.add('hidden');
+     status('installerStatus','Готовим защищённую ссылку и манифест…');
+     try {
+       const ipaResult=await client.storage.from(bucket).createSignedUrl(selectedInstallPath,3600);
+       if(ipaResult.error) throw ipaResult.error;
+       const esc=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+       const plist='<?xml version="1.0" encoding="UTF-8"?>\\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\\n<plist version="1.0"><dict><key>items</key><array><dict><key>assets</key><array><dict><key>kind</key><string>software-package</string><key>url</key><string>'+esc(ipaResult.data.signedUrl)+'</string></dict></array><key>metadata</key><dict><key>bundle-identifier</key><string>'+esc(bundle)+'</string><key>bundle-version</key><string>'+esc(version)+'</string><key>kind</key><string>software</string><key>title</key><string>'+esc(title)+'</string></dict></dict></array></dict></plist>';
+       const manifestPath=currentUser.id+'/install-manifests/'+Date.now()+'.plist';
+       const manifestFile=new Blob([plist],{type:'text/xml;charset=utf-8'});
+       const upload=await client.storage.from(bucket).upload(manifestPath,manifestFile,{contentType:'text/xml',cacheControl:'3600',upsert:false});
+       if(upload.error) throw upload.error;
+       const manifestResult=await client.storage.from(bucket).createSignedUrl(manifestPath,3600);
+       if(manifestResult.error) throw manifestResult.error;
+       const installUrl='itms-services://?action=download-manifest&url='+encodeURIComponent(manifestResult.data.signedUrl);
+       $('startInstallLink').href=installUrl;
+       $('startInstallLink').classList.remove('hidden');
+       status('installerStatus','Манифест создан. Нажми зелёную кнопку, чтобы передать установку Safari.','success');
+     } catch(error) {
+       status('installerStatus','Не удалось подготовить установку: '+(error.message||String(error)),'error');
+     } finally { button.disabled=false; }
+   });
    $('picker').addEventListener('change',async e=>{
      const selected=Array.from(e.target.files || []);
      for(const file of selected) await uploadFile(file);

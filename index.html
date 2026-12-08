@@ -194,7 +194,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
          selectedInstallPath = path;
          selectedInstallName = file.name;
          $('installerFileName').textContent = 'Файл: ' + file.name;
-         $('installTitle').value = file.name.replace(/\\.ipa$/i,'');
+         $('installTitle').value = file.name.replace(/\.ipa$/i,'');
          $('installerStatus').textContent = 'Укажи данные приложения из его Info.plist.';
          $('installerStatus').className = 'status';
          $('startInstallLink').classList.add('hidden');
@@ -311,7 +311,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      const title=$('installTitle').value.trim();
      const bundle=$('installBundle').value.trim();
      const version=$('installVersion').value.trim();
-     if(!title || !/^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(bundle) || !version){
+     if(!title || !/^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(bundle) || !version){
        status('installerStatus','Проверь название, Bundle ID и версию. Bundle ID должен выглядеть как com.example.app.','error');return;
      }
      const button=$('makeInstallLinkBtn'); button.disabled=true;
@@ -321,7 +321,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
        const ipaResult=await client.storage.from(bucket).createSignedUrl(selectedInstallPath,3600);
        if(ipaResult.error) throw ipaResult.error;
        const esc=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
-       const plist='<?xml version="1.0" encoding="UTF-8"?>\\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\\n<plist version="1.0"><dict><key>items</key><array><dict><key>assets</key><array><dict><key>kind</key><string>software-package</string><key>url</key><string>'+esc(ipaResult.data.signedUrl)+'</string></dict></array><key>metadata</key><dict><key>bundle-identifier</key><string>'+esc(bundle)+'</string><key>bundle-version</key><string>'+esc(version)+'</string><key>kind</key><string>software</string><key>title</key><string>'+esc(title)+'</string></dict></dict></array></dict></plist>';
+       const plist='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\\n<plist version="1.0"><dict><key>items</key><array><dict><key>assets</key><array><dict><key>kind</key><string>software-package</string><key>url</key><string>'+esc(ipaResult.data.signedUrl)+'</string></dict></array><key>metadata</key><dict><key>bundle-identifier</key><string>'+esc(bundle)+'</string><key>bundle-version</key><string>'+esc(version)+'</string><key>kind</key><string>software</string><key>title</key><string>'+esc(title)+'</string></dict></dict></array></dict></plist>';
        const manifestPath=currentUser.id+'/install-manifests/'+Date.now()+'.plist';
        const manifestFile=new Blob([plist],{type:'text/xml;charset=utf-8'});
        const upload=await client.storage.from(bucket).upload(manifestPath,manifestFile,{contentType:'text/xml',cacheControl:'3600',upsert:false});

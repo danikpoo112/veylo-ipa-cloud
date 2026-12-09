@@ -24,6 +24,7 @@ button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(
 button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{background:#482b3a;padding:9px 12px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .drop{margin-top:20px;padding:32px 15px;text-align:center;border:1px dashed #7162bc;border-radius:17px;background:#8b79ff0c}
+.upload-progress{margin:16px auto 0;max-width:520px;text-align:left}.upload-progress-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px}.upload-progress-track{height:10px;background:#293047;border-radius:20px;overflow:hidden}.upload-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#927fff,#75d9b2);border-radius:20px;transition:width .12s linear}.upload-progress-caption{font-size:11px;color:var(--muted);margin-top:7px}
 .upload-icon{font-size:35px;color:#a99aff;margin-bottom:8px}input[type=file]{display:none}
 .files{margin-top:20px}.file{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;margin-top:9px}
 .fileicon{background:#8b79ff20;color:#b5aaff;border-radius:10px;padding:11px;font-weight:bold}
@@ -87,6 +88,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    <button id="chooseBtn" type="button">Выбрать IPA</button>
    <input id="picker" type="file" accept=".ipa,application/octet-stream">
    <div id="uploadStatus" class="status" role="status"></div>
+   <div id="uploadProgress" class="upload-progress hidden" aria-live="polite"><div class="upload-progress-head"><span id="uploadProgressName">Загрузка файла</span><b id="uploadPercent">0%</b></div><div class="upload-progress-track" role="progressbar" aria-label="Прогресс загрузки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar"><div id="uploadProgressFill" class="upload-progress-fill"></div></div><div id="uploadProgressCaption" class="upload-progress-caption">Подготовка к загрузке…</div></div>
   </div>
   <section id="installerPanel" class="install-panel hidden">
    <h2>Установщик IPA</h2>
@@ -242,15 +244,60 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    if (!file || !client || !currentUser || busy) return;
    if (!file.name.toLowerCase().endsWith('.ipa')) { status('uploadStatus','Можно загружать только файлы .ipa.','error'); return; }
    if (file.size > maxFileSize) { status('uploadStatus','Файл больше допустимого лимита 1 ГБ.','error'); return; }
-   const safeName = file.name.replace(/[^\p{L}\p{N}._-]+/gu,'_').slice(-180);
+   const safeName = file.name.replace(/[^\\p{L}\\p{N}._-]+/gu,'_').slice(-180);
    const path = currentUser.id + '/' + Date.now() + '-' + safeName;
-   setBusy(true); status('uploadStatus','Загружаем ' + file.name + '…');
-   const result = await client.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:'application/octet-stream'});
+   const cfg = window.VEYLO_CONFIG || {};
+   const sessionResult = await client.auth.getSession();
+   const accessToken = sessionResult.data?.session?.access_token;
+   if (sessionResult.error || !accessToken) {
+     status('uploadStatus','Сессия истекла. Войди в аккаунт заново.','error'); return;
+   }
+   setBusy(true);
+   $('uploadProgress').classList.remove('hidden');
+   $('uploadProgressName').textContent = file.name;
+   $('uploadPercent').textContent = '0%';
+   $('uploadProgressFill').style.width = '0%';
+   $('uploadProgressBar').setAttribute('aria-valuenow','0');
+   $('uploadProgressCaption').textContent = 'Подготовка к загрузке…';
+   status('uploadStatus','Загружаем файл…');
+   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+   const url = cfg.SUPABASE_URL.replace(/\\/$/,'') + '/storage/v1/object/' + bucket + '/' + encodedPath;
+   const result = await new Promise(resolve => {
+     const xhr = new XMLHttpRequest();
+     xhr.open('POST',url,true);
+     xhr.setRequestHeader('Authorization','Bearer '+accessToken);
+     xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
+     xhr.setRequestHeader('x-upsert','false');
+     xhr.setRequestHeader('cache-control','max-age=3600');
+     xhr.setRequestHeader('content-type','application/octet-stream');
+     xhr.upload.addEventListener('progress',event=>{
+       if (!event.lengthComputable) return;
+       const percent = Math.min(100,Math.round(event.loaded/event.total*100));
+       $('uploadPercent').textContent=percent+'%';
+       $('uploadProgressFill').style.width=percent+'%';
+       $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
+       $('uploadProgressCaption').textContent=formatBytes(event.loaded)+' из '+formatBytes(event.total);
+     });
+     xhr.addEventListener('load',()=>{
+       let data={};
+       try { data=JSON.parse(xhr.responseText || '{}'); } catch {}
+       if(xhr.status>=200 && xhr.status<300) resolve({data,error:null});
+       else resolve({data,error:{message:data.message || data.error || ('HTTP '+xhr.status)}});
+     });
+     xhr.addEventListener('error',()=>resolve({error:{message:'Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.'}}));
+     xhr.addEventListener('abort',()=>resolve({error:{message:'Загрузка отменена.'}}));
+     xhr.send(file);
+   });
    setBusy(false);
    if (result.error) {
      const msg = /quota exceeded/i.test(result.error.message) ? 'Недостаточно места: превышена квота 10 ГБ.' : result.error.message;
+     $('uploadProgressCaption').textContent='Загрузка не завершена';
      status('uploadStatus','Ошибка загрузки: '+msg,'error'); return;
    }
+   $('uploadPercent').textContent='100%';
+   $('uploadProgressFill').style.width='100%';
+   $('uploadProgressBar').setAttribute('aria-valuenow','100');
+   $('uploadProgressCaption').textContent='Готово! Файл полностью загружен.';
    status('uploadStatus','Файл успешно загружен.','success');
    await refreshFiles();
  }

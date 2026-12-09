@@ -88,11 +88,34 @@ footer{color:#77708f}
 @media(max-width:600px){body{padding-left:12px;padding-right:12px}.container{width:100%}header{margin-bottom:18px}.hero{padding:26px 13px 30px;border-radius:22px}.hero h1{font-size:clamp(32px,10vw,46px)}.panel{padding:17px;border-radius:20px}.veylo-nav{display:flex;position:sticky;top:max(5px,env(safe-area-inset-top));z-index:5}.veylo-nav button{font-size:11px;padding:11px 5px}.veylo-overview{grid-template-columns:1fr 1fr}.veylo-metric:last-child{grid-column:1/-1}.file{padding:12px}.file .actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+/* NEON FUTURE finishing layer */
+html{scroll-behavior:smooth}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(167,139,250,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.025) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.boot-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(124,58,237,.24),transparent 34%),#070711;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease}
+.boot-screen.boot-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.boot-content{text-align:center;padding:24px}
+.boot-mark{width:76px;height:76px;margin:0 auto 20px;display:grid;place-items:center;border-radius:25px;font-size:34px;font-weight:900;background:linear-gradient(135deg,#c4b5fd,#7c3aed 70%,#22d3ee);box-shadow:0 0 55px rgba(139,92,246,.48);animation:bootPulse 1.8s ease-in-out infinite}
+.boot-title{font-size:18px;font-weight:900;letter-spacing:4px}.boot-title span{color:#c4b5fd}
+.boot-caption{margin-top:10px;color:#a19bb9;font-size:12px}
+.boot-line{width:150px;height:3px;margin:22px auto 0;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);transform-origin:left;animation:bootLine 1.35s ease-in-out infinite}
+@keyframes bootPulse{50%{transform:translateY(-4px) scale(1.035);box-shadow:0 0 72px rgba(139,92,246,.68)}}
+@keyframes bootLine{0%{transform:scaleX(.18);opacity:.55}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.18);opacity:.55}}
+.file-tools{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:9px;margin:16px 0 8px}
+.file-tools input,.file-tools select{width:100%;min-width:0;margin:0;padding:12px;border:1px solid rgba(167,139,250,.22);border-radius:12px;background:rgba(7,8,19,.78);color:#f5f3ff;font-size:13px}
+.file-tools select{color:#d8ccff}
+.file-empty{padding:22px 14px;text-align:center;border:1px dashed rgba(167,139,250,.25);border-radius:16px;background:rgba(139,92,246,.045)}
+.file-empty strong{display:block;color:#e8e1ff;margin-bottom:6px}
+.drop.drag-active{border-color:#69f0c1;background:rgba(105,240,193,.1);box-shadow:0 0 35px rgba(105,240,193,.12)}
+.veylo-profile-row strong{max-width:65%;overflow-wrap:anywhere;text-align:right}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(max-width:600px){.file-tools{grid-template-columns:1fr 116px}.boot-mark{width:68px;height:68px}.veylo-profile-row strong{max-width:100%;text-align:left}}
+@media(prefers-reduced-motion:reduce){.boot-mark,.boot-line{animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 </head>
 <body>
+<div id="bootScreen" class="boot-screen" aria-label="Загрузка VEYLO"><div class="boot-content"><div class="boot-mark">V</div><div class="boot-title">VEYLO <span>IPA CLOUD</span></div><div class="boot-caption">Подготавливаем твоё облако</div><div class="boot-line"></div></div></div>
 <div class="container">
 <header><div class="logo">V</div><div class="brand">VEYLO <span>IPA CLOUD</span></div></header>
 <section class="hero">
@@ -127,12 +150,13 @@ footer{color:#77708f}
 </section>
 <section id="appPanel" class="hidden">
  <nav id="veyloNav" class="veylo-nav" aria-label="Разделы VEYLO"><button type="button" class="active" data-page="storagePage">⌂ Облако</button><button type="button" data-page="installerPage">↗ Установщик</button><button type="button" data-page="profilePage">◉ Профиль</button></nav>
- <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div><div class="veylo-metric"><small>ЛИМИТ ХРАНИЛИЩА</small><strong>10 ГБ</strong></div></div>
+ <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div><div class="veylo-metric"><small>СВОБОДНО</small><strong id="overviewRemaining">10 ГБ</strong></div></div>
  <section id="storagePage" class="panel page-view">
   <div class="topline"><div><h2>Моё хранилище</h2><div class="account" id="accountEmail"></div></div><div class="actions"><button id="refreshBtn" class="secondary" type="button">Обновить</button><button id="logoutBtn" class="secondary" type="button">Выйти</button></div></div>
   <div class="stat"><b id="used">0 Б</b><span class="muted" id="quotaLabel">из 10 ГБ</span></div>
   <div class="progress"><div class="bar" id="bar"></div></div>
   <div class="stat"><b>Мои файлы</b><span class="muted" id="count">0 файлов</span></div>
+  <div class="file-tools"><input id="fileSearch" type="search" placeholder="Поиск по названию…" aria-label="Поиск файлов"><select id="fileSort" aria-label="Сортировка файлов"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="name">По названию</option><option value="size">По размеру</option></select></div>
   <div class="drop">
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
    <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
@@ -159,7 +183,7 @@ footer{color:#77708f}
    <a id="startInstallLink" class="install-link hidden" href="#">Установить на iPhone</a>
    <p class="muted">Ссылка действительна 1 час. Открывай её в Safari на iPhone.</p>
   </section></section>
- <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="veylo-profile-row"><span class="muted">Тариф хранилища</span><strong>10 ГБ · бесплатно</strong></div><div class="veylo-profile-row"><span class="muted">Количество IPA</span><strong id="profileFileCount">0</strong></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
+ <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="veylo-profile-row"><span class="muted">Тариф хранилища</span><strong id="profileQuota">10 ГБ</strong></div><div class="veylo-profile-row"><span class="muted">Количество IPA</span><strong id="profileFileCount">0</strong></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
  <div class="note">Файлы хранятся в приватном бакете. Доступ к объектам ограничен папкой с ID твоего аккаунта. Квота 10 ГБ проверяется на стороне базы данных.</div>
 </section>
 <section class="panel">
@@ -242,22 +266,42 @@ footer{color:#77708f}
      if (currentUser?.id !== user.id) return;
      if (listing.error) throw new Error('Не удалось получить список файлов: ' + listing.error.message);
      if (profile.error) throw new Error('Не удалось получить данные хранилища: ' + profile.error.message);
-     const files = (listing.data || []).filter(file => file.id && file.name && file.name.toLowerCase().endsWith('.ipa'));
+     const allFiles = (listing.data || []).filter(file => file.id && file.name && file.name.toLowerCase().endsWith('.ipa'));
+     const query = ($('fileSearch')?.value || '').trim().toLocaleLowerCase();
+     const sortBy = $('fileSort')?.value || 'newest';
+     const files = allFiles.filter(file => !query || file.name.toLocaleLowerCase().includes(query));
+     files.sort((a,b) => {
+       if (sortBy === 'name') return a.name.localeCompare(b.name,'ru');
+       if (sortBy === 'size') return Number(b.metadata?.size || 0) - Number(a.metadata?.size || 0);
+       const aDate = Date.parse(a.created_at || 0) || 0, bDate = Date.parse(b.created_at || 0) || 0;
+       return sortBy === 'oldest' ? aDate-bDate : bDate-aDate;
+     });
      const used = Math.max(0, Number(profile.data.used_bytes) || 0);
      const quota = Math.max(1, Number(profile.data.quota_bytes) || 10737418240);
      $('used').textContent = formatBytes(used);
      $('overviewUsed').textContent = formatBytes(used);
      $('quotaLabel').textContent = 'из ' + formatBytes(quota);
+     $('overviewRemaining').textContent = formatBytes(Math.max(0,quota-used));
+     $('profileQuota').textContent = formatBytes(quota) + ' · личный лимит';
      $('bar').style.width = Math.min(used / quota * 100, 100) + '%';
-     $('count').textContent = files.length + (files.length === 1 ? ' файл' : files.length >= 2 && files.length <= 4 ? ' файла' : ' файлов');
-     $('overviewCount').textContent = String(files.length);
-     $('profileFileCount').textContent = String(files.length);
+     $('count').textContent = allFiles.length + (allFiles.length === 1 ? ' файл' : allFiles.length >= 2 && allFiles.length <= 4 ? ' файла' : ' файлов');
+     $('overviewCount').textContent = String(allFiles.length);
+     $('profileFileCount').textContent = String(allFiles.length);
      const list = $('filelist');
      list.replaceChildren();
      if (!files.length) {
        const empty = document.createElement('p');
        empty.className='muted';
-       empty.textContent='Пока файлов нет. Загрузи первый IPA-файл.';
+       empty.className='file-empty';
+       if (query) {
+         const title=document.createElement('strong'); title.textContent='Ничего не найдено';
+         const detail=document.createElement('span'); detail.className='muted'; detail.textContent='Попробуй изменить поисковый запрос.';
+         empty.append(title,detail);
+       } else {
+         const title=document.createElement('strong'); title.textContent='Облако пока пустое';
+         const detail=document.createElement('span'); detail.className='muted'; detail.textContent='Загрузи первый IPA-файл, и он появится здесь.';
+         empty.append(title,detail);
+       }
        list.append(empty);
        status('appStatus','Хранилище готово к работе.','success');
        return;
@@ -542,6 +586,15 @@ footer{color:#77708f}
        status('installerStatus','Не удалось подготовить установку: '+(error.message||String(error)),'error');
      } finally { button.disabled=false; }
    });
+   $('fileSearch').addEventListener('input',()=>refreshFiles());
+   $('fileSort').addEventListener('change',()=>refreshFiles());
+   const dropZone=document.querySelector('.drop');
+   ['dragenter','dragover'].forEach(type=>dropZone.addEventListener(type,event=>{event.preventDefault();dropZone.classList.add('drag-active');}));
+   ['dragleave','drop'].forEach(type=>dropZone.addEventListener(type,event=>{event.preventDefault();dropZone.classList.remove('drag-active');}));
+   dropZone.addEventListener('drop',async event=>{
+     const dropped=Array.from(event.dataTransfer?.files || []);
+     for(const file of dropped) await uploadFile(file);
+   });
    $('picker').addEventListener('change',async e=>{
      const selected=Array.from(e.target.files || []);
      for(const file of selected) await uploadFile(file);
@@ -565,7 +618,10 @@ footer{color:#77708f}
    if(window.location.hash.includes('type=recovery')) showPasswordReset();
    else if(data.session?.user) showApp(data.session.user); else showAuth();
  }
- init().catch(error=>{console.error(error);status('authStatus','Ошибка запуска: '+error.message,'error');});
+ init().catch(error=>{console.error(error);status('authStatus','Ошибка запуска: '+error.message,'error');}).finally(()=>{
+   const splash=$('bootScreen');
+   if(splash){splash.addEventListener('transitionend',()=>splash.remove(),{once:true});splash.classList.add('boot-hidden');}
+ });
 })();
 </script>
 </body>

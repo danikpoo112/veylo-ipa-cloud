@@ -935,8 +935,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        : /quota exceeded|quota|VEYLO storage quota/i.test(raw)
          ? 'Недостаточно места: превышена квота 10 ГБ.'
          : raw;
-     $('uploadProgressCaption').textContent='Загрузка не завершена';
-     status('uploadStatus','Ошибка загрузки: '+msg,'error');
+     $('uploadProgressCaption').textContent=/Загрузка отменена/i.test(raw)?'Загрузка прервана. Проверяем состояние облака…':'Загрузка не завершена';
+     if(/Загрузка отменена/i.test(raw)){
+       await refreshFiles();
+       status('uploadStatus','Загрузка отменена. Список файлов обновлён.','success');
+     }else{
+       status('uploadStatus','Ошибка загрузки: '+msg,'error');
+     }
    } finally {
      activeUploadXhr=null;
      $('cancelUploadBtn').disabled=true;

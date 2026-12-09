@@ -110,6 +110,26 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
 @media(max-width:600px){.file-tools{grid-template-columns:1fr 116px}.boot-mark{width:68px;height:68px}.veylo-profile-row strong{max-width:100%;text-align:left}}
 @media(prefers-reduced-motion:reduce){.boot-mark,.boot-line{animation:none!important}}
+/* iPhone viewport containment */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.container,#appPanel,.veylo-nav,.veylo-overview,.page-view,.panel,.hero,header{min-width:0;max-width:100%}
+.brand{min-width:0;overflow-wrap:anywhere}
+.veylo-overview>*{min-width:0}
+.veylo-metric{min-width:0;overflow:hidden}
+.veylo-metric strong{overflow-wrap:anywhere}
+@media(max-width:600px){
+  body{width:100%;overflow-x:clip}
+  .container{width:100%;max-width:100%;margin:0 auto}
+  header{width:100%;gap:9px;padding:11px 12px}
+  .brand{font-size:clamp(12px,3.8vw,16px);letter-spacing:clamp(1.5px,.7vw,3px)}
+  .veylo-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}
+  .veylo-nav button{width:100%;min-width:0;padding:11px 2px;font-size:clamp(10px,2.9vw,12px);white-space:nowrap}
+  .veylo-overview{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .veylo-metric{padding:13px 11px}
+  .veylo-metric small{font-size:10px;letter-spacing:.1px}
+  .hero{width:100%;overflow:hidden}
+  .panel{width:100%}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>

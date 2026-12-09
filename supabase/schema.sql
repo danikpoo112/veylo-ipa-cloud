@@ -8,12 +8,14 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+grant select on table public.profiles to authenticated;
+
 alter table public.profiles enable row level security;
 
 drop policy if exists "Users read own profile" on public.profiles;
 create policy "Users read own profile"
 on public.profiles for select to authenticated
-using (auth.uid() = id);
+using ((select auth.uid()) = id);
 
 create or replace function public.veylo_create_profile()
 returns trigger
@@ -32,6 +34,8 @@ drop trigger if exists veylo_auth_user_created on auth.users;
 create trigger veylo_auth_user_created
 after insert on auth.users
 for each row execute function public.veylo_create_profile();
+
+revoke all on function public.veylo_create_profile() from public, anon, authenticated;
 
 insert into public.profiles (id)
 select id from auth.users
@@ -56,7 +60,7 @@ create policy "VEYLO read own files"
 on storage.objects for select to authenticated
 using (
   bucket_id = 'ipa-files'
-  and (storage.foldername(name))[1] = auth.uid()::text
+  and (storage.foldername(name))[1] = (select auth.uid())::text
 );
 
 drop policy if exists "VEYLO upload own files" on storage.objects;
@@ -153,6 +157,8 @@ drop trigger if exists veylo_storage_usage on storage.objects;
 create trigger veylo_storage_usage
 after insert or update or delete on storage.objects
 for each row execute function public.veylo_track_storage_usage();
+
+revoke all on function public.veylo_track_storage_usage() from public, anon, authenticated;
 
 -- Recalculate counters when this schema is applied again.
 update public.profiles p

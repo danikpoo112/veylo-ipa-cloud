@@ -385,8 +385,16 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    });
    client.auth.onAuthStateChange((event,session)=>{
      if(event==='PASSWORD_RECOVERY'){showPasswordReset();return;}
-     if(session?.user){if(!recoveryMode)showApp(session.user);}
-     else {currentUser=null;showAuth();}
+     if(session?.user){
+       if(!recoveryMode)showApp(session.user);
+       return;
+     }
+     // Не переключаем интерфейс на вход при INITIAL_SESSION без сессии:
+     // сначала завершается восстановление состояния через getSession().
+     if(event==='SIGNED_OUT'){
+       currentUser=null;
+       showAuth();
+     }
    });
    const {data,error}=await client.auth.getSession();
    if(error) status('authStatus',error.message,'error');

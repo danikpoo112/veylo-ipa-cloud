@@ -403,6 +403,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* VEYLO APP SHELL 3.0 */
+.is-app .hero{display:none!important}
+.is-app .container>section.panel:not(#authPanel):not(#passwordPanel){display:none!important}
+.is-app footer{display:none!important}
+.is-app .container{width:min(100%,980px);padding-bottom:105px}
+.is-app header{position:relative;margin:0 0 19px;padding:10px 13px;border-radius:18px;background:rgba(14,12,27,.82);border-color:rgba(170,140,255,.25)}
+.is-app header:after{content:"SECURE CLOUD";margin-left:auto;color:#8f82b5;font-size:9px;font-weight:850;letter-spacing:1.6px}
+.dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:9px 2px 20px;padding:21px 19px;border:1px solid rgba(173,143,255,.24);border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(130,75,231,.28),transparent 55%),linear-gradient(125deg,#21163b 0%,#111124 58%,#0b1725 100%);box-shadow:0 20px 55px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08)}
+.dashboard-kicker{font-size:9px;font-weight:850;letter-spacing:2.5px;color:#b9a2ff}
+.dashboard-welcome h1{margin:8px 0 4px;font-size:clamp(29px,7vw,42px);line-height:1.02;letter-spacing:-1.6px;color:#fff;background:none;filter:none}
+.dashboard-welcome h1 span{color:#a78bfa}
+.dashboard-welcome p{margin:0;color:#a9a0be;font-size:12px}
+.dashboard-orb{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.36);border-radius:21px;background:linear-gradient(145deg,#d2baff,#8b4cf2 58%,#22c7df);box-shadow:0 0 38px rgba(145,91,255,.4),inset 0 1px rgba(255,255,255,.45);font-size:30px;font-weight:950}
+.is-app .veylo-nav{position:relative;top:auto;margin:0 0 14px;padding:5px;border-radius:17px;background:rgba(16,13,31,.94)}
+.is-app .veylo-overview{gap:9px;margin-bottom:14px}
+.is-app .veylo-metric{padding:16px 14px;border-radius:19px;background:linear-gradient(145deg,rgba(37,27,62,.94),rgba(14,15,29,.97))}
+.is-app .veylo-metric small{font-size:9px;letter-spacing:.8px}
+.is-app .veylo-metric strong{font-size:clamp(21px,5.8vw,28px)}
+.is-app #storagePage{padding:18px;border-radius:23px;background:linear-gradient(155deg,rgba(23,19,40,.98),rgba(10,12,24,.98));border-color:rgba(179,151,255,.22)}
+.is-app #storagePage .topline{align-items:center}
+.is-app #storagePage .topline h2{font-size:19px}
+.is-app #storagePage .topline .actions{margin:0;gap:7px}
+.is-app #storagePage .topline .actions button{min-height:37px;padding:8px 11px;font-size:11px}
+.is-app #storagePage .stat{margin-top:17px}
+.is-app #storagePage .drop{margin:22px 0 19px;padding:25px 14px;border:1px solid rgba(176,143,255,.25);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.25),transparent 67%),linear-gradient(145deg,rgba(28,21,49,.92),rgba(10,13,25,.95));box-shadow:inset 0 1px rgba(255,255,255,.06)}
+.is-app #storagePage .upload-icon{width:57px;height:57px;border-radius:19px;font-size:28px;animation:uploadPulse 3s ease-in-out infinite}
+@keyframes uploadPulse{50%{box-shadow:0 0 42px rgba(139,92,246,.42);transform:translateY(-3px)}}
+.is-app #storagePage .drop h3{font-size:17px}
+.is-app #storagePage .drop button{width:100%;max-width:290px}
+.is-app #storagePage .file-tools{grid-template-columns:minmax(0,1fr) 120px;margin:10px 0}
+.is-app #storagePage .files{margin-top:10px}
+.is-app #storagePage .file{border-color:rgba(167,139,250,.17);background:linear-gradient(110deg,rgba(35,27,56,.8),rgba(12,14,27,.9))}
+.is-app #installerPage .install-panel,.is-app #profilePage{border-radius:24px;background:linear-gradient(145deg,#1b1530,#0d1222)}
+@media(max-width:680px){
+ .is-app .container{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ .is-app header{margin-bottom:13px}
+ .is-app header:after{font-size:8px;letter-spacing:1px}
+ .dashboard-welcome{padding:19px 16px;margin-bottom:14px;border-radius:21px}
+ .dashboard-orb{width:53px;height:53px;flex-basis:53px;border-radius:18px;font-size:25px}
+ .is-app .veylo-nav{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));top:auto;width:auto;margin:0;padding:7px;border-radius:21px;background:rgba(13,11,26,.94);border:1px solid rgba(192,168,255,.28);box-shadow:0 14px 45px rgba(0,0,0,.55),0 0 35px rgba(115,72,200,.16);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+ .is-app .veylo-nav button{min-height:49px;border-radius:15px;font-size:12px}
+ .is-app .veylo-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .is-app .veylo-metric:last-child{grid-column:1/-1}
+ .is-app #storagePage{padding:15px}
+ .is-app #storagePage .topline{display:block}
+ .is-app #storagePage .topline .actions{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:12px}
+ .is-app #storagePage .topline .actions button{width:100%}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -442,6 +490,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  <div id="passwordStatus" class="status" role="status"></div>
 </section>
 <section id="appPanel" class="hidden">
+ <div class="dashboard-welcome"><div><div class="dashboard-kicker">ЛИЧНОЕ ПРОСТРАНСТВО</div><h1>Твоё облако<span>.</span></h1><p>Все IPA-файлы в одном месте.</p></div><div class="dashboard-orb">V</div></div>
  <nav id="veyloNav" class="veylo-nav" aria-label="Разделы VEYLO"><button type="button" class="active" data-page="storagePage">⌂ Облако</button><button type="button" data-page="installerPage">↗ Установщик</button><button type="button" data-page="profilePage">◉ Профиль</button></nav>
  <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div><div class="veylo-metric"><small>СВОБОДНО</small><strong id="overviewRemaining">10 ГБ</strong></div></div>
  <section id="storagePage" class="panel page-view">
@@ -449,8 +498,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="stat"><b id="used">0 Б</b><span class="muted" id="quotaLabel">из 10 ГБ</span></div>
   <div class="progress"><div class="bar" id="bar"></div></div><div class="usage-caption"><span>Использование хранилища</span><strong id="usagePercent">0% занято</strong></div>
   <div class="stat"><b>Мои файлы</b><span class="muted" id="count">0 файлов</span></div>
-  <div class="file-tools"><input id="fileSearch" type="search" placeholder="Поиск по названию…" aria-label="Поиск файлов"><select id="fileSort" aria-label="Сортировка файлов"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="name">По названию</option><option value="size">По размеру</option></select></div>
-  <div class="drop">
+    <div class="drop">
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
    <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
    <button id="chooseBtn" type="button">Выбрать IPA</button>
@@ -458,6 +506,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <div id="uploadStatus" class="status" role="status"></div>
    <div id="uploadProgress" class="upload-progress hidden" aria-live="polite"><div class="upload-progress-head"><span id="uploadProgressName">Загрузка файла</span><b id="uploadPercent">0%</b></div><div class="upload-progress-track" role="progressbar" aria-label="Прогресс загрузки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar"><div id="uploadProgressFill" class="upload-progress-fill"></div></div><div id="uploadProgressCaption" class="upload-progress-caption">Подготовка к загрузке…</div></div>
   </div>
+  <div class="file-tools"><input id="fileSearch" type="search" placeholder="Поиск по названию…" aria-label="Поиск файлов"><select id="fileSort" aria-label="Сортировка файлов"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="name">По названию</option><option value="size">По размеру</option></select></div>
+
 
   <div id="filelist" class="files"><p class="muted">Загрузка списка файлов…</p></div>
   <div id="appStatus" class="status" role="status"></div>

@@ -398,12 +398,12 @@ footer{color:#77708f}
        xhr.setRequestHeader('content-type','application/octet-stream');
        xhr.upload.addEventListener('progress',event=>{
          if (event.lengthComputable && event.total > 0) {
-           const percent = Math.min(100,Math.round(event.loaded/event.total*100));
+           const percent = Math.min(99,Math.round(event.loaded/event.total*99));
            $('uploadPercent').textContent=percent+'%';
            $('uploadProgressFill').style.width=percent+'%';
            $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
-           $('uploadProgressCaption').textContent=formatBytes(event.loaded)+' из '+formatBytes(event.total);
-           status('uploadStatus','Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
+           $('uploadProgressCaption').textContent=percent>=99?'Отправка завершена. Проверяем сохранение…':formatBytes(event.loaded)+' из '+formatBytes(event.total);
+           status('uploadStatus',percent>=99?'Файл отправлен. Ожидаем подтверждение сервера…':'Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
          } else {
            $('uploadProgressCaption').textContent='Отправлено '+formatBytes(event.loaded);
            status('uploadStatus','Загружаем файл… '+formatBytes(event.loaded));
@@ -429,9 +429,11 @@ footer{color:#77708f}
      await refreshFiles();
    } catch(error) {
      const raw = error.message || String(error);
-     const msg = /quota exceeded|quota|VEYLO storage quota/i.test(raw)
-       ? 'Недостаточно места: превышена квота 10 ГБ.'
-       : raw;
+     const msg = /maximum allowed size|exceeded the maximum|file size limit|entity too large|413/i.test(raw)
+       ? 'Сервер отклонил файл: превышен максимальный размер объекта в Supabase Storage. Проверь размер файла и лимит проекта.'
+       : /quota exceeded|quota|VEYLO storage quota/i.test(raw)
+         ? 'Недостаточно места: превышена квота 10 ГБ.'
+         : raw;
      $('uploadProgressCaption').textContent='Загрузка не завершена';
      status('uploadStatus','Ошибка загрузки: '+msg,'error');
    } finally {

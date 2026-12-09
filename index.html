@@ -531,6 +531,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .is-app #storagePage .topline{display:block}
  .is-app #storagePage .topline .actions{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
 }
+.upload-cancel{display:block;width:100%;margin-top:10px;padding:10px 12px;font-size:12px}.upload-cancel:disabled{opacity:.45}
 /* REFERENCE MATCH · VEYLO mobile cloud dashboard */
 .is-app{background:#090d2c!important}.is-app body{background:radial-gradient(ellipse at 82% 0%,#3b236d88,transparent 42%),radial-gradient(ellipse at 0% 26%,#142b8580,transparent 44%),#090d2c}
 .is-app .container{max-width:560px;padding-bottom:125px}.is-app header{display:none!important}
@@ -598,9 +599,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
    <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
    <button id="chooseBtn" type="button">Выбрать IPA</button>
-   <input id="picker" type="file" accept=".ipa,application/octet-stream">
+   <input id="picker" type="file" accept=".ipa,application/octet-stream" multiple>
    <div id="uploadStatus" class="status" role="status"></div>
-   <div id="uploadProgress" class="upload-progress hidden" aria-live="polite"><div class="upload-progress-head"><span id="uploadProgressName">Загрузка файла</span><b id="uploadPercent">0%</b></div><div class="upload-progress-track" role="progressbar" aria-label="Прогресс загрузки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar"><div id="uploadProgressFill" class="upload-progress-fill"></div></div><div id="uploadProgressCaption" class="upload-progress-caption">Подготовка к загрузке…</div></div>
+   <div id="uploadProgress" class="upload-progress hidden" aria-live="polite"><div class="upload-progress-head"><span id="uploadProgressName">Загрузка файла</span><b id="uploadPercent">0%</b></div><div class="upload-progress-track" role="progressbar" aria-label="Прогресс загрузки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="uploadProgressBar"><div id="uploadProgressFill" class="upload-progress-fill"></div></div><div id="uploadProgressCaption" class="upload-progress-caption">Подготовка к загрузке…</div><button id="cancelUploadBtn" class="secondary upload-cancel" type="button" disabled>Отменить загрузку</button></div>
   </div>
   <div class="file-tools"><input id="fileSearch" type="search" placeholder="Поиск по названию…" aria-label="Поиск файлов"><select id="fileSort" aria-label="Сортировка файлов"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="name">По названию</option><option value="size">По размеру</option></select></div>
 
@@ -643,6 +644,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  let recoveryMode = false;
  let selectedInstallPath = null;
  let selectedInstallName = null;
+ let activeUploadXhr = null;
 
  function removeAppleAuthControls() {
    document.querySelectorAll('button,a,[role="button"]').forEach(el => {
@@ -861,6 +863,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      return;
    }
    setBusy(true);
+   $('cancelUploadBtn').disabled=true;
    $('uploadProgress').classList.remove('hidden');
    $('uploadProgressName').textContent = file.name;
    $('uploadPercent').textContent = '0%';
@@ -869,6 +872,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    $('uploadProgressCaption').textContent = 'Подготовка к загрузке…';
    status('uploadStatus','Подготавливаем загрузку…');
    try {
+     const quotaCheck = await client.from('profiles').select('used_bytes,quota_bytes').eq('id',currentUser.id).single();
+     if(quotaCheck.error) throw new Error('Не удалось проверить свободное место: '+quotaCheck.error.message);
+     const usedBefore = Number(quotaCheck.data.used_bytes)||0;
+     const quotaBytes = Number(quotaCheck.data.quota_bytes)||10737418240;
+     if(usedBefore + file.size > quotaBytes) throw new Error('quota exceeded: недостаточно свободного места для этого файла.');
      const sessionResult = await client.auth.getSession();
      const accessToken = sessionResult.data?.session?.access_token;
      if (sessionResult.error || !accessToken) throw new Error('Сессия истекла. Войди в аккаунт заново.');
@@ -879,6 +887,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      const url = baseUrl + '/storage/v1/object/' + bucket + '/' + encodedPath;
      const result = await new Promise((resolve,reject) => {
        const xhr = new XMLHttpRequest();
+       activeUploadXhr = xhr;
+       $('cancelUploadBtn').disabled=false;
+       xhr.timeout = 600000;
        xhr.open('POST',url,true);
        xhr.setRequestHeader('Authorization','Bearer '+accessToken);
        xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
@@ -899,14 +910,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
          }
        });
        xhr.addEventListener('load',()=>{
+         activeUploadXhr = null;
          let data={};
          try { data=JSON.parse(xhr.responseText || '{}'); } catch {}
          if(xhr.status>=200 && xhr.status<300) resolve({data,error:null});
          else resolve({data,error:{message:data.message || data.error_description || data.error || ('HTTP '+xhr.status)}});
        });
-       xhr.addEventListener('error',()=>reject(new Error('Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.')));
-       xhr.addEventListener('abort',()=>reject(new Error('Загрузка отменена.')));
-       xhr.addEventListener('timeout',()=>reject(new Error('Время ожидания загрузки истекло. Попробуй ещё раз.')));
+       xhr.addEventListener('error',()=>{activeUploadXhr=null;reject(new Error('Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.'));});
+       xhr.addEventListener('abort',()=>{activeUploadXhr=null;reject(new Error('Загрузка отменена.'));});
+       xhr.addEventListener('timeout',()=>{activeUploadXhr=null;reject(new Error('Время ожидания загрузки истекло. Попробуй ещё раз.'));});
        xhr.send(file);
      });
      if (result.error) throw new Error(result.error.message);
@@ -926,6 +938,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      $('uploadProgressCaption').textContent='Загрузка не завершена';
      status('uploadStatus','Ошибка загрузки: '+msg,'error');
    } finally {
+     activeUploadXhr=null;
+     $('cancelUploadBtn').disabled=true;
      setBusy(false);
    }
  }
@@ -1020,8 +1034,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    $('uploadShortcut').addEventListener('click',()=>$('picker').click());
    $('installerShortcut').addEventListener('click',()=>showPage('installerPage'));
    $('veyloNav').querySelector('[data-action="upload"]').addEventListener('click',()=>{$('picker').click();});
-   $('used').addEventListener('DOMSubtreeModified',()=>{});
    $('chooseBtn').addEventListener('click',()=>$('picker').click());
+   $('cancelUploadBtn').addEventListener('click',()=>{ if(activeUploadXhr){ $('cancelUploadBtn').disabled=true; $('uploadProgressCaption').textContent='Отменяем загрузку…'; activeUploadXhr.abort(); } });
    $('cancelInstallerBtn').addEventListener('click',()=>{
      $('installerPanel').classList.add('hidden');
      $('startInstallLink').classList.add('hidden');
@@ -1067,6 +1081,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    });
    $('picker').addEventListener('change',async e=>{
      const selected=Array.from(e.target.files || []);
+     if(selected.length>1) status('uploadStatus','В очереди файлов: '+selected.length+'. Загрузка пойдёт по одному файлу.');
      for(const file of selected) await uploadFile(file);
      e.target.value='';
    });

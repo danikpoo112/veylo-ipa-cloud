@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b12">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#141a29;--line:#293047;--muted:#9299ad;--purple:#927fff;--green:#75d9b2}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29204d 0,transparent 45%),var(--bg);color:#f5f5fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh;padding:24px 16px}
+body{margin:0;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -20%,#29204d 0,transparent 45%),var(--bg);color:#f5f5fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100vh;padding:24px 16px}
 .container{max-width:850px;margin:auto}
 header{display:flex;align-items:center;gap:12px;margin:12px 0 52px}
 .logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#a99aff,#5943d8);font-weight:900;font-size:20px}
@@ -40,7 +40,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .account{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .hidden{display:none!important}footer{text-align:center;color:#667087;font-size:11px;padding:25px}
-@media(max-width:600px){.auth-grid{grid-template-columns:1fr}.panel{padding:18px}.file{gap:8px}.file .actions{margin:0}.file button{padding:9px}}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}.panel{padding:18px}.file{gap:8px;flex-wrap:wrap}.file .fileinfo{flex:1 1 calc(100% - 55px)}.file .actions{width:100%;margin:4px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.file button{padding:10px 6px;font-size:12px}.drop{padding:24px 12px}.actions button{flex:1}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -171,39 +171,47 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    refreshFiles();
  }
  async function refreshFiles() {
-   if (!client || !currentUser) return;
+   const user = currentUser;
+   if (!client || !user) return;
    $('filelist').replaceChildren(Object.assign(document.createElement('p'),{className:'muted',textContent:'Загружаем файлы…'}));
-   const [listing, profile] = await Promise.all([
-     client.storage.from(bucket).list(currentUser.id, {limit:100, sortBy:{column:'created_at',order:'desc'}}),
-     client.from('profiles').select('used_bytes,quota_bytes').eq('id',currentUser.id).single()
-   ]);
-   if (listing.error) { status('appStatus','Не удалось получить список: ' + listing.error.message,'error'); return; }
-   if (profile.error) { status('appStatus','Не удалось получить данные хранилища: ' + profile.error.message,'error'); return; }
-   const files = (listing.data || []).filter(x => x.id && x.name);
-   const used = Number(profile.data.used_bytes || 0);
-   const quota = Number(profile.data.quota_bytes || 10737418240);
-   $('used').textContent = formatBytes(used);
-   $('quotaLabel').textContent = 'из ' + formatBytes(quota);
-   $('bar').style.width = Math.min(used / quota * 100, 100) + '%';
-   $('count').textContent = files.length + (files.length === 1 ? ' файл' : ' файлов');
-   const list = $('filelist'); list.replaceChildren();
-   if (!files.length) {
-     const empty = document.createElement('p'); empty.className='muted'; empty.textContent='Пока файлов нет. Загрузи первый IPA-файл.'; list.append(empty); return;
-   }
-   for (const file of files) {
-     const path = currentUser.id + '/' + file.name;
-     const row = document.createElement('div'); row.className='file';
-     const icon = document.createElement('div'); icon.className='fileicon'; icon.textContent='IPA';
-     const info = document.createElement('div'); info.className='fileinfo';
-     const name = document.createElement('div'); name.className='filename'; name.textContent=file.name;
-     const size = document.createElement('div'); size.className='filesize'; size.textContent=formatBytes(Number(file.metadata?.size || 0));
-     info.append(name,size);
-     const actions = document.createElement('div'); actions.className='actions';
-     if (file.name.toLowerCase().endsWith('.ipa')) {
-       const install = document.createElement('button'); install.className='secondary'; install.type='button'; install.textContent='Установить';
+   try {
+     const [listing, profile] = await Promise.all([
+       client.storage.from(bucket).list(user.id, {limit:1000, sortBy:{column:'created_at',order:'desc'}}),
+       client.from('profiles').select('used_bytes,quota_bytes').eq('id',user.id).single()
+     ]);
+     if (currentUser?.id !== user.id) return;
+     if (listing.error) throw new Error('Не удалось получить список файлов: ' + listing.error.message);
+     if (profile.error) throw new Error('Не удалось получить данные хранилища: ' + profile.error.message);
+     const files = (listing.data || []).filter(file => file.id && file.name && file.name.toLowerCase().endsWith('.ipa'));
+     const used = Math.max(0, Number(profile.data.used_bytes) || 0);
+     const quota = Math.max(1, Number(profile.data.quota_bytes) || 10737418240);
+     $('used').textContent = formatBytes(used);
+     $('quotaLabel').textContent = 'из ' + formatBytes(quota);
+     $('bar').style.width = Math.min(used / quota * 100, 100) + '%';
+     $('count').textContent = files.length + (files.length === 1 ? ' файл' : files.length >= 2 && files.length <= 4 ? ' файла' : ' файлов');
+     const list = $('filelist');
+     list.replaceChildren();
+     if (!files.length) {
+       const empty = document.createElement('p');
+       empty.className='muted';
+       empty.textContent='Пока файлов нет. Загрузи первый IPA-файл.';
+       list.append(empty);
+       status('appStatus','Хранилище готово к работе.','success');
+       return;
+     }
+     for (const file of files) {
+       const path = user.id + '/' + file.name;
+       const row = document.createElement('div'); row.className='file';
+       const icon = document.createElement('div'); icon.className='fileicon'; icon.textContent='IPA';
+       const info = document.createElement('div'); info.className='fileinfo';
+       const name = document.createElement('div'); name.className='filename'; name.textContent=file.name;
+       const size = document.createElement('div'); size.className='filesize'; size.textContent=formatBytes(Number(file.metadata?.size || 0));
+       info.append(name,size);
+       const actions = document.createElement('div'); actions.className='actions';
+       const install = document.createElement('button');
+       install.className='secondary'; install.type='button'; install.textContent='Установить';
        install.addEventListener('click', () => {
          selectedInstallPath = path;
-         selectedInstallName = file.name;
          $('installerFileName').textContent = 'Файл: ' + file.name;
          $('installTitle').value = file.name.replace(/\.ipa$/i,'');
          $('installerStatus').textContent = 'Укажи данные приложения из его Info.plist.';
@@ -212,27 +220,46 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
          $('installerPanel').classList.remove('hidden');
          $('installerPanel').scrollIntoView({behavior:'smooth',block:'center'});
        });
-       actions.append(install);
+       const download = document.createElement('button');
+       download.className='secondary'; download.type='button'; download.textContent='Скачать';
+       download.addEventListener('click', async () => {
+         download.disabled=true;
+         try {
+           const result = await client.storage.from(bucket).createSignedUrl(path,300);
+           if (result.error) throw result.error;
+           window.location.assign(result.data.signedUrl);
+         } catch(error) {
+           status('appStatus','Ошибка скачивания: '+(error.message || String(error)),'error');
+           download.disabled=false;
+         }
+       });
+       const del = document.createElement('button');
+       del.className='danger'; del.type='button'; del.textContent='Удалить';
+       del.addEventListener('click', async () => {
+         if (!window.confirm('Удалить файл «'+file.name+'»?')) return;
+         del.disabled=true;
+         try {
+           const result = await client.storage.from(bucket).remove([path]);
+           if (result.error) throw result.error;
+           status('appStatus','Файл удалён.','success');
+           await refreshFiles();
+         } catch(error) {
+           del.disabled=false;
+           status('appStatus','Ошибка удаления: '+(error.message || String(error)),'error');
+         }
+       });
+       actions.append(install,download,del);
+       row.append(icon,info,actions);
+       list.append(row);
      }
-     const download = document.createElement('button'); download.className='secondary'; download.type='button'; download.textContent='Скачать';
-     download.addEventListener('click', async () => {
-       download.disabled=true;
-       const result = await client.storage.from(bucket).createSignedUrl(path,60);
-       download.disabled=false;
-       if (result.error) { status('appStatus','Ошибка скачивания: '+result.error.message,'error'); return; }
-       window.location.assign(result.data.signedUrl);
-     });
-     const del = document.createElement('button'); del.className='danger'; del.type='button'; del.textContent='Удалить';
-     del.addEventListener('click', async () => {
-       if (!window.confirm('Удалить файл «'+file.name+'»?')) return;
-       del.disabled=true;
-       const result = await client.storage.from(bucket).remove([path]);
-       if (result.error) { del.disabled=false; status('appStatus','Ошибка удаления: '+result.error.message,'error'); return; }
-       status('appStatus','Файл удалён.','success'); await refreshFiles();
-     });
-     actions.append(download,del); row.append(icon,info,actions); list.append(row);
+     status('appStatus','Облако синхронизировано.','success');
+   } catch(error) {
+     status('appStatus',error.message || 'Не удалось обновить хранилище. Проверь интернет и попробуй ещё раз.','error');
+     const retry = document.createElement('button');
+     retry.type='button'; retry.className='secondary'; retry.textContent='Повторить';
+     retry.addEventListener('click',refreshFiles);
+     $('filelist').append(retry);
    }
-   status('appStatus','Облако синхронизировано.','success');
  }
  async function signIn(mode) {
    if (!client || busy) return;
@@ -241,10 +268,14 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    setBusy(true);
    status('authStatus',mode==='signup'?'Создаём аккаунт…':'Выполняем вход…');
    try {
+     const redirectUrl = new URL('./',window.location.href).href;
      const result = mode==='signup'
-       ? await client.auth.signUp({email,password})
+       ? await client.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl}})
        : await client.auth.signInWithPassword({email,password});
-     if (result.error) { status('authStatus',result.error.message,'error'); return; }
+     if (result.error) {
+       const message = /invalid login credentials/i.test(result.error.message) ? 'Неверная почта или пароль.' : /email not confirmed/i.test(result.error.message) ? 'Сначала подтверди почту по ссылке из письма.' : /over_email_send_rate_limit|email rate limit|429/i.test(result.error.message) ? 'Supabase временно ограничил отправку писем. Подожди и попробуй позже.' : result.error.message;
+       status('authStatus',message,'error'); return;
+     }
      if (mode==='signup' && !result.data.session) {
        status('authStatus','Аккаунт создан. Проверь почту и подтверди адрес, затем войди.','success');
        return;
@@ -259,15 +290,22 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  }
  async function uploadFile(file) {
    if (!file || !client || !currentUser || busy) return;
-   if (!file.name.toLowerCase().endsWith('.ipa')) { status('uploadStatus','Можно загружать только файлы .ipa.','error'); return; }
-   if (file.size > maxFileSize) { status('uploadStatus','Файл больше допустимого лимита 1 ГБ.','error'); return; }
-   const safeName = file.name.replace(/[^\\p{L}\\p{N}._-]+/gu,'_').slice(-180);
-   const path = currentUser.id + '/' + Date.now() + '-' + safeName;
+   if (!file.name.toLowerCase().endsWith('.ipa')) {
+     status('uploadStatus','Можно загружать только файлы .ipa.','error');
+     return;
+   }
+   if (!file.size) {
+     status('uploadStatus','Выбран пустой файл.','error');
+     return;
+   }
+   if (file.size > maxFileSize) {
+     status('uploadStatus','Файл больше допустимого лимита 1 ГБ.','error');
+     return;
+   }
    const cfg = window.VEYLO_CONFIG || {};
-   const sessionResult = await client.auth.getSession();
-   const accessToken = sessionResult.data?.session?.access_token;
-   if (sessionResult.error || !accessToken) {
-     status('uploadStatus','Сессия истекла. Войди в аккаунт заново.','error'); return;
+   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+     status('uploadStatus','Не настроено подключение к хранилищу.','error');
+     return;
    }
    setBusy(true);
    $('uploadProgress').classList.remove('hidden');
@@ -276,48 +314,65 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    $('uploadProgressFill').style.width = '0%';
    $('uploadProgressBar').setAttribute('aria-valuenow','0');
    $('uploadProgressCaption').textContent = 'Подготовка к загрузке…';
-   status('uploadStatus','Загружаем файл…');
-   const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-   const url = cfg.SUPABASE_URL.replace(/\\/$/,'') + '/storage/v1/object/' + bucket + '/' + encodedPath;
-   const result = await new Promise(resolve => {
-     const xhr = new XMLHttpRequest();
-     xhr.open('POST',url,true);
-     xhr.setRequestHeader('Authorization','Bearer '+accessToken);
-     xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
-     xhr.setRequestHeader('x-upsert','false');
-     xhr.setRequestHeader('cache-control','max-age=3600');
-     xhr.setRequestHeader('content-type','application/octet-stream');
-     xhr.upload.addEventListener('progress',event=>{
-       if (!event.lengthComputable) return;
-       const percent = Math.min(100,Math.round(event.loaded/event.total*100));
-       $('uploadPercent').textContent=percent+'%';
-       $('uploadProgressFill').style.width=percent+'%';
-       $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
-       $('uploadProgressCaption').textContent=formatBytes(event.loaded)+' из '+formatBytes(event.total);
-       status('uploadStatus','Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
+   status('uploadStatus','Подготавливаем загрузку…');
+   try {
+     const sessionResult = await client.auth.getSession();
+     const accessToken = sessionResult.data?.session?.access_token;
+     if (sessionResult.error || !accessToken) throw new Error('Сессия истекла. Войди в аккаунт заново.');
+     const safeName = file.name.replace(/[^\p{L}\p{N}._-]+/gu,'_').slice(-180);
+     const path = currentUser.id + '/' + Date.now() + '-' + safeName;
+     const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+     const baseUrl = String(cfg.SUPABASE_URL).replace(/\/+$/,'');
+     const url = baseUrl + '/storage/v1/object/' + bucket + '/' + encodedPath;
+     const result = await new Promise((resolve,reject) => {
+       const xhr = new XMLHttpRequest();
+       xhr.open('POST',url,true);
+       xhr.setRequestHeader('Authorization','Bearer '+accessToken);
+       xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
+       xhr.setRequestHeader('x-upsert','false');
+       xhr.setRequestHeader('cache-control','max-age=3600');
+       xhr.setRequestHeader('content-type','application/octet-stream');
+       xhr.upload.addEventListener('progress',event=>{
+         if (event.lengthComputable && event.total > 0) {
+           const percent = Math.min(100,Math.round(event.loaded/event.total*100));
+           $('uploadPercent').textContent=percent+'%';
+           $('uploadProgressFill').style.width=percent+'%';
+           $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
+           $('uploadProgressCaption').textContent=formatBytes(event.loaded)+' из '+formatBytes(event.total);
+           status('uploadStatus','Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
+         } else {
+           $('uploadProgressCaption').textContent='Отправлено '+formatBytes(event.loaded);
+           status('uploadStatus','Загружаем файл… '+formatBytes(event.loaded));
+         }
+       });
+       xhr.addEventListener('load',()=>{
+         let data={};
+         try { data=JSON.parse(xhr.responseText || '{}'); } catch {}
+         if(xhr.status>=200 && xhr.status<300) resolve({data,error:null});
+         else resolve({data,error:{message:data.message || data.error_description || data.error || ('HTTP '+xhr.status)}});
+       });
+       xhr.addEventListener('error',()=>reject(new Error('Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.')));
+       xhr.addEventListener('abort',()=>reject(new Error('Загрузка отменена.')));
+       xhr.addEventListener('timeout',()=>reject(new Error('Время ожидания загрузки истекло. Попробуй ещё раз.')));
+       xhr.send(file);
      });
-     xhr.addEventListener('load',()=>{
-       let data={};
-       try { data=JSON.parse(xhr.responseText || '{}'); } catch {}
-       if(xhr.status>=200 && xhr.status<300) resolve({data,error:null});
-       else resolve({data,error:{message:data.message || data.error || ('HTTP '+xhr.status)}});
-     });
-     xhr.addEventListener('error',()=>resolve({error:{message:'Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.'}}));
-     xhr.addEventListener('abort',()=>resolve({error:{message:'Загрузка отменена.'}}));
-     xhr.send(file);
-   });
-   setBusy(false);
-   if (result.error) {
-     const msg = /quota exceeded/i.test(result.error.message) ? 'Недостаточно места: превышена квота 10 ГБ.' : result.error.message;
+     if (result.error) throw new Error(result.error.message);
+     $('uploadPercent').textContent='100%';
+     $('uploadProgressFill').style.width='100%';
+     $('uploadProgressBar').setAttribute('aria-valuenow','100');
+     $('uploadProgressCaption').textContent='Готово! Файл полностью загружен.';
+     status('uploadStatus','Файл успешно загружен.','success');
+     await refreshFiles();
+   } catch(error) {
+     const raw = error.message || String(error);
+     const msg = /quota exceeded|quota|VEYLO storage quota/i.test(raw)
+       ? 'Недостаточно места: превышена квота 10 ГБ.'
+       : raw;
      $('uploadProgressCaption').textContent='Загрузка не завершена';
-     status('uploadStatus','Ошибка загрузки: '+msg,'error'); return;
+     status('uploadStatus','Ошибка загрузки: '+msg,'error');
+   } finally {
+     setBusy(false);
    }
-   $('uploadPercent').textContent='100%';
-   $('uploadProgressFill').style.width='100%';
-   $('uploadProgressBar').setAttribute('aria-valuenow','100');
-   $('uploadProgressCaption').textContent='Готово! Файл полностью загружен.';
-   status('uploadStatus','Файл успешно загружен.','success');
-   await refreshFiles();
  }
  async function init() {
    const cfg = window.VEYLO_CONFIG || {};
@@ -338,7 +393,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      if(busy)return;
      setBusy(true);status('authStatus','Отправляем ссылку для восстановления…');
      try {
-       const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+       const result=await client.auth.resetPasswordForEmail(email,{redirectTo:new URL('./',window.location.href).href});
        if(result.error){status('authStatus',result.error.message,'error');return;}
        status('authStatus','Если адрес зарегистрирован, письмо для восстановления будет отправлено. Проверь почту и папку «Спам».','success');
      } catch(error) {

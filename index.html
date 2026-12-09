@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b12">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>VEYLO IPA CLOUD</title>
 <style>
 :root{color-scheme:dark;--bg:#090b12;--panel:#141a29;--line:#293047;--muted:#9299ad;--purple:#927fff;--green:#75d9b2}
@@ -127,6 +130,13 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  let selectedInstallPath = null;
  let selectedInstallName = null;
 
+ function removeAppleAuthControls() {
+   document.querySelectorAll('button,a,[role="button"]').forEach(el => {
+     const label = (el.textContent || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '');
+     if (/apple|войти\s+через\s+apple|продолжить\s+с\s+apple/i.test(label)) el.remove();
+   });
+ }
+ removeAppleAuthControls();
  function status(id, message, kind='') {
    const el = $(id); el.textContent = message; el.className = 'status' + (kind ? ' ' + kind : '');
  }

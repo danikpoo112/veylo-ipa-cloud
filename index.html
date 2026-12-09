@@ -201,6 +201,208 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
   .hero{width:100%;overflow:hidden}
   .panel{width:100%}
 }
+
+/* ━━━━━━━━━ VEYLO NEON FUTURE · VISUAL SYSTEM 2.0 ━━━━━━━━━ */
+:root{
+ --bg:#070610;--panel:#11101d;--line:rgba(185,160,255,.19);--muted:#a49bb9;
+ --purple:#a78bfa;--cyan:#67e8f9;--green:#72f2c5;--text:#f7f4ff;
+ --glass:rgba(20,16,36,.78);--shadow:0 24px 80px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ position:relative;isolation:isolate;min-height:100svh;margin:0;
+ padding:max(20px,env(safe-area-inset-top)) 18px max(34px,env(safe-area-inset-bottom));
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse 75% 42% at 50% -8%,rgba(112,62,220,.32),transparent 72%),
+ radial-gradient(ellipse 45% 36% at 100% 42%,rgba(24,181,208,.095),transparent 72%),
+ radial-gradient(ellipse 40% 32% at 0% 82%,rgba(104,58,188,.12),transparent 70%),#070610;
+ overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+ background-image:linear-gradient(rgba(185,160,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,160,255,.045) 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+body:after{content:"";position:fixed;z-index:-1;pointer-events:none;width:420px;height:420px;right:-240px;top:38%;border-radius:50%;background:#783ee8;filter:blur(180px);opacity:.12}
+.container{width:min(100%,1080px);margin:0 auto}
+header{
+ display:flex;align-items:center;gap:14px;margin:4px 0 25px;padding:13px 17px;
+ border:1px solid rgba(192,168,255,.2);border-radius:22px;
+ background:linear-gradient(115deg,rgba(28,22,48,.9),rgba(12,13,25,.78));
+ box-shadow:0 14px 44px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.07);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
+}
+.logo{width:50px;height:50px;flex:0 0 50px;border-radius:17px;display:grid;place-items:center;
+ color:white;font-size:25px;font-weight:950;border:1px solid rgba(255,255,255,.38);
+ background:linear-gradient(145deg,#d2baff 0%,#8b4cf2 55%,#22c7df 100%);
+ box-shadow:0 0 34px rgba(145,91,255,.5),inset 0 1px rgba(255,255,255,.5)}
+.brand{font-size:clamp(14px,2.4vw,19px);font-weight:900;letter-spacing:clamp(2px,.55vw,4px);white-space:nowrap}
+.brand span{color:#c6aaff;text-shadow:0 0 22px rgba(184,143,255,.65)}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;margin:0 0 23px;padding:58px 28px 62px;
+ border:1px solid rgba(185,160,255,.23);border-radius:32px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(125,75,225,.29),transparent 60%),
+ linear-gradient(145deg,rgba(29,20,54,.96),rgba(10,12,25,.95) 68%);
+ box-shadow:0 30px 90px rgba(31,13,70,.3),inset 0 1px rgba(255,255,255,.08)
+}
+.hero:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;left:-160px;bottom:-260px;border-radius:50%;background:#8146ec;filter:blur(95px);opacity:.25}
+.hero:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-140px;top:-180px;border-radius:50%;background:#20bcd5;filter:blur(90px);opacity:.12}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:5px;color:#c7aaff}
+h1{max-width:780px;margin:24px auto 18px;font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;font-weight:850;
+ background:linear-gradient(100deg,#fff 15%,#dfd0ff 53%,#9eeeff);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 25px rgba(167,139,250,.16))}
+.subtitle{max-width:570px;margin:0 auto;color:#b8aecb;font-size:clamp(15px,2vw,18px);line-height:1.7}
+#configWarning,.note{border:1px solid rgba(170,139,250,.25);border-radius:18px;background:rgba(100,67,170,.11);color:#d9ceff;padding:16px;line-height:1.65}
+.panel,.install-panel{
+ position:relative;overflow:hidden;margin:0 0 17px;padding:26px;
+ border:1px solid var(--line);border-radius:26px;
+ background:linear-gradient(145deg,rgba(25,21,43,.94),rgba(12,13,26,.94));
+ box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.055);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.panel h2,.install-panel h2{margin:0 0 8px;font-size:22px;letter-spacing:-.6px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+input:not([type=file]),.file-tools select{
+ width:100%;min-width:0;margin:7px 0;padding:15px 16px;border:1px solid rgba(185,160,255,.2);border-radius:15px;
+ background:rgba(5,6,17,.76);color:#fff;font:inherit;font-size:15px;outline:none;
+ box-shadow:inset 0 1px 5px rgba(0,0,0,.2);transition:border-color .2s,box-shadow .2s
+}
+input::placeholder{color:#77718c}
+input:focus,.file-tools select:focus{border-color:#b59aff;box-shadow:0 0 0 4px rgba(167,139,250,.13),0 0 25px rgba(139,92,246,.12)}
+button{
+ min-height:46px;padding:13px 19px;border:1px solid rgba(255,255,255,.18);border-radius:15px;
+ color:white;font-size:14px;font-weight:780;letter-spacing:.1px;cursor:pointer;
+ background:linear-gradient(115deg,#a78bfa,#7541db 72%,#5a43c6);
+ box-shadow:0 8px 26px rgba(116,65,219,.28),inset 0 1px rgba(255,255,255,.24);
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease
+}
+button:active{transform:scale(.975)}
+button:hover:not(:disabled){filter:brightness(1.12);box-shadow:0 10px 32px rgba(139,92,246,.38),inset 0 1px rgba(255,255,255,.25)}
+button:disabled{opacity:.52;cursor:wait}
+.secondary{background:rgba(167,139,250,.09);border:1px solid rgba(185,160,255,.23);box-shadow:none;color:#d9ceff}
+.danger{background:rgba(244,63,94,.12);border:1px solid rgba(251,113,133,.25);box-shadow:none;color:#ffb4c1}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#authPanel{max-width:580px;margin:0 auto 20px;padding:30px}
+#authPanel h2{font-size:25px}
+#authPanel .actions button{flex:1}
+#forgotBtn{width:100%}
+.veylo-nav{
+ position:sticky;top:max(8px,env(safe-area-inset-top));z-index:20;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+ padding:8px;margin:0 0 17px;border:1px solid rgba(185,160,255,.2);border-radius:20px;
+ background:rgba(12,11,25,.84);box-shadow:0 14px 42px rgba(0,0,0,.35);
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
+}
+.veylo-nav button{min-width:0;padding:13px 8px;border:1px solid transparent;background:transparent;color:#aaa1bf;box-shadow:none;font-size:14px}
+.veylo-nav button.active{color:#fff;border-color:rgba(196,166,255,.38);background:linear-gradient(120deg,rgba(139,92,246,.34),rgba(34,211,238,.12));box-shadow:inset 0 0 24px rgba(139,92,246,.1),0 5px 22px rgba(91,49,169,.17)}
+.veylo-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 17px}
+.veylo-metric{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:20px 21px;border:1px solid rgba(185,160,255,.21);border-radius:22px;
+ background:linear-gradient(145deg,rgba(40,29,66,.84),rgba(14,15,29,.92));box-shadow:0 16px 38px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.055)
+}
+.veylo-metric:after{content:"";position:absolute;z-index:-1;right:-38px;top:-52px;width:145px;height:145px;border-radius:50%;background:rgba(153,105,255,.17);filter:blur(24px)}
+.veylo-metric small{display:block;margin-bottom:12px;color:#a99fbe;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.veylo-metric strong{display:block;color:#fff;font-size:clamp(22px,3vw,30px);letter-spacing:-.8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.account{font-size:12px;color:#a99fbe;overflow-wrap:anywhere;margin-top:4px}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:21px}
+.stat b{font-size:14px}
+.progress{height:9px;margin-top:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#c084fc,#67e8f9);box-shadow:0 0 18px rgba(167,139,250,.55);transition:width .5s ease}
+.usage-caption{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:#9188a7;font-size:11px}
+.usage-caption strong{color:#d9ccff}
+.file-tools{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:10px;margin:14px 0}
+.file-tools input,.file-tools select{margin:0;min-height:48px;font-size:13px}
+.drop{
+ margin-top:23px;padding:35px 20px;text-align:center;border:1px dashed rgba(180,151,255,.55);border-radius:23px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(137,89,231,.18),transparent 68%),rgba(8,8,20,.48);
+ transition:background .2s,border-color .2s,box-shadow .2s
+}
+.drop h3{margin:10px 0 4px;font-size:18px}
+.drop .muted{max-width:460px;margin:0 auto 16px}
+.drop.drag-active{border-color:#72f2c5;background:rgba(105,240,193,.1);box-shadow:0 0 35px rgba(105,240,193,.12)}
+.upload-icon{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 14px;border:1px solid rgba(190,166,255,.26);border-radius:22px;background:linear-gradient(145deg,rgba(151,104,255,.27),rgba(34,211,238,.1));color:#d9c7ff;font-size:34px;box-shadow:0 0 35px rgba(139,92,246,.2)}
+.upload-progress{max-width:540px;margin:20px auto 0;text-align:left}
+.upload-progress-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;font-size:12px}
+.upload-progress-track{height:11px;border:1px solid rgba(185,160,255,.2);border-radius:99px;background:#28213d;overflow:hidden}
+.upload-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#c084fc,#67e8f9);box-shadow:0 0 16px rgba(167,139,250,.55);transition:width .12s}
+.upload-progress-caption{margin-top:8px;color:#a49bb9;font-size:11px}
+.files{margin-top:17px}
+.file{display:flex;align-items:center;gap:13px;min-width:0;padding:15px;margin-top:10px;border:1px solid rgba(185,160,255,.15);border-radius:17px;background:linear-gradient(110deg,rgba(30,23,49,.7),rgba(9,11,22,.75));transition:border-color .2s,transform .2s}
+.file:hover{border-color:rgba(185,160,255,.4);transform:translateY(-1px)}
+.fileicon{flex:0 0 44px;display:grid;place-items:center;min-height:44px;padding:8px;border-radius:14px;background:linear-gradient(145deg,rgba(139,92,246,.28),rgba(34,211,238,.1));color:#e0d4ff;font-size:12px;font-weight:900}
+.fileinfo{flex:1;min-width:0}
+.filename{color:#f3efff;font-size:13px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.filesize{margin-top:5px;color:#938ba8;font-size:11px;font-variant-numeric:tabular-nums}
+.file .actions{display:flex;gap:7px;margin:0}
+.file .actions button{min-height:38px;padding:9px 12px;font-size:11px}
+.file-empty{padding:35px 16px;text-align:center;border:1px dashed rgba(185,160,255,.22);border-radius:19px;background:rgba(139,92,246,.045)}
+.file-empty strong{display:block;margin-bottom:7px;color:#eee7ff;font-size:15px}
+.veylo-profile-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.veylo-avatar{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:21px;background:linear-gradient(135deg,#c4b5fd,#7c3aed 70%,#22d3ee);font-size:27px;font-weight:950;box-shadow:0 0 35px rgba(139,92,246,.3)}
+.veylo-profile-row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid rgba(185,160,255,.12)}
+.veylo-profile-row strong{max-width:62%;overflow-wrap:anywhere;text-align:right;font-size:13px;color:#eee7ff}
+.profile-security{margin-top:23px;padding:20px;border:1px solid rgba(185,160,255,.18);border-radius:20px;background:rgba(7,8,18,.45)}
+.profile-security h3{margin:0 0 8px;font-size:16px}
+.profile-security form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-security form input{margin:0;min-width:0}
+.profile-security form button{grid-column:1/-1;justify-self:start}
+.install-panel{padding:26px}
+.install-panel form{display:grid;gap:4px}
+.install-link{display:block;width:100%;margin-top:16px;padding:16px;text-align:center;border-radius:15px;background:linear-gradient(110deg,#72f2c5,#36c9b0);color:#061b18;text-decoration:none;font-size:15px;font-weight:900;box-shadow:0 9px 30px rgba(54,201,176,.2)}
+.status{min-height:20px;margin-top:12px;color:#a49bb9;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.status.error{color:#ff9eae}.status.success{color:#72f2c5}
+.hidden{display:none!important}
+footer{text-align:center;padding:35px 12px;color:#77708f;font-size:10px;font-weight:750;letter-spacing:2px}
+#appPanel .note{margin-top:14px}
+.page-view{animation:neonEnter .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes neonEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes neonBreathe{50%{box-shadow:0 0 45px rgba(139,92,246,.28),inset 0 1px rgba(255,255,255,.08)}}
+.logo{animation:neonBreathe 4s ease-in-out infinite}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(max-width:680px){
+ body{padding-left:13px;padding-right:13px}
+ header{gap:12px;margin:2px 0 16px;padding:11px 13px;border-radius:19px}
+ .logo{width:43px;height:43px;flex-basis:43px;border-radius:15px;font-size:22px}
+ .brand{font-size:clamp(12px,3.8vw,16px);letter-spacing:clamp(1.5px,.55vw,3px)}
+ .hero{margin-bottom:16px;padding:37px 16px 40px;border-radius:25px}
+ .eyebrow{font-size:9px;letter-spacing:3.2px}
+ h1{margin:19px auto 14px;font-size:clamp(39px,10.3vw,56px);letter-spacing:-1.9px;line-height:1.04}
+ .subtitle{font-size:14px;line-height:1.65}
+ .panel,.install-panel{padding:18px;border-radius:21px}
+ #authPanel{padding:22px}
+ .veylo-nav{top:max(5px,env(safe-area-inset-top));gap:5px;padding:6px;border-radius:17px}
+ .veylo-nav button{min-height:45px;padding:10px 3px;font-size:clamp(10px,3vw,12px);letter-spacing:-.2px;white-space:nowrap}
+ .veylo-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+ .veylo-metric{padding:15px 13px;border-radius:18px}
+ .veylo-metric small{font-size:9px;letter-spacing:.65px;margin-bottom:9px}
+ .veylo-metric strong{font-size:clamp(19px,5.5vw,25px)}
+ .veylo-metric:last-child{grid-column:1/-1}
+ .topline{align-items:flex-start}
+ .topline .actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .topline .actions button{width:100%;padding:11px 8px}
+ .file-tools{grid-template-columns:minmax(0,1fr) 118px;gap:7px}
+ .file-tools input,.file-tools select{min-height:45px;padding:10px 9px;font-size:12px}
+ .drop{padding:27px 13px;border-radius:19px}
+ .drop h3{font-size:16px}
+ .upload-icon{width:58px;height:58px;border-radius:19px;font-size:29px}
+ .file{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:12px;border-radius:15px}
+ .fileicon{grid-row:1;width:42px;min-height:42px}
+ .fileinfo{grid-column:2;grid-row:1}
+ .file .actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .file .actions button{min-width:0;min-height:40px;padding:8px 3px;font-size:10px}
+ .veylo-profile-row{align-items:flex-start;flex-direction:column;gap:5px;padding:13px 0}
+ .veylo-profile-row strong{max-width:100%;text-align:left;font-size:12px}
+ .profile-security{padding:15px}
+ .profile-security form{grid-template-columns:1fr}
+ .profile-security form button{grid-column:auto;width:100%}
+ .install-panel{padding:18px}
+ .actions{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -321,6 +523,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
    document.querySelectorAll('#veyloNav [data-page]').forEach(button => button.classList.toggle('active',button.dataset.page===pageId));
  }
  function showAuth() {
+   document.body.classList.remove('is-app');
    recoveryMode = false;
    $('authPanel').classList.remove('hidden');
    $('passwordPanel').classList.add('hidden');
@@ -334,6 +537,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
    status('passwordStatus','Введи новый пароль два раза.');
  }
  function showApp(user) {
+   document.body.classList.add('is-app');
    const needsRefresh = currentUser?.id !== user.id || $('appPanel').classList.contains('hidden');
    currentUser = user;
    $('authPanel').classList.add('hidden');

@@ -453,6 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 
 /* VEYLO CLOUD APP · visual direction based on supplied reference */
+.is-app .cloud-ring{background:conic-gradient(#ff927e 0deg,#927bff var(--usage-deg,0deg),#4c9fe9 var(--usage-deg,0deg),#3d397f 360deg)}
 .is-app{background:#090b23!important}
 .is-app body{background:radial-gradient(ellipse at 82% 0%,rgba(83,48,142,.42),transparent 40%),radial-gradient(ellipse at 0% 40%,rgba(27,42,128,.34),transparent 45%),#090b23}
 .is-app .container{max-width:760px;padding-bottom:125px}
@@ -702,6 +703,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      const used = Math.max(0, Number(profile.data.used_bytes) || 0);
      const quota = Math.max(1, Number(profile.data.quota_bytes) || 10737418240);
      $('used').textContent = formatBytes(used);
+     $('ringUsed').textContent = formatBytes(used);
+     $('storagePage').style.setProperty('--usage-deg',Math.min(used/quota*100,100)*3.6+'deg');
      $('overviewUsed').textContent = formatBytes(used);
      $('quotaLabel').textContent = 'из ' + formatBytes(quota);
      $('overviewRemaining').textContent = formatBytes(Math.max(0,quota-used));

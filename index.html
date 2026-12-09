@@ -61,7 +61,6 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    <button id="signupBtn" class="secondary" type="button">Создать аккаунт</button>
   </div>
  </form>
- <div class="actions"><button id="appleBtn" class="secondary" type="button">Продолжить с Apple</button></div>
  <div class="actions"><button id="forgotBtn" class="secondary" type="button">Забыли пароль?</button></div>
  <div id="authStatus" class="status" role="status"></div>
  <p class="muted">При регистрации Supabase может отправить письмо для подтверждения адреса.</p>
@@ -112,7 +111,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
 <section class="panel">
  <h2>Возможности VEYLO</h2>
  <p class="muted">Персональное облако для твоих IPA-файлов.</p>
- <div class="muted">✓ 10 ГБ на аккаунт<br>✓ Приватное хранение<br>✓ Загрузка, скачивание и удаление<br>✓ Email и вход через Apple (после настройки провайдера)</div>
+ <div class="muted">✓ 10 ГБ на аккаунт<br>✓ Приватное хранение<br>✓ Загрузка, скачивание и удаление<br>✓ Вход по электронной почте и паролю</div>
 </section>
 <footer>VEYLO IPA CLOUD · 2026</footer>
 </div>
@@ -139,7 +138,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  }
  function setBusy(value) {
    busy = value;
-   ['loginBtn','signupBtn','appleBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
+   ['loginBtn','signupBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
  }
  function showAuth() {
    recoveryMode = false;
@@ -338,10 +337,6 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      $('newPassword').value='';$('confirmPassword').value='';
      status('passwordStatus','Пароль успешно изменён. Открываем хранилище…','success');
      if(result.data.user) showApp(result.data.user);
-   });
-   $('appleBtn').addEventListener('click',async()=>{
-     const result=await client.auth.signInWithOAuth({provider:'apple',options:{redirectTo:window.location.origin}});
-     if(result.error) status('authStatus',result.error.message,'error');
    });
    $('logoutBtn').addEventListener('click',async()=>{
      setBusy(true); const result=await client.auth.signOut(); setBusy(false);

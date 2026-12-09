@@ -135,7 +135,7 @@ footer{color:#77708f}
   <div class="stat"><b>Мои файлы</b><span class="muted" id="count">0 файлов</span></div>
   <div class="drop">
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
-   <p class="muted">Выбери файл .ipa на своём устройстве. Максимум 1 ГБ на файл.</p>
+   <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
    <button id="chooseBtn" type="button">Выбрать IPA</button>
    <input id="picker" type="file" accept=".ipa,application/octet-stream">
    <div id="uploadStatus" class="status" role="status"></div>
@@ -173,7 +173,7 @@ footer{color:#77708f}
 (() => {
  const $ = id => document.getElementById(id);
  const bucket = 'ipa-files';
- const maxFileSize = 1024 * 1024 * 1024;
+ const maxFileSize = 50 * 1024 * 1024;
  let client = null;
  let currentUser = null;
  let busy = false;
@@ -363,7 +363,7 @@ footer{color:#77708f}
      return;
    }
    if (file.size > maxFileSize) {
-     status('uploadStatus','Файл больше допустимого лимита 1 ГБ.','error');
+     status('uploadStatus','Файл больше лимита Supabase Free: 50 МБ. Для файлов до 300 МБ нужно изменить тариф или подключить другое хранилище.','error');
      return;
    }
    const cfg = window.VEYLO_CONFIG || {};

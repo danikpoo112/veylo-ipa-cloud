@@ -95,17 +95,12 @@ declare
   new_size bigint := 0;
   affected integer;
 begin
-  if tg_op <> 'INSERT' and old.bucket_id = 'ipa-files' then
-    old_user := ((storage.foldername(old.name))[1])::uuid;
-    old_size := coalesce(nullif(old.metadata->>'size', '')::bigint, 0);
-  end if;
-
-  if tg_op <> 'DELETE' and new.bucket_id = 'ipa-files' then
+  if tg_op = 'INSERT' then
+    if new.bucket_id <> 'ipa-files' then
+      return new;
+    end if;
     new_user := ((storage.foldername(new.name))[1])::uuid;
     new_size := coalesce(nullif(new.metadata->>'size', '')::bigint, 0);
-  end if;
-
-  if tg_op = 'INSERT' then
     update public.profiles
       set used_bytes = used_bytes + new_size
       where id = new_user
@@ -115,12 +110,28 @@ begin
       raise exception 'VEYLO storage quota exceeded or profile missing';
     end if;
     return new;
+
   elsif tg_op = 'DELETE' then
+    if old.bucket_id <> 'ipa-files' then
+      return old;
+    end if;
+    old_user := ((storage.foldername(old.name))[1])::uuid;
+    old_size := coalesce(nullif(old.metadata->>'size', '')::bigint, 0);
     update public.profiles
       set used_bytes = greatest(0, used_bytes - old_size)
       where id = old_user;
     return old;
-  else
+
+  elsif tg_op = 'UPDATE' then
+    if old.bucket_id = 'ipa-files' then
+      old_user := ((storage.foldername(old.name))[1])::uuid;
+      old_size := coalesce(nullif(old.metadata->>'size', '')::bigint, 0);
+    end if;
+    if new.bucket_id = 'ipa-files' then
+      new_user := ((storage.foldername(new.name))[1])::uuid;
+      new_size := coalesce(nullif(new.metadata->>'size', '')::bigint, 0);
+    end if;
+
     if old_user is not null and old_user = new_user then
       update public.profiles
         set used_bytes = used_bytes - old_size + new_size
@@ -150,6 +161,8 @@ begin
     end if;
     return new;
   end if;
+
+  return null;
 end;
 $$;
 

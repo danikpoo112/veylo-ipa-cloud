@@ -396,7 +396,10 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      setBusy(true);status('authStatus','Отправляем ссылку для восстановления…');
      try {
        const result=await client.auth.resetPasswordForEmail(email,{redirectTo:new URL('./',window.location.href).href});
-       if(result.error){status('authStatus',result.error.message,'error');return;}
+       if(result.error){
+         const message=/over_email_send_rate_limit|email rate limit|429/i.test(result.error.message) ? 'Supabase временно ограничил отправку писем. Подожди и попробуй позже.' : result.error.message;
+         status('authStatus',message,'error');return;
+       }
        status('authStatus','Если адрес зарегистрирован, письмо для восстановления будет отправлено. Проверь почту и папку «Спам».','success');
      } catch(error) {
        status('authStatus','Не удалось отправить запрос: '+(error.message || String(error)),'error');

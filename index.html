@@ -451,6 +451,85 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .is-app #storagePage .topline .actions{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:12px}
  .is-app #storagePage .topline .actions button{width:100%}
 }
+
+/* VEYLO CLOUD APP · visual direction based on supplied reference */
+.is-app{background:#090b23!important}
+.is-app body{background:radial-gradient(ellipse at 82% 0%,rgba(83,48,142,.42),transparent 40%),radial-gradient(ellipse at 0% 40%,rgba(27,42,128,.34),transparent 45%),#090b23}
+.is-app .container{max-width:760px;padding-bottom:125px}
+.is-app header{background:linear-gradient(110deg,rgba(24,28,83,.92),rgba(40,25,76,.94));border:1px solid rgba(164,154,255,.28);border-radius:24px;box-shadow:0 15px 40px #03051b88}
+.is-app header:after{content:"CLOUD SPACE";font-size:9px;letter-spacing:1.5px;color:#b9b6ff;margin-left:auto}
+.is-app .logo{background:linear-gradient(145deg,#8f7cff,#594de0 62%,#39c5dc);box-shadow:0 0 25px #795cff66}
+.dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 20px;margin:0 0 16px;border:1px solid #6f65bc55;border-radius:26px;background:linear-gradient(125deg,#151e60 0%,#28205b 55%,#3a205e 100%);box-shadow:0 18px 45px #05071988}
+.dashboard-kicker{font-size:10px;letter-spacing:2px;color:#a8b7ff;font-weight:800}
+.dashboard-welcome h1{font-size:clamp(28px,7vw,39px);line-height:1.05;letter-spacing:-1.3px;margin:9px 0 7px;background:none;color:white;filter:none}
+.dashboard-welcome h1 span{color:#ff927e}
+.dashboard-welcome p{font-size:12px;color:#c4c6e8;margin:0}
+.dashboard-orb{width:62px;height:62px;flex:0 0 62px;border-radius:22px;background:linear-gradient(145deg,#ff9a86,#ff796f);color:#fff;font-size:30px;box-shadow:0 8px 26px #ff817455;border:1px solid #ffc0ae}
+.is-app .veylo-nav{position:relative;top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 15px;padding:8px;border-radius:23px;background:rgba(22,23,65,.93);border:1px solid #8277d955;box-shadow:0 10px 30px #03051b77}
+.is-app .veylo-nav button{min-width:0;min-height:53px;padding:5px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:16px;background:transparent;box-shadow:none;color:#b4b6dd}
+.is-app .veylo-nav button small{font-size:10px;font-weight:750}
+.is-app .veylo-nav button.active{background:linear-gradient(145deg,#3b3c91,#27285f);color:#fff;box-shadow:inset 0 0 0 1px #9991ff55}
+.nav-ico{font-size:20px;line-height:1.1}
+.nav-upload{display:grid;place-items:center;width:34px;height:34px;margin-top:-17px;border-radius:13px;background:linear-gradient(145deg,#ff9d87,#ff746d);color:white;font-size:27px;font-weight:400;box-shadow:0 5px 18px #ff786b66}
+.is-app .veylo-overview{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;margin-bottom:15px}
+.is-app .veylo-metric{border-radius:21px;padding:15px 16px;background:linear-gradient(145deg,#20265f,#17183f);border:1px solid #8277d94c;box-shadow:0 12px 30px #02041666}
+.is-app .veylo-metric small{color:#aeb5ed;font-size:9px;letter-spacing:1px}
+.is-app .veylo-metric strong{font-size:23px}
+.is-app .veylo-metric:last-child{grid-column:1/-1}
+.is-app #storagePage{padding:18px;border-radius:26px;background:linear-gradient(155deg,#191c4b,#11132f);border:1px solid #7770c64d;box-shadow:0 18px 45px #03051b88}
+.is-app #storagePage .topline{align-items:center}
+.is-app #storagePage .topline h2{font-size:17px}
+.is-app #storagePage .topline .actions{gap:6px;margin:0}
+.is-app #storagePage .topline .actions button{min-height:36px;padding:8px 10px;font-size:10px;border-radius:12px}
+.cloud-summary{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:18px;margin:16px 0 23px;padding:19px 15px;border:1px solid #7774c04d;border-radius:22px;background:linear-gradient(145deg,#242969,#191944)}
+.cloud-ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff927e 0deg,#927bff 75deg,#4c9fe9 190deg,#3d397f 190deg);box-shadow:0 0 30px #6b69d544}
+.cloud-ring-inner{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#191b49;border:1px solid #aaa0ff33}
+.cloud-ring-inner strong{font-size:19px;color:#fff}
+.cloud-ring-inner small{font-size:8px;letter-spacing:1px;color:#b7b7e5;margin-top:5px}
+.cloud-summary-info{min-width:0}
+.summary-label{font-size:9px;font-weight:850;letter-spacing:1.6px;color:#aaa9e9}
+.cloud-summary-info h3{margin:7px 0 12px;font-size:18px;line-height:1.25;color:#fff}
+.summary-amount{display:flex;align-items:baseline;gap:7px}
+.summary-amount strong{font-size:16px;color:#fff}
+.summary-amount span{font-size:10px;color:#aaaed8}
+.cloud-summary .progress{height:6px;margin-top:9px;background:#ffffff1a}
+.cloud-summary .bar{background:linear-gradient(90deg,#ff987f,#b38aff,#62c5ef)}
+.cloud-summary .usage-caption{margin-top:5px;font-size:9px}
+.files-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 1px 12px}
+.files-heading h3{font-size:17px;margin:0 0 4px;color:#fff}
+.files-heading .muted{font-size:10px}
+.files-heading>b{font-size:11px;color:#ffab9c}
+.is-app #storagePage .drop{margin:12px 0 16px;padding:24px 14px;border:1px dashed #ff9a8b88;border-radius:23px;background:radial-gradient(ellipse at 50% 0%,#ff8b7b20,transparent 65%),linear-gradient(145deg,#25245d,#17183e)}
+.is-app #storagePage .upload-icon{width:60px;height:60px;border-radius:19px;background:linear-gradient(145deg,#ff9c86,#f16f87);color:white;box-shadow:0 7px 24px #ff8a7b55}
+.is-app #storagePage .drop h3{font-size:17px}
+.is-app #storagePage .drop button,.is-app button:not(.secondary):not(.danger){background:linear-gradient(110deg,#ff9b83,#ff786e);border:0;color:#25173e;box-shadow:0 8px 22px #ff7e7044}
+.is-app #storagePage .file-tools{grid-template-columns:minmax(0,1fr) 120px}
+.is-app #storagePage .file{background:linear-gradient(110deg,#25275c,#1a1b43);border:1px solid #7776bf55;border-radius:18px}
+.is-app #storagePage .fileicon{background:linear-gradient(145deg,#ff9b83,#e97a9d);color:#fff}
+.is-app #storagePage .filename{color:#fff}
+.is-app #storagePage .file .actions button{border-radius:11px}
+.is-app #installerPage .install-panel,.is-app #profilePage{border-radius:25px;background:linear-gradient(155deg,#1d2054,#11132f);border:1px solid #7770c64d}
+.is-app .veylo-metric:nth-child(2){background:linear-gradient(145deg,#29215e,#1b1a45)}
+@media(max-width:600px){
+ .dashboard-welcome{padding:20px 16px;border-radius:23px}
+ .dashboard-orb{width:53px;height:53px;flex-basis:53px;border-radius:18px}
+ .is-app .veylo-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;width:auto;margin:0;padding:7px;border-radius:23px;background:#17183ff2;backdrop-filter:blur(24px);box-shadow:0 14px 40px #020416bb;border:1px solid #8b81e966}
+ .is-app .container{padding-bottom:calc(115px + env(safe-area-inset-bottom))}
+ .is-app .veylo-nav button{min-height:50px}
+ .is-app .veylo-nav button small{font-size:9px}
+ .nav-upload{width:35px;height:35px}
+ .is-app .veylo-overview{grid-template-columns:1fr 1fr}
+ .cloud-summary{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px 11px}
+ .cloud-ring{width:108px;height:108px}
+ .cloud-ring-inner{width:86px;height:86px}
+ .cloud-ring-inner strong{font-size:15px}
+ .cloud-ring-inner small{font-size:7px}
+ .cloud-summary-info h3{font-size:15px}
+ .summary-amount strong{font-size:14px}
+ .is-app #storagePage{padding:14px}
+ .is-app #storagePage .topline{display:block}
+ .is-app #storagePage .topline .actions{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -491,13 +570,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 <section id="appPanel" class="hidden">
  <div class="dashboard-welcome"><div><div class="dashboard-kicker">ЛИЧНОЕ ПРОСТРАНСТВО</div><h1>Твоё облако<span>.</span></h1><p>Все IPA-файлы в одном месте.</p></div><div class="dashboard-orb">V</div></div>
- <nav id="veyloNav" class="veylo-nav" aria-label="Разделы VEYLO"><button type="button" class="active" data-page="storagePage">⌂ Облако</button><button type="button" data-page="installerPage">↗ Установщик</button><button type="button" data-page="profilePage">◉ Профиль</button></nav>
+ <nav id="veyloNav" class="veylo-nav" aria-label="Разделы VEYLO"><button type="button" class="active" data-page="storagePage"><span class="nav-ico">⌂</span><small>Облако</small></button><button type="button" data-action="upload"><span class="nav-upload">＋</span><small>Загрузить</small></button><button type="button" data-page="installerPage"><span class="nav-ico">↗</span><small>Установщик</small></button><button type="button" data-page="profilePage"><span class="nav-ico">◉</span><small>Профиль</small></button></nav>
  <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div><div class="veylo-metric"><small>СВОБОДНО</small><strong id="overviewRemaining">10 ГБ</strong></div></div>
  <section id="storagePage" class="panel page-view">
   <div class="topline"><div><h2>Моё хранилище</h2><div class="account" id="accountEmail"></div></div><div class="actions"><button id="refreshBtn" class="secondary" type="button">Обновить</button><button id="logoutBtn" class="secondary" type="button">Выйти</button></div></div>
-  <div class="stat"><b id="used">0 Б</b><span class="muted" id="quotaLabel">из 10 ГБ</span></div>
-  <div class="progress"><div class="bar" id="bar"></div></div><div class="usage-caption"><span>Использование хранилища</span><strong id="usagePercent">0% занято</strong></div>
-  <div class="stat"><b>Мои файлы</b><span class="muted" id="count">0 файлов</span></div>
+  <div class="cloud-summary"><div class="cloud-ring"><div class="cloud-ring-inner"><strong id="ringUsed">0 Б</strong><small>ИСПОЛЬЗОВАНО</small></div></div><div class="cloud-summary-info"><span class="summary-label">МОЁ ХРАНИЛИЩЕ</span><h3>Твои приложения.<br>В одном облаке.</h3><div class="summary-amount"><strong id="used">0 Б</strong><span id="quotaLabel">из 10 ГБ</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="usage-caption"><span>Занято</span><strong id="usagePercent">0% занято</strong></div></div></div>
+  <div class="files-heading"><div><h3>Мои файлы</h3><span class="muted">Твоя коллекция приложений</span></div><b id="count">0 файлов</b></div>
     <div class="drop">
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
    <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
@@ -917,6 +995,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      finally{button.disabled=false;}
    });
    document.querySelectorAll('#veyloNav [data-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
+   $('veyloNav').querySelector('[data-action="upload"]').addEventListener('click',()=>{$('picker').click();});
+   $('used').addEventListener('DOMSubtreeModified',()=>{});
    $('chooseBtn').addEventListener('click',()=>$('picker').click());
    $('cancelInstallerBtn').addEventListener('click',()=>{
      $('installerPanel').classList.add('hidden');

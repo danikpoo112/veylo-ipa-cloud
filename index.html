@@ -80,7 +80,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
 </section>
 <section id="appPanel" class="hidden">
  <section class="panel">
-  <div class="topline"><div><h2>Моё хранилище</h2><div class="account" id="accountEmail"></div></div><button id="logoutBtn" class="secondary" type="button">Выйти</button></div>
+  <div class="topline"><div><h2>Моё хранилище</h2><div class="account" id="accountEmail"></div></div><div class="actions"><button id="refreshBtn" class="secondary" type="button">Обновить</button><button id="logoutBtn" class="secondary" type="button">Выйти</button></div></div>
   <div class="stat"><b id="used">0 Б</b><span class="muted" id="quotaLabel">из 10 ГБ</span></div>
   <div class="progress"><div class="bar" id="bar"></div></div>
   <div class="stat"><b>Мои файлы</b><span class="muted" id="count">0 файлов</span></div>
@@ -148,7 +148,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  }
  function setBusy(value) {
    busy = value;
-   ['loginBtn','signupBtn','forgotBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
+   ['loginBtn','signupBtn','forgotBtn','logoutBtn','chooseBtn','refreshBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
  }
  function showAuth() {
    recoveryMode = false;
@@ -164,11 +164,13 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    status('passwordStatus','Введи новый пароль два раза.');
  }
  function showApp(user) {
+   const needsRefresh = currentUser?.id !== user.id || $('appPanel').classList.contains('hidden');
    currentUser = user;
    $('authPanel').classList.add('hidden');
+   $('passwordPanel').classList.add('hidden');
    $('appPanel').classList.remove('hidden');
    $('accountEmail').textContent = user.email || 'Аккаунт VEYLO';
-   refreshFiles();
+   if (needsRefresh) refreshFiles();
  }
  async function refreshFiles() {
    const user = currentUser;
@@ -408,19 +410,39 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
      const confirmation=$('confirmPassword').value;
      if(password.length<6){status('passwordStatus','Пароль должен содержать минимум 6 символов.','error');return;}
      if(password!==confirmation){status('passwordStatus','Пароли не совпадают.','error');return;}
-     $('savePasswordBtn').disabled=true;status('passwordStatus','Сохраняем новый пароль…');
-     const result=await client.auth.updateUser({password});
-     $('savePasswordBtn').disabled=false;
-     if(result.error){status('passwordStatus','Не удалось изменить пароль: '+result.error.message,'error');return;}
-     recoveryMode=false;
-     $('newPassword').value='';$('confirmPassword').value='';
-     status('passwordStatus','Пароль успешно изменён. Открываем хранилище…','success');
-     if(result.data.user) showApp(result.data.user);
+     const button=$('savePasswordBtn');
+     button.disabled=true;
+     status('passwordStatus','Сохраняем новый пароль…');
+     try {
+       const result=await client.auth.updateUser({password});
+       if(result.error) throw result.error;
+       recoveryMode=false;
+       $('newPassword').value='';
+       $('confirmPassword').value='';
+       status('passwordStatus','Пароль успешно изменён. Открываем хранилище…','success');
+       if(result.data.user) showApp(result.data.user);
+     } catch(error) {
+       status('passwordStatus','Не удалось изменить пароль: '+(error.message || String(error)),'error');
+     } finally {
+       button.disabled=false;
+     }
    });
    $('logoutBtn').addEventListener('click',async()=>{
-     setBusy(true); const result=await client.auth.signOut(); setBusy(false);
-     if(result.error) status('appStatus',result.error.message,'error');
+     if(busy)return;
+     setBusy(true);
+     try {
+       const result=await client.auth.signOut();
+       if(result.error) throw result.error;
+       currentUser=null;
+       showAuth();
+       status('authStatus','Ты вышел из аккаунта.','success');
+     } catch(error) {
+       status('appStatus','Не удалось выйти: '+(error.message || String(error)),'error');
+     } finally {
+       setBusy(false);
+     }
    });
+   $('refreshBtn').addEventListener('click',refreshFiles);
    $('chooseBtn').addEventListener('click',()=>$('picker').click());
    $('cancelInstallerBtn').addEventListener('click',()=>{
      $('installerPanel').classList.add('hidden');

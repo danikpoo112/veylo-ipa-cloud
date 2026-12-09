@@ -889,8 +889,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        const xhr = new XMLHttpRequest();
        activeUploadXhr = xhr;
        $('cancelUploadBtn').disabled=false;
-       xhr.timeout = 600000;
        xhr.open('POST',url,true);
+       xhr.timeout = 600000;
        xhr.setRequestHeader('Authorization','Bearer '+accessToken);
        xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
        xhr.setRequestHeader('x-upsert','false');

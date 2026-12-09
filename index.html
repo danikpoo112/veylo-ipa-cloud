@@ -148,7 +148,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
  }
  function setBusy(value) {
    busy = value;
-   ['loginBtn','signupBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
+   ['loginBtn','signupBtn','forgotBtn','logoutBtn','chooseBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
  }
  function showAuth() {
    recoveryMode = false;
@@ -238,16 +238,24 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    if (!client || busy) return;
    const email = $('email').value.trim(), password = $('password').value;
    if (!email || !password) { status('authStatus','Укажи email и пароль.','error'); return; }
-   setBusy(true); status('authStatus',mode==='signup'?'Создаём аккаунт…':'Выполняем вход…');
-   const result = mode==='signup'
-     ? await client.auth.signUp({email,password})
-     : await client.auth.signInWithPassword({email,password});
-   setBusy(false);
-   if (result.error) { status('authStatus',result.error.message,'error'); return; }
-   if (mode==='signup' && !result.data.session) {
-     status('authStatus','Аккаунт создан. Проверь почту и подтверди адрес, затем войди.','success'); return;
+   setBusy(true);
+   status('authStatus',mode==='signup'?'Создаём аккаунт…':'Выполняем вход…');
+   try {
+     const result = mode==='signup'
+       ? await client.auth.signUp({email,password})
+       : await client.auth.signInWithPassword({email,password});
+     if (result.error) { status('authStatus',result.error.message,'error'); return; }
+     if (mode==='signup' && !result.data.session) {
+       status('authStatus','Аккаунт создан. Проверь почту и подтверди адрес, затем войди.','success');
+       return;
+     }
+     if (result.data.session?.user) showApp(result.data.session.user);
+     status('authStatus','Вход выполнен.','success');
+   } catch (error) {
+     status('authStatus','Не удалось выполнить запрос: '+(error.message || String(error)),'error');
+   } finally {
+     setBusy(false);
    }
-   status('authStatus','Вход выполнен.','success');
  }
  async function uploadFile(file) {
    if (!file || !client || !currentUser || busy) return;
@@ -327,11 +335,17 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
    $('forgotBtn').addEventListener('click',async()=>{
      const email=$('email').value.trim();
      if(!email){status('authStatus','Сначала введи свою электронную почту.','error');return;}
+     if(busy)return;
      setBusy(true);status('authStatus','Отправляем ссылку для восстановления…');
-     const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
-     setBusy(false);
-     if(result.error){status('authStatus','Не удалось отправить письмо: '+result.error.message,'error');return;}
-     status('authStatus','Ссылка для смены пароля отправлена на почту. Открой её на этом устройстве.','success');
+     try {
+       const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+       if(result.error){status('authStatus',result.error.message,'error');return;}
+       status('authStatus','Если адрес зарегистрирован, письмо для восстановления будет отправлено. Проверь почту и папку «Спам».','success');
+     } catch(error) {
+       status('authStatus','Не удалось отправить запрос: '+(error.message || String(error)),'error');
+     } finally {
+       setBusy(false);
+     }
    });
    $('passwordForm').addEventListener('submit',async e=>{
      e.preventDefault();

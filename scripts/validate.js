@@ -23,4 +23,14 @@ for (const requiredId of ['authForm','passwordForm','appPanel','picker','uploadP
 assert.ok(!/signInWithOAuth\s*\(\s*\{\s*provider\s*:\s*['"]apple/i.test(html), 'Apple OAuth must remain disabled');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
 
+const picker = html.match(/<input[^>]*id="picker"[^>]*>/i)?.[0] || '';
+assert.match(picker, /\\bmultiple\\b/, 'IPA picker must support selecting multiple files');
+assert.ok(ids.includes('cancelUploadBtn'), 'Upload cancellation control is missing');
+assert.match(html, /activeUploadXhr\\.abort\\(\\)/, 'Upload cancellation must abort the active request');
+assert.match(html, /xhr\\.timeout\\s*=\\s*600000/, 'Upload request must have a finite timeout');
+assert.ok(!/DOMSubtreeModified/.test(html), 'Deprecated DOM mutation event listener must not be used');
+assert.match(html, /quotaCheck[\\s\\S]*usedBefore \\+ file\\.size > quotaBytes/, 'Upload must check available quota before sending');
+assert.match(html, /maxFileSize\\s*=\\s*50 \\* 1024 \\* 1024/, 'Current Supabase Free per-file cap must remain explicit until R2 is configured');
+
+
 console.log('VEYLO validation passed: inline JavaScript parses, IDs are unique, selectors resolve, and public config has no privileged key.');

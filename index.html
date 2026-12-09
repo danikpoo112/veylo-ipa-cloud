@@ -277,6 +277,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292e3d}.danger{ba
        $('uploadProgressFill').style.width=percent+'%';
        $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
        $('uploadProgressCaption').textContent=formatBytes(event.loaded)+' из '+formatBytes(event.total);
+       status('uploadStatus','Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
      });
      xhr.addEventListener('load',()=>{
        let data={};

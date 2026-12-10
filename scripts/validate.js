@@ -27,6 +27,12 @@ assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key m
 const picker = html.match(/<input[^>]*id="picker"[^>]*>/i)?.[0] || '';
 assert.match(picker, /\bmultiple\b/, 'IPA picker must support selecting multiple files');
 assert.ok(ids.includes('cancelUploadBtn'), 'Upload cancellation control is missing');
+
+assert.ok(html.includes('.cloud-ring:after'), 'Storage ring must be drawn on a pseudo-element so its mask cannot clip the center label');
+assert.ok(html.includes('padding-bottom:calc(190px + env(safe-area-inset-bottom))'), 'iPhone app shell must reserve space below content for the fixed navigation');
+assert.ok(html.includes('white-space:nowrap'), 'Storage usage value must not wrap inside the ring');
+assert.ok(html.includes('var(--usage-deg,0deg)'), 'Storage ring must reflect the actual used quota');
+
 assert.match(html, /activeUploadXhr\.abort\(\)/, 'Upload cancellation must abort the active request');
 assert.match(html, /xhr\.timeout\s*=\s*600000/, 'Upload request must have a finite timeout');
 assert.ok(!/DOMSubtreeModified/.test(html), 'Deprecated DOM mutation event listener must not be used');

@@ -549,6 +549,80 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .is-app #storagePage .drop{margin:0 0 14px;padding:17px 12px;border:1px dashed #ff9a8b88;border-radius:19px;background:linear-gradient(145deg,#282354,#1c1c49)}.is-app #storagePage .drop h3{font-size:14px}.is-app #storagePage .upload-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#ff9c86,#f16f87);color:white}.is-app #storagePage .drop p{font-size:10px}.is-app #storagePage .file-tools{grid-template-columns:minmax(0,1fr) 112px;margin:10px 0}.is-app #storagePage .file{padding:12px;border-radius:15px;background:linear-gradient(110deg,#292957,#1c1d45);border:1px solid #9690c755}.is-app #storagePage .fileicon{background:linear-gradient(145deg,#ff9b83,#e97a9d);color:#fff}.is-app #storagePage .filename{color:#fff}
 .is-app #installerPage .install-panel,.is-app #profilePage{border-radius:23px;background:linear-gradient(150deg,#1c2055,#111638);border:1px solid #7778c655}
 @media(max-width:600px){.is-app .container{padding-bottom:calc(112px + env(safe-area-inset-bottom))}.is-app .veylo-nav{position:fixed;z-index:60;left:13px;right:13px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:7px 10px 9px;border-radius:24px 24px 18px 18px;background:#171a49f2;backdrop-filter:blur(24px);box-shadow:0 13px 38px #020416bb;border:1px solid #8e87dc77}.is-app .veylo-nav:before{content:"";position:absolute;top:-10px;left:calc(50% - 27px);width:54px;height:18px;border-radius:0 0 26px 26px;background:#171a49;border-bottom:1px solid #8e87dc55}.is-app .veylo-nav button{min-height:43px}.nav-upload{width:38px;height:38px;margin-top:-16px;border-radius:50%;border:4px solid #171a49;font-size:23px}.cloud-summary{min-height:220px}.cloud-ring{width:164px;height:164px}.shortcut-grid{gap:7px}.shortcut-card{min-height:105px;padding:11px 8px!important}.shortcut-card strong{font-size:10px}.shortcut-card small{font-size:8px}.is-app #storagePage{padding:12px}}
+
+/* iPhone final layout and storage ring correction */
+@media(max-width:600px){
+  .is-app .container{
+    padding-bottom:calc(190px + env(safe-area-inset-bottom)) !important;
+  }
+  .is-app .veylo-nav{
+    min-height:70px;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+  }
+  .is-app #storagePage{
+    scroll-margin-bottom:calc(190px + env(safe-area-inset-bottom));
+  }
+  .cloud-ring{
+    position:relative;
+    isolation:isolate;
+    overflow:visible;
+    background:none !important;
+    -webkit-mask:none !important;
+    mask:none !important;
+  }
+  .cloud-ring:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    border-radius:50%;
+    background:conic-gradient(from -90deg,
+      #ff927e 0deg,
+      #927bff var(--usage-deg,0deg),
+      #4c9fe9 var(--usage-deg,0deg),
+      #3d397f 360deg);
+    -webkit-mask:radial-gradient(circle,transparent 0 53%,#000 55% 100%);
+    mask:radial-gradient(circle,transparent 0 53%,#000 55% 100%);
+    filter:drop-shadow(0 0 12px #776eff77);
+    pointer-events:none;
+  }
+  .cloud-ring:before{
+    z-index:1;
+    pointer-events:none;
+  }
+  .cloud-ring-inner{
+    position:absolute;
+    z-index:2;
+    inset:0;
+    width:auto;
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:visible;
+    border:0;
+    background:transparent;
+    -webkit-mask:none;
+    mask:none;
+  }
+  .cloud-ring-inner strong{
+    max-width:100%;
+    padding:0 10px;
+    font-size:clamp(17px,5.5vw,25px);
+    line-height:1.15;
+    white-space:nowrap;
+    overflow:visible;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .cloud-ring-inner small{white-space:nowrap}
+}
+@media(min-width:601px){
+  .cloud-ring{position:relative;isolation:isolate}
+  .cloud-ring-inner{position:relative;z-index:2}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>

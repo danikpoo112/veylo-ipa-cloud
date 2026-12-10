@@ -55,6 +55,22 @@ set public = false,
     file_size_limit = 1073741824,
     allowed_mime_types = array['application/octet-stream','application/zip'];
 
+-- Installation manifests are isolated from user IPA files and quota accounting.
+-- No client RLS policies are added: only the Edge Function service role accesses this private bucket.
+insert into storage.buckets
+(id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'ipa-manifests',
+  'ipa-manifests',
+  false,
+  1048576,
+  array['application/xml','text/xml']
+)
+on conflict (id) do update
+set public = false,
+    file_size_limit = 1048576,
+    allowed_mime_types = array['application/xml','text/xml'];
+
 drop policy if exists "VEYLO read own files" on storage.objects;
 create policy "VEYLO read own files"
 on storage.objects for select to authenticated

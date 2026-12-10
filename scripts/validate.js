@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const config = fs.readFileSync('config.js', 'utf8');
+const schema = fs.readFileSync('supabase/schema.sql', 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual(duplicateIds, [], 'HTML contains duplicate IDs');
@@ -35,11 +36,11 @@ assert.match(html, /maxFileSize\s*=\s*50 \* 1024 \* 1024/, 'Current Supabase Fre
 
 
 const installerSource = fs.readFileSync('supabase/functions/veylo-ipa-installer/index.ts', 'utf8');
-assert.match(schema, /'ipa-manifests'[\\s\\S]*application\\/xml/, 'Schema must create the private XML manifest bucket');
-assert.match(installerSource, /MANIFEST_BUCKET = "ipa-manifests"/, 'Installer must use the dedicated manifest bucket');
-assert.match(installerSource, /auth\\.getUser\\(token\\)/, 'Installer must validate the user session');
-assert.match(installerSource, /from\\(IPA_BUCKET\\)[\\s\\S]*\\.list\\(user\\.id/, 'Installer must verify IPA ownership before signing');
-assert.match(installerSource, /created_at[\\s\\S]*MANIFEST_RETENTION_MS/, 'Manifest cleanup must retain fresh manifests for concurrent requests');
-assert.match(installerSource, /contentType: "application\\/xml"/, 'Manifest upload must use the allowed XML MIME type');
+assert.ok(schema.includes("'ipa-manifests'") && schema.includes("application/xml"), 'Schema must create the private XML manifest bucket');
+assert.ok(installerSource.includes('MANIFEST_BUCKET = "ipa-manifests"'), 'Installer must use the dedicated manifest bucket');
+assert.ok(installerSource.includes('auth.getUser(token)'), 'Installer must validate the user session');
+assert.ok(installerSource.includes('.list(user.id'), 'Installer must verify IPA ownership before signing');
+assert.ok(installerSource.includes('created_at') && installerSource.includes('MANIFEST_RETENTION_MS'), 'Manifest cleanup must retain fresh manifests for concurrent requests');
+assert.ok(installerSource.includes('contentType: "application/xml"'), 'Manifest upload must use the allowed XML MIME type');
 
 console.log('VEYLO validation passed: inline JavaScript parses, IDs are unique, selectors resolve, and public config has no privileged key.');

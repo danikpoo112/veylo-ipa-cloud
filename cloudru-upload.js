@@ -61,22 +61,33 @@
    if(!done.every(Boolean))throw new Error('Не все части файла были переданы.');
    // Completion is idempotent on the server: if S3 completed the multipart
    // upload but the response was lost, retrying returns the already-created file.
+   // The S3 parts are already uploaded. Keep the multipart session alive
+   // while retrying finalization: aborting here would destroy the uploaded parts
+   // if the Edge Function response is temporarily lost.
    let completionError=null;
-   for(let attempt=0;attempt<5;attempt++){
+   const delays=[1500,3000,5000,8000,10000,12000,15000];
+   for(let attempt=0;attempt<8;attempt++){
     try{
      await call(api.client,'complete',{sessionId});
-     completionError=null;break;
+     completionError=null;completed=true;break;
     }catch(error){
      completionError=error;
-     if(attempt===4)break;
-     await new Promise(r=>setTimeout(r,[1000,2000,4000,6000][attempt]));
+     if(attempt===delays.length)break;
+     await new Promise(r=>setTimeout(r,delays[attempt]));
     }
    }
-   if(completionError)throw completionError;
-   completed=true;onProgress(file.size,file.size);
+   if(completionError){
+    const wrapped=new Error('Все части файла переданы. Не удалось подтвердить завершение в Cloud.ru. Сессия сохранена для безопасного повторного завершения. '+(completionError.message||''));
+    wrapped.name='CompletionPendingError';throw wrapped;
+   }
+   onProgress(file.size,file.size);
    return {ok:true};
   }catch(error){
-   if(sessionId&&!completed){try{await call(api.client,'abort',{sessionId});}catch(_){}}
+   // Abort only uploads that failed before all parts reached S3.
+   // A completion failure must not discard a potentially complete object.
+   if(sessionId&&!completed&&!/CompletionPendingError/.test(error?.name||'')){
+    try{await call(api.client,'abort',{sessionId});}catch(_){}
+   }
    throw error;
   }
  }

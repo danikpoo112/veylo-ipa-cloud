@@ -14,7 +14,7 @@
    const xhr=new XMLHttpRequest();xhr.open('PUT',url,true);xhr.timeout=600000;
    xhr.setRequestHeader('Content-Type','application/octet-stream');
    xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded);};
-   xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300)resolve();else reject(new Error('Cloud.ru отклонил часть файла (HTTP '+xhr.status+').'));};
+   xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){const etag=xhr.getResponseHeader('ETag')||xhr.getResponseHeader('etag');if(!etag){reject(new Error('Cloud.ru не вернул ETag части файла. Проверь CORS Expose Headers: ETag.'));return;}resolve(etag);}else reject(new Error('Cloud.ru отклонил часть файла (HTTP '+xhr.status+').'));};
    xhr.onerror=()=>reject(new Error('Ошибка соединения с Cloud.ru.'));
    xhr.ontimeout=()=>reject(new Error('Истекло время ожидания Cloud.ru.'));
    xhr.onabort=()=>reject(new DOMException('Загрузка отменена.','AbortError'));
@@ -31,7 +31,7 @@
    if(signal?.aborted)throw new DOMException('Загрузка отменена.','AbortError');
    const init=await call(api.client,'init',{fileName:file.name,size:file.size});sessionId=init.sessionId;
    const count=init.partCount,partSize=init.partSize;
-   const uploaded=new Array(count).fill(0),inFlight=new Array(count).fill(0),done=new Array(count).fill(false);
+   const uploaded=new Array(count).fill(0),inFlight=new Array(count).fill(0),done=new Array(count).fill(false),parts=new Array(count);
    const report=()=>{const sent=uploaded.reduce((a,b)=>a+b,0)+inFlight.reduce((a,b)=>a+b,0);onProgress(Math.min(file.size,sent),file.size);};
    let cursor=0,firstError=null;
    async function worker(){
@@ -45,7 +45,8 @@
        const url=signed.urls[String(idx+1)];
        if(!url)throw new Error('Не получена ссылка для части файла.');
        inFlight[idx]=0;report();
-       await putPart(url,blob,signal,n=>{inFlight[idx]=Math.min(blob.size,n);report();});
+       const etag=await putPart(url,blob,signal,n=>{inFlight[idx]=Math.min(blob.size,n);report();});
+       parts[idx]={partNumber:idx+1,size:blob.size,etag};
        uploaded[idx]=blob.size;inFlight[idx]=0;done[idx]=true;report();break;
       }catch(e){
        inFlight[idx]=0;report();
@@ -68,7 +69,7 @@
    const delays=[1500,3000,5000,8000,10000,12000,15000];
    for(let attempt=0;attempt<8;attempt++){
     try{
-     await call(api.client,'complete',{sessionId});
+     await call(api.client,'complete',{sessionId,parts});
      completionError=null;completed=true;break;
     }catch(error){
      completionError=error;

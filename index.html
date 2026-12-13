@@ -626,7 +626,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
-<script src="./cloudru-upload.js?v=2"></script>
+<script src="./cloudru-upload.js?v=3"></script>
 </head>
 <body>
 <div id="bootScreen" class="boot-screen" aria-label="Загрузка VEYLO"><div class="boot-content"><div class="boot-mark">V</div><div class="boot-title">VEYLO <span>IPA CLOUD</span></div><div class="boot-caption">Подготавливаем твоё облако</div><div class="boot-line"></div></div></div>
@@ -672,7 +672,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="shortcut-grid"><button type="button" class="shortcut-card" id="allFilesShortcut"><span class="shortcut-icon">▤</span><strong>Мои IPA</strong><small><span id="shortcutCount">0</span> файлов</small></button><button type="button" class="shortcut-card" id="uploadShortcut"><span class="shortcut-icon coral">＋</span><strong>Загрузить</strong><small>Новый файл</small></button><button type="button" class="shortcut-card" id="installerShortcut"><span class="shortcut-icon blue">↗</span><strong>Установщик</strong><small>На iPhone</small></button></div><div class="files-heading"><div><h3>Недавние файлы</h3><span class="muted">Последние добавленные приложения</span></div><b id="count">0 файлов</b></div>
     <div class="drop">
    <div class="upload-icon">↑</div><h3>Добавить IPA-файл</h3>
-   <p class="muted">Выбери файл .ipa на своём устройстве. Сейчас лимит тарифа Supabase Free: 50 МБ на файл.</p>
+   <p class="muted">Выбери файл .ipa на своём устройстве. Файлы хранятся в Cloud.ru. Максимальный размер одного IPA-файла: 300 МБ.</p>
    <button id="chooseBtn" type="button">Выбрать IPA</button>
    <input id="picker" type="file" accept=".ipa,application/octet-stream" multiple>
    <div id="uploadStatus" class="status" role="status"></div>

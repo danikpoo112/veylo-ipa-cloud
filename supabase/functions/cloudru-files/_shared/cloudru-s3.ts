@@ -1,0 +1,13 @@
+import {S3Client,CreateMultipartUploadCommand,UploadPartCommand,ListPartsCommand,CompleteMultipartUploadCommand,AbortMultipartUploadCommand,HeadObjectCommand,GetObjectCommand,DeleteObjectCommand} from "npm:@aws-sdk/client-s3@3.700.0";
+import {getSignedUrl} from "npm:@aws-sdk/s3-request-presigner@3.700.0";
+import type {ObjectStore,PartInfo} from "./cloudru-core.ts";
+function env(n:string):string{const v=Deno.env.get(n);if(!v)throw new Error("missing env "+n);return v;}
+export function makeObjectStore():ObjectStore{const bucket=env("CLOUDRU_S3_BUCKET");const client=new S3Client({region:env("CLOUDRU_S3_REGION"),endpoint:env("CLOUDRU_S3_ENDPOINT"),forcePathStyle:(Deno.env.get("CLOUDRU_S3_PATH_STYLE")??"true")!=="false",credentials:{accessKeyId:env("CLOUDRU_S3_ACCESS_KEY"),secretAccessKey:env("CLOUDRU_S3_SECRET_KEY")},requestChecksumCalculation:"WHEN_REQUIRED",responseChecksumValidation:"WHEN_REQUIRED"}as any);
+return {async createMultipart(key){const r=await client.send(new CreateMultipartUploadCommand({Bucket:bucket,Key:key,ContentType:"application/octet-stream"}));if(!r.UploadId)throw new Error("no upload id");return r.UploadId;},
+presignPart:(key,uploadId,partNumber,expiresIn)=>getSignedUrl(client,new UploadPartCommand({Bucket:bucket,Key:key,UploadId:uploadId,PartNumber:partNumber}),{expiresIn}),
+async listParts(key,uploadId){const out:PartInfo[]=[];let marker:string|undefined;for(let i=0;i<20;i++){const r=await client.send(new ListPartsCommand({Bucket:bucket,Key:key,UploadId:uploadId,PartNumberMarker:marker,MaxParts:1000}));for(const p of r.Parts??[])out.push({partNumber:p.PartNumber!,size:Number(p.Size),etag:p.ETag!});if(!r.IsTruncated)break;marker=String(r.NextPartNumberMarker);}return out;},
+async completeMultipart(key,uploadId,parts){await client.send(new CompleteMultipartUploadCommand({Bucket:bucket,Key:key,UploadId:uploadId,MultipartUpload:{Parts:parts.map(p=>({PartNumber:p.partNumber,ETag:p.etag}))}}));},
+async abortMultipart(key,uploadId){await client.send(new AbortMultipartUploadCommand({Bucket:bucket,Key:key,UploadId:uploadId}));},
+async headSize(key){try{const r=await client.send(new HeadObjectCommand({Bucket:bucket,Key:key}));return Number(r.ContentLength);}catch(e){const x=e as {name?:string;$metadata?:{httpStatusCode?:number}};if(x.name==="NotFound"||x.$metadata?.httpStatusCode===404)return null;throw e;}},
+presignGet(key,expiresIn,downloadName){return getSignedUrl(client,new GetObjectCommand({Bucket:bucket,Key:key,...(downloadName?{ResponseContentDisposition:`attachment; filename*=UTF-8''${encodeURIComponent(downloadName)}`}:{})}),{expiresIn});},
+async deleteObject(key){await client.send(new DeleteObjectCommand({Bucket:bucket,Key:key}));}};}

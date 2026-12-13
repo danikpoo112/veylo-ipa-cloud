@@ -11,7 +11,7 @@
  }
  function putPart(url,blob,signal,onProgress){
   return new Promise((resolve,reject)=>{
-   const xhr=new XMLHttpRequest();xhr.open('PUT',url,true);xhr.timeout=180000;
+   const xhr=new XMLHttpRequest();xhr.open('PUT',url,true);xhr.timeout=600000;
    xhr.setRequestHeader('Content-Type','application/octet-stream');
    xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded);};
    xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300)resolve();else reject(new Error('Cloud.ru отклонил часть файла (HTTP '+xhr.status+').'));};

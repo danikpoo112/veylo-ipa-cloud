@@ -59,7 +59,21 @@
    await Promise.all(Array.from({length:Math.min(CONCURRENCY,count)},worker));
    if(firstError)throw firstError;
    if(!done.every(Boolean))throw new Error('Не все части файла были переданы.');
-   await call(api.client,'complete',{sessionId});completed=true;onProgress(file.size,file.size);
+   // Completion is idempotent on the server: if S3 completed the multipart
+   // upload but the response was lost, retrying returns the already-created file.
+   let completionError=null;
+   for(let attempt=0;attempt<5;attempt++){
+    try{
+     await call(api.client,'complete',{sessionId});
+     completionError=null;break;
+    }catch(error){
+     completionError=error;
+     if(attempt===4)break;
+     await new Promise(r=>setTimeout(r,[1000,2000,4000,6000][attempt]));
+    }
+   }
+   if(completionError)throw completionError;
+   completed=true;onProgress(file.size,file.size);
    return {ok:true};
   }catch(error){
    if(sessionId&&!completed){try{await call(api.client,'abort',{sessionId});}catch(_){}}

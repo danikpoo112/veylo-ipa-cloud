@@ -31,18 +31,19 @@
    if(signal?.aborted)throw new DOMException('Загрузка отменена.','AbortError');
    const init=await call(api.client,'init',{fileName:file.name,size:file.size});sessionId=init.sessionId;
    const count=init.partCount,partSize=init.partSize;
-   const nums=Array.from({length:count},(_,i)=>i+1);
-   const signed=await call(api.client,'sign-parts',{sessionId,partNumbers:nums});
    const uploaded=new Array(count).fill(0),inFlight=new Array(count).fill(0),done=new Array(count).fill(false);
    const report=()=>{const sent=uploaded.reduce((a,b)=>a+b,0)+inFlight.reduce((a,b)=>a+b,0);onProgress(Math.min(file.size,sent),file.size);};
    let cursor=0,firstError=null;
    async function worker(){
     while(!firstError){
      const idx=cursor++;if(idx>=count)return;
-     const start=idx*partSize,end=Math.min(file.size,start+partSize),blob=file.slice(start,end),url=signed.urls[String(idx+1)];
-     if(!url){firstError=new Error('Не получена ссылка для части файла.');return;}
+     const start=idx*partSize,end=Math.min(file.size,start+partSize),blob=file.slice(start,end);
      for(let attempt=0;attempt<4;attempt++){
       try{
+       if(signal?.aborted)throw new DOMException('Загрузка отменена.','AbortError');
+       const signed=await call(api.client,'sign-parts',{sessionId,partNumbers:[idx+1]});
+       const url=signed.urls[String(idx+1)];
+       if(!url)throw new Error('Не получена ссылка для части файла.');
        inFlight[idx]=0;report();
        await putPart(url,blob,signal,n=>{inFlight[idx]=Math.min(blob.size,n);report();});
        uploaded[idx]=blob.size;inFlight[idx]=0;done[idx]=true;report();break;

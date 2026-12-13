@@ -35,13 +35,12 @@ assert.ok(html.includes('var(--usage-deg,0deg)'), 'Storage ring must reflect the
 
 assert.match(html, /activeUploadXhr\.abort\(\)/, 'Upload cancellation must abort the active request');
 const uploadClient = fs.readFileSync('cloudru-upload.js', 'utf8');
-assert.match(uploadClient, /xhr\\.timeout\\s*=\\s*600000/, 'Cloud.ru part upload must have a finite timeout');
+assert.match(uploadClient, /xhr\.timeout\s*=\s*600000/, 'Cloud.ru part upload must have a finite timeout');
 new Function(uploadClient);
 assert.ok(html.includes('cloudru-upload.js'), 'Cloud.ru browser client must be loaded');
-assert.match(html, /VeyloCloudRu\\.createApi\\(client\\)/, 'Cloud.ru client must be initialized after Supabase');
-assert.match(html, /VeyloCloudRu\\.upload\\(cloudApi,file/, 'IPA upload must use Cloud.ru multipart storage');
-assert.match(html, /maxFileSize\\s*=\\s*300\\s*\\*\\s*1024\\s*\\*\\s*1024/, 'Frontend must enforce the 300 MiB limit');
-assert.match(html, /xhr\.timeout\s*=\s*600000/, 'Upload request must have a finite timeout');
+assert.match(html, /VeyloCloudRu\.createApi\(client\)/, 'Cloud.ru client must be initialized after Supabase');
+assert.match(html, /VeyloCloudRu\.upload\(cloudApi,file/, 'IPA upload must use Cloud.ru multipart storage');
+assert.match(html, /maxFileSize\s*=\s*300\s*\*\s*1024\s*\*\s*1024/, 'Frontend must enforce the 300 MiB limit');
 assert.ok(!/DOMSubtreeModified/.test(html), 'Deprecated DOM mutation event listener must not be used');
 
 

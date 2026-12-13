@@ -625,7 +625,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>\n<script src="./cloudru-upload.js?v=1"></script>
+<script src="./config.js"></script>
+<script src="./cloudru-upload.js?v=1"></script>
 </head>
 <body>
 <div id="bootScreen" class="boot-screen" aria-label="Загрузка VEYLO"><div class="boot-content"><div class="boot-mark">V</div><div class="boot-title">VEYLO <span>IPA CLOUD</span></div><div class="boot-caption">Подготавливаем твоё облако</div><div class="boot-line"></div></div></div>
@@ -716,7 +717,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  let currentUser = null;
  let busy = false;
  let recoveryMode = false;
- let selectedInstallPath = null;\n let selectedInstallCloudId = null;\n let cloudApi = null;
+ let selectedInstallPath = null;
+ let selectedInstallCloudId = null;
+ let cloudApi = null;
  let selectedInstallName = null;
  let activeUploadXhr = null;
 
@@ -849,6 +852,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    client = window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{
      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
    });
+   if (!window.VeyloCloudRu) throw new Error('Не загрузился модуль Cloud.ru. Обнови страницу.');
+   cloudApi = window.VeyloCloudRu.createApi(client);
    $('authForm').addEventListener('submit',e=>{e.preventDefault();signIn('login');});
    $('signupBtn').addEventListener('click',()=>signIn('signup'));
    $('forgotBtn').addEventListener('click',async()=>{

@@ -625,7 +625,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
+<script src="./config.js"></script>\n<script src="./cloudru-upload.js?v=1"></script>
 </head>
 <body>
 <div id="bootScreen" class="boot-screen" aria-label="Загрузка VEYLO"><div class="boot-content"><div class="boot-mark">V</div><div class="boot-title">VEYLO <span>IPA CLOUD</span></div><div class="boot-caption">Подготавливаем твоё облако</div><div class="boot-line"></div></div></div>
@@ -711,12 +711,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 (() => {
  const $ = id => document.getElementById(id);
  const bucket = 'ipa-files';
- const maxFileSize = 50 * 1024 * 1024;
+ const maxFileSize = 300 * 1024 * 1024;
  let client = null;
  let currentUser = null;
  let busy = false;
  let recoveryMode = false;
- let selectedInstallPath = null;
+ let selectedInstallPath = null;\n let selectedInstallCloudId = null;\n let cloudApi = null;
  let selectedInstallName = null;
  let activeUploadXhr = null;
 
@@ -771,126 +771,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    $('profileUserId').textContent = user.id;
    if (needsRefresh) refreshFiles();
  }
- async function refreshFiles() {
-   const user = currentUser;
-   if (!client || !user) return;
-   $('filelist').replaceChildren(Object.assign(document.createElement('p'),{className:'muted',textContent:'Загружаем файлы…'}));
-   try {
-     const [listing, profile] = await Promise.all([
-       client.storage.from(bucket).list(user.id, {limit:1000, sortBy:{column:'created_at',order:'desc'}}),
-       client.from('profiles').select('used_bytes,quota_bytes').eq('id',user.id).single()
-     ]);
-     if (currentUser?.id !== user.id) return;
-     if (listing.error) throw new Error('Не удалось получить список файлов: ' + listing.error.message);
-     if (profile.error) throw new Error('Не удалось получить данные хранилища: ' + profile.error.message);
-     const allFiles = (listing.data || []).filter(file => file.id && file.name && file.name.toLowerCase().endsWith('.ipa'));
-     const query = ($('fileSearch')?.value || '').trim().toLocaleLowerCase();
-     const sortBy = $('fileSort')?.value || 'newest';
-     const files = allFiles.filter(file => !query || file.name.toLocaleLowerCase().includes(query));
-     files.sort((a,b) => {
-       if (sortBy === 'name') return a.name.localeCompare(b.name,'ru');
-       if (sortBy === 'size') return Number(b.metadata?.size || 0) - Number(a.metadata?.size || 0);
-       const aDate = Date.parse(a.created_at || 0) || 0, bDate = Date.parse(b.created_at || 0) || 0;
-       return sortBy === 'oldest' ? aDate-bDate : bDate-aDate;
-     });
-     const used = Math.max(0, Number(profile.data.used_bytes) || 0);
-     const quota = Math.max(1, Number(profile.data.quota_bytes) || 10737418240);
-     $('used').textContent = formatBytes(used);
-     $('ringUsed').textContent = formatBytes(used);
-     $('storagePage').style.setProperty('--usage-deg',Math.min(used/quota*100,100)*3.6+'deg');
-     $('overviewUsed').textContent = formatBytes(used);
-     $('quotaLabel').textContent = 'из ' + formatBytes(quota);
-     $('overviewRemaining').textContent = formatBytes(Math.max(0,quota-used));
-     $('profileQuota').textContent = formatBytes(quota) + ' · личный лимит';
-     $('bar').style.width = Math.min(used / quota * 100, 100) + '%';
-     $('count').textContent = allFiles.length + (allFiles.length === 1 ? ' файл' : allFiles.length >= 2 && allFiles.length <= 4 ? ' файла' : ' файлов');
-     $('shortcutCount').textContent = String(allFiles.length);
-     $('overviewCount').textContent = String(allFiles.length);
-     $('profileFileCount').textContent = String(allFiles.length);
-     $('usagePercent').textContent = Math.min(100,Math.round(used/quota*100)) + '% занято';
-     const list = $('filelist');
-     list.replaceChildren();
-     if (!files.length) {
-       const empty = document.createElement('p');
-       empty.className='muted';
-       empty.className='file-empty';
-       if (query) {
-         const title=document.createElement('strong'); title.textContent='Ничего не найдено';
-         const detail=document.createElement('span'); detail.className='muted'; detail.textContent='Попробуй изменить поисковый запрос.';
-         empty.append(title,detail);
-       } else {
-         const title=document.createElement('strong'); title.textContent='Облако пока пустое';
-         const detail=document.createElement('span'); detail.className='muted'; detail.textContent='Загрузи первый IPA-файл, и он появится здесь.';
-         empty.append(title,detail);
-       }
-       list.append(empty);
-       status('appStatus','Хранилище готово к работе.','success');
-       return;
-     }
-     for (const file of files) {
-       const path = user.id + '/' + file.name;
-       const row = document.createElement('div'); row.className='file';
-       const icon = document.createElement('div'); icon.className='fileicon'; icon.textContent='IPA';
-       const info = document.createElement('div'); info.className='fileinfo';
-       const name = document.createElement('div'); name.className='filename'; name.textContent=file.name;
-       const size = document.createElement('div'); size.className='filesize'; const uploaded=file.created_at ? new Date(file.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}) : ''; size.textContent=formatBytes(Number(file.metadata?.size || 0)) + (uploaded ? ' · ' + uploaded : '');
-       info.append(name,size);
-       const actions = document.createElement('div'); actions.className='actions';
-       const install = document.createElement('button');
-       install.className='secondary'; install.type='button'; install.textContent='Установить';
-       install.addEventListener('click', () => {
-         selectedInstallPath = path;
-         $('installerFileName').textContent = 'Файл: ' + file.name;
-         $('installTitle').value = file.name.replace(/\.ipa$/i,'');
-         $('installerStatus').textContent = 'Укажи данные приложения из его Info.plist.';
-         $('installerStatus').className = 'status';
-         $('startInstallLink').classList.add('hidden');
-         showPage('installerPage');
-         $('installerPanel').classList.remove('hidden');
-         $('installerPanel').scrollIntoView({behavior:'smooth',block:'center'});
-       });
-       const download = document.createElement('button');
-       download.className='secondary'; download.type='button'; download.textContent='Скачать';
-       download.addEventListener('click', async () => {
-         download.disabled=true;
-         try {
-           const result = await client.storage.from(bucket).createSignedUrl(path,300);
-           if (result.error) throw result.error;
-           window.location.assign(result.data.signedUrl);
-         } catch(error) {
-           status('appStatus','Ошибка скачивания: '+(error.message || String(error)),'error');
-           download.disabled=false;
-         }
-       });
-       const del = document.createElement('button');
-       del.className='danger'; del.type='button'; del.textContent='Удалить';
-       del.addEventListener('click', async () => {
-         if (!window.confirm('Удалить файл «'+file.name+'»?')) return;
-         del.disabled=true;
-         try {
-           const result = await client.storage.from(bucket).remove([path]);
-           if (result.error) throw result.error;
-           status('appStatus','Файл удалён.','success');
-           await refreshFiles();
-         } catch(error) {
-           del.disabled=false;
-           status('appStatus','Ошибка удаления: '+(error.message || String(error)),'error');
-         }
-       });
-       actions.append(install,download,del);
-       row.append(icon,info,actions);
-       list.append(row);
-     }
-     status('appStatus','Облако синхронизировано.','success');
-   } catch(error) {
-     status('appStatus',error.message || 'Не удалось обновить хранилище. Проверь интернет и попробуй ещё раз.','error');
-     const retry = document.createElement('button');
-     retry.type='button'; retry.className='secondary'; retry.textContent='Повторить';
-     retry.addEventListener('click',refreshFiles);
-     $('filelist').append(retry);
-   }
+ async function refreshFiles(){
+ const user=currentUser;if(!client||!user)return;
+ $('filelist').replaceChildren(Object.assign(document.createElement('p'),{className:'muted',textContent:'Загружаем файлы…'}));
+ try{
+  const [listing,profile]=await Promise.all([client.storage.from(bucket).list(user.id,{limit:1000,sortBy:{column:'created_at',order:'desc'}}),client.from('profiles').select('used_bytes,quota_bytes').eq('id',user.id).single()]);
+  if(currentUser?.id!==user.id)return;if(listing.error)throw new Error('Не удалось получить старые файлы: '+listing.error.message);if(profile.error)throw new Error(profile.error.message);
+  const legacy=(listing.data||[]).filter(f=>f.id&&f.name&&f.name.toLowerCase().endsWith('.ipa')).map(f=>({id:f.id,name:f.name,size:Number(f.metadata?.size)||0,created_at:f.created_at||null,storage:'supabase',path:user.id+'/'+f.name}));
+  let cloud={ok:false,files:[],usage:{used:0,reserved:0}};
+  try{cloud=await VeyloCloudRu.list(cloudApi);}catch(e){console.warn('Cloud.ru list unavailable',e?.message||e);}
+  const cloudFiles=(cloud.files||[]).map(f=>({id:f.id,name:f.name,size:Number(f.size)||0,created_at:f.createdAt||null,storage:'cloudru',cloudFileId:f.id}));
+  const all=[...legacy,...cloudFiles],q=($('fileSearch')?.value||'').trim().toLocaleLowerCase(),sort=$('fileSort')?.value||'newest';
+  const files=all.filter(f=>!q||f.name.toLocaleLowerCase().includes(q));
+  files.sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'ru'):sort==='size'?y.size-x.size:(sort==='oldest'?1:-1)*((Date.parse(x.created_at||0)||0)-(Date.parse(y.created_at||0)||0)));
+  const used=(Number(cloud.usage?.legacy??profile.data.used_bytes)||0)+(Number(cloud.usage?.used)||0),reserved=Number(cloud.usage?.reserved)||0,quota=Math.max(1,Number(profile.data.quota_bytes)||Number(cloud.usage?.quota)||10737418240),committed=Math.min(quota,used+reserved);
+  $('used').textContent=formatBytes(used);$('ringUsed').textContent=formatBytes(used);$('storagePage').style.setProperty('--usage-deg',committed/quota*360+'deg');
+  $('overviewUsed').textContent=formatBytes(used);$('quotaLabel').textContent='из '+formatBytes(quota);$('overviewRemaining').textContent=formatBytes(Math.max(0,quota-committed));$('profileQuota').textContent=formatBytes(quota)+' · личный лимит';
+  $('bar').style.width=Math.min(100,committed/quota*100)+'%';$('count').textContent=all.length+(all.length===1?' файл':all.length>=2&&all.length<=4?' файла':' файлов');$('shortcutCount').textContent=String(all.length);$('overviewCount').textContent=String(all.length);$('profileFileCount').textContent=String(all.length);$('usagePercent').textContent=Math.min(100,Math.round(committed/quota*100))+'% занято'+(reserved?' · загрузка резервирует место':'');
+  const list=$('filelist');list.replaceChildren();
+  if(!files.length){const empty=document.createElement('p');empty.className='file-empty';const title=document.createElement('strong');title.textContent=q?'Ничего не найдено':'Облако пока пустое';const detail=document.createElement('span');detail.className='muted';detail.textContent=q?'Попробуй изменить поисковый запрос.':'Загрузи первый IPA-файл, и он появится здесь.';empty.append(title,detail);list.append(empty);}
+  for(const file of files){
+   const path=file.path||null,row=document.createElement('div');row.className='file';const icon=document.createElement('div');icon.className='fileicon';icon.textContent='IPA';
+   const info=document.createElement('div');info.className='fileinfo';const name=document.createElement('div');name.className='filename';name.textContent=file.name;
+   const size=document.createElement('div');size.className='filesize';const date=file.created_at?new Date(file.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}):'';size.textContent=formatBytes(file.size)+(date?' · '+date:'')+' · '+(file.storage==='cloudru'?'Cloud.ru':'VEYLO Storage');info.append(name,size);
+   const actions=document.createElement('div');actions.className='actions';const install=document.createElement('button');install.className='secondary';install.type='button';install.textContent='Установить';
+   install.addEventListener('click',()=>{selectedInstallPath=path;selectedInstallCloudId=file.storage==='cloudru'?file.cloudFileId:null;$('installerFileName').textContent='Файл: '+file.name;$('installTitle').value=file.name.replace(/\.ipa$/i,'');$('installerStatus').textContent='Укажи данные приложения из его Info.plist.';$('installerStatus').className='status';$('startInstallLink').classList.add('hidden');showPage('installerPage');$('installerPanel').classList.remove('hidden');$('installerPanel').scrollIntoView({behavior:'smooth',block:'center'});});
+   const download=document.createElement('button');download.className='secondary';download.type='button';download.textContent='Скачать';download.addEventListener('click',async()=>{download.disabled=true;try{let url;if(file.storage==='cloudru')url=await VeyloCloudRu.downloadUrl(cloudApi,file.cloudFileId);else{const r=await client.storage.from(bucket).createSignedUrl(path,300);if(r.error)throw r.error;url=r.data.signedUrl;}if(!url)throw new Error('Не удалось получить ссылку.');window.location.assign(url);}catch(e){status('appStatus','Ошибка скачивания: '+(e.message||String(e)),'error');download.disabled=false;}});
+   const del=document.createElement('button');del.className='danger';del.type='button';del.textContent='Удалить';del.addEventListener('click',async()=>{if(!confirm('Удалить файл «'+file.name+'»?'))return;del.disabled=true;try{if(file.storage==='cloudru')await VeyloCloudRu.remove(cloudApi,file.cloudFileId);else{const r=await client.storage.from(bucket).remove([path]);if(r.error)throw r.error;}status('appStatus','Файл удалён.','success');await refreshFiles();}catch(e){del.disabled=false;status('appStatus','Ошибка удаления: '+(e.message||String(e)),'error');}});
+   actions.append(install,download,del);row.append(icon,info,actions);list.append(row);
+  }
+  status('appStatus',cloud.ok?'Облако синхронизировано.':'Старые файлы доступны. Cloud.ru пока не отвечает. Проверь настройки хранилища.',cloud.ok?'success':'error');
+ }catch(e){status('appStatus',e.message||'Не удалось обновить хранилище.','error');const retry=document.createElement('button');retry.type='button';retry.className='secondary';retry.textContent='Повторить';retry.addEventListener('click',refreshFiles);$('filelist').append(retry);}
  }
- async function signIn(mode) {
+  async function signIn(mode) {
    if (!client || busy) return;
    const email = $('email').value.trim(), password = $('password').value;
    if (!email || !password) { status('authStatus','Укажи email и пароль.','error'); return; }
@@ -917,112 +830,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      setBusy(false);
    }
  }
- async function uploadFile(file) {
-   if (!file || !client || !currentUser || busy) return;
-   if (!file.name.toLowerCase().endsWith('.ipa')) {
-     status('uploadStatus','Можно загружать только файлы .ipa.','error');
-     return;
-   }
-   if (!file.size) {
-     status('uploadStatus','Выбран пустой файл.','error');
-     return;
-   }
-   if (file.size > maxFileSize) {
-     status('uploadStatus','Файл больше лимита Supabase Free: 50 МБ. Для файлов до 300 МБ нужно изменить тариф или подключить другое хранилище.','error');
-     return;
-   }
-   const cfg = window.VEYLO_CONFIG || {};
-   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
-     status('uploadStatus','Не настроено подключение к хранилищу.','error');
-     return;
-   }
-   setBusy(true);
-   $('cancelUploadBtn').disabled=true;
-   $('uploadProgress').classList.remove('hidden');
-   $('uploadProgressName').textContent = file.name;
-   $('uploadPercent').textContent = '0%';
-   $('uploadProgressFill').style.width = '0%';
-   $('uploadProgressBar').setAttribute('aria-valuenow','0');
-   $('uploadProgressCaption').textContent = 'Подготовка к загрузке…';
-   status('uploadStatus','Подготавливаем загрузку…');
-   try {
-     const quotaCheck = await client.from('profiles').select('used_bytes,quota_bytes').eq('id',currentUser.id).single();
-     if(quotaCheck.error) throw new Error('Не удалось проверить свободное место: '+quotaCheck.error.message);
-     const usedBefore = Number(quotaCheck.data.used_bytes)||0;
-     const quotaBytes = Number(quotaCheck.data.quota_bytes)||10737418240;
-     if(usedBefore + file.size > quotaBytes) throw new Error('quota exceeded: недостаточно свободного места для этого файла.');
-     const sessionResult = await client.auth.getSession();
-     const accessToken = sessionResult.data?.session?.access_token;
-     if (sessionResult.error || !accessToken) throw new Error('Сессия истекла. Войди в аккаунт заново.');
-     const safeName = file.name.replace(/[^\p{L}\p{N}._-]+/gu,'_').slice(-180);
-     const path = currentUser.id + '/' + Date.now() + '-' + safeName;
-     const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-     const baseUrl = String(cfg.SUPABASE_URL).replace(/\/+$/,'');
-     const url = baseUrl + '/storage/v1/object/' + bucket + '/' + encodedPath;
-     const result = await new Promise((resolve,reject) => {
-       const xhr = new XMLHttpRequest();
-       activeUploadXhr = xhr;
-       $('cancelUploadBtn').disabled=false;
-       xhr.open('POST',url,true);
-       xhr.timeout = 600000;
-       xhr.setRequestHeader('Authorization','Bearer '+accessToken);
-       xhr.setRequestHeader('apikey',cfg.SUPABASE_ANON_KEY);
-       xhr.setRequestHeader('x-upsert','false');
-       xhr.setRequestHeader('cache-control','max-age=3600');
-       xhr.setRequestHeader('content-type','application/octet-stream');
-       xhr.upload.addEventListener('progress',event=>{
-         if (event.lengthComputable && event.total > 0) {
-           const percent = Math.min(99,Math.round(event.loaded/event.total*99));
-           $('uploadPercent').textContent=percent+'%';
-           $('uploadProgressFill').style.width=percent+'%';
-           $('uploadProgressBar').setAttribute('aria-valuenow',String(percent));
-           $('uploadProgressCaption').textContent=percent>=99?'Отправка завершена. Проверяем сохранение…':formatBytes(event.loaded)+' из '+formatBytes(event.total);
-           status('uploadStatus',percent>=99?'Файл отправлен. Ожидаем подтверждение сервера…':'Загрузка: '+percent+'% · '+formatBytes(event.loaded)+' из '+formatBytes(event.total));
-         } else {
-           $('uploadProgressCaption').textContent='Отправлено '+formatBytes(event.loaded);
-           status('uploadStatus','Загружаем файл… '+formatBytes(event.loaded));
-         }
-       });
-       xhr.addEventListener('load',()=>{
-         activeUploadXhr = null;
-         let data={};
-         try { data=JSON.parse(xhr.responseText || '{}'); } catch {}
-         if(xhr.status>=200 && xhr.status<300) resolve({data,error:null});
-         else resolve({data,error:{message:data.message || data.error_description || data.error || ('HTTP '+xhr.status)}});
-       });
-       xhr.addEventListener('error',()=>{activeUploadXhr=null;reject(new Error('Не удалось соединиться с сервером. Проверь интернет и попробуй ещё раз.'));});
-       xhr.addEventListener('abort',()=>{activeUploadXhr=null;reject(new Error('Загрузка отменена.'));});
-       xhr.addEventListener('timeout',()=>{activeUploadXhr=null;reject(new Error('Время ожидания загрузки истекло. Попробуй ещё раз.'));});
-       xhr.send(file);
-     });
-     if (result.error) throw new Error(result.error.message);
-     $('uploadPercent').textContent='100%';
-     $('uploadProgressFill').style.width='100%';
-     $('uploadProgressBar').setAttribute('aria-valuenow','100');
-     $('uploadProgressCaption').textContent='Готово! Файл полностью загружен.';
-     status('uploadStatus','Файл успешно загружен.','success');
-     await refreshFiles();
-   } catch(error) {
-     const raw = error.message || String(error);
-     const msg = /maximum allowed size|exceeded the maximum|file size limit|entity too large|413/i.test(raw)
-       ? 'Сервер отклонил файл: превышен максимальный размер объекта в Supabase Storage. Проверь размер файла и лимит проекта.'
-       : /quota exceeded|quota|VEYLO storage quota/i.test(raw)
-         ? 'Недостаточно места: превышена квота 10 ГБ.'
-         : raw;
-     $('uploadProgressCaption').textContent=/Загрузка отменена/i.test(raw)?'Загрузка прервана. Проверяем состояние облака…':'Загрузка не завершена';
-     if(/Загрузка отменена/i.test(raw)){
-       await refreshFiles();
-       status('uploadStatus','Загрузка отменена. Список файлов обновлён.','success');
-     }else{
-       status('uploadStatus','Ошибка загрузки: '+msg,'error');
-     }
-   } finally {
-     activeUploadXhr=null;
-     $('cancelUploadBtn').disabled=true;
-     setBusy(false);
-   }
+ async function uploadFile(file){
+ if(!file||!client||!currentUser||busy)return;if(!/\.ipa$/i.test(file.name)){status('uploadStatus','Можно загружать только файлы .ipa.','error');return;}if(!file.size){status('uploadStatus','Выбран пустой файл.','error');return;}if(file.size>maxFileSize){status('uploadStatus','Файл больше 300 МБ.','error');return;}
+ setBusy(true);const controller=new AbortController();activeUploadXhr={abort:()=>controller.abort()};$('cancelUploadBtn').disabled=false;$('uploadProgress').classList.remove('hidden');$('uploadProgressName').textContent=file.name;$('uploadPercent').textContent='0%';$('uploadProgressFill').style.width='0%';$('uploadProgressBar').setAttribute('aria-valuenow','0');$('uploadProgressCaption').textContent='Подготовка защищённой загрузки…';status('uploadStatus','Подготавливаем Cloud.ru…');
+ try{await VeyloCloudRu.upload(cloudApi,file,{signal:controller.signal,onProgress:(loaded,total)=>{const pct=Math.min(99,Math.round(loaded/total*100));$('uploadPercent').textContent=pct+'%';$('uploadProgressFill').style.width=pct+'%';$('uploadProgressBar').setAttribute('aria-valuenow',String(pct));$('uploadProgressCaption').textContent=formatBytes(loaded)+' из '+formatBytes(total);status('uploadStatus','Загрузка в Cloud.ru: '+pct+'% · '+formatBytes(loaded)+' из '+formatBytes(total));}});
+ $('uploadPercent').textContent='100%';$('uploadProgressFill').style.width='100%';$('uploadProgressBar').setAttribute('aria-valuenow','100');$('uploadProgressCaption').textContent='Файл сохранён в Cloud.ru.';status('uploadStatus','Файл успешно загружен.','success');await refreshFiles();
+ }catch(e){const raw=e?.message||String(e);$('uploadProgressCaption').textContent=controller.signal.aborted?'Загрузка отменена.':'Загрузка не завершена.';if(controller.signal.aborted){await refreshFiles();status('uploadStatus','Загрузка отменена.','success');}else status('uploadStatus','Ошибка загрузки: '+raw,'error');}
+ finally{activeUploadXhr=null;$('cancelUploadBtn').disabled=true;setBusy(false);}
  }
- async function init() {
+  async function init() {
    const cfg = window.VEYLO_CONFIG || {};
    if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY ||
        cfg.SUPABASE_URL.includes('PASTE_') || cfg.SUPABASE_ANON_KEY.includes('PASTE_')) {
@@ -1118,11 +934,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
    $('cancelInstallerBtn').addEventListener('click',()=>{
      $('installerPanel').classList.add('hidden');
      $('startInstallLink').classList.add('hidden');
-     selectedInstallPath=null; selectedInstallName=null;
+     selectedInstallPath=null; selectedInstallCloudId=null; selectedInstallName=null;
    });
    $('installerForm').addEventListener('submit',async e=>{
      e.preventDefault();
-     if(!client || !currentUser || !selectedInstallPath) return;
+     if(!client || !currentUser || (!selectedInstallPath && !selectedInstallCloudId)) return;
      const title=$('installTitle').value.trim();
      const bundle=$('installBundle').value.trim();
      const version=$('installVersion').value.trim();
@@ -1134,7 +950,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
      status('installerStatus','Готовим защищённую ссылку и манифест…');
      try {
        const result=await client.functions.invoke('veylo-ipa-installer',{
-         body:{path:selectedInstallPath,title,bundleId:bundle,version}
+         body:{...(selectedInstallPath?{path:selectedInstallPath}:{}),...(selectedInstallCloudId?{cloudFileId:selectedInstallCloudId}:{}),title,bundleId:bundle,version}
        });
        if(result.error) throw result.error;
        if(!result.data?.installUrl) throw new Error(result.data?.error || 'Сервер не вернул ссылку установки.');

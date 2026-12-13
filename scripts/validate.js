@@ -37,7 +37,7 @@ assert.match(html, /activeUploadXhr\.abort\(\)/, 'Upload cancellation must abort
 const uploadClient = fs.readFileSync('cloudru-upload.js', 'utf8');
 assert.match(uploadClient, /xhr\.timeout\s*=\s*600000/, 'Cloud.ru part upload must have a finite timeout');
 new Function(uploadClient);
-assert.match(uploadClient, /partNumbers:\\[idx\\+1\\]/, 'Multipart client must refresh presigned URLs for each part attempt');
+assert.match(uploadClient, /partNumbers:\[idx\+1\]/, 'Multipart client must refresh presigned URLs for each part attempt');
 assert.ok(html.includes('cloudru-upload.js'), 'Cloud.ru browser client must be loaded');
 assert.match(html, /VeyloCloudRu\.createApi\(client\)/, 'Cloud.ru client must be initialized after Supabase');
 assert.match(html, /VeyloCloudRu\.upload\(cloudApi,file/, 'IPA upload must use Cloud.ru multipart storage');

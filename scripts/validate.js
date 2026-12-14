@@ -23,7 +23,7 @@ assert.ok(!/10\s*ГБ|quota_bytes|quota exceeded|личный лимит/i.test(
 assert.ok(!/quota_bytes|quota exceeded/i.test(schema), 'Fixed storage quota remains in the base schema');
 assert.ok(migration.includes('drop column if exists quota_bytes'), 'Existing projects need a quota-removal migration');
 assert.ok(!/quota_exceeded|quota_bytes\s*[<>=]/i.test(migration), 'Migration still enforces a fixed quota');
-assert.ok(!/quota_exceeded|quota:number/i.test(core), 'Cloud.ru API still exposes quota errors');
+assert.ok(!/quota_exceeded|quota\s*:\s*number/i.test(core), 'Cloud.ru API still exposes quota errors');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'Privileged key found in frontend config');
 
 new Function(upload);

@@ -1,10 +1,9 @@
--- VEYLO IPA CLOUD: profiles, private bucket, per-user quota enforcement
+-- VEYLO IPA CLOUD: profiles and private per-user IPA storage
 -- Run this entire file in Supabase SQL Editor.
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   used_bytes bigint not null default 0 check (used_bytes >= 0),
-  quota_bytes bigint not null default 10737418240 check (quota_bytes > 0),
   created_at timestamptz not null default now()
 );
 
@@ -117,13 +116,10 @@ begin
     end if;
     new_user := ((storage.foldername(new.name))[1])::uuid;
     new_size := coalesce(nullif(new.metadata->>'size', '')::bigint, 0);
-    update public.profiles
-      set used_bytes = used_bytes + new_size
-      where id = new_user
-        and used_bytes + new_size <= quota_bytes;
+    update public.profiles set used_bytes = used_bytes + new_size where id = new_user;
     get diagnostics affected = row_count;
     if affected = 0 then
-      raise exception 'VEYLO storage quota exceeded or profile missing';
+      raise exception 'VEYLO profile missing';
     end if;
     return new;
 
@@ -149,14 +145,10 @@ begin
     end if;
 
     if old_user is not null and old_user = new_user then
-      update public.profiles
-        set used_bytes = used_bytes - old_size + new_size
-        where id = new_user
-          and used_bytes - old_size + new_size >= 0
-          and used_bytes - old_size + new_size <= quota_bytes;
+      update public.profiles set used_bytes = greatest(0, used_bytes - old_size) + new_size where id = new_user;
       get diagnostics affected = row_count;
       if affected = 0 then
-        raise exception 'VEYLO storage quota exceeded or profile missing';
+        raise exception 'VEYLO profile missing';
       end if;
     else
       if old_user is not null then
@@ -165,13 +157,10 @@ begin
           where id = old_user;
       end if;
       if new_user is not null then
-        update public.profiles
-          set used_bytes = used_bytes + new_size
-          where id = new_user
-            and used_bytes + new_size <= quota_bytes;
+        update public.profiles set used_bytes = used_bytes + new_size where id = new_user;
         get diagnostics affected = row_count;
         if affected = 0 then
-          raise exception 'VEYLO storage quota exceeded or profile missing';
+          raise exception 'VEYLO profile missing';
         end if;
       end if;
     end if;

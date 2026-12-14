@@ -26,6 +26,15 @@ Migration `20261214192300_veylo_catalog_foundation` has been applied to the acti
 
 All new tables have RLS enabled. Public roles can read only published catalog metadata; IPA object keys and private rights/audit data are not granted to public clients. Administrator writes must go through a server-side function that validates the caller against `catalog_admins`.
 
+## Current implementation status (14 December 2026)
+- The catalog-first UI now connects to the Supabase public views and category table.
+- Email sign-in/sign-up and password recovery are present; Apple OAuth is not enabled.
+- App detail modal reads published version metadata.
+- Admin panel supports category creation, app drafts, rights review and publication through `veylo-catalog-admin`.
+- The additive database migrations are applied to the active Supabase project. Public grants and RLS were checked; anonymous access to private source records and IPA object keys is denied.
+- Edge Function `veylo-catalog-admin` is active with JWT verification. No catalog administrator has been assigned yet.
+- No IPA upload or installation is advertised. Cloud.ru ingestion and version upload are next.
+
 ## Implementation stages
 1. Public catalog UI: fetch categories and published apps, search/filter, app detail and versions.
 2. Admin tools: authenticate existing email account, check admin role, create/edit apps and categories, manage sources and rights evidence.

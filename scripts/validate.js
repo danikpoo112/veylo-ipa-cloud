@@ -12,6 +12,7 @@ const catalogMigration = fs.readFileSync('supabase/migrations/20261214192300_vey
 const catalogHardening = fs.readFileSync('supabase/migrations/20261214192607_veylo_catalog_hardening.sql', 'utf8');
 const catalogAdmin = fs.readFileSync('supabase/functions/veylo-catalog-admin/index.ts', 'utf8');
 const catalogUploadMigration = fs.readFileSync('supabase/migrations/20261214193816_catalog_upload_sessions.sql', 'utf8');
+const catalogUploadIndexMigration = fs.readFileSync('supabase/migrations/20261214194124_catalog_upload_session_version_idx.sql', 'utf8');
 const catalogVersions = fs.readFileSync('supabase/functions/veylo-catalog-versions/index.ts', 'utf8');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
@@ -39,6 +40,7 @@ assert.ok(catalogHardening.includes('using (false) with check (false)'), 'Privat
 assert.ok(catalogAdmin.includes('auth.getUser') && catalogAdmin.includes('catalog_admins'), 'Admin API must validate the user and admin role server-side');
 assert.ok(catalogAdmin.includes('evidence_reference') && catalogAdmin.includes('rights_status'), 'Admin API must record redistribution rights evidence');
 assert.ok(catalogUploadMigration.includes('enable row level security') && catalogUploadMigration.includes('revoke all'), 'Catalog upload sessions must be private');
+assert.ok(catalogUploadIndexMigration.includes('catalog_upload_sessions_version_idx'), 'Catalog upload session version reference must be indexed');
 assert.ok(catalogVersions.includes('auth.getUser') && catalogVersions.includes('catalog_admins'), 'Version API must verify the user and admin role');
 assert.ok(catalogVersions.includes('getSignedUrl') && catalogVersions.includes('HeadObjectCommand'), 'IPA uploads must use signed Cloud.ru URLs and server-side size verification');
 assert.ok(catalogVersions.includes('MAX_BYTES=314572800') && catalogVersions.includes('signing_status:"unknown"'), 'Upload size and signing state must be explicit');

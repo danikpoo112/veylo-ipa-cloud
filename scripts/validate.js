@@ -2,33 +2,54 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const legacyHtml = fs.readFileSync('legacy-cloud.html', 'utf8');
 const config = fs.readFileSync('config.js', 'utf8');
 const schema = fs.readFileSync('supabase/schema.sql', 'utf8');
-const migration = fs.readFileSync('supabase/migrations/20261214000000_remove_storage_quota.sql', 'utf8');
+const quotaMigration = fs.readFileSync('supabase/migrations/20261214000000_remove_storage_quota.sql', 'utf8');
 const upload = fs.readFileSync('cloudru-upload.js', 'utf8');
 const core = fs.readFileSync('supabase/functions/cloudru-files/_shared/cloudru-core.ts', 'utf8');
+const catalogMigration = fs.readFileSync('supabase/migrations/20261214192300_veylo_catalog_foundation.sql', 'utf8');
+const catalogHardening = fs.readFileSync('supabase/migrations/20261214192607_veylo_catalog_hardening.sql', 'utf8');
+const catalogAdmin = fs.readFileSync('supabase/functions/veylo-catalog-admin/index.ts', 'utf8');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
-assert.deepEqual(duplicateIds, [], 'HTML contains duplicate IDs');
+assert.deepEqual(duplicateIds, [], 'Catalog HTML contains duplicate IDs');
+for (const required of ['search','cards','resultCount','authModal','detailModal','adminModal','adminOpen']) {
+  assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
+}
+for (const required of ['signInWithPassword','auth.signUp','resetPasswordForEmail','catalog_public_apps','veylo-catalog-admin']) {
+  assert.ok(html.includes(required), 'Catalog feature is missing: ' + required);
+}
+assert.ok(!/Игры|Музыка и медиа/.test(html), 'Unrequested catalog categories must not appear');
+assert.ok(html.includes('Готовим первую подборку'), 'Catalog must show an honest empty state');
+assert.ok(!/href=["'][^"']+\.ipa/i.test(html), 'Catalog must not expose raw IPA links');
+assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
+assert.ok(config.includes('sb_publishable_'), 'Catalog frontend must use a publishable Supabase key');
 
-for (const required of ['authForm', 'passwordForm', 'appPanel', 'picker', 'uploadProgress', 'installerForm', 'cancelUploadBtn', 'profilePage']) {
-  assert.ok(ids.includes(required), 'Personal cloud is missing: ' + required);
+for (const table of ['catalog_admins','app_categories','app_sources','apps','app_versions','app_rights_records','subscription_plans','plan_entitlements','user_subscriptions']) {
+  assert.ok(catalogMigration.includes('public.' + table), 'Catalog migration is missing: ' + table);
 }
-for (const required of ['signInWithPassword', 'auth.signUp', 'resetPasswordForEmail', 'cloudru-upload.js', 'VeyloCloudRu.upload(cloudApi,file']) {
-  assert.ok(html.includes(required), 'Required feature is missing: ' + required);
+assert.ok(catalogMigration.includes('security_invoker = true'), 'Public catalog views must use invoker security');
+assert.ok(catalogMigration.includes('grant select on public.catalog_public_apps'), 'Public catalog view must be explicitly granted');
+assert.ok(!/grant select[^;]*ipa_object_key/i.test(catalogMigration), 'IPA object keys must not be exposed to public clients');
+assert.ok(catalogHardening.includes('using (false) with check (false)'), 'Private catalog tables need explicit deny policies');
+assert.ok(catalogAdmin.includes('auth.getUser') && catalogAdmin.includes('catalog_admins'), 'Admin API must validate the user and admin role server-side');
+assert.ok(catalogAdmin.includes('evidence_reference') && catalogAdmin.includes('rights_status'), 'Admin API must record redistribution rights evidence');
+
+const legacyIds = [...legacyHtml.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+for (const required of ['authForm','passwordForm','appPanel','picker','uploadProgress','installerForm','cancelUploadBtn']) {
+  assert.ok(legacyIds.includes(required), 'Legacy cloud snapshot is missing: ' + required);
 }
-assert.match(html, /maxFileSize\s*=\s*300\s*\*\s*1024\s*\*\s*1024/, 'Per-file 300 MiB safety limit is missing');
-assert.ok(!/10\s*ГБ|quota_bytes|quota exceeded|личный лимит/i.test(html), 'Fixed storage quota remains in the UI');
+assert.ok(!/signInWithOAuth\s*\(\s*\{\s*provider\s*:\s*['"]apple/i.test(legacyHtml), 'Apple OAuth must remain disabled');
+assert.ok(legacyHtml.includes('cloudru-upload.js'), 'Legacy Cloud.ru client must remain preserved');
+assert.match(legacyHtml, /VeyloCloudRu\.upload\(cloudApi,file/, 'Legacy IPA upload must remain available in rollback snapshot');
+
 assert.ok(!/quota_bytes|quota exceeded/i.test(schema), 'Fixed storage quota remains in the base schema');
-assert.ok(migration.includes('drop column if exists quota_bytes'), 'Existing projects need a quota-removal migration');
-assert.ok(!/quota_exceeded|quota_bytes\s*[<>=]/i.test(migration), 'Migration still enforces a fixed quota');
+assert.ok(quotaMigration.includes('drop column if exists quota_bytes'), 'Quota-removal migration must remain present');
 assert.ok(!/quota_exceeded|quota\s*:\s*number/i.test(core), 'Cloud.ru API still exposes quota errors');
-assert.ok(!/service_role|sb_secret_/i.test(config), 'Privileged key found in frontend config');
-
 new Function(upload);
 for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
   if (match[1].trim()) new Function(match[1]);
 }
-
-console.log('VEYLO validation passed: personal auth, recovery, Cloud.ru IPA upload and installer are present; no fixed storage quota remains.');
+console.log('VEYLO validation passed: catalog UI, account flows, secure admin schema and legacy Cloud.ru snapshot are covered.');

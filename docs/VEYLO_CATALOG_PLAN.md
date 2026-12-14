@@ -1,43 +1,50 @@
 # VEYLO app catalog: implementation plan
 
 ## Product direction
-VEYLO is changing from a personal IPA file locker into a public iPhone-app discovery catalog. The personal cloud-storage experience is not part of the new product.
+VEYLO is changing from a personal IPA file locker into a public iPhone-app catalog with subscriptions. Users browse one catalog; VEYLO centrally manages catalog metadata and approved IPA assets. The old personal cloud-storage product is not part of the new experience.
 
-## Confirmed first-stage scope
-- Public catalog landing page with search and category navigation.
-- Catalog records will eventually include app name, icon, description, category, version, compatibility notes, source/provenance, IPA availability and last verification date.
-- IPA files are centrally managed by VEYLO, not uploaded into individual user accounts.
-- Google Drive is the intended IPA object store. The website must never receive or expose Google OAuth refresh tokens or service credentials.
-- Existing Supabase project remains available for authentication/database until the replacement schema and policies are reviewed.
-- Existing IPA upload capability is to be repurposed as an administrator-only catalog ingestion workflow, not exposed as personal user storage.
-- Subscription and user entitlement checks are a later stage; no payment or subscription is represented as active in this first UI.
+## Content model
+- **VEYLO Original** — applications owned by VEYLO.
+- **VEYLO Partners** — third-party applications with documented permission to distribute.
+- **VEYLO Community** — open-source or modified builds only when the license and redistribution rights explicitly allow it.
+- No unauthorized, stolen, cracked, or DRM-bypassing binaries. A catalog listing is not permission to redistribute an IPA.
 
-## Current implementation status
-- The catalog-first visual shell is implemented in `index.html` on branch `feature/veylo-app-catalog`.
-- The previous cloud interface is preserved in `legacy-cloud.html` on that branch for rollback/reference.
-- The catalog is intentionally empty until a trusted app metadata source and approved IPA inventory are configured.
-- Google Drive is NOT connected yet. No live IPA download or install action is advertised.
-- The current interface does not claim that an IPA is signed or installable.
+## Confirmed technical direction
+- GitHub Pages: static public website.
+- Supabase Auth: user accounts.
+- Supabase Postgres: catalog, categories, versions, sources, rights records, admin roles, subscriptions and audit events.
+- Cloud.ru S3: central private IPA object store, reusing the existing Cloud.ru S3 integration. Do not switch to Google Drive without an explicit decision.
+- Supabase Edge Functions: privileged admin operations, upload orchestration, subscription checks and short-lived download/installation handoff.
+- Apple distribution: choose and validate a supported distribution channel per app before exposing an installation action.
 
-## Required backend before real catalog ingestion
-1. Define a Supabase catalog schema (apps, app_versions, app_assets, ingestion_jobs, audit_events).
-2. Add server-side Google Drive integration using a service account or OAuth flow supported by the selected Drive ownership model. Keep credentials in a server-side secret store.
-3. Restrict ingestion to administrators using server-verified roles; never rely on a hidden frontend button.
-4. Upload IPA from an admin interface to Drive, record the Drive file ID, checksum, size, version and provenance in Supabase.
-5. Validate file type and inspect IPA metadata; quarantine unverified or malformed files.
-6. Generate short-lived download access or proxy downloads through a controlled backend. Do not publish Drive service credentials or unrestricted folder access.
-7. Add catalog search/filter APIs and cache metadata separately from binary IPA files.
-8. Add an explicit subscription/entitlement model and payment integration only after provider, legal and billing requirements are confirmed.
-9. Choose a legally supported iOS distribution/signing route. A web page cannot install arbitrary IPA files on every iPhone merely by linking to a file.
+## Database foundation status
+Migration `20261214192300_veylo_catalog_foundation` has been applied to the active Supabase project and stored in the implementation branch. It is additive only. It creates:
+- `catalog_admins`, `app_categories`, `app_sources`, `apps`, `app_versions`.
+- `app_rights_records`, `catalog_install_events`, `catalog_audit_events`.
+- `subscription_plans`, `plan_entitlements`, `user_subscriptions`.
+- Public metadata-only views `catalog_public_apps` and `catalog_public_versions`.
 
-## Do not remove yet
-- Do not delete Supabase tables, buckets, Edge Functions, secrets or old upload code as part of the visual redesign.
-- Do not delete existing user files or metadata.
-- Keep the legacy interface and existing production branch intact until the new branch passes review and deployment is explicitly approved.
+All new tables have RLS enabled. Public roles can read only published catalog metadata; IPA object keys and private rights/audit data are not granted to public clients. Administrator writes must go through a server-side function that validates the caller against `catalog_admins`.
 
-## Acceptance criteria for this first UI
-- Responsive layout for iPhone and desktop.
-- Search field and category navigation work without a backend.
-- Empty state clearly explains that catalog content is not yet connected.
-- No false download/install buttons, fake progress, fake app listings or claims of a live Google Drive connection.
-- Existing production site remains unchanged until merge/deployment.
+## Current implementation status (14 December 2026)
+- The catalog-first UI now connects to the Supabase public views and category table.
+- Email sign-in/sign-up and password recovery are present; Apple OAuth is not enabled.
+- App detail modal reads published version metadata.
+- Admin panel supports category creation, app drafts, rights review and publication through `veylo-catalog-admin`.
+- The additive database migrations are applied to the active Supabase project. Public grants and RLS were checked; anonymous access to private source records and IPA object keys is denied.
+- Edge Function `veylo-catalog-admin` is active with JWT verification. No catalog administrator has been assigned yet.
+- No IPA upload or installation is advertised. Cloud.ru ingestion and version upload are next.
+
+## Implementation stages
+1. Public catalog UI: fetch categories and published apps, search/filter, app detail and versions.
+2. Admin tools: authenticate existing email account, check admin role, create/edit apps and categories, manage sources and rights evidence.
+3. Catalog ingestion: adapt Cloud.ru multipart upload for administrator-owned app assets; inspect IPA metadata, calculate SHA-256, quarantine invalid files, and store private object keys.
+4. Subscriptions: define plans, payment provider, webhook verification and server-side entitlements. Never let a browser update its own subscription status.
+5. Distribution: validate App Store, TestFlight, alternative marketplace, web distribution or another supported route per app. Do not expose an install button until the route has been tested on a real iPhone.
+
+## Safety and release
+- Do not delete legacy user data, Supabase tables, buckets, functions or secrets.
+- Keep Cloud.ru credentials and Supabase service-role keys server-side.
+- Do not expose private IPA objects directly or publish long-lived storage URLs.
+- Do not invent catalog listings, versions, checksums, rights approvals or installability.
+- Keep work on `feature/veylo-catalog-release`; production `main` remains unchanged until review and explicit release approval.

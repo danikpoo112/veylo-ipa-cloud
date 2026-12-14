@@ -959,7 +959,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sa
  <div class="dashboard-welcome"><div class="welcome-copy"><div class="dashboard-kicker">VEYLO · APP CATALOG</div><h1>Добро пожаловать<span>.</span></h1><p id="accountEmail">Твой личный каталог приложений</p></div><div class="welcome-actions"><button type="button" class="round-action" id="refreshBtn" aria-label="Обновить файлы">↻</button><button type="button" class="round-action" id="logoutBtn" aria-label="Выйти из аккаунта">⇥</button></div></div>
  <nav id="veyloNav" class="veylo-nav" aria-label="Главное меню"><button type="button" class="active" data-page="catalogPage"><span class="nav-ico">▦</span><small>Каталог</small></button><button type="button" data-page="profilePage"><span class="nav-ico">◉</span><small>Профиль</small></button></nav>
  <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div></div>
- <section id="catalogPage" class="panel page-view"><div class="catalog-heading"><div class="catalog-kicker">VEYLO APP CATALOG</div><h2>Каталог приложений</h2><p class="muted">Твоя библиотека приложений для iPhone.</p></div><label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Поиск приложений" aria-label="Поиск приложений"></label><div class="catalog-filters"><button type="button" class="catalog-filter active">Все приложения</button><button type="button" class="catalog-filter" disabled>Популярное</button><button type="button" class="catalog-filter" disabled>Новые</button></div><div class="catalog-empty"><div class="catalog-empty-icon">▦</div><h3>Каталог готовится</h3><p>Скоро здесь появятся приложения с описаниями, версиями и кнопкой установки.</p><span>Библиотека пока пуста. Подключение каталога приложений добавим следующим этапом.</span></div></section>\n <section id="storagePage" class="panel page-view hidden">
+ <section id="catalogPage" class="panel page-view">
+  <div class="catalog-topline"><div><div class="catalog-kicker">VEYLO · APP LIBRARY</div><h2>Открой для себя<br><span>новые приложения.</span></h2><p class="muted">Твоя коллекция приложений для iPhone в одном месте.</p></div><div class="catalog-count"><strong>iOS</strong><small>ЭКОСИСТЕМА</small></div></div>
+  <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Найти приложение..." aria-label="Поиск приложений"><kbd>⌘ K</kbd></label>
+  <div class="catalog-section-head"><div><div class="catalog-kicker">НАВИГАЦИЯ</div><h3>Категории</h3></div><span>Скоро в каталоге</span></div>
+  <div class="catalog-categories" role="group" aria-label="Категории приложений">
+   <button type="button" class="catalog-category active" data-category="all"><span class="category-symbol">✳</span><span><strong>Все</strong><small>Полная библиотека</small></span><b>→</b></button>
+   <button type="button" class="catalog-category" data-category="work"><span class="category-symbol">▤</span><span><strong>Работа</strong><small>Продуктивность</small></span><b>→</b></button>
+   <button type="button" class="catalog-category" data-category="tools"><span class="category-symbol">⌘</span><span><strong>Утилиты</strong><small>Полезные инструменты</small></span><b>→</b></button>
+   <button type="button" class="catalog-category" data-category="media"><span class="category-symbol">◫</span><span><strong>Медиа</strong><small>Фото и видео</small></span><b>→</b></button>
+   <button type="button" class="catalog-category" data-category="design"><span class="category-symbol">◇</span><span><strong>Дизайн</strong><small>Персонализация</small></span><b>→</b></button>
+   <button type="button" class="catalog-category" data-category="other"><span class="category-symbol">＋</span><span><strong>Другое</strong><small>Новые открытия</small></span><b>→</b></button>
+  </div>
+  <div class="catalog-section-head catalog-picks-head"><div><div class="catalog-kicker">ВЫБОР VEYLO</div><h3>Подборки приложений</h3></div><span class="coming-soon">Скоро</span></div>
+  <div class="catalog-picks">
+   <div class="catalog-pick pick-work"><span class="pick-icon">✦</span><div><strong>Для продуктивности</strong><small>Инструменты, которые экономят время</small></div><span class="pick-arrow">↗</span></div>
+   <div class="catalog-pick pick-daily"><span class="pick-icon">◈</span><div><strong>На каждый день</strong><small>Полезное для повседневных задач</small></div><span class="pick-arrow">↗</span></div>
+  </div>
+  <div class="catalog-section-head catalog-results-head"><div><div class="catalog-kicker">БИБЛИОТЕКА</div><h3>Все приложения</h3></div><span class="catalog-results-count">0 приложений</span></div>
+  <div class="catalog-empty"><div class="catalog-empty-icon">✳</div><div class="empty-overline">БИБЛИОТЕКА VEYLO</div><h3>Здесь скоро будет что открыть</h3><p>Мы готовим каталог. Здесь появятся карточки приложений с иконками, описаниями, версиями и установкой в одно нажатие.</p><span>Подключение источника приложений добавим отдельным этапом. Сейчас каталог открыт для наполнения.</span></div>
+ </section>\n <section id="storagePage" class="panel page-view hidden">
   <div class="topline"><div><h2>Моё хранилище</h2><div class="account"></div></div><div class="actions"><button class="secondary" type="button">Обновить</button><button class="secondary" type="button">Выйти</button></div></div>
   <div class="cloud-summary"><div class="cloud-ring"><div class="cloud-ring-inner"><strong id="ringUsed">0 Б</strong><small>ЗАНЯТО</small></div></div><div class="cloud-summary-info"><span class="summary-label">МОЁ ОБЛАКО</span><h3>Твоё пространство.<br>Твои приложения.</h3><div class="summary-amount"><strong id="used">0 Б</strong></div><div class="usage-caption"><span>Занято в хранилище</span><strong id="usagePercent">0 Б</strong></div></div></div>
   <div class="shortcut-grid"><button type="button" class="shortcut-card" id="allFilesShortcut"><span class="shortcut-icon">▤</span><strong>Мои IPA</strong><small><span id="shortcutCount">0</span> файлов</small></button><button type="button" class="shortcut-card" id="uploadShortcut"><span class="shortcut-icon coral">＋</span><strong>Загрузить</strong><small>Новый файл</small></button><button type="button" class="shortcut-card" id="installerShortcut"><span class="shortcut-icon blue">↗</span><strong>Установщик</strong><small>На iPhone</small></button></div><div class="files-heading"><div><h3>Недавние файлы</h3><span class="muted">Последние добавленные приложения</span></div><b id="count">0 файлов</b></div>
@@ -1324,13 +1343,106 @@ document.addEventListener('DOMContentLoaded',()=>{
  const nav=document.getElementById('veyloNav');
  if(nav){
   nav.querySelectorAll('[data-action="upload"],[data-page="storagePage"],[data-page="installerPage"]').forEach(el=>el.remove());
-  nav.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.page==='catalogPage'){document.getElementById('catalogPage')?.classList.remove('hidden');document.getElementById('profilePage')?.classList.add('hidden');nav.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===btn));}}));
+  nav.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>{
+   if(btn.dataset.page==='catalogPage'){
+    document.getElementById('catalogPage')?.classList.remove('hidden');
+    document.getElementById('profilePage')?.classList.add('hidden');
+    nav.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===btn));
+   }
+  }));
  }
  const search=document.getElementById('catalogSearch');
- if(search)search.addEventListener('input',()=>{const empty=document.querySelector('.catalog-empty');if(empty)empty.querySelector('p').textContent=search.value.trim()?'По этому запросу пока ничего нет. Каталог ещё наполняется.':'Скоро здесь появятся приложения с описаниями, версиями и кнопкой установки.';});
+ const empty=document.querySelector('.catalog-empty');
+ const categoryButtons=[...document.querySelectorAll('.catalog-category')];
+ const updateCatalogState=()=>{
+  const q=search?.value.trim();
+  const active=categoryButtons.find(x=>x.classList.contains('active'));
+  const category=active?.querySelector('strong')?.textContent||'Все';
+  const p=empty?.querySelector('p');
+  if(p)p.textContent=q?'По запросу «'+q+'» пока ничего нет. Каталог ещё наполняется.':category==='Все'?'Мы готовим каталог. Здесь появятся карточки приложений с иконками, описаниями, версиями и установкой в одно нажатие.':'В категории «'+category+'» пока нет приложений. Наполнение каталога подключим следующим этапом.';
+ };
+ categoryButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  categoryButtons.forEach(x=>x.classList.toggle('active',x===btn));
+  updateCatalogState();
+ }));
+ if(search)search.addEventListener('input',updateCatalogState);
  const oldInfo=document.querySelector('#appPanel>.note');if(oldInfo)oldInfo.remove();
  const features=document.querySelector('body>.container>section.panel:not(#authPanel):not(#passwordPanel)');if(features)features.remove();
 });
 </script>
+
+<style id="veylo-white-premium-final">
+/* VEYLO WHITE PREMIUM: neutralize every legacy blue/neon background */
+:root{color-scheme:light!important;--bg:#f5f6f3!important;--panel:#fff!important;--line:#e7eae4!important;--muted:#858c83!important}
+html,body{background:#f5f6f3!important;color:#252b25!important}
+body,body:before,body:after{background-image:none!important}
+body{background:#f5f6f3!important}
+.is-app,.is-app body,.is-app .container{background:#f5f6f3!important}
+.is-app header,.is-app .dashboard-welcome{background:#fff!important;border-color:#e8ebe5!important;box-shadow:0 8px 28px rgba(35,47,35,.045)!important}
+.is-app header:after{color:#89958a!important}
+.is-app .logo{background:#536b59!important;box-shadow:none!important}
+.is-app .dashboard-welcome h1{color:#252b25!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.is-app .dashboard-kicker{color:#839084!important}
+.is-app .veylo-nav{background:rgba(255,255,255,.96)!important;border-color:#e8ebe5!important;box-shadow:0 6px 22px rgba(34,44,34,.045)!important}
+.is-app .veylo-nav button.active{background:#edf2ed!important;color:#425947!important}
+.is-app .veylo-metric{background:#fff!important;border-color:#e8ebe5!important;box-shadow:0 6px 22px rgba(34,44,34,.035)!important}
+.is-app .veylo-metric small{color:#858c83!important}
+.is-app .veylo-metric strong{color:#303830!important}
+.is-app #catalogPage{background:#fff!important;border-color:#e8ebe5!important;box-shadow:0 8px 28px rgba(34,44,34,.04)!important}
+.catalog-topline{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.catalog-topline h2{font-size:clamp(27px,6vw,35px)!important;line-height:1.12!important;letter-spacing:-1.2px!important;margin:11px 0 8px!important}
+.catalog-topline h2 span{color:#718575}
+.catalog-topline p{max-width:340px}
+.catalog-count{flex:0 0 76px;height:76px;border:1px solid #e8ece6;border-radius:22px;background:linear-gradient(145deg,#f7f9f6,#eef3ed);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#536b59}
+.catalog-count strong{font-size:23px;letter-spacing:-1px}
+.catalog-count small{font-size:8px;letter-spacing:1.3px;margin-top:3px}
+.catalog-search{display:flex;align-items:center;gap:10px;height:52px!important;margin:23px 0 25px!important;padding:0 14px!important;background:#f8f9f7!important;border-color:#e8ebe5!important}
+.catalog-search>span{font-size:23px;color:#879187}
+.catalog-search input{flex:1;min-width:0;color:#293129!important}
+.catalog-search kbd{font:10px -apple-system,BlinkMacSystemFont,sans-serif;color:#9aa198;background:#fff;border:1px solid #e8ebe5;border-radius:6px;padding:4px 6px}
+.catalog-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 12px}
+.catalog-section-head h3{margin:5px 0 0;font-size:18px;letter-spacing:-.45px;color:#293129}
+.catalog-section-head>span{font-size:10px;color:#a0a69e;padding-bottom:2px}
+.catalog-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.catalog-category{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:12px!important;min-height:68px!important;background:#fff!important;color:#343c34!important;border:1px solid #e9ece6!important;border-radius:15px!important;box-shadow:none!important;transition:border-color .18s,background .18s,transform .18s!important}
+.catalog-category.active{background:#f2f6f1!important;border-color:#cfdccf!important;color:#405a45!important}
+.catalog-category:active{transform:scale(.985)}
+.category-symbol{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:#eef3ed;color:#627a66;font-size:18px}
+.catalog-category>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.catalog-category strong{font-size:12px;color:#303830}
+.catalog-category small{font-size:9px;font-weight:500;color:#929990}
+.catalog-category>b{margin-left:auto;color:#a0aa9f;font-size:15px;font-weight:400}
+.catalog-picks-head{margin-top:27px}
+.coming-soon{border-radius:20px;background:#f5f7f4;padding:5px 9px!important;color:#849185!important}
+.catalog-picks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.catalog-pick{display:flex;align-items:center;gap:10px;min-width:0;padding:14px 11px;border:1px solid #e9ece6;border-radius:16px;background:linear-gradient(145deg,#fbfcfa,#f5f7f3)}
+.pick-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#eaf0e8;color:#607863;font-size:17px}
+.catalog-pick>div{display:grid;gap:5px;min-width:0}
+.catalog-pick strong{font-size:10px;color:#39443a}
+.catalog-pick small{font-size:9px;line-height:1.4;color:#929990}
+.pick-arrow{margin-left:auto;color:#91a092;font-size:13px}
+.catalog-results-head{margin-top:29px}
+.catalog-results-count{font-variant-numeric:tabular-nums}
+.catalog-empty{margin-top:0!important;padding:34px 20px!important;border:1px solid #e9ece6!important;border-radius:18px!important;background:linear-gradient(145deg,#fbfcfa,#f5f7f3)!important;text-align:center}
+.catalog-empty-icon{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 14px;border-radius:17px;background:#eaf0e8!important;color:#607863!important;font-size:22px}
+.empty-overline{font-size:9px;letter-spacing:1.8px;font-weight:750;color:#9aa397;margin-bottom:7px}
+.catalog-empty h3{margin:0 0 8px!important;color:#303830!important;font-size:16px!important}
+.catalog-empty p{max-width:390px;margin:0 auto 10px;color:#7e877e!important;font-size:12px!important;line-height:1.6}
+.catalog-empty span{display:block;max-width:390px;margin:auto;color:#a0a69e!important;font-size:10px!important;line-height:1.5}
+#profilePage{background:#fff!important}
+@media(max-width:600px){
+ .catalog-topline h2{font-size:27px!important}
+ .catalog-count{width:62px;height:62px;flex-basis:62px;border-radius:18px}
+ .catalog-count strong{font-size:20px}
+ .catalog-categories{gap:7px}
+ .catalog-category{padding:10px 9px!important;gap:8px}
+ .category-symbol{width:32px;height:32px;flex-basis:32px}
+ .catalog-category small{font-size:8px}
+ .catalog-picks{grid-template-columns:1fr}
+ .catalog-pick{padding:12px}
+ .catalog-empty{padding:29px 15px!important}
+}
+@media(prefers-reduced-motion:reduce){.catalog-category{transition:none!important}}
+</style>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import {createClient} from "npm:@supabase/supabase-js@2.45.4";
 import {StoreError,type Store,type SessionRow,type FileRow,type Usage} from "./cloudru-core.ts";
-const KNOWN=["size_limit","quota_exceeded","too_many_sessions","not_found","not_active","size_mismatch","bad_key"] as const;
+const KNOWN=["size_limit","too_many_sessions","not_found","not_active","size_mismatch","bad_key"] as const;
 export function makeAdmin(){const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");if(!url||!key)throw new Error("missing supabase env");return createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});}
 export function makeAuthenticator(admin:ReturnType<typeof makeAdmin>){return async(token:string):Promise<string|null>=>{const {data,error}=await admin.auth.getUser(token);return error||!data.user?null:data.user.id;};}
 export function makeStore(admin:ReturnType<typeof makeAdmin>):Store{

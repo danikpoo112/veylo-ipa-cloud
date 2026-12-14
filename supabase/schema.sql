@@ -95,8 +95,7 @@ using (
 );
 
 -- Keep the per-user usage counter in sync with actual objects.
--- The trigger runs in the same transaction as the Storage write, so an over-quota
--- upload is rejected and the object is not committed.
+-- The trigger runs in the same transaction as the Storage write and keeps the usage counter accurate.
 create or replace function public.veylo_track_storage_usage()
 returns trigger
 language plpgsql

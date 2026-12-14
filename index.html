@@ -795,7 +795,7 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(83,102,90,.07),transpar
  <div id="passwordStatus" class="status" role="status"></div>
 </section>
 <section id="appPanel" class="hidden">
- <div class="dashboard-welcome"><div class="welcome-copy"><div class="dashboard-kicker">VEYLO · ЛИЧНОЕ ОБЛАКО</div><h1>Добро пожаловать<span>.</span></h1><p id="accountEmail">Твоё личное хранилище приложений</p></div><div class="welcome-actions"><button type="button" class="round-action" id="refreshBtn" aria-label="Обновить файлы">↻</button><button type="button" class="round-action" id="logoutBtn" aria-label="Выйти из аккаунта">⇥</button></div></div>
+ <div class="dashboard-welcome"><div class="welcome-copy"><div class="dashboard-kicker">VEYLO · APP CATALOG</div><h1>Добро пожаловать<span>.</span></h1><p id="accountEmail">Твоё личное хранилище приложений</p></div><div class="welcome-actions"><button type="button" class="round-action" id="refreshBtn" aria-label="Обновить файлы">↻</button><button type="button" class="round-action" id="logoutBtn" aria-label="Выйти из аккаунта">⇥</button></div></div>
  <nav id="veyloNav" class="veylo-nav" aria-label="Главное меню"><button type="button" class="active" data-page="catalogPage"><span class="nav-ico">▦</span><small>Каталог</small></button><button type="button" data-page="profilePage"><span class="nav-ico">◉</span><small>Профиль</small></button></nav>
  <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div></div>
  <section id="catalogPage" class="panel page-view"><div class="catalog-heading"><div class="catalog-kicker">VEYLO APP CATALOG</div><h2>Каталог приложений</h2><p class="muted">Выбирай приложения и устанавливай их на iPhone через Safari.</p></div><label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Поиск приложений" aria-label="Поиск приложений"></label><div class="catalog-filters"><button type="button" class="catalog-filter active">Все приложения</button><button type="button" class="catalog-filter" disabled>Популярное</button><button type="button" class="catalog-filter" disabled>Новые</button></div><div class="catalog-empty"><div class="catalog-empty-icon">▦</div><h3>Каталог готовится</h3><p>Скоро здесь появятся приложения с описаниями, версиями и кнопкой установки.</p><span>Источник приложений: Google Drive, подключим на следующем этапе</span></div></section>\n <section id="storagePage" class="panel page-view hidden">
@@ -830,7 +830,7 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(83,102,90,.07),transpar
    <a id="startInstallLink" class="install-link hidden" href="#">Установить на iPhone</a>
    <p class="muted">Ссылка действительна 1 час. Открывай её в Safari на iPhone.</p>
   </section></section>
- <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="veylo-profile-row"><span class="muted">Количество IPA</span><strong id="profileFileCount">0</strong></div><div class="profile-security"><h3>Безопасность аккаунта</h3><p class="muted">Измени пароль для входа в VEYLO. Текущий пароль вводить не нужно.</p><form id="profilePasswordForm"><input id="profileNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Новый пароль (минимум 6 символов)" required><input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Повтори новый пароль" required><button id="profilePasswordBtn" type="submit">Обновить пароль</button></form><div id="profilePasswordStatus" class="status" role="status"></div></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
+ <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Никнейм</span><strong id="profileNickname">Не задан</strong></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="veylo-profile-row"><span class="muted">Количество IPA</span><strong id="profileFileCount">0</strong></div><div class="profile-security"><h3>Личные данные</h3><p class="muted">Укажи имя, которое будет отображаться в VEYLO.</p><form id="profileNameForm"><input id="profileNicknameInput" type="text" maxlength="32" autocomplete="nickname" placeholder="Твой никнейм" required><button id="profileNameBtn" type="submit">Сохранить никнейм</button></form><div id="profileNameStatus" class="status" role="status"></div></div><div class="profile-security"><h3>Безопасность аккаунта</h3><p class="muted">Измени пароль для входа в VEYLO. Текущий пароль вводить не нужно.</p><form id="profilePasswordForm"><input id="profileNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Новый пароль (минимум 6 символов)" required><input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Повтори новый пароль" required><button id="profilePasswordBtn" type="submit">Обновить пароль</button></form><div id="profilePasswordStatus" class="status" role="status"></div></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
  <div class="note">Файлы хранятся в приватном бакете. Доступ к объектам ограничен папкой с ID твоего аккаунта. Файлы доступны только владельцу аккаунта. Фиксированная квота хранилища не установлена.</div>
 </section>
 <section class="panel">
@@ -903,6 +903,9 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(83,102,90,.07),transpar
    $('accountEmail').textContent = user.email || 'Аккаунт VEYLO';
    showPage('catalogPage');
    $('profileEmail').textContent = user.email || 'Не указан';
+   const nickname=user.user_metadata?.nickname||user.user_metadata?.display_name||'';
+   $('profileNickname').textContent=nickname||'Не задан';
+   $('profileNicknameInput').value=nickname;
    $('profileUserId').textContent = user.id;
    if (needsRefresh) refreshFiles();
  }
@@ -1045,6 +1048,19 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(83,102,90,.07),transpar
      }
    });
    $('refreshBtn').addEventListener('click',refreshFiles);
+   $('profileNameForm').addEventListener('submit',async event=>{
+     event.preventDefault();
+     const nickname=$('profileNicknameInput').value.trim();
+     if(!nickname){status('profileNameStatus','Введи никнейм.','error');return;}
+     const button=$('profileNameBtn');button.disabled=true;status('profileNameStatus','Сохраняем…');
+     try{
+       const result=await client.auth.updateUser({data:{nickname}});
+       if(result.error)throw result.error;
+       $('profileNickname').textContent=nickname;
+       status('profileNameStatus','Никнейм сохранён.','success');
+     }catch(error){status('profileNameStatus','Не удалось сохранить: '+(error.message||String(error)),'error');}
+     finally{button.disabled=false;}
+   });
    $('profilePasswordForm').addEventListener('submit',async event=>{
      event.preventDefault();
      const password=$('profileNewPassword').value;

@@ -623,6 +623,94 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .cloud-ring-inner{position:relative;z-index:2}
 }
 
+
+/* VEYLO LIGHT iOS RESTORE */
+:root{
+ color-scheme:light;
+ --bg:#f6f5f2;--panel:#ffffff;--line:#e7e7e1;--muted:#777b77;
+ --purple:#53665a;--green:#53665a;--text:#171817;
+ --glass:rgba(255,255,255,.92);--stroke:#e7e7e1;
+ --accent:#53665a;--accent2:#a9b8ac;
+ --shadow:0 12px 36px rgba(24,32,25,.055);
+}
+html{background:#f6f5f2;color-scheme:light}
+body{
+ color:#171817;
+ background:radial-gradient(ellipse at 50% -18%,rgba(83,102,90,.075),transparent 48%),#f6f5f2;
+}
+body:before,body:after{display:none!important}
+header{
+ background:rgba(255,255,255,.88)!important;border:1px solid #e7e7e1!important;
+ box-shadow:0 5px 22px rgba(24,32,25,.035)!important;backdrop-filter:blur(16px);
+}
+.logo,.veylo-avatar,.boot-mark{
+ color:#fff!important;background:linear-gradient(145deg,#718477,#45594b)!important;
+ border:1px solid rgba(69,89,75,.12)!important;box-shadow:0 5px 16px rgba(69,89,75,.13)!important;
+}
+.brand,.brand span{color:#202420!important;text-shadow:none!important}
+.hero{
+ background:linear-gradient(145deg,#fff,#f8f9f6)!important;
+ border:1px solid #e7e7e1!important;box-shadow:0 8px 30px rgba(24,32,25,.035)!important;
+}
+.eyebrow{color:#53665a!important}
+h1{color:#171817!important;background:none!important;-webkit-text-fill-color:#171817!important;text-shadow:none!important}
+.subtitle,.muted,.account,.filesize,.veylo-metric small{color:#777b77!important}
+.panel,.veylo-metric,.profile-security,.install-panel,.file,.file-empty,.note{
+ color:#202420!important;background:#fff!important;border:1px solid #e7e7e1!important;
+ box-shadow:0 7px 24px rgba(24,32,25,.035)!important;backdrop-filter:none!important;
+}
+.veylo-metric:after{display:none!important}
+.veylo-metric strong,.veylo-profile-row strong,.filename{color:#202420!important}
+.veylo-nav{
+ background:rgba(255,255,255,.94)!important;border:1px solid #e7e7e1!important;
+ box-shadow:0 5px 20px rgba(24,32,25,.04)!important;backdrop-filter:blur(14px);
+}
+.veylo-nav button{color:#777b77!important;background:transparent!important;box-shadow:none!important}
+.veylo-nav button.active{
+ color:#26352b!important;background:#edf2ed!important;border:1px solid #dce5dc!important;
+ box-shadow:none!important;
+}
+input:not([type=file]),.file-tools input,.file-tools select{
+ color:#202420!important;background:#fff!important;border:1px solid #dedfd8!important;
+ box-shadow:none!important;
+}
+input::placeholder,.file-tools input::placeholder{color:#9a9e99!important}
+input:focus,.file-tools input:focus,.file-tools select:focus{
+ border-color:#9eaaa0!important;box-shadow:0 0 0 3px rgba(83,102,90,.10)!important;
+}
+button{
+ color:#fff!important;background:#53665a!important;border:1px solid #53665a!important;
+ box-shadow:0 4px 12px rgba(83,102,90,.12)!important;
+}
+button:hover:not(:disabled){filter:brightness(1.04)!important;box-shadow:0 5px 15px rgba(83,102,90,.16)!important}
+button:active{transform:scale(.985)}
+button.secondary{color:#45594b!important;background:#edf2ed!important;border:1px solid #dce5dc!important;box-shadow:none!important}
+button.danger{color:#a34848!important;background:#fff3f1!important;border:1px solid #f0d8d4!important;box-shadow:none!important}
+.drop{
+ border:1.5px dashed #b8c5ba!important;background:#f8faf7!important;
+}
+.drop.drag-active{border-color:#53665a!important;background:#edf4ee!important;box-shadow:none!important}
+.upload-icon,.fileicon,.empty-mark{
+ color:#53665a!important;background:#edf2ed!important;box-shadow:none!important;
+}
+.upload-progress-track,.progress{background:#e9ece8!important;border:0!important}
+.upload-progress-fill,.bar{background:#718477!important;box-shadow:none!important}
+.install-link{
+ color:#fff!important;background:#53665a!important;box-shadow:none!important;
+}
+.note{color:#53665a!important;background:#f6f8f5!important}
+.status.success{color:#3f7652!important}.status.error{color:#b44747!important}
+.file:hover{border-color:#cbd6cc!important;transform:translateY(-1px)}
+.file-empty strong{color:#303b32!important}
+.boot-screen{background:rgba(246,245,242,.98)!important;color:#202420!important}
+.boot-title,.boot-caption{color:#202420!important}
+.boot-title span{color:#53665a!important}
+.boot-line{background:#718477!important}
+footer{color:#8a8e88!important}
+::selection{background:#dce7dd!important;color:#202420!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8a9b8e!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>

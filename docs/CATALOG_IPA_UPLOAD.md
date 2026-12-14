@@ -19,7 +19,8 @@
 - Edge Function: `veylo-catalog-versions`, `verify_jwt=true`.
 - Таблица сессий: `public.catalog_upload_sessions`, RLS включён, доступ anon/authenticated отозван.
 - Служебные операции выполняются через service role после проверки токена и роли в `catalog_admins`.
-- Миграция: `20261214220000_catalog_upload_sessions.sql`.
+- Миграция: `20261214193816_catalog_upload_sessions.sql
+- Индекс внешнего ключа: `20261214194124_catalog_upload_session_version_idx.sql``.
 
 ## Что ещё проверить при первом реальном файле
 - CORS Cloud.ru bucket должен разрешать PUT с production origin VEYLO и заголовок `Content-Type`.

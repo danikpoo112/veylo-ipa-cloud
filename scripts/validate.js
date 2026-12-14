@@ -5,6 +5,9 @@ const html = fs.readFileSync('index.html', 'utf8');
 const legacyHtml = fs.readFileSync('legacy-cloud.html', 'utf8');
 const config = fs.readFileSync('config.js', 'utf8');
 const schema = fs.readFileSync('supabase/schema.sql', 'utf8');
+const catalogMigration = fs.readFileSync('supabase/migrations/20261214192300_veylo_catalog_foundation.sql', 'utf8');
+const catalogHardening = fs.readFileSync('supabase/migrations/20261214192607_veylo_catalog_hardening.sql', 'utf8');
+const catalogAdmin = fs.readFileSync('supabase/functions/veylo-catalog-admin/index.ts', 'utf8');
 
 // Catalog-first homepage.
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
@@ -14,7 +17,7 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1]).filter((source) => source.trim().length > 0);
 assert.ok(scripts.length > 0, 'Catalog has no inline application script');
 for (const source of scripts) new Function(source);
-for (const required of ['search','cards','resultCount','accountModal']) {
+for (const required of ['search','cards','resultCount','authModal','detailModal','adminModal','adminOpen']) {
   assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
 }
 assert.ok(!/Игры|Музыка и медиа/.test(html), 'Unrequested catalog categories must not appear');
@@ -22,6 +25,16 @@ assert.ok(html.includes('Готовим первую подборку'), 'Catalo
 
 assert.ok(!/href=["'][^"']+\.ipa/i.test(html), 'Catalog must not expose unverified IPA download links');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
+assert.ok(config.includes('sb_publishable_'), 'Catalog frontend must use a Supabase publishable key');
+for (const table of ['catalog_admins','app_categories','app_sources','apps','app_versions','app_rights_records','subscription_plans','plan_entitlements','user_subscriptions']) {
+  assert.ok(catalogMigration.includes('public.' + table), 'Catalog migration is missing: ' + table);
+}
+assert.ok(catalogMigration.includes('security_invoker = true'), 'Public catalog views must use invoker security');
+assert.ok(catalogMigration.includes('grant select on public.catalog_public_apps'), 'Public catalog view must be explicitly granted');
+assert.ok(!/grant select[^;]*ipa_object_key/i.test(catalogMigration), 'IPA object keys must not be exposed to public clients');
+assert.ok(catalogHardening.includes('using (false) with check (false)'), 'Private catalog tables need explicit deny policies');
+assert.ok(catalogAdmin.includes('auth.getUser') && catalogAdmin.includes('catalog_admins'), 'Admin API must validate the user and admin role server-side');
+assert.ok(catalogAdmin.includes('evidence_reference') && catalogAdmin.includes('rights_status'), 'Admin API must record redistribution rights evidence');
 
 // Legacy cloud functionality remains intact as a rollback/reference snapshot.
 const legacyIds = [...legacyHtml.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);

@@ -28,7 +28,11 @@ VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source i
 - Catalog UI, email account modal, category/search filtering, app details and metadata-only admin panel are implemented on the feature branch.
 - Catalog schema and hardening migrations are applied to Supabase; the public view and private-column grants were verified.
 - Edge Function `veylo-catalog-admin` is deployed ACTIVE v2 with `verify_jwt=true`; no owner row has been assigned in `catalog_admins` yet.
-- Cloud.ru catalog IPA ingestion, app-version upload UI, payments and installation routing are not yet completed.
+- Cloud.ru catalog IPA ingestion and app-version upload UI are implemented in `feature/veylo-catalog-ipa-upload`; first real-file/CORS end-to-end validation remains pending.
+- `veylo-catalog-versions` is deployed ACTIVE v1 with `verify_jwt=true`; it uses the existing Cloud.ru S3 secrets and writes to private `catalog/` object keys.
+- `catalog_upload_sessions` is applied in Supabase with RLS enabled and no anon/authenticated table grants.
+- Owner account is assigned in `catalog_admins`; do not repeat or reset this assignment.
+- Subscription payments and production-verified installation routing are not yet completed.
 
 ## Security and release rules
 - Do not delete old Supabase tables, buckets, Edge Functions, secrets, accounts or user data during the redesign.

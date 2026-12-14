@@ -1059,7 +1059,7 @@ body:before,body:after{display:none!important;content:none!important}
  <nav id="veyloNav" class="veylo-nav" aria-label="Главное меню"><button type="button" class="active" data-page="catalogPage"><span class="nav-ico">▦</span><small>Каталог</small></button><button type="button" data-page="collectionsPage"><span class="nav-ico">✧</span><small>Подборки</small></button><button type="button" data-page="favoritesPage"><span class="nav-ico">♡</span><small>Избранное</small></button><button type="button" data-page="profilePage"><span class="nav-ico">◉</span><small>Профиль</small></button></nav>
  
  <section id="catalogPage" class="panel page-view">
-  <div class="catalog-topline"><div><div class="catalog-kicker">КОЛЛЕКЦИЯ ДЛЯ IPHONE</div><h2>Найди своё<br><span>следующее приложение.</span></h2><p class="muted">Продуманные приложения. Быстрая установка. Всё в одной библиотеке.</p></div><div class="catalog-count"><strong>01</strong><small>ТВОЯ ВИТРИНА</small></div></div>
+  <div class="catalog-topline"><div><div class="catalog-kicker">КОЛЛЕКЦИЯ ДЛЯ IPHONE</div><h2>Найди своё<br><span>следующее приложение.</span></h2><p class="muted">Продуманные приложения. Быстрая установка. Всё в одной библиотеке.</p></div><div class="catalog-count"><strong>00</strong><small>ПРИЛОЖЕНИЙ</small></div></div>
   <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Найти приложение..." aria-label="Поиск приложений"><kbd>ПОИСК</kbd></label>
   <div class="catalog-section-head"><div><div class="catalog-kicker">ИССЛЕДУЙ</div><h3>Категории приложений</h3></div><span>Выбери направление</span></div>
   <div class="catalog-categories" role="group" aria-label="Категории приложений">
@@ -1763,7 +1763,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const version=document.createElement('span');version.className='app-card-version';version.textContent=app.version?'Версия '+app.version:'Для iPhone';
   const open=document.createElement('button');open.type='button';open.className='app-card-open';open.textContent='Подробнее';
   footer.append(version,open);card.append(top,name,subtitle,footer);
-  const show=()=>openDetails(app);card.addEventListener('click',show);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
+  const show=()=>openDetails(app);card.addEventListener('click',show);card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show()}});
   return card;
  };
  const filtered=()=>{

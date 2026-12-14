@@ -30,7 +30,9 @@ VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source i
 - Edge Function `veylo-catalog-admin` is deployed ACTIVE v2 with `verify_jwt=true`; the project owner has been assigned in `catalog_admins`.
 - Cloud.ru catalog IPA ingestion and app-version upload UI are implemented in `feature/veylo-catalog-ipa-upload`; first real-file/CORS end-to-end validation remains pending.
 - `veylo-catalog-versions` is deployed ACTIVE v1 with `verify_jwt=true`; it uses the existing Cloud.ru S3 secrets and writes to private `catalog/` object keys.
-- `catalog_upload_sessions` is applied in Supabase with RLS enabled and no anon/authenticated table grants.
+- `catalog_upload_sessions` is applied in Supabase with RLS enabled, explicit deny policy and no anon/authenticated table grants.
+- `catalog_public_versions` no longer exposes `install_url`; direct column SELECT is revoked for anon/authenticated.
+- `veylo-catalog-access` is deployed ACTIVE v1 with `verify_jwt=true`; it checks active subscription and app entitlement before returning an installation URL.
 - Subscription payments and production-verified installation routing are not yet completed.
 
 ## Security and release rules

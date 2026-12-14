@@ -14,12 +14,12 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1]).filter((source) => source.trim().length > 0);
 assert.ok(scripts.length > 0, 'Catalog has no inline application script');
 for (const source of scripts) new Function(source);
-for (const required of ['search','categories','cards','resultCount','accountModal']) {
+for (const required of ['search','cards','resultCount','accountModal']) {
   assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
 }
-assert.ok(html.includes('data-category="all"'), 'Catalog category navigation is missing');
-assert.ok(html.includes('Каталог скоро откроется'), 'Catalog must show an honest empty state');
-assert.ok(html.includes('Google Drive'), 'Catalog must explain the planned central IPA storage');
+assert.ok(!/Игры|Музыка и медиа/.test(html), 'Unrequested catalog categories must not appear');
+assert.ok(html.includes('Готовим первую подборку'), 'Catalog must show an honest empty state');
+
 assert.ok(!/href=["'][^"']+\.ipa/i.test(html), 'Catalog must not expose unverified IPA download links');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
 

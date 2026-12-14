@@ -16,7 +16,7 @@
 
 Для уже настроенного проекта выполни новую миграцию `supabase/migrations/20261214000000_remove_storage_quota.sql`. Она удаляет старое поле квоты и обновляет серверную проверку Cloud.ru, не удаляя файлы и аккаунты.
 
-## 3. Вход по email/
+## 3. Вход по email
 
 В Supabase открой Authentication → Providers → Email и включи Email provider.
 

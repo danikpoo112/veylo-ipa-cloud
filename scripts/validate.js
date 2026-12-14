@@ -6,7 +6,7 @@ const legacyHtml = fs.readFileSync('legacy-cloud.html', 'utf8');
 const config = fs.readFileSync('config.js', 'utf8');
 const schema = fs.readFileSync('supabase/schema.sql', 'utf8');
 
-// Catalog-first homepage.
+// Catalog-first minimalist homepage.
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual(duplicateIds, [], 'Catalog HTML contains duplicate IDs');
@@ -14,12 +14,11 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1]).filter((source) => source.trim().length > 0);
 assert.ok(scripts.length > 0, 'Catalog has no inline application script');
 for (const source of scripts) new Function(source);
-for (const required of ['search','categories','cards','resultCount','accountModal']) {
+for (const required of ['search','cards','resultCount','accountModal']) {
   assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
 }
-assert.ok(html.includes('data-category="all"'), 'Catalog category navigation is missing');
-assert.ok(html.includes('Каталог скоро откроется'), 'Catalog must show an honest empty state');
-assert.ok(html.includes('Google Drive'), 'Catalog must explain the planned central IPA storage');
+assert.ok(!/Игры|Музыка и медиа|data-category=/.test(html), 'Unused catalog categories must not appear');
+assert.ok(html.includes('Готовим первую подборку'), 'Catalog must show an honest empty state');
 assert.ok(!/href=["'][^"']+\.ipa/i.test(html), 'Catalog must not expose unverified IPA download links');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
 
@@ -56,4 +55,4 @@ assert.ok(installerSource.includes('.list(user.id'), 'Installer must verify IPA 
 assert.ok(installerSource.includes('created_at') && installerSource.includes('MANIFEST_RETENTION_MS'), 'Manifest cleanup must retain fresh manifests for concurrent requests');
 assert.ok(installerSource.includes('contentType: "application/xml"'), 'Manifest upload must use the allowed XML MIME type');
 
-console.log('VEYLO validation passed: catalog JavaScript parses, catalog selectors are unique, and legacy upload/installer checks remain covered.');
+console.log('VEYLO validation passed: minimalist catalog JavaScript parses, category UI is absent, and legacy upload/installer regression checks remain covered.');

@@ -1002,6 +1002,22 @@ body:before,body:after{display:none!important;content:none!important}
 @media(prefers-reduced-motion:reduce){.catalog-category,.catalog-pick{transition:none!important}}
 </style>
 
+<style id="veylo-catalog-only">
+/* The signed-in experience is a storefront, not a personal file manager. */
+.is-app .veylo-overview{display:none!important}
+.is-app #storagePage,.is-app #installerPage{display:none!important}
+.is-app .container>section.panel:not(#appPanel):not(#authPanel):not(#passwordPanel){display:none!important}
+#profilePage .veylo-profile-row strong{overflow-wrap:anywhere}
+#profilePage .veylo-profile-head{margin-bottom:22px}
+#profilePage .profile-security{margin-top:22px;padding-top:20px;border-top:1px solid #edf0eb}
+#profilePage .profile-security h3{margin:0 0 7px;color:#303830;font-size:15px}
+#profilePage .profile-security p{font-size:12px;line-height:1.55}
+#profilePage form{display:grid;gap:10px}
+#profilePage form input{width:100%;min-width:0}
+#profilePage form button{width:100%}
+#profilePage .veylo-profile-row{gap:14px}
+#profilePage .veylo-profile-row strong{max-width:65%;text-align:right;font-size:12px}
+</style>
 </head>
 <body>
 <div id="bootScreen" class="boot-screen" aria-label="Загрузка VEYLO"><div class="boot-content"><div class="boot-mark">V</div><div class="boot-title">VEYLO <span>IPA CLOUD</span></div><div class="boot-caption">Подготавливаем твоё облако</div><div class="boot-line"></div></div></div>
@@ -1041,7 +1057,7 @@ body:before,body:after{display:none!important;content:none!important}
  <div class="dashboard-welcome"><div class="welcome-copy"><div class="dashboard-kicker">ПРОСТРАНСТВО ПРИЛОЖЕНИЙ</div><h1>Всё нужное.<br><span>В одном месте.</span></h1><p id="accountEmail">Твоя личная библиотека для iPhone</p></div><div class="welcome-actions"><button type="button" class="round-action" id="logoutBtn" aria-label="Выйти из аккаунта">⇥</button></div></div>
  <button id="refreshBtn" type="button" class="hidden" aria-hidden="true" tabindex="-1">Обновить</button>
  <nav id="veyloNav" class="veylo-nav" aria-label="Главное меню"><button type="button" class="active" data-page="catalogPage"><span class="nav-ico">▦</span><small>Каталог</small></button><button type="button" data-page="collectionsPage"><span class="nav-ico">✧</span><small>Подборки</small></button><button type="button" data-page="favoritesPage"><span class="nav-ico">♡</span><small>Избранное</small></button><button type="button" data-page="profilePage"><span class="nav-ico">◉</span><small>Профиль</small></button></nav>
- <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div></div>
+ 
  <section id="catalogPage" class="panel page-view">
   <div class="catalog-topline"><div><div class="catalog-kicker">КОЛЛЕКЦИЯ ДЛЯ IPHONE</div><h2>Найди своё<br><span>следующее приложение.</span></h2><p class="muted">Продуманные приложения. Быстрая установка. Всё в одной библиотеке.</p></div><div class="catalog-count"><strong>01</strong><small>ТВОЯ ВИТРИНА</small></div></div>
   <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Найти приложение..." aria-label="Поиск приложений"><kbd>ПОИСК</kbd></label>
@@ -1105,14 +1121,10 @@ body:before,body:after{display:none!important;content:none!important}
    <a id="startInstallLink" class="install-link hidden" href="#">Установить на iPhone</a>
    <p class="muted">Ссылка действительна 1 час. Открывай её в Safari на iPhone.</p>
   </section></section>
- <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Никнейм</span><strong id="profileNickname">Не задан</strong></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="veylo-profile-row"><span class="muted">Количество IPA</span><strong id="profileFileCount">0</strong></div><div class="profile-security"><h3>Личные данные</h3><p class="muted">Укажи имя, которое будет отображаться в VEYLO.</p><form id="profileNameForm"><input id="profileNicknameInput" type="text" maxlength="32" autocomplete="nickname" placeholder="Твой никнейм" required><button id="profileNameBtn" type="submit">Сохранить никнейм</button></form><div id="profileNameStatus" class="status" role="status"></div></div><div class="profile-security"><h3>Безопасность аккаунта</h3><p class="muted">Измени пароль для входа в VEYLO. Текущий пароль вводить не нужно.</p><form id="profilePasswordForm"><input id="profileNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Новый пароль (минимум 6 символов)" required><input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Повтори новый пароль" required><button id="profilePasswordBtn" type="submit">Обновить пароль</button></form><div id="profilePasswordStatus" class="status" role="status"></div></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
- <div class="note">Файлы хранятся в приватном бакете. Доступ к объектам ограничен папкой с ID твоего аккаунта. Файлы доступны только владельцу аккаунта. Фиксированная квота хранилища не установлена.</div>
+ <section id="profilePage" class="panel page-view hidden"><div class="veylo-profile-head"><div class="veylo-avatar">V</div><div><h2>Профиль пользователя</h2><div class="muted">Твой личный аккаунт VEYLO</div></div></div><div class="veylo-profile-row"><span class="muted">Никнейм</span><strong id="profileNickname">Не задан</strong></div><div class="veylo-profile-row"><span class="muted">Электронная почта</span><strong id="profileEmail">Загрузка…</strong></div><div class="veylo-profile-row"><span class="muted">ID аккаунта</span><strong id="profileUserId">••••••</strong></div><div class="profile-security"><h3>Личные данные</h3><p class="muted">Укажи имя, которое будет отображаться в VEYLO.</p><form id="profileNameForm"><input id="profileNicknameInput" type="text" maxlength="32" autocomplete="nickname" placeholder="Твой никнейм" required><button id="profileNameBtn" type="submit">Сохранить никнейм</button></form><div id="profileNameStatus" class="status" role="status"></div></div><div class="profile-security"><h3>Безопасность аккаунта</h3><p class="muted">Измени пароль для входа в VEYLO. Текущий пароль вводить не нужно.</p><form id="profilePasswordForm"><input id="profileNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Новый пароль (минимум 6 символов)" required><input id="profileConfirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Повтори новый пароль" required><button id="profilePasswordBtn" type="submit">Обновить пароль</button></form><div id="profilePasswordStatus" class="status" role="status"></div></div><p class="muted" style="margin-top:18px">Данные аккаунта защищены авторизацией и правилами доступа Supabase.</p></section>
+ 
 </section>
-<section class="panel">
- <h2>Возможности VEYLO</h2>
- <p class="muted">Персональное облако для твоих IPA-файлов.</p>
- <div class="muted">✓ Личный аккаунт и приватное хранение<br>✓ Приватное хранение<br>✓ Загрузка, скачивание и удаление<br>✓ Вход по электронной почте и паролю</div>
-</section>
+
 <footer>VEYLO IPA CLOUD · 2026</footer>
 </div>
 <script>
@@ -1151,7 +1163,7 @@ body:before,body:after{display:none!important;content:none!important}
    ['loginBtn','signupBtn','forgotBtn','logoutBtn','chooseBtn','refreshBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
  }
  function showPage(pageId) {
-   ['catalogPage','collectionsPage','favoritesPage','storagePage','installerPage','profilePage'].forEach(id => { const el=$(id); if(el) el.classList.toggle('hidden',id!==pageId); });
+   ['catalogPage','collectionsPage','favoritesPage','profilePage'].forEach(id => { const el=$(id); if(el) el.classList.toggle('hidden',id!==pageId); });
    document.querySelectorAll('#veyloNav [data-page]').forEach(button => button.classList.toggle('active',button.dataset.page===pageId));
  }
  function showAuth() {
@@ -1170,7 +1182,6 @@ body:before,body:after{display:none!important;content:none!important}
  }
  function showApp(user) {
    document.body.classList.add('is-app');
-   const needsRefresh = currentUser?.id !== user.id || $('appPanel').classList.contains('hidden');
    currentUser = user;
    $('authPanel').classList.add('hidden');
    $('passwordPanel').classList.add('hidden');
@@ -1182,7 +1193,7 @@ body:before,body:after{display:none!important;content:none!important}
    $('profileNickname').textContent=nickname||'Не задан';
    $('profileNicknameInput').value=nickname;
    $('profileUserId').textContent = user.id;
-   if (needsRefresh) refreshFiles();
+
  }
  async function refreshFiles(){
  const user=currentUser;if(!client||!user)return;

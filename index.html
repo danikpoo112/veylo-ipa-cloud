@@ -1044,7 +1044,7 @@ body:before,body:after{display:none!important;content:none!important}
  <div class="veylo-overview"><div class="veylo-metric"><small>ИСПОЛЬЗОВАНО</small><strong id="overviewUsed">0 Б</strong></div><div class="veylo-metric"><small>ФАЙЛОВ В ОБЛАКЕ</small><strong id="overviewCount">0</strong></div></div>
  <section id="catalogPage" class="panel page-view">
   <div class="catalog-topline"><div><div class="catalog-kicker">КОЛЛЕКЦИЯ ДЛЯ IPHONE</div><h2>Найди своё<br><span>следующее приложение.</span></h2><p class="muted">Продуманные приложения. Быстрая установка. Всё в одной библиотеке.</p></div><div class="catalog-count"><strong>01</strong><small>ТВОЯ ВИТРИНА</small></div></div>
-  <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Найти приложение..." aria-label="Поиск приложений"><kbd>⌘ K</kbd></label>
+  <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Найти приложение..." aria-label="Поиск приложений"><kbd>ПОИСК</kbd></label>
   <div class="catalog-section-head"><div><div class="catalog-kicker">ИССЛЕДУЙ</div><h3>Категории приложений</h3></div><span>Выбери направление</span></div>
   <div class="catalog-categories" role="group" aria-label="Категории приложений">
    <button type="button" class="catalog-category active" data-category="all"><span class="category-symbol">✳</span><span><strong>Все</strong><small>Полная библиотека</small></span><b>→</b></button>
@@ -1436,20 +1436,45 @@ body:before,body:after{display:none!important;content:none!important}
 <script id="veylo-catalog-behavior">
 document.addEventListener('DOMContentLoaded',()=>{
  const search=document.getElementById('catalogSearch');
- const empty=document.querySelector('.catalog-empty:not(.favorites-empty)');
- const categoryButtons=[...document.querySelectorAll('.catalog-category')];
+ const empty=document.querySelector('#catalogPage .catalog-empty');
+ const categoryButtons=[...document.querySelectorAll('#catalogPage .catalog-category')];
+ const resultsTitle=document.querySelector('.catalog-results-head h3');
+ const resultsCount=document.querySelector('.catalog-results-count');
+ const categoryName=button=>button?.querySelector('strong')?.textContent||'Все';
  const updateCatalogState=()=>{
-  const q=search?.value.trim();
+  const q=(search?.value||'').trim();
   const active=categoryButtons.find(x=>x.classList.contains('active'));
-  const category=active?.querySelector('strong')?.textContent||'Все';
+  const category=categoryName(active);
+  const title=empty?.querySelector('h3');
   const p=empty?.querySelector('p');
-  if(p)p.textContent=q?'По запросу «'+q+'» пока ничего нет. Каталог ещё наполняется.':category==='Все'?'Каталог пока пуст. Как только библиотека будет подключена, здесь появятся приложения с иконками, описаниями и установкой.':'В категории «'+category+'» пока нет приложений. Мы добавим их после подключения библиотеки.';
+  if(resultsTitle)resultsTitle.textContent=q?'Результаты поиска':category==='Все'?'Все приложения':category;
+  if(resultsCount)resultsCount.textContent='0 приложений';
+  if(title)title.textContent=q?'Ничего не найдено':category==='Все'?'Каталог пока пуст':'В этой категории пока пусто';
+  if(p)p.textContent=q?'По запросу «'+q+'» пока ничего нет. Каталог ещё наполняется.':category==='Все'?'Как только библиотека будет подключена, здесь появятся приложения с иконками, описаниями, версиями и установкой.':'В категории «'+category+'» пока нет приложений. Мы добавим их после подключения библиотеки.';
+  if(empty)empty.dataset.state=q?'search':active?.dataset.category||'all';
  };
  categoryButtons.forEach(btn=>btn.addEventListener('click',()=>{
-  categoryButtons.forEach(x=>x.classList.toggle('active',x===btn));
+  categoryButtons.forEach(x=>{
+   const selected=x===btn;
+   x.classList.toggle('active',selected);
+   x.setAttribute('aria-pressed',String(selected));
+  });
   updateCatalogState();
  }));
- if(search)search.addEventListener('input',updateCatalogState);
+ categoryButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('active'))));
+ search?.addEventListener('input',updateCatalogState);
+ search?.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){search.value='';updateCatalogState();search.blur();}
+ });
+ document.addEventListener('keydown',event=>{
+  if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
+   event.preventDefault();
+   if(!document.getElementById('appPanel')?.classList.contains('hidden')){
+    document.querySelector('#veyloNav [data-page="catalogPage"]')?.click();
+    search?.focus();
+   }
+  }
+ });
  document.querySelectorAll('[data-collection-category]').forEach(card=>card.addEventListener('click',()=>{
   const category=card.dataset.collectionCategory;
   const target=categoryButtons.find(x=>x.dataset.category===category);
@@ -1457,8 +1482,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   target?.click();
   document.getElementById('catalogPage')?.scrollIntoView({behavior:'smooth',block:'start'});
  }));
+ document.querySelectorAll('#veyloNav [data-page]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   document.querySelectorAll('#veyloNav [data-page]').forEach(item=>item.setAttribute('aria-current',item===button?'page':'false'));
+   const target=document.getElementById(button.dataset.page);
+   if(target)target.scrollTop=0;
+  });
+ });
  const oldInfo=document.querySelector('#appPanel>.note');if(oldInfo)oldInfo.remove();
  const features=document.querySelector('body>.container>section.panel:not(#authPanel):not(#passwordPanel)');if(features)features.remove();
+ updateCatalogState();
 });
 </script>
 

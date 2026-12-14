@@ -1,28 +1,43 @@
 # VEYLO AI Collaboration
 
 ## Product direction (confirmed 2026-12-14)
-VEYLO IPA CLOUD is a personal iPhone IPA cloud. Every user has an individual account. There is no fixed 10 GB or other aggregate storage quota. The per-file upload ceiling is 300 MiB.
+VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source iPhone app catalog with subscriptions. The public product is a catalog; IPA ingestion and storage are administrator-managed.
 
 ## Repository
 - Repository: https://github.com/danikpoo112/veylo-ipa-cloud
 - Production site: https://danikpoo112.github.io/veylo-ipa-cloud/
 - Production branch: `main`
-- Restoration branch: `feature/veylo-account-no-quota`
+- Original catalog branch: `feature/veylo-app-catalog`
+- Current implementation branch: `feature/veylo-catalog-release`
 
 ## Confirmed scope
-- Restore email registration, login, password recovery and account profile.
-- Keep per-user private file storage and iPhone-first UI.
-- Keep Cloud.ru multipart IPA uploads, up to 300 MiB per file.
-- Keep file listing, download, delete and OTA installer.
-- Do not impose a fixed total storage quota.
-- Do not enable Apple OAuth.
+- Public catalog with search, categories, app detail pages and app versions.
+- Mixed sources: VEYLO Original, partners with permission, and community/open-source builds only where redistribution rights are documented.
+- Administrator-managed IPA ingestion; never personal user cloud storage.
+- Supabase Auth/Postgres/Edge Functions for accounts, catalog, server-side roles and future subscription entitlements.
+- Cloud.ru S3 is the intended central IPA object store, reusing the existing Cloud.ru integration; do not silently switch to Google Drive.
+- Subscription/payment integration follows after catalog and access-control foundations.
+- Select a valid Apple distribution route before promising one-tap installation.
 
-## Safety
-- Preserve existing user files and accounts.
-- Never expose service-role or Cloud.ru secrets in frontend code.
-- Keep ownership checks server-side and in Storage RLS.
-- Do not claim live auth, upload or OTA installation has passed until tested against the deployed Supabase and Cloud.ru services.
-- Keep changes on a feature branch and review a PR before changing production.
+## Current implementation status
+- `feature/veylo-app-catalog` contains the first catalog visual shell and `legacy-cloud.html` reference.
+- `feature/veylo-catalog-release` adds the catalog database migration.
+- Supabase project has the additive catalog schema applied. Existing tables, storage, Cloud.ru upload records, users and Edge Functions remain intact.
+- Catalog tables are empty; no fake apps or IPA files have been inserted.
+- No production website deployment is claimed.
+- Catalog UI, email account modal, category/search filtering, app details and metadata-only admin panel are implemented on the feature branch.
+- Catalog schema and hardening migrations are applied to Supabase; the public view and private-column grants were verified.
+- Edge Function `veylo-catalog-admin` is deployed ACTIVE v2 with `verify_jwt=true`; no owner row has been assigned in `catalog_admins` yet.
+- Cloud.ru catalog IPA ingestion, app-version upload UI, payments and installation routing are not yet completed.
+
+## Security and release rules
+- Do not delete old Supabase tables, buckets, Edge Functions, secrets, accounts or user data during the redesign.
+- Never put service-role keys or Cloud.ru secrets in frontend code or Git.
+- Admin permissions must be checked server-side using `catalog_admins`; never trust hidden buttons or user-editable metadata.
+- Do not expose `ipa_object_key`, signed storage URLs, private rights evidence or audit records in public catalog queries.
+- Do not publish a binary unless rights to redistribute it are documented and approved.
+- Never claim an IPA is signed, downloadable or installable without an end-to-end test.
+- Keep changes on feature branches and review a PR before changing production `main`.
 
 ## Handoff format
-Record changed files, commit/PR links, actual tests and results, remaining manual steps, risks and rollback path.
+Record changed files, migration status, commit/PR links, actual tests and results, remaining manual steps, risks and rollback path.

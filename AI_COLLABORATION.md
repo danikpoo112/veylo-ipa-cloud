@@ -1,54 +1,39 @@
 # VEYLO AI Collaboration
 
-This file is the shared handoff point for ChatGPT and Claude when working on VEYLO IPA CLOUD.
+## Product direction (confirmed 2026-12-14)
+VEYLO is being redesigned from a personal IPA cloud locker into an iPhone app catalog.
 
-## Project
+## Repository
 - Repository: https://github.com/danikpoo112/veylo-ipa-cloud
 - Production site: https://danikpoo112.github.io/veylo-ipa-cloud/
-- Main branch: main
-- Current documented stack: HTML/CSS/JavaScript, Supabase Auth, Postgres and Storage, GitHub Pages, and the veylo-ipa-installer Supabase Edge Function.
-- Current documented per-file frontend limit on Supabase Free: 50 MiB. A separate object-storage upload path is required for 300 MiB files.
+- Production branch: main
+- Current redesign branch: feature/veylo-app-catalog
 
-## Working agreement
-### ChatGPT
-- Help plan architecture, clarify requirements, review changes, reason about bugs, and prepare implementation tasks.
-- Review Claude's proposed changes and test evidence before recommending deployment.
-- Keep this document and the project notes accurate when confirmed decisions change.
+## Confirmed scope
+- Remove the personal user cloud-storage product experience.
+- Build a public app catalog with search, categories and app detail pages.
+- Keep an IPA ingestion/upload workflow, but repurpose it for administrator-managed catalog uploads.
+- Google Drive is the intended central IPA store.
+- Keep Supabase available for catalog metadata, authentication, administrator roles and later subscription entitlements.
+- Subscription/payment integration is a later stage.
+- A valid iOS signing/distribution route must be selected before promising one-tap or two-tap installation.
 
-### Claude
-- Inspect the repository before editing; do not assume undocumented code or infrastructure exists.
-- Implement narrowly scoped changes and explain files changed, migration/deployment steps, and test results.
-- Prefer a feature branch and pull request for risky or broad changes. Do not silently overwrite production configuration.
-- Never commit credentials, access tokens, private keys, service-role keys, or .env files.
+## Current branch status
+- `index.html`: catalog-first responsive UI shell with working local search/category navigation and an honest empty state.
+- `legacy-cloud.html`: snapshot of the previous cloud-storage interface for rollback/reference.
+- `docs/VEYLO_CATALOG_PLAN.md`: backend, Drive, ingestion, security and release plan.
+- Google Drive is not connected.
+- Real catalog entries and IPA assets are not yet populated.
+- Admin upload backend, subscription checks and IPA installation are not yet implemented.
+- No changes have been made to production `main`; no production deployment is claimed.
 
-### Human owner
-- Approve account connections, billing, production deployments, destructive actions, data migrations, and changes to access policies.
-- Enter secrets directly into the provider's secure dashboard or secret manager. Do not paste secrets into chat or commit them.
+## Rules
+- Do not delete old Supabase buckets, tables, Edge Functions, secrets or user data during the redesign.
+- Never put Google Drive credentials, refresh tokens, Supabase service-role keys or other secrets in frontend code or Git.
+- Admin permissions must be enforced server-side, not by hiding a button.
+- Never claim a file is uploaded, signed, downloadable or installable without a real end-to-end test.
+- Keep changes on a feature branch and open/review a PR before changing production.
+- Before enabling paid subscriptions, confirm provider availability, legal requirements, fees and payment flow for the target market.
 
 ## Handoff format
-For each task, record: goal and acceptance criteria; relevant files and infrastructure; changes made (commit or pull request URL); tests actually run and results; remaining risks, manual steps, and rollback plan.
-
-## Cloud storage migration guardrails
-- Keep Supabase Auth and user identity as the source of truth unless a separately approved architecture decision changes this.
-- Keep object storage private. Do not make user IPA files public.
-- Enforce per-user object ownership on the server, not only in browser JavaScript.
-- Use short-lived signed upload/download URLs or a server-mediated upload flow; never expose storage secret keys in frontend code.
-- Support multipart/resumable uploads for large IPA files and report progress only from actual transfer events; report success only after server confirmation.
-- Preserve existing files and metadata during migration. Do not delete the current Supabase bucket or data until a verified migration and rollback plan exist.
-- Confirm provider limits, region, pricing, billing method, and overage behavior from current official documentation before enabling resources.
-- A per-user application quota is not the same as the provider account's billing limit.
-
-## Current status (update after verification)
-- Supabase remains the documented authentication/database provider.
-- The repository README documents Supabase Storage as the current file store.
-- The owner has created a Cloud.ru Object Storage bucket named veylo-ipa-cloud in the provider console, but API credentials, endpoint, permissions, upload integration, and a successful 300 MiB test have not yet been verified.
-- Do not claim Cloud.ru is connected to the website until a real authenticated upload and download test succeeds.
-- Evolution cMCP setup is not yet verified. Do not claim this ChatGPT conversation is directly connected to Claude or Cloud.ru. Use this repository document and GitHub commits/PRs as the shared handoff mechanism.
-
-## Next implementation task
-Design and review a secure Cloud.ru S3-compatible storage integration for Supabase-backed VEYLO:
-- verify Cloud.ru's current S3 API endpoint, credentials model, multipart support, and billing/limits;
-- add server-side upload initiation/completion and signed download operations;
-- retain Supabase Auth and enforce each user's 10 GiB application quota;
-- test a file around 300 MiB, interrupted upload recovery, unauthorized access, download, and deletion;
-- keep the existing Supabase Storage path available until migration is verified.
+Record changed files, commit/PR links, actual tests and results, remaining manual steps, risks and rollback path.

@@ -170,7 +170,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
   const section=$('detailContent').querySelector('.detail-section');
   if(error){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Не удалось загрузить версии.</p>';return}
   if(!data?.length){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Проверенная версия и канал установки пока не опубликованы.</p>';return}
-  section.innerHTML='<h4>Версии и установка</h4>'+data.map(v=>'<div class="version-row"><div><strong>Версия '+escapeHtml(v.version)+'</strong><small>'+escapeHtml(v.min_ios_version?'iOS '+v.min_ios_version+'+':'Совместимость уточняется')+' · '+escapeHtml(supportedChannels[v.distribution_channel]||'Канал не указан')+'</small></div>'+(v.install_url?'<a class="btn small" href="'+escapeHtml(v.install_url)+'" target="_blank" rel="noopener noreferrer">Открыть канал</a>':'<span class="pill">Скоро</span>')+'</div>').join('');
+  section.innerHTML='<h4>Версии и установка</h4>'+data.map(v=>'<div class="version-row"><div><strong>Версия '+escapeHtml(v.version)+'</strong><small>'+escapeHtml(v.min_ios_version?'iOS '+v.min_ios_version+'+':'Совместимость уточняется')+' · '+escapeHtml(supportedChannels[v.distribution_channel]||'Канал не указан')+'</small></div>'+(v.distribution_channel!=='not_available'?'<button class="btn small" data-install-version="'+escapeHtml(v.id)+'">Открыть канал</button>':'<span class="pill">Скоро</span>')+'</div>').join('');
+  section.querySelectorAll('[data-install-version]').forEach(button=>button.addEventListener('click',()=>resolveInstallLink(button.dataset.installVersion)));
+ }
+ async function resolveInstallLink(versionId){
+  if(!session){status($('authStatus'),'Войди в аккаунт, чтобы проверить доступ по подписке.','');showModal('authModal');return}
+  const tab=window.open('about:blank','_blank');
+  try{const {data,error}=await supa.functions.invoke('veylo-catalog-access',{body:{action:'resolve-install-link',version_id:versionId}});if(error){let message=data?.message;try{const body=await error.context?.json();message=body?.message||message}catch{}throw new Error(message||error.message||'Не удалось проверить подписку')}if(!data?.ok||!data.url)throw new Error(data?.message||'Доступ к установке не подтверждён');if(tab)tab.location.href=data.url;else location.href=data.url}
+  catch(e){if(tab)tab.close();alert(e.message||'Не удалось открыть канал установки')}
  }
  async function callAdmin(action,payload={}){
   if(!supa)throw new Error('Supabase не настроен');

@@ -1071,7 +1071,20 @@ body:before,body:after{display:none!important;content:none!important}
    <button type="button" class="catalog-category" data-category="other"><span class="category-symbol">＋</span><span><strong>Другое</strong><small>Новые открытия</small></span><b>→</b></button>
   </div>
   <div class="catalog-section-head catalog-results-head"><div><div class="catalog-kicker">БИБЛИОТЕКА</div><h3>Все приложения</h3></div><span class="catalog-results-count">0 приложений</span></div>
+  <div id="catalogGrid" class="app-catalog-grid" aria-live="polite"></div>
   <div class="catalog-empty"><div class="catalog-empty-icon">✳</div><div class="empty-overline">БИБЛИОТЕКА VEYLO</div><h3>Здесь скоро будет что открыть</h3><p>Мы готовим каталог. Здесь появятся карточки приложений с иконками, описаниями, версиями и установкой в одно нажатие.</p><span>Подключение источника приложений добавим отдельным этапом. Сейчас каталог открыт для наполнения.</span></div>
+ </section>
+ <section id="appDetails" class="app-details-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="appDetailsName">
+  <div class="app-details-backdrop" data-close-details></div>
+  <article class="app-details-sheet">
+   <button type="button" class="app-details-close" data-close-details aria-label="Закрыть">×</button>
+   <div id="appDetailsHero" class="app-details-hero"><div id="appDetailsIcon" class="app-details-icon">V</div><div class="app-details-heading"><div id="appDetailsCategory" class="catalog-kicker">ПРИЛОЖЕНИЕ</div><h2 id="appDetailsName">Название приложения</h2><p id="appDetailsSubtitle" class="muted"></p></div></div>
+   <div id="appDetailsMeta" class="app-details-meta"></div>
+   <p id="appDetailsDescription" class="app-details-description"></p>
+   <div id="appDetailsScreenshots" class="app-details-screenshots"></div>
+   <div class="app-details-actions"><button id="appDetailsInstall" type="button" disabled>Скоро в каталоге</button><button id="appDetailsFavorite" type="button" class="secondary">♡ В избранное</button></div>
+   <p id="appDetailsAccess" class="app-details-access">Доступ и установка будут доступны после подключения каталога.</p>
+  </article>
  </section>
  <section id="collectionsPage" class="panel page-view hidden">
   <div class="catalog-kicker">КОЛЛЕКЦИИ VEYLO</div>
@@ -1087,7 +1100,7 @@ body:before,body:after{display:none!important;content:none!important}
  <section id="favoritesPage" class="panel page-view hidden">
   <div class="catalog-kicker">ТВОЯ ЛИЧНАЯ ПОДБОРКА</div>
   <div class="secondary-page-heading"><h2>Избранное</h2><p>Сохраняй приложения, к которым захочешь вернуться.</p></div>
-  <div class="catalog-empty favorites-empty"><div class="catalog-empty-icon">♡</div><div class="empty-overline">ИЗБРАННОЕ</div><h3>Пока здесь пусто</h3><p>Когда в каталоге появятся приложения, ты сможешь добавлять сюда понравившиеся.</p></div>
+  <div id="favoritesGrid" class="app-catalog-grid" aria-live="polite"></div><div id="favoritesEmpty" class="catalog-empty favorites-empty"><div class="catalog-empty-icon">♡</div><div class="empty-overline">ИЗБРАННОЕ</div><h3>Пока здесь пусто</h3><p>Добавляй приложения в избранное, чтобы быстро находить их здесь.</p></div>
  </section>
  <section id="storagePage" class="panel page-view hidden">
   <div class="topline"><div><h2>Моё хранилище</h2><div class="account"></div></div><div class="actions"><button class="secondary" type="button">Обновить</button><button class="secondary" type="button">Выйти</button></div></div>
@@ -1674,5 +1687,131 @@ html,body,.is-app,.is-app body,.is-app .container{background:#f5f6f3!important;b
 }
 @media(prefers-reduced-motion:reduce){.collection-card,.catalog-category{transition:none!important}}
 </style>
+
+<style id="veylo-app-catalog">
+/* Real app cards and detail sheet. No demo entries are bundled. */
+.app-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.app-catalog-card{min-width:0;padding:14px;border:1px solid #e8ece6;border-radius:19px;background:#fff;box-shadow:0 5px 18px rgba(34,44,34,.035);cursor:pointer;transition:transform .18s,border-color .18s}
+.app-catalog-card:active{transform:scale(.985)}
+.app-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.app-card-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:#edf2ed;color:#536b59;font-size:23px;font-weight:700}
+.app-card-icon img,.app-details-icon img{width:100%;height:100%;object-fit:cover}
+.app-card-favorite{width:34px;min-height:34px;padding:0!important;border:1px solid #e8ece6!important;border-radius:11px!important;background:#fafbf9!important;color:#788477!important;box-shadow:none!important;font-size:17px}
+.app-card-favorite.is-favorite{color:#59745e!important;background:#edf3ec!important}
+.app-card-name{margin:13px 0 4px;color:#293329;font-size:14px;font-weight:750;line-height:1.3}
+.app-card-subtitle{min-height:30px;margin:0;color:#858e84;font-size:10px;line-height:1.5}
+.app-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #eef0eb}
+.app-card-version{color:#9aa198;font-size:9px}
+.app-card-open{padding:7px 10px!important;min-height:30px!important;border-radius:10px!important;background:#edf3ec!important;color:#536b59!important;box-shadow:none!important;font-size:10px}
+.app-details-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;padding:20px}
+.app-details-overlay.hidden{display:none!important}
+.app-details-backdrop{position:absolute;inset:0;background:rgba(25,31,26,.36);backdrop-filter:blur(5px)}
+.app-details-sheet{position:relative;width:min(100%,560px);max-height:min(86svh,820px);overflow:auto;padding:25px;border:1px solid #e5eae3;border-radius:26px;background:#fff;box-shadow:0 25px 90px rgba(22,32,23,.2);animation:veyloDetailsIn .22s ease}
+@keyframes veyloDetailsIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.app-details-close{position:absolute;top:15px;right:15px;width:36px;min-height:36px;padding:0!important;border-radius:12px!important;background:#f3f5f2!important;color:#657064!important;box-shadow:none!important;font-size:22px}
+.app-details-hero{display:flex;align-items:center;gap:15px;padding-right:35px}
+.app-details-icon{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;overflow:hidden;border-radius:22px;background:#edf2ed;color:#536b59;font-size:29px;font-weight:800}
+.app-details-heading h2{margin:5px 0;color:#293329;font-size:23px;letter-spacing:-.7px}
+.app-details-heading p{margin:0;font-size:11px}
+.app-details-meta{display:flex;flex-wrap:wrap;gap:7px;margin:21px 0 16px}
+.app-details-meta span{padding:7px 10px;border:1px solid #e8ece6;border-radius:10px;background:#fafbf9;color:#748073;font-size:10px}
+.app-details-description{color:#5f695f;font-size:13px;line-height:1.7;white-space:pre-line}
+.app-details-screenshots{display:flex;gap:9px;overflow-x:auto;margin:17px -2px}
+.app-details-screenshots img{width:145px;height:250px;flex:0 0 auto;object-fit:cover;border:1px solid #e8ece6;border-radius:15px}
+.app-details-actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:22px}
+.app-details-actions button{min-height:46px}
+.app-details-actions .secondary{background:#f1f4ef!important;color:#536b59!important;border:1px solid #e3e9e1!important}
+.app-details-access{margin:12px 0 0;color:#9aa198;font-size:10px;line-height:1.55}
+@media(max-width:600px){.app-catalog-grid{gap:8px}.app-catalog-card{padding:11px;border-radius:16px}.app-card-icon{width:49px;height:49px;flex-basis:49px;border-radius:14px}.app-card-name{font-size:12px}.app-card-subtitle{font-size:9px}.app-details-overlay{padding:9px}.app-details-sheet{padding:21px 17px calc(18px + env(safe-area-inset-bottom));border-radius:24px}.app-details-icon{width:64px;height:64px;flex-basis:64px;border-radius:19px}.app-details-heading h2{font-size:20px}.app-details-actions{grid-template-columns:1fr}.app-details-actions .secondary{width:100%}}
+@media(prefers-reduced-motion:reduce){.app-details-sheet{animation:none!important}.app-catalog-card{transition:none!important}}
+</style>
+
+
+<script id="veylo-catalog-engine">
+/*
+Catalog item contract for the future Google Drive/Supabase source:
+{id, name, subtitle, description, category, version, bundleId, iconUrl,
+ screenshots:[], installUrl, minIos, accessTier, status}
+Only published records with a real installUrl are installable. No sample apps.
+*/
+document.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id);
+ const source=()=>Array.isArray(window.VEYLO_CATALOG_APPS)?window.VEYLO_CATALOG_APPS:[];
+ const categoryLabels={work:'Работа',tools:'Утилиты',media:'Медиа',design:'Дизайн',other:'Другое'};
+ const accountKey=()=> 'veylo:favorites:' + ($('profileUserId')?.textContent||'guest');
+ const readFavorites=()=>{try{return JSON.parse(localStorage.getItem(accountKey())||'[]')}catch{return []}};
+ const writeFavorites=ids=>{try{localStorage.setItem(accountKey(),JSON.stringify(ids))}catch{}};
+ let activeDetails=null;
+ const isFavorite=id=>readFavorites().includes(String(id));
+ const toggleFavorite=id=>{
+  const ids=readFavorites(),key=String(id),next=ids.includes(key)?ids.filter(x=>x!==key):[...ids,key];
+  writeFavorites(next);render();
+  if(activeDetails?.id===key)updateDetailsFavorite();
+ };
+ const safeImage=(url)=>typeof url==='string'&&/^https:\/\//i.test(url);
+ const makeCard=app=>{
+  const card=document.createElement('article');card.className='app-catalog-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Подробнее: '+app.name);
+  const top=document.createElement('div');top.className='app-card-top';
+  const icon=document.createElement('div');icon.className='app-card-icon';
+  if(safeImage(app.iconUrl)){const img=document.createElement('img');img.src=app.iconUrl;img.alt='';img.loading='lazy';icon.append(img)}else icon.textContent=(app.name||'V').trim().slice(0,1).toUpperCase();
+  const fav=document.createElement('button');fav.type='button';fav.className='app-card-favorite'+(isFavorite(app.id)?' is-favorite':'');fav.textContent=isFavorite(app.id)?'♥':'♡';fav.setAttribute('aria-label',isFavorite(app.id)?'Убрать из избранного':'В избранное');
+  fav.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(app.id)});
+  top.append(icon,fav);
+  const name=document.createElement('h3');name.className='app-card-name';name.textContent=app.name||'Без названия';
+  const subtitle=document.createElement('p');subtitle.className='app-card-subtitle';subtitle.textContent=app.subtitle||'Приложение для iPhone';
+  const footer=document.createElement('div');footer.className='app-card-footer';
+  const version=document.createElement('span');version.className='app-card-version';version.textContent=app.version?'Версия '+app.version:'Для iPhone';
+  const open=document.createElement('button');open.type='button';open.className='app-card-open';open.textContent='Подробнее';
+  footer.append(version,open);card.append(top,name,subtitle,footer);
+  const show=()=>openDetails(app);card.addEventListener('click',show);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
+  return card;
+ };
+ const filtered=()=>{
+  const q=($('catalogSearch')?.value||'').trim().toLocaleLowerCase('ru');
+  const category=document.querySelector('#catalogPage .catalog-category.active')?.dataset.category||'all';
+  return source().filter(a=>a&&a.status!=='draft'&&a.status!=='hidden'&&(!q||[a.name,a.subtitle,a.description].join(' ').toLocaleLowerCase('ru').includes(q))&&(category==='all'||a.category===category));
+ };
+ const render=()=>{
+  const apps=filtered(),grid=$('catalogGrid'),empty=document.querySelector('#catalogPage .catalog-empty');
+  if(grid){grid.replaceChildren(...apps.map(makeCard));grid.classList.toggle('hidden',!apps.length)}
+  if(empty)empty.classList.toggle('hidden',apps.length>0);
+  const count=document.querySelector('.catalog-results-count');if(count)count.textContent=apps.length+' '+(apps.length===1?'приложение':apps.length>=2&&apps.length<=4?'приложения':'приложений');
+  const title=document.querySelector('.catalog-results-head h3');if(title)title.textContent=($('catalogSearch')?.value||'').trim()?'Результаты поиска':(document.querySelector('#catalogPage .catalog-category.active strong')?.textContent||'Все')==='Все'?'Все приложения':document.querySelector('#catalogPage .catalog-category.active strong').textContent;
+  const favIds=readFavorites(),favApps=source().filter(a=>a&&favIds.includes(String(a.id))&&a.status!=='draft'&&a.status!=='hidden');
+  const fg=$('favoritesGrid'),fe=$('favoritesEmpty');if(fg){fg.replaceChildren(...favApps.map(makeCard));fg.classList.toggle('hidden',!favApps.length)}if(fe)fe.classList.toggle('hidden',favApps.length>0);
+ };
+ const updateDetailsFavorite=()=>{
+  const b=$('appDetailsFavorite');if(!b||!activeDetails)return;
+  b.textContent=isFavorite(activeDetails.id)?'♥ В избранном':'♡ В избранное';
+ };
+ const openDetails=app=>{
+  activeDetails=app;
+  const icon=$('appDetailsIcon');icon.replaceChildren();
+  if(safeImage(app.iconUrl)){const img=document.createElement('img');img.src=app.iconUrl;img.alt='';icon.append(img)}else icon.textContent=(app.name||'V').trim().slice(0,1).toUpperCase();
+  $('appDetailsName').textContent=app.name||'Без названия';
+  $('appDetailsSubtitle').textContent=app.subtitle||'';
+  $('appDetailsCategory').textContent=categoryLabels[app.category]||'ПРИЛОЖЕНИЕ';
+  $('appDetailsDescription').textContent=app.description||'Описание появится позже.';
+  const meta=$('appDetailsMeta');meta.replaceChildren();
+  [app.version?'Версия '+app.version:null,app.minIos?'iOS '+app.minIos+' и новее':null,app.bundleId?'Bundle ID: '+app.bundleId:null,app.accessTier==='subscription'?'По подписке':app.accessTier==='free'?'Бесплатно':null].filter(Boolean).forEach(v=>{const span=document.createElement('span');span.textContent=v;meta.append(span)});
+  const shots=$('appDetailsScreenshots');shots.replaceChildren();
+  (Array.isArray(app.screenshots)?app.screenshots:[]).filter(safeImage).slice(0,8).forEach(url=>{const img=document.createElement('img');img.src=url;img.alt='Скриншот '+app.name;img.loading='lazy';shots.append(img)});
+  const install=$('appDetailsInstall');install.disabled=!(app.installUrl&&/^https:\/\//i.test(app.installUrl)&&app.status==='published');install.textContent=install.disabled?'Скоро в каталоге':'Перейти к установке';install.onclick=()=>{if(!install.disabled)window.open(app.installUrl,'_blank','noopener,noreferrer')};
+  $('appDetailsAccess').textContent=app.accessTier==='subscription'?'Доступ к установке будет проверяться по активной подписке.':'Доступ и установка будут доступны после публикации приложения.';
+  updateDetailsFavorite();$('appDetails').classList.remove('hidden');document.body.style.overflow='hidden';$('appDetailsClose')?.focus();
+ };
+ const closeDetails=()=>{if(!$('appDetails'))return;$('appDetails').classList.add('hidden');document.body.style.overflow='';activeDetails=null};
+ document.querySelectorAll('[data-close-details]').forEach(el=>el.addEventListener('click',closeDetails));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('appDetails')&&!$('appDetails').classList.contains('hidden'))closeDetails()});
+ $('appDetailsFavorite')?.addEventListener('click',()=>{if(activeDetails)toggleFavorite(activeDetails.id)});
+ $('catalogSearch')?.addEventListener('input',render);
+ document.querySelectorAll('#catalogPage .catalog-category').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+ document.querySelectorAll('[data-collection-category]').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+ document.querySelectorAll('#veyloNav [data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='favoritesPage')render()}));
+ window.VEYLO_CATALOG_REFRESH=render;
+ render();
+});
+</script>
+
 </body>
 </html>

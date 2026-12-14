@@ -111,6 +111,8 @@ Deno.serve(async (req: Request) => {
       if (!["original", "partner", "open_source", "community"].includes(sourceType)) throw new Error("Некорректный тип источника.");
       const rightsBasis = text(body.rights_basis, 40);
       if (!["owned", "written_permission", "open_source_license", "official_distribution", "other"].includes(rightsBasis)) throw new Error("Укажи основание распространения.");
+      const evidence = text(body.evidence_reference, 1000);
+      if (rightsBasis !== "owned" && !evidence) throw new Error("Добавь ссылку или идентификатор документа, подтверждающего право распространения.");
       const iconUrl = validHttps(text(body.icon_url, 1000));
       const { data: source, error: sourceError } = await admin.from("app_sources").insert({
         name: sourceName,
@@ -136,7 +138,7 @@ Deno.serve(async (req: Request) => {
       }
       const { data: rights, error: rightsError } = await admin.from("app_rights_records").insert({
         app_id: app.id, source_id: source.id, rights_basis: rightsBasis,
-        evidence_reference: text(body.evidence_reference, 1000) || null, status: "pending",
+        evidence_reference: evidence || null, status: "pending",
       }).select("id").single();
       if (rightsError) {
         await admin.from("apps").delete().eq("id", app.id);

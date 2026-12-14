@@ -1,39 +1,40 @@
 # VEYLO AI Collaboration
 
 ## Product direction (confirmed 2026-12-14)
-VEYLO is being redesigned from a personal IPA cloud locker into an iPhone app catalog.
+VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source iPhone app catalog with subscriptions. The public product is a catalog; IPA ingestion and storage are administrator-managed.
 
 ## Repository
 - Repository: https://github.com/danikpoo112/veylo-ipa-cloud
 - Production site: https://danikpoo112.github.io/veylo-ipa-cloud/
-- Production branch: main
-- Current redesign branch: feature/veylo-app-catalog
+- Production branch: `main`
+- Original catalog branch: `feature/veylo-app-catalog`
+- Current implementation branch: `feature/veylo-catalog-foundation`
 
 ## Confirmed scope
-- Remove the personal user cloud-storage product experience.
-- Build a public app catalog with search, categories and app detail pages.
-- Keep an IPA ingestion/upload workflow, but repurpose it for administrator-managed catalog uploads.
-- Google Drive is the intended central IPA store.
-- Keep Supabase available for catalog metadata, authentication, administrator roles and later subscription entitlements.
-- Subscription/payment integration is a later stage.
-- A valid iOS signing/distribution route must be selected before promising one-tap or two-tap installation.
+- Public catalog with search, categories, app detail pages and app versions.
+- Mixed sources: VEYLO Original, partners with permission, and community/open-source builds only where redistribution rights are documented.
+- Administrator-managed IPA ingestion; never personal user cloud storage.
+- Supabase Auth/Postgres/Edge Functions for accounts, catalog, server-side roles and future subscription entitlements.
+- Cloud.ru S3 is the intended central IPA object store, reusing the existing Cloud.ru integration; do not silently switch to Google Drive.
+- Subscription/payment integration follows after catalog and access-control foundations.
+- Select a valid Apple distribution route before promising one-tap installation.
 
-## Current branch status
-- `index.html`: catalog-first responsive UI shell with working local search/category navigation and an honest empty state.
-- `legacy-cloud.html`: snapshot of the previous cloud-storage interface for rollback/reference.
-- `docs/VEYLO_CATALOG_PLAN.md`: backend, Drive, ingestion, security and release plan.
-- Google Drive is not connected.
-- Real catalog entries and IPA assets are not yet populated.
-- Admin upload backend, subscription checks and IPA installation are not yet implemented.
-- No changes have been made to production `main`; no production deployment is claimed.
+## Current implementation status
+- `feature/veylo-app-catalog` contains the first catalog visual shell and `legacy-cloud.html` reference.
+- `feature/veylo-catalog-foundation` adds the catalog database migration.
+- Supabase project has the additive catalog schema applied. Existing tables, storage, Cloud.ru upload records, users and Edge Functions remain intact.
+- Catalog tables are empty; no fake apps or IPA files have been inserted.
+- No production website deployment is claimed.
+- Admin Edge Function, admin UI actions, Cloud.ru catalog ingestion, payments and installation routing are not yet completed.
 
-## Rules
-- Do not delete old Supabase buckets, tables, Edge Functions, secrets or user data during the redesign.
-- Never put Google Drive credentials, refresh tokens, Supabase service-role keys or other secrets in frontend code or Git.
-- Admin permissions must be enforced server-side, not by hiding a button.
-- Never claim a file is uploaded, signed, downloadable or installable without a real end-to-end test.
-- Keep changes on a feature branch and open/review a PR before changing production.
-- Before enabling paid subscriptions, confirm provider availability, legal requirements, fees and payment flow for the target market.
+## Security and release rules
+- Do not delete old Supabase tables, buckets, Edge Functions, secrets, accounts or user data during the redesign.
+- Never put service-role keys or Cloud.ru secrets in frontend code or Git.
+- Admin permissions must be checked server-side using `catalog_admins`; never trust hidden buttons or user-editable metadata.
+- Do not expose `ipa_object_key`, signed storage URLs, private rights evidence or audit records in public catalog queries.
+- Do not publish a binary unless rights to redistribute it are documented and approved.
+- Never claim an IPA is signed, downloadable or installable without an end-to-end test.
+- Keep changes on feature branches and review a PR before changing production `main`.
 
 ## Handoff format
-Record changed files, commit/PR links, actual tests and results, remaining manual steps, risks and rollback path.
+Record changed files, migration status, commit/PR links, actual tests and results, remaining manual steps, risks and rollback path.

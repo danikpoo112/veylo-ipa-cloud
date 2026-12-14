@@ -15,6 +15,8 @@ const catalogUploadMigration = fs.readFileSync('supabase/migrations/202612141938
 const catalogUploadIndexMigration = fs.readFileSync('supabase/migrations/20261214194124_catalog_upload_session_version_idx.sql', 'utf8');
 const catalogUploadPolicyMigration = fs.readFileSync('supabase/migrations/20261214194220_deny_client_catalog_upload_sessions.sql', 'utf8');
 const catalogVersions = fs.readFileSync('supabase/functions/veylo-catalog-versions/index.ts', 'utf8');
+const privateInstallMigration = fs.readFileSync('supabase/migrations/20261214194355_catalog_private_install_links.sql', 'utf8');
+const catalogAccess = fs.readFileSync('supabase/functions/veylo-catalog-access/index.ts', 'utf8');
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -22,7 +24,7 @@ assert.deepEqual(duplicateIds, [], 'Catalog HTML contains duplicate IDs');
 for (const required of ['search','cards','resultCount','authModal','detailModal','adminModal','adminOpen','adminVersionTab','versionForm','versionAppSelect','ipaFile','uploadProgress','versionList']) {
   assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
 }
-for (const required of ['signInWithPassword','auth.signUp','resetPasswordForEmail','catalog_public_apps','veylo-catalog-admin','veylo-catalog-versions','create-upload','complete-upload']) {
+for (const required of ['signInWithPassword','auth.signUp','resetPasswordForEmail','catalog_public_apps','veylo-catalog-admin','veylo-catalog-versions','veylo-catalog-access','create-upload','complete-upload','resolve-install-link']) {
   assert.ok(html.includes(required), 'Catalog feature is missing: ' + required);
 }
 assert.ok(!/Игры|Музыка и медиа/.test(html), 'Unrequested catalog categories must not appear');
@@ -47,6 +49,10 @@ assert.ok(catalogVersions.includes('auth.getUser') && catalogVersions.includes('
 assert.ok(catalogVersions.includes('getSignedUrl') && catalogVersions.includes('HeadObjectCommand'), 'IPA uploads must use signed Cloud.ru URLs and server-side size verification');
 assert.ok(catalogVersions.includes('MAX_BYTES=314572800') && catalogVersions.includes('signing_status:"unknown"'), 'Upload size and signing state must be explicit');
 assert.ok(catalogVersions.includes('requireRights') && catalogVersions.includes('publish-version'), 'Version publication must require approved rights');
+assert.ok(privateInstallMigration.includes('revoke select (install_url)'), 'Installation URLs must not be public table columns');
+assert.ok(!/install_url/.test(privateInstallMigration.split('create view public.catalog_public_versions')[1].split(';')[0]), 'Public version view must omit installation URLs');
+assert.ok(catalogAccess.includes('subscription_required') && catalogAccess.includes('plan_entitlements') && catalogAccess.includes('user_subscriptions'), 'Install-link resolver must enforce subscription entitlements');
+assert.ok(html.includes('veylo-catalog-access') && html.includes('data-install-version'), 'Public UI must request install links from the access API');
 
 const legacyIds = [...legacyHtml.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 for (const required of ['authForm','passwordForm','appPanel','picker','uploadProgress','installerForm','cancelUploadBtn']) {

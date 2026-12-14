@@ -140,7 +140,6 @@ create table if not exists public.catalog_audit_events (
 create or replace function public.catalog_touch_updated_at()
 returns trigger language plpgsql set search_path = ''
 as $$ begin new.updated_at = now(); return new; end; $$;
-revoke all on function public.catalog_touch_updated_at() from public, anon, authenticated;
 
 do $$
 declare t text;

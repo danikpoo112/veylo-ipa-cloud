@@ -11,6 +11,12 @@ const userSession = {user:{id:'test', email:'test@example.org'}};
 window.saved = [];
 window.pending = {};
 window.supabase = {createClient: () => ({
+  functions: {invoke: async (_, {body}) => {
+    if (body.action === 'list-admin') return {data:{apps:[]}};
+    if (body.action !== 'list-drive-ipas') throw new Error(body.action);
+    window.driveRequests.push(body);
+    return window.driveResponse;
+  }},
   auth: {
     getSession: () => ({data:{session:null}}),
     onAuthStateChange: callback => window.emitAuth = callback,
@@ -28,7 +34,7 @@ window.supabase = {createClient: () => ({
   from: table => ({
     select(){return this},
     eq(key,id){this.id=id; return this},
-    maybeSingle(){return {data:null}},
+    maybeSingle(){return {data:window.role ? {role:window.role} : null}},
     order(){
       if(table==='app_categories')return this;
       if(table==='catalog_public_apps'){this.data=['A','B'].map(id=>({id,name:id})); return this}
@@ -100,6 +106,34 @@ def cards(page):
     assert details.inner_html() == before
 
 
+def drive(page):
+    tab = page.locator("#driveTab")
+    page.evaluate("window.driveRequests=[]; window.role='reviewer'; emitAuth('SIGNED_IN',userSession)")
+    page.click("#adminOpen")
+    expect(tab).to_be_hidden()
+    assert page.evaluate("driveRequests") == []
+    page.evaluate("window.role='editor'; emitAuth('TOKEN_REFRESHED',userSession)")
+    page.evaluate("window.driveResponse={error:{context:{status:503}}}")
+    tab.click()
+    status = page.locator("#driveStatus")
+    expect(status).to_contain_text("не подключена")
+    page.evaluate("window.driveResponse={data:{ok:true,files:[]}}")
+    page.click("#driveRefresh")
+    expect(status).to_contain_text("пока нет")
+    page.evaluate("driveResponse.data.next_page_token='next'")
+    page.click("#driveRefresh")
+    expect(status).to_contain_text("следующую")
+    page.evaluate("""driveResponse.data={ok:true,files:[{name:'<b>test</b>.ipa',size_bytes:'42'}]}""")
+    page.click("#driveMore")
+    assert page.evaluate("driveRequests.at(-1).page_token") == "next"
+    expect(page.locator("#driveList")).to_contain_text("<b>test</b>.ipa")
+    expect(page.locator("#driveList")).to_contain_text("42 байт")
+    assert not page.locator("#driveList a, #driveList b").count()
+    page.evaluate("window.role=null; emitAuth('SIGNED_OUT',null)")
+    expect(tab).to_be_hidden()
+    expect(page.locator("#driveList")).to_be_empty()
+
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     page = browser.new_page(viewport={"width": 390, "height": 844})
@@ -108,6 +142,7 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda error: errors.append(str(error)))
     recovery(page)
     cards(page)
+    drive(page)
     assert not errors, errors
     browser.close()
-    print("PASS: missing SDK, recovery, stale and closed card responses")
+    print("PASS: missing SDK, recovery, stale and closed card responses, Drive inventory")

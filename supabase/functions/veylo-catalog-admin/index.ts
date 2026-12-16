@@ -74,12 +74,18 @@ Deno.serve(async (req: Request) => {
       if (![ "owner", "editor" ].includes(role)) return json({ ok: false, message: "Недостаточно прав." }, 403, headers);
       const pageToken = typeof body.page_token === "string" ? body.page_token : undefined;
       if (pageToken && pageToken.length > 2000) return json({ ok: false, message: "Некорректная страница." }, 400, headers);
-      const result = await listDriveIpas({
-        keyJson: Deno.env.get("VEYLO_DRIVE_SERVICE_ACCOUNT_JSON"),
-        folderId: Deno.env.get("VEYLO_DRIVE_FOLDER_ID"),
-        pageToken,
-      });
-      return json({ ok: true, ...result }, 200, headers);
+      const keyJson = Deno.env.get("VEYLO_DRIVE_SERVICE_ACCOUNT_JSON");
+      const folderId = Deno.env.get("VEYLO_DRIVE_FOLDER_ID");
+      if (!keyJson || !folderId) {
+        return json({ ok: false, code: "drive_not_configured" }, 503, headers);
+      }
+      try {
+        const result = await listDriveIpas({ keyJson, folderId, pageToken });
+        return json({ ok: true, ...result }, 200, headers);
+      } catch {
+        // Never forward Google response bodies or key parsing errors to logs or clients.
+        return json({ ok: false, code: "drive_unavailable" }, 502, headers);
+      }
     }
 
     if (action === "list-admin") {

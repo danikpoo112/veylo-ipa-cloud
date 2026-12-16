@@ -157,6 +157,9 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   color: var(--muted);
   margin-bottom: 4px;
 }
+#adminModal .tabs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(126px,100%),1fr)) }
+#driveList { padding: 0; list-style: none }
+#driveList li { overflow-wrap: anywhere }
 </style>
 </head>
 <body>
@@ -225,7 +228,15 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
 <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-box wide">
  <div class="modal-head"><h3 id="adminTitle">Управление каталогом</h3><button class="close" data-close="adminModal" aria-label="Закрыть">×</button></div>
  <div class="admin-intro">Административные действия проверяются сервером по роли в catalog_admins. Новая карточка сначала получает статус черновика. Для публикации нужно подтвердить право на распространение. Загрузка IPA через Cloud.ru подключается следующим этапом.</div>
- <div class="tabs"><button class="active" data-admin-tab="apps">Приложения</button><button data-admin-tab="new">Новая карточка</button><button data-admin-tab="category">Категория</button></div>
+ <div class="tabs"><button class="active" data-admin-tab="apps">Приложения</button><button data-admin-tab="new">Новая карточка</button><button data-admin-tab="category">Категория</button>
+  <button class="hidden" id="driveTab" data-admin-tab="drive">Google Drive</button>
+ </div>
+ <section id="adminDriveTab" class="hidden">
+  <button class="btn secondary" id="driveRefresh">Обновить список</button>
+  <p class="form-status" role="status" id="driveStatus"></p>
+  <ul class="admin-list" id="driveList"></ul>
+  <button class="btn secondary hidden" id="driveMore">Показать ещё</button>
+ </section>
  <section id="adminAppsTab"><div class="admin-list" id="adminList"><p class="muted">Загружаем записи…</p></div></section>
  <section id="adminNewTab" class="hidden">
   <form id="newAppForm">
@@ -258,7 +269,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  let apps=[],categories=[],activeCategory='all',session=null,adminRole=null,authMode='login',detailRequest=0,recoveryUser=null;
  const supportedChannels={app_store:'App Store',testflight:'TestFlight',alternative_marketplace:'Альтернативный маркетплейс',web_distribution:'Web Distribution',external_link:'Внешний канал',not_available:'Установка пока недоступна'};
  function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
- function closeModal(id){if(id==='detailModal')detailRequest++;$(id).classList.remove('open');document.body.style.overflow=''}
+ function closeModal(id){if(id==='detailModal')detailRequest++;if(id==='adminModal')selectAdminTab('apps');$(id).classList.remove('open');document.body.style.overflow=''}
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
@@ -270,8 +281,18 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   $('authForm').classList.toggle('hidden',!!session||recovering);
   $('signedInPanel').classList.toggle('hidden',!session||recovering);
   if(session)$('accountEmail').textContent=session.user.email||'Аккаунт VEYLO';
-  adminRole=null;$('adminOpen').classList.add('hidden');
-  if(session&&supa&&!recovering){const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role){adminRole=data.role;$('adminOpen').classList.remove('hidden')}}
+  const request=++roleRequest;
+  const userId=session?.user.id;
+  adminRole=null;
+  $('adminOpen').classList.add('hidden');
+  $('driveTab').classList.add('hidden');
+  if($('driveTab').classList.contains('active'))selectAdminTab('apps');
+  if(!userId||!supa||recovering)return;
+  const {data}=await supa.from('catalog_admins').select('role').eq('user_id',userId).maybeSingle();
+  if(request!==roleRequest||session?.user.id!==userId||!data?.role)return;
+  adminRole=data.role;
+  $('adminOpen').classList.remove('hidden');
+  $('driveTab').classList.toggle('hidden',!canReadDrive());
  }
  async function loadCategories(){
   if(!supa)return;
@@ -400,7 +421,69 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  });
  $('signOut').addEventListener('click',async()=>{await supa.auth.signOut();session=null;await updateAccountUI();closeModal('authModal')});
  $('adminOpen').addEventListener('click',async()=>{showModal('adminModal');try{await loadAdmin()}catch(e){$('adminList').innerHTML='<p class="form-status error">'+escapeHtml(e.message)+'</p>'}});
- document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));['apps','new','category'].forEach(name=>$('admin'+name[0].toUpperCase()+name.slice(1)+'Tab').classList.toggle('hidden',name!==b.dataset.adminTab))}));
+ let roleRequest=0,driveRequest=0,nextPage=null;
+ const canReadDrive=()=>!!session&&['owner','editor'].includes(adminRole);
+ function selectAdminTab(name){
+  if(name==='drive'&&!canReadDrive())return;
+  for(const button of document.querySelectorAll('[data-admin-tab]')){
+   const tab=button.dataset.adminTab;
+   button.classList.toggle('active',tab===name);
+   $('admin'+tab[0].toUpperCase()+tab.slice(1)+'Tab').classList.toggle('hidden',tab!==name);
+  }
+  driveRequest++;
+  nextPage=null;
+  $('driveList').replaceChildren();
+  $('driveStatus').textContent='';
+  $('driveMore').classList.add('hidden');
+  if(name==='drive')loadDrive();
+ }
+ const bytes=new Intl.NumberFormat('ru-RU');
+ async function loadDrive(token=null){
+  if(!canReadDrive())return;
+  const request=++driveRequest;
+  const userId=session.user.id;
+  const list=$('driveList');
+  const current=()=>request===driveRequest&&session?.user.id===userId&&canReadDrive();
+  if(!token){list.replaceChildren();nextPage=null}
+  $('driveRefresh').disabled=true;
+  $('driveMore').classList.add('hidden');
+  status($('driveStatus'),'Читаем папку…');
+  try{
+   const {data,error}=await supa.functions.invoke('veylo-catalog-admin',{
+    body:{action:'list-drive-ipas',page_token:token||undefined}
+   });
+   if(!current())return;
+   if(error||!data?.ok||!Array.isArray(data.files))throw error;
+   for(const file of data.files){
+    const row=document.createElement('li');
+    row.className='admin-item';
+    const name=document.createElement('strong');
+    const size=document.createElement('small');
+    name.textContent=file.name;
+    size.textContent=bytes.format(BigInt(file.size_bytes))+' байт';
+    row.append(name,size);
+    list.append(row);
+   }
+   nextPage=data.next_page_token;
+   status($('driveStatus'),list.childElementCount?'Файлов IPA: '+list.childElementCount:
+    nextPage?'На этой странице нет IPA. Проверь следующую.':'В папке пока нет файлов IPA.');
+  }catch(error){
+   if(!current())return;
+   const code=error?.context?.status;
+   const message=code===403?'Нет доступа к списку IPA.':
+    code===503?'Папка Google Drive не подключена. Проверь настройки функции.':
+    'Не удалось прочитать Google Drive. Проверь доступ к папке и повтори попытку.';
+   status($('driveStatus'),message,'error');
+  }finally{
+   if(current()){
+    $('driveRefresh').disabled=false;
+    $('driveMore').classList.toggle('hidden',!nextPage);
+   }
+  }
+ }
+ $('driveRefresh').addEventListener('click',()=>loadDrive());
+ $('driveMore').addEventListener('click',()=>loadDrive(nextPage));
+ document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>selectAdminTab(b.dataset.adminTab)));
  $('newAppForm').elements.name.addEventListener('input',e=>{if(!$('newAppForm').elements.slug.dataset.edited)$('newAppForm').elements.slug.value=slugify(e.target.value)});
  $('newAppForm').elements.slug.addEventListener('input',e=>e.target.dataset.edited='1');
  $('newAppForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),payload=Object.fromEntries(f.entries());payload.slug=slugify(payload.slug);payload.category_id=payload.category_id||null;try{await callAdmin('create-app',payload);status($('newAppStatus'),'Черновик создан. После проверки документов его можно будет опубликовать.','success');e.target.reset();$('newAppForm').elements.slug.dataset.edited='';await loadAdmin()}catch(err){status($('newAppStatus'),err.message,'error')}});
@@ -414,6 +497,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
    if(new URLSearchParams(location.hash.slice(1)).get('type')==='recovery')showModal('authModal');
    $('resultCount').textContent='Каталог не подключён';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Не удалось подключить каталог</h3><p>Проверь подключение и обнови страницу.</p></div></div>';return}
   supa.auth.onAuthStateChange((event,newSession)=>{
+   if(session?.user.id!==newSession?.user.id&&$('adminModal').classList.contains('open')){
+    closeModal('adminModal');
+    $('adminList').replaceChildren();
+   }
    session=newSession;
    if(event==='PASSWORD_RECOVERY'&&session){
     recoveryUser=session.user.id;

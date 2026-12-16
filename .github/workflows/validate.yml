@@ -6,7 +6,7 @@ on:
     branches: [main]
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,3 +14,8 @@ jobs:
           node-version: 22
       - name: Validate frontend
         run: node scripts/validate.js
+      - name: Test catalog in Chromium
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/test_catalog.py

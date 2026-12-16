@@ -1,3 +1,4 @@
+import { listDriveIpas } from "./drive-inventory.mjs";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -68,6 +69,18 @@ Deno.serve(async (req: Request) => {
     if (raw.length > 20000) return json({ ok: false, message: "Слишком большой запрос." }, 413, headers);
     const body = JSON.parse(raw || "{}") as Record<string, unknown>;
     const action = text(body.action, 60);
+
+    if (action === "list-drive-ipas") {
+      if (![ "owner", "editor" ].includes(role)) return json({ ok: false, message: "Недостаточно прав." }, 403, headers);
+      const pageToken = typeof body.page_token === "string" ? body.page_token : undefined;
+      if (pageToken && pageToken.length > 2000) return json({ ok: false, message: "Некорректная страница." }, 400, headers);
+      const result = await listDriveIpas({
+        keyJson: Deno.env.get("VEYLO_DRIVE_SERVICE_ACCOUNT_JSON"),
+        folderId: Deno.env.get("VEYLO_DRIVE_FOLDER_ID"),
+        pageToken,
+      });
+      return json({ ok: true, ...result }, 200, headers);
+    }
 
     if (action === "list-admin") {
       const [{ data: apps, error: appsError }, { data: rights, error: rightsError }] = await Promise.all([

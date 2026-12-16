@@ -68,6 +68,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
   <button class="btn ghost" id="forgotPassword" style="width:100%;margin-top:6px">Забыли пароль?</button>
   <div class="form-status" id="authStatus"></div>
  </div>
+ <form id="recoveryForm" class="hidden">
+  <div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" type="password" autocomplete="new-password" required></div>
+  <div class="field"><label for="confirmPassword">Повтори пароль</label><input id="confirmPassword" type="password" autocomplete="new-password" required></div>
+  <button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
+ </form>
+ <div id="recoveryStatus" class="form-status hidden" role="status"></div>
  <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Подписки и история установок появятся в личном кабинете после подключения платёжного этапа.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
 
@@ -109,20 +115,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const slugify=value=>String(value||'').toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const supa=window.supabase?.createClient&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
- let apps=[],categories=[],activeCategory='all',session=null,adminRole=null,authMode='login',selectedApp=null;
+ let apps=[],categories=[],activeCategory='all',session=null,adminRole=null,authMode='login',detailRequest=0,recoveryUser=null;
  const supportedChannels={app_store:'App Store',testflight:'TestFlight',alternative_marketplace:'Альтернативный маркетплейс',web_distribution:'Web Distribution',external_link:'Внешний канал',not_available:'Установка пока недоступна'};
  function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
- function closeModal(id){$(id).classList.remove('open');document.body.style.overflow=''}
+ function closeModal(id){if(id==='detailModal')detailRequest++;$(id).classList.remove('open');document.body.style.overflow=''}
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
  async function refreshSession(){if(!supa)return;const {data}=await supa.auth.getSession();session=data.session;await updateAccountUI()}
  async function updateAccountUI(){
   $('accountOpen').textContent=session?'Аккаунт':'Войти';
-  $('authForm').classList.toggle('hidden',!!session);$('signedInPanel').classList.toggle('hidden',!session);
+  const recovering=!!recoveryUser;
+  $('recoveryForm').classList.toggle('hidden',!recovering);
+  $('authForm').classList.toggle('hidden',!!session||recovering);
+  $('signedInPanel').classList.toggle('hidden',!session||recovering);
   if(session)$('accountEmail').textContent=session.user.email||'Аккаунт VEYLO';
   adminRole=null;$('adminOpen').classList.add('hidden');
-  if(session&&supa){const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role){adminRole=data.role;$('adminOpen').classList.remove('hidden')}}
+  if(session&&supa&&!recovering){const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role){adminRole=data.role;$('adminOpen').classList.remove('hidden')}}
  }
  async function loadCategories(){
   if(!supa)return;
@@ -146,11 +155,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
   $('cards').querySelectorAll('[data-app]').forEach(card=>{card.addEventListener('click',()=>openApp(card.dataset.app));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openApp(card.dataset.app)}})});
  }
  async function openApp(id){
-  const app=apps.find(x=>x.id===id);if(!app)return;selectedApp=app;
+  const app=apps.find(x=>x.id===id);if(!app)return;const request=++detailRequest;
   $('detailTitle').textContent=app.name;
   $('detailContent').innerHTML='<div class="detail-hero">'+iconMarkup(app)+'<div><h3>'+escapeHtml(app.name)+'</h3><p>'+escapeHtml(app.developer_name||'Разработчик не указан')+' · '+escapeHtml(app.category_title||'Каталог')+'</p></div></div><p class="detail-description">'+escapeHtml(app.description||app.tagline||'Описание появится позже.')+'</p><div class="detail-section"><h4>Версии и установка</h4><div class="muted">Загружаем информацию…</div></div>';
   showModal('detailModal');
   const {data,error}=await supa.from('catalog_public_versions').select('*').eq('app_id',id).order('released_at',{ascending:false});
+  if(request!==detailRequest)return;
   const section=$('detailContent').querySelector('.detail-section');
   if(error){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Не удалось загрузить версии.</p>';return}
   if(!data?.length){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Проверенная версия и канал установки пока не опубликованы.</p>';return}
@@ -172,9 +182,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
  }
  function setAuthMode(mode){authMode=mode;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('forgotPassword').classList.toggle('hidden',mode!=='login')}
  document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
- $('accountOpen').addEventListener('click',()=>{if(session){showModal('authModal');return}showModal('authModal')});
+ $('accountOpen').addEventListener('click',()=>{showModal('authModal')});
  $('authSubmit').addEventListener('click',async()=>{
-  if(!supa){status($('authStatus'),'Supabase пока не подключён.','error');return}
+  if(!supa){status($('authStatus'),authUnavailable,'error');return}
   const email=$('authEmail').value.trim(),password=$('authPassword').value;
   if(!email||!password){status($('authStatus'),'Укажи почту и пароль.','error');return}
   $('authSubmit').disabled=true;
@@ -186,7 +196,39 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
   }catch(e){status($('authStatus'),e.message||'Не удалось выполнить вход.','error')}
   finally{$('authSubmit').disabled=false}
  });
- $('forgotPassword').addEventListener('click',async()=>{const email=$('authEmail').value.trim();if(!email){status($('authStatus'),'Сначала укажи адрес электронной почты.','error');return}const {error}=await supa.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});status($('authStatus'),error?error.message:'Если адрес зарегистрирован, письмо для восстановления отправлено.','')});
+ const authUnavailable='Сервис входа недоступен. Проверь подключение и обнови страницу.';
+ $('forgotPassword').addEventListener('click',async()=>{
+  const email=$('authEmail').value.trim();
+  if(!supa)return status($('authStatus'),authUnavailable,'error');
+  if(!email)return status($('authStatus'),'Сначала укажи адрес электронной почты.','error');
+  $('forgotPassword').disabled=true;
+  try{
+   const {error}=await supa.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+   if(error)throw error;
+   status($('authStatus'),'Если адрес зарегистрирован, письмо для восстановления отправлено.','success');
+  }catch{
+   status($('authStatus'),'Не удалось отправить письмо. Попробуй позже.','error');
+  }finally{$('forgotPassword').disabled=false}
+ });
+ $('recoveryForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const result=$('recoveryStatus');
+  const password=$('newPassword').value;
+  if(!supa||!recoveryUser||session?.user.id!==recoveryUser)return status(result,'Запроси новую ссылку для восстановления.','error');
+  if(password!==$('confirmPassword').value)return status(result,'Пароли не совпадают.','error');
+  $('savePassword').disabled=true;
+  try{
+   const {error}=await supa.auth.updateUser({password});
+   if(error)throw error;
+   recoveryUser=null;
+   $('recoveryForm').reset();
+   $('authPassword').value='';
+   status(result,'Пароль изменён. Теперь можно выйти и войти с новым паролем.','success');
+   updateAccountUI();
+  }catch{
+   status(result,'Не удалось изменить пароль. Проверь требования к паролю или запроси новую ссылку.','error');
+  }finally{$('savePassword').disabled=false}
+ });
  $('signOut').addEventListener('click',async()=>{await supa.auth.signOut();session=null;await updateAccountUI();closeModal('authModal')});
  $('adminOpen').addEventListener('click',async()=>{showModal('adminModal');try{await loadAdmin()}catch(e){$('adminList').innerHTML='<p class="form-status error">'+escapeHtml(e.message)+'</p>'}});
  document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));['apps','new','category'].forEach(name=>$('admin'+name[0].toUpperCase()+name.slice(1)+'Tab').classList.toggle('hidden',name!==b.dataset.adminTab))}));
@@ -198,8 +240,25 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify
  $('newCategoryForm').addEventListener('submit',async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.target).entries());payload.slug=slugify(payload.slug);try{await callAdmin('create-category',payload);status($('categoryStatus'),'Категория создана.','success');e.target.reset();await loadCategories()}catch(err){status($('categoryStatus'),err.message,'error')}});
  $('search').addEventListener('input',renderApps);
  async function init(){
-  if(!supa){$('resultCount').textContent='Каталог не подключён';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Не удалось подключить каталог</h3><p>Проверь config.js и доступность Supabase.</p></div></div>';return}
-  supa.auth.onAuthStateChange(async(_event,newSession)=>{session=newSession;await updateAccountUI()});
+  if(!supa){
+   status($('authStatus'),authUnavailable,'error');
+   if(new URLSearchParams(location.hash.slice(1)).get('type')==='recovery')showModal('authModal');
+   $('resultCount').textContent='Каталог не подключён';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Не удалось подключить каталог</h3><p>Проверь подключение и обнови страницу.</p></div></div>';return}
+  supa.auth.onAuthStateChange((event,newSession)=>{
+   session=newSession;
+   if(event==='PASSWORD_RECOVERY'&&session){
+    recoveryUser=session.user.id;
+    $('recoveryForm').reset();
+    status($('recoveryStatus'),'Задай новый пароль для аккаунта.');
+    showModal('authModal');
+   }else if(event==='SIGNED_OUT'||(recoveryUser&&session?.user.id!==recoveryUser)){
+    recoveryUser=null;
+    $('recoveryForm').reset();
+    $('recoveryStatus').classList.add('hidden');
+   }
+   // Keep Supabase queries outside the Auth callback.
+   setTimeout(updateAccountUI,0);
+  });
   try{await Promise.all([loadCategories(),loadApps()]);await refreshSession()}catch(e){$('resultCount').textContent='Ошибка загрузки';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Каталог временно недоступен</h3><p>'+escapeHtml(e.message)+'</p></div></div>'}
  }
  init();

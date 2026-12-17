@@ -1,6 +1,6 @@
 // Cache only public, static files. Never store accounts, API calls or external sites.
-const cacheName='veylo-shell-2';
-const shell=['./','./index.html','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,self.registration.scope).href);
+const cacheName='veylo-shell-3';
+const shell=['./','./index.html','./logos.webp','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('veylo-shell-')&&k!==cacheName).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',e=>{

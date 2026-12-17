@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="VEYLO — каталог приложений для iPhone.">
-<title>VEYLO — каталог приложений</title>
+<meta name="description" content="VEYLO Store — каталог веб-приложений для iPhone.">
+<title>VEYLO Store — каталог веб-приложений</title>
 <link rel="preconnect" href="https://hsebrtllstatcztmdpxe.supabase.co">
 <style>
 :root {
@@ -149,7 +149,6 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   .version-row .btn { width: 100% }
 }
 
-#signedInPanel > p.muted { display: none }
 .account-summary::before {
   content: "Электронная почта";
   display: block;
@@ -157,12 +156,49 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   color: var(--muted);
   margin-bottom: 4px;
 }
+main{padding:24px 0 84px}
+.brand{letter-spacing:1px}
+.brand span{font-weight:400;letter-spacing:0;color:#606269}
+#heading{font-size:36px;letter-spacing:-1.6px}
+.hero{gap:14px}
+.catalog{margin-top:20px}
+#feature{position:relative;overflow:hidden;text-align:left;width:100%;padding:clamp(20px,4vw,36px);background:#dff5ee;color:#153f39;border-radius:26px;margin:0 0 24px}
+#feature svg{position:absolute;height:106%;width:45%;right:-2%;top:0}
+#feature span{display:block;position:relative}
+#feature .cap{font-size:11px;font-weight:700;letter-spacing:1.6px}
+#feature .name{font-weight:750;font-size:clamp(22px,5vw,36px);letter-spacing:-1px;margin:9px 0 0}
+#feature .cta{display:inline-block;background:#153f39;color:white;padding:10px 17px;border-radius:30px;font-weight:600;font-size:14px;margin-top:18px}
+#resultCount{font-size:21px;letter-spacing:-.7px;font-weight:700;color:var(--ink);margin:0 0 6px}
+#cards{gap:0 28px}
+.row,.info{display:flex;align-items:center}
+.row{border-bottom:1px solid #eee;min-width:0}
+.info{text-align:left;gap:12px;flex:1;padding:13px 0;line-height:1.25}
+.info small{display:block;color:#65686f;margin-top:4px}
+.tile{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;color:white;font-size:19px;font-weight:bold;letter-spacing:-1px}
+.row [data-save]{color:#767a80}
+[data-save][aria-pressed=true] svg{fill:#202125;stroke:#202125}
+#categories{gap:6px}
+#categories[hidden]{display:none}
+.chip{padding:8px 12px;border-radius:22px}
+#allApps{width:100%;margin-top:22px}
+#detailContent .btn{width:100%;margin-top:12px}
+#detailContent h3{margin-top:22px}
+#detailContent ol{padding-left:22px}
+#detailContent li{margin-bottom:9px}
+#saveNote,.notice{font-size:14px;margin:12px 0}
+nav{display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);padding:8px 4px calc(7px + env(safe-area-inset-bottom));background:#fffffff5;backdrop-filter:blur(16px);border:1px solid #ededed;border-radius:22px 22px 0 0;z-index:10;box-shadow:0 -4px 24px #12151908}
+nav button{flex:1;color:#696d75;font-size:clamp(10px,2.7vw,12px);display:grid;justify-items:center;gap:4px;align-content:center}
+nav [aria-pressed=true]{color:#121418;font-weight:bold}
+nav [aria-pressed=true] svg{stroke-width:2.5}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media(max-width:640px){#cards{grid-template-columns:1fr}.hero{display:grid;grid-template-columns:1fr}.search{width:100%}}
+@media(max-width:370px){.wrap{padding-inline:13px}#feature{padding:16px}#feature svg{right:-7%}.brand{gap:5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="currentColor"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="white"/></svg>VEYLO</div>
+ <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="currentColor"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="white"/></svg>VEYLO <span>Store</span></div>
  <div class="header-actions">
   <button class="btn secondary hidden" id="adminOpen">Управление</button>
   <button class="btn secondary" id="accountOpen">Войти</button>
@@ -170,7 +206,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
 </header>
 <main>
 <section class="hero">
- <div><h1>Каталог</h1><p>Приложения для iPhone</p></div>
+ <div><h1 id="heading">Сегодня</h1></div>
  <div class="search">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
    <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5" stroke-linecap="round"/>
@@ -179,25 +215,27 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  </div>
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
- <div class="categories hidden" id="categories" role="group" aria-label="Категории"></div>
- <p class="catalog-count" id="resultCount" role="status"></p>
- <div class="cards" id="cards"><div class="empty"><div class="empty-inner"><div class="empty-mark">✳</div><h3>Подключаем каталог</h3><p>Загружаем опубликованные приложения.</p></div></div></div>
-</section>
-</main>
-<footer><span>© 2026 VEYLO</span><span>Каталог приложений</span></footer>
-<template id="emptyArt">
- <svg viewBox="0 0 124 90" fill="none" aria-hidden="true">
-  <g stroke="#d7d9de" fill="#fafafa">
-   <rect x="12" y="24" width="50" height="50" rx="14" transform="rotate(-16 37 49)"/>
-   <rect x="62" y="24" width="50" height="50" rx="14" transform="rotate(16 87 49)"/>
-   <rect x="31" y="11" width="62" height="62" rx="18" fill="white"/>
-  </g>
-  <g transform="translate(43 23) scale(1.12)"><rect width="34" height="34" rx="10" fill="#202125"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="white"/></g>
-  <path d="M102 2v12m-6-6h12M16 10v8m-4-4h8" stroke="#82858b" stroke-width="1.6" stroke-linecap="round"/>
+ <button id="feature" data-app="web.telegram.org">
+ <svg viewBox="0 0 200 200" aria-hidden="true">
+ <g fill="none" stroke="#a4dbcc"><circle cx="105" cy="100" r="95"/><circle cx="105" cy="100" r="76"/><circle cx="105" cy="100" r="58"/></g>
+ <path fill="#237e70" d="M25 92 179 36 83 126Z"/><path fill="#0f594e" d="M83 126 80 165 179 36Z"/>
+ <path fill="#fff" d="M14 88 179 36 68 111Z"/><path fill="#46b49c" d="M80 165 114 136 92 116Z"/><path fill="white" d="M92 116 179 36 150 156Z"/>
  </svg>
-</template>
-</div>
-
+ <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
+ </button>
+ <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
+ <p hidden id="saveError" role="alert">Закладки доступны только до перезагрузки.</p>
+ <p class="catalog-count" id="resultCount" role="status"></p>
+ <div class="cards" id="cards"></div>
+ <button class="btn secondary" id="allApps">Весь каталог →</button>
+</section></main>
+<footer>© 2026 VEYLO Store</footer>
+<nav aria-label="Разделы"><button data-tab="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-12 5h4"/></svg>Сегодня</button>
+<button data-tab="catalog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Каталог</button>
+<button data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Поиск</button>
+<button data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>Избранное</button>
+<button data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7"/></svg>Профиль</button>
+</nav></div>
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-box">
  <div class="modal-head"><h3 id="authTitle">Аккаунт</h3><button class="close" data-close="authModal" aria-label="Закрыть">×</button></div>
  <div id="authForm">
@@ -214,7 +252,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   <button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
- <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Подписки и история установок появятся в личном кабинете после подключения платёжного этапа.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
+ <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Избранное сохраняется только в этом браузере и остаётся после выхода.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
 
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box">
@@ -222,8 +260,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  <div id="detailContent"></div>
 </div></div>
 
-<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-box wide">
- <div class="modal-head"><h3 id="adminTitle">Управление каталогом</h3><button class="close" data-close="adminModal" aria-label="Закрыть">×</button></div>
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-box wide"><p>Архив IPA. Записи здесь не меняют VEYLO Store.</p>
+ <div class="modal-head"><h3 id="adminTitle">Архив каталога IPA</h3><button class="close" data-close="adminModal" aria-label="Закрыть">×</button></div>
  <div class="admin-intro">Административные действия проверяются сервером по роли в catalog_admins. Новая карточка сначала получает статус черновика. Для публикации нужно подтвердить право на распространение. Загрузка IPA через Cloud.ru подключается следующим этапом.</div>
  <div class="tabs"><button class="active" data-admin-tab="apps">Приложения</button><button data-admin-tab="new">Новая карточка</button><button data-admin-tab="category">Категория</button></div>
  <section id="adminAppsTab"><div class="admin-list" id="adminList"><p class="muted">Загружаем записи…</p></div></section>
@@ -255,10 +293,9 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const slugify=value=>String(value||'').toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const supa=window.supabase?.createClient&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
- let apps=[],categories=[],activeCategory='all',session=null,adminRole=null,authMode='login',detailRequest=0,recoveryUser=null;
- const supportedChannels={app_store:'App Store',testflight:'TestFlight',alternative_marketplace:'Альтернативный маркетплейс',web_distribution:'Web Distribution',external_link:'Внешний канал',not_available:'Установка пока недоступна'};
+ let session=null,adminRole=null,authMode='login',recoveryUser=null;
  function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
- function closeModal(id){if(id==='detailModal')detailRequest++;$(id).classList.remove('open');document.body.style.overflow=''}
+ function closeModal(id){$(id).classList.remove('open');document.body.style.overflow=''}
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
@@ -276,65 +313,127 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
  async function loadCategories(){
   if(!supa)return;
   const {data,error}=await supa.from('app_categories').select('id,slug,title,sort_order').order('sort_order').order('title');
-  if(error)throw error;categories=data||[];
+  if(error)throw error;const categories=data||[];
   $('appCategory').innerHTML='<option value="">Без категории</option>'+categories.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.title)+'</option>').join('');
-  renderFilters();
  }
- function renderFilters(){
-  const used=new Set(apps.map(app=>app.category_slug));
-  const available=categories.filter(c=>used.has(c.slug));
-  const group=$('categories');
-  group.classList.toggle('hidden',!available.length);
-  group.replaceChildren();
-  if(!available.some(c=>c.slug===activeCategory))activeCategory='all';
-  for(const category of [{slug:'all',title:'Все'},...available]){
-   const button=document.createElement('button');
-   button.className='chip';
-   button.dataset.category=category.slug;
-   button.textContent=category.title;
-   group.append(button);
-  }
-  syncFilters();
- }
- function syncFilters(){
-  for(const button of $('categories').children){
-   const selected=button.dataset.category===activeCategory;
-   button.classList.toggle('active',selected);
-   button.setAttribute('aria-pressed',String(selected));
-  }
- }
- $('categories').addEventListener('click',event=>{
-  const button=event.target.closest('[data-category]');
-  if(!button)return;
-  activeCategory=button.dataset.category;
-  syncFilters();
+// Reviewed in Git. Never build outgoing URLs from a query parameter or user metadata.
+const services = [
+ ['Telegram Web','web.telegram.org','Общение','Чаты и каналы','229ed9','TG','телеграм'],
+ ['Яндекс Карты','yandex.ru/maps','Карты','Маршруты и места','ed4948','Я'],
+ ['DeepSeek','chat.deepseek.com','Нейросети','Чат с ИИ','4664ef','D','дипсик'],
+ ['Squoosh','squoosh.app','Фото','Сжатие изображений','d33972','Sq'],
+ ['Яндекс Диск','disk.yandex.ru','Работа','Файлы в облаке','2484cf','Д'],
+ ['RUTUBE','rutube.ru','Медиа','Видео и трансляции','182030','R','рутуб'],
+ ['Википедия','ru.wikipedia.org','Учёба','Свободная энциклопедия','40444b','W'],
+ ['2ГИС','2gis.ru','Карты','Городской справочник','319447','2','2gis'],
+ ['OpenStreetMap','www.openstreetmap.org','Карты','Открытая карта мира','368974','OS'],
+ ['Алиса AI','alice.yandex.ru','Нейросети','Ответы и идеи','803dea','А'],
+ ['Qwen','chat.qwen.ai','Нейросети','ИИ для текстов и кода','785ae6','Q'],
+ ['Яндекс Переводчик','translate.yandex.ru','Учёба','Перевод текста','252932','ЯТ'],
+ ['GeoGebra','www.geogebra.org/calculator','Учёба','Геометрия и алгебра','6349bd','G'],
+ ['Desmos','www.desmos.com/calculator','Учёба','Графический калькулятор','22834b','d'],
+ ['WolframAlpha','www.wolframalpha.com','Учёба','Вычисления и формулы','d85123','W'],
+ ['Photopea','www.photopea.com','Фото','Редактор фотографий','118580','P'],
+ ['remove.bg','www.remove.bg/ru','Фото','Удаление фона','394555','bg'],
+ ['iLovePDF','www.ilovepdf.com/ru','Работа','Инструменты для PDF','dc3533','PDF'],
+ ['GitHub','github.com','Работа','Код и проекты','191b20','GH','гитхаб'],
+ ['Trello','trello.com','Работа','Доски с задачами','1462ba','T'],
+ ['Google Диск','drive.google.com','Работа','Хранение файлов','138557','G','drive'],
+ ['Google Документы','docs.google.com','Работа','Текстовый редактор','356fdb','Д','docs'],
+ ['Google Календарь','calendar.google.com','Работа','Планы и встречи','356fdb','31'],
+ ['Google Keep','keep.google.com','Работа','Заметки и списки','aa7000','K'],
+ ['Почта Mail','mail.ru','Общение','Электронная почта','1867e4','@'],
+ ['Gmail','mail.google.com','Общение','Почта Google','c53529','M'],
+ ['ВКонтакте','vk.com','Общение','Социальная сеть','0877e6','VK','вк'],
+ ['Дзен','dzen.ru','Медиа','Статьи и видео','222328','Д'],
+ ['Яндекс Музыка','music.yandex.ru','Медиа','Треки и подкасты','27282d','♫'],
+ ['Ozon','www.ozon.ru','Покупки','Маркетплейс','155bf8','O','озон'],
+ ['Wildberries','www.wildberries.ru','Покупки','Маркетплейс','ad239c','WB','вб вайлдберриз'],
+ ['Яндекс Маркет','market.yandex.ru','Покупки','Товары и цены','ad6700','М']
+].map(([name,path,category,summary,color,mark,alias=''])=>({
+ name,path,category,summary,color,mark,alias,url:new URL('https://'+path)
+}));
+const storageKey='veylo.store.saved.v1';
+let saved=new Set(), section='today', category='Все';
+try {
+ const list=JSON.parse(localStorage.getItem(storageKey));
+ if(Array.isArray(list)) saved=new Set(list);
+} catch {}
+const bookmark='<svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>';
+function renderApps(){
+ const q=$('search').value.toLowerCase().trim();
+ const items=services.filter(a=>
+  (section!=='saved'||saved.has(a.path)) && (category==='Все'||a.category===category) &&
+  [a.name,a.path,a.category,a.summary,a.alias].join(' ').toLowerCase().includes(q));
+ const today=section==='today'&&!q;
+ $('feature').hidden=!today;
+ $('categories').hidden=section!=='catalog';
+ $('resultCount').textContent=today?'Выбор VEYLO':'Найдено · '+items.length;
+ const list=today?items.slice(1,7):items;
+ $('cards').innerHTML=list.map(a=>`
+  <article class="row">
+   <button class="info" data-app="${a.path}">
+    <span class="tile" style="background:#${a.color}">${a.mark}</span>
+    <span><b>${a.name}</b><small>${a.summary}</small></span>
+   </button>
+   <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
+  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
+ $('allApps').hidden=!today;
+}
+function switchTab(tab){
+ if(tab==='profile')return $('accountOpen').click();
+ section=tab;
+ $('heading').textContent={today:'Сегодня',catalog:'Каталог',saved:'Избранное',search:'Поиск'}[tab];
+ $('search').value='';
+ category='Все';
+ for(const chip of $('categories').children)chip.classList.toggle('active',chip.textContent===category);
+ for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',button.dataset.tab===tab);
+ renderApps();
+ scrollTo(0,0);
+ if(tab==='search')$('search').focus();
+}
+for(const label of new Set(['Все',...services.map(a=>a.category)])){
+ const chip=document.createElement('button');
+ chip.className='chip';
+ chip.textContent=label;
+ chip.onclick=()=>{
+  category=label;
+  for(const other of $('categories').children)other.classList.toggle('active',chip===other);
   renderApps();
- });
- async function loadApps(){
-  if(!supa)throw new Error('Supabase не настроен: проверь config.js');
-  const {data,error}=await supa.from('catalog_public_apps').select('*').order('is_featured',{ascending:false}).order('name');
-  if(error)throw error;apps=data||[];renderFilters();renderApps();
+ };
+ $('categories').append(chip);
+}
+function showService(a){
+ $('detailTitle').textContent=a.name;
+ $('detailContent').innerHTML=`
+ <h2>${a.name}</h2><p class="muted">${a.summary} · ${a.category}</p>
+ <a class="btn launch" href="${a.url.href}" target="_blank" rel="noopener noreferrer">Открыть ${a.url.hostname} ↗</a>
+ <button class="btn secondary" data-save="${a.path}" aria-pressed="${saved.has(a.path)}">${saved.has(a.path)?'Убрать из избранного':'В избранное'}</button>
+ <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
+ <h3>Как добавить на iPhone</h3>
+ <ol><li>Откройте сайт сервиса в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol>
+ <p class="muted">Доступность в России и работа в Safari не проверены. Некоторые функции могут требовать входа или приложения.</p>`;
+ showModal('detailModal');
+ document.querySelector('[data-close=detailModal]').focus();
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ const {tab,app,save}=button.dataset;
+ if(tab)return switchTab(tab);
+ if(app)return showService(services.find(a=>a.path===app));
+ if(!save)return;
+ if(saved.has(save))saved.delete(save);else saved.add(save);
+ try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}
+ catch{ $('saveError').hidden=false; if($('saveNote'))$('saveNote').textContent='Закладки доступны только до перезагрузки.' }
+ if(button.closest('#detailContent')){
+  button.textContent=saved.has(save)?'Убрать из избранного':'В избранное';
+  button.setAttribute('aria-pressed',saved.has(save));
  }
- function iconMarkup(app){return app.icon_url?'<div class="app-icon"><img src="'+escapeHtml(app.icon_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></div>':'<div class="app-icon">'+escapeHtml((app.name||'V').trim().slice(0,1).toUpperCase())+'</div>'}
- function renderApps(){
-  const q=$('search').value.trim().toLowerCase();
-  const shown=apps.filter(a=>(activeCategory==='all'||a.category_slug===activeCategory)&&(!q||[a.name,a.tagline,a.description,a.developer_name,a.category_title].join(' ').toLowerCase().includes(q)));
-  $('resultCount').textContent=shown.length?'Найдено: '+shown.length:'';
-  $('cards').innerHTML=shown.length?shown.map(a=>'<article class="app-card" tabindex="0" role="button" data-app="'+escapeHtml(a.id)+'"><div class="card-top">'+iconMarkup(a)+'<div><div class="app-title">'+escapeHtml(a.name)+'</div><div class="app-developer">'+escapeHtml(a.developer_name||'Разработчик не указан')+'</div></div></div><p class="app-tagline">'+escapeHtml(a.tagline||a.description?.slice(0,105)||'Открыть карточку приложения')+'</p><div class="card-meta"><span class="category-label">'+escapeHtml(a.category_title||'Приложение')+'</span><span class="card-link">Подробнее</span></div></article>').join(''):'<div class="empty"><div class="empty-inner"><div class="empty-mark">'+$('emptyArt').innerHTML+'</div><h3>'+(q&&apps.length?'Ничего не найдено':'Готовим первую подборку')+'</h3><p>'+(q&&apps.length?'Попробуй изменить поисковый запрос или категорию.':'Здесь появятся приложения, когда они пройдут проверку.')+'</p></div></div>';
-  $('cards').querySelectorAll('[data-app]').forEach(card=>{card.addEventListener('click',()=>openApp(card.dataset.app));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openApp(card.dataset.app)}})});
- }
- async function openApp(id){
-  const app=apps.find(x=>x.id===id);if(!app)return;const request=++detailRequest;
-  $('detailTitle').textContent=app.name;
-  $('detailContent').innerHTML='<div class="detail-hero">'+iconMarkup(app)+'<div><h3>'+escapeHtml(app.name)+'</h3><p>'+escapeHtml(app.developer_name||'Разработчик не указан')+' · '+escapeHtml(app.category_title||'Каталог')+'</p></div></div><p class="detail-description">'+escapeHtml(app.description||app.tagline||'Описание появится позже.')+'</p><div class="detail-section"><h4>Версии и установка</h4><div class="muted">Загружаем информацию…</div></div>';
-  showModal('detailModal');
-  const {data,error}=await supa.from('catalog_public_versions').select('*').eq('app_id',id).order('released_at',{ascending:false});
-  if(request!==detailRequest)return;
-  const section=$('detailContent').querySelector('.detail-section');
-  if(error){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Не удалось загрузить версии.</p>';return}
-  if(!data?.length){section.innerHTML='<h4>Версии и установка</h4><p class="muted">Версий пока нет.'+(app.min_ios_version?' Требуется iOS '+escapeHtml(app.min_ios_version)+' или новее.':'')+'</p>';return}
-  section.innerHTML='<h4>Версии и установка</h4>'+data.map(v=>'<div class="version-row"><div><strong>Версия '+escapeHtml(v.version)+'</strong><small>'+escapeHtml((v.min_ios_version||app.min_ios_version)?'iOS '+(v.min_ios_version||app.min_ios_version)+'+':'Совместимость уточняется')+' · '+escapeHtml(supportedChannels[v.distribution_channel]||'Канал не указан')+'</small></div>'+(v.install_url?'<a class="btn small" href="'+escapeHtml(v.install_url)+'" target="_blank" rel="noopener noreferrer">Открыть канал</a>':'')+'</div>').join('');
- }
+ renderApps();
+});
+$('allApps').onclick=()=>switchTab('catalog');
+switchTab('today');
  async function callAdmin(action,payload={}){
   if(!supa)throw new Error('Supabase не настроен');
   const {data,error}=await supa.functions.invoke('veylo-catalog-admin',{body:{action,...payload}});
@@ -347,7 +446,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   const list=result.apps||[];
   $('adminList').innerHTML=list.length?list.map(a=>'<div class="admin-item"><div><strong>'+escapeHtml(a.name)+'</strong><small>'+escapeHtml(a.slug)+' · '+escapeHtml(a.status)+' · права: '+escapeHtml(a.rights_status||'не указаны')+'</small></div><div class="admin-actions">'+(a.rights_record_id&&a.rights_status==='pending'&&['owner','reviewer'].includes(adminRole)?'<button class="btn small secondary" data-review="'+escapeHtml(a.rights_record_id)+'">Права подтверждены</button>':'')+(a.status!=='published'&&a.rights_status==='verified'?'<button class="btn small" data-publish="'+escapeHtml(a.id)+'">Опубликовать</button>':'')+'</div></div>').join(''):'<div class="empty"><div class="empty-inner"><div class="empty-mark">＋</div><h3>Каталог пока пуст</h3><p>Создай первую карточку во вкладке «Новая карточка».</p></div></div>';
   $('adminList').querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Подтвердить документированные права на распространение?'))return;try{await callAdmin('review-rights',{rights_record_id:b.dataset.review,status:'approved'});await loadAdmin()}catch(e){alert(e.message)}}));
-  $('adminList').querySelectorAll('[data-publish]').forEach(b=>b.addEventListener('click',async()=>{try{await callAdmin('publish-app',{app_id:b.dataset.publish});await loadAdmin();await loadApps()}catch(e){alert(e.message)}}));
+  $('adminList').querySelectorAll('[data-publish]').forEach(b=>b.addEventListener('click',async()=>{try{await callAdmin('publish-app',{app_id:b.dataset.publish});await loadAdmin()}catch(e){alert(e.message)}}));
  }
  function setAuthMode(mode){authMode=mode;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('forgotPassword').classList.toggle('hidden',mode!=='login')}
  document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
@@ -399,7 +498,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   }finally{$('savePassword').disabled=false}
  });
  $('signOut').addEventListener('click',async()=>{await supa.auth.signOut();session=null;await updateAccountUI();closeModal('authModal')});
- $('adminOpen').addEventListener('click',async()=>{showModal('adminModal');try{await loadAdmin()}catch(e){$('adminList').innerHTML='<p class="form-status error">'+escapeHtml(e.message)+'</p>'}});
+ $('adminOpen').addEventListener('click',async()=>{showModal('adminModal');try{await Promise.all([loadAdmin(),loadCategories()])}catch(e){$('adminList').innerHTML='<p class="form-status error">'+escapeHtml(e.message)+'</p>'}});
  document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));['apps','new','category'].forEach(name=>$('admin'+name[0].toUpperCase()+name.slice(1)+'Tab').classList.toggle('hidden',name!==b.dataset.adminTab))}));
  $('newAppForm').elements.name.addEventListener('input',e=>{if(!$('newAppForm').elements.slug.dataset.edited)$('newAppForm').elements.slug.value=slugify(e.target.value)});
  $('newAppForm').elements.slug.addEventListener('input',e=>e.target.dataset.edited='1');
@@ -412,7 +511,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   if(!supa){
    status($('authStatus'),authUnavailable,'error');
    if(new URLSearchParams(location.hash.slice(1)).get('type')==='recovery')showModal('authModal');
-   $('resultCount').textContent='Каталог не подключён';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Не удалось подключить каталог</h3><p>Проверь подключение и обнови страницу.</p></div></div>';return}
+   return;
+  }
   supa.auth.onAuthStateChange((event,newSession)=>{
    session=newSession;
    if(event==='PASSWORD_RECOVERY'&&session){
@@ -428,7 +528,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
    // Keep Supabase queries outside the Auth callback.
    setTimeout(updateAccountUI,0);
   });
-  try{await Promise.all([loadCategories(),loadApps()]);await refreshSession()}catch(e){$('resultCount').textContent='Ошибка загрузки';$('cards').innerHTML='<div class="empty"><div class="empty-inner"><div class="empty-mark">!</div><h3>Каталог временно недоступен</h3><p>'+escapeHtml(e.message)+'</p></div></div>'}
+  try{await refreshSession()}catch{status($('authStatus'),authUnavailable,'error')}
  }
  init();
 })();

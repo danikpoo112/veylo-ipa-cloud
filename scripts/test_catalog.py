@@ -9,7 +9,7 @@ URL = "https://catalog.test/veylo-ipa-cloud/"
 SDK = """
 const userSession = {user:{id:'test', email:'test@example.org'}};
 window.saved = [];
-window.pending = {};
+
 window.supabase = {createClient: () => ({
   auth: {
     getSession: () => ({data:{session:null}}),
@@ -29,14 +29,6 @@ window.supabase = {createClient: () => ({
     select(){return this},
     eq(key,id){this.id=id; return this},
     maybeSingle(){return {data:null}},
-    order(){
-      if(table==='app_categories')return this;
-      if(table==='catalog_public_apps'){this.data=['A','B'].map(id=>({id,name:id})); return this}
-      if(table==='catalog_public_versions'){
-        return new Promise(resolve=>pending[this.id]=resolve);
-      }
-      throw new Error(table);
-    }
   })
 })};
 """
@@ -85,19 +77,37 @@ def recovery(page):
 
 
 def cards(page):
-    page.click("[data-app=A]")
-    page.click("[data-close=detailModal]")
-    page.click("[data-app=B]")
-    page.evaluate("pending.B({data:[{version:'B'}]})")
-    page.evaluate("pending.A({data:[{version:'A'}]})")
-    details = page.locator("#detailContent")
-    expect(details).to_contain_text("Версия B")
-    page.click("[data-close=detailModal]")
-    page.click("[data-app=A]")
-    page.click("[data-close=detailModal]")
-    before = details.inner_html()
-    page.evaluate("pending.A({error:true})")
-    assert details.inner_html() == before
+    for width in [320,390,430,768,1280]:
+        page.set_viewport_size({"width":width,"height":844})
+        page.click('[data-tab=today]')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if width==390: page.screenshot(path='/tmp/store.png')
+        page.click('#feature')
+        expect(page.locator('.launch')).to_have_attribute('href','https://web.telegram.org/')
+        page.click('[data-close=detailModal]')
+        page.click('[data-tab=catalog]')
+        expect(page.locator('[data-app].info')).to_have_count(32)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.get_by_role('button',name='Карты',exact=True).click()
+        expect(page.locator('.info')).to_have_count(3)
+    page.click('[data-tab=search]')
+    page.fill('#search','телеграм')
+    expect(page.locator('.info')).to_have_count(1)
+    page.click('.info')
+    page.click('#detailContent [data-save]')
+    page.reload()
+    page.click('[data-tab=saved]')
+    expect(page.locator('.info')).to_have_count(1)
+    page.click('.row [data-save]')
+    expect(page.locator('.info')).to_have_count(0)
+    load(page,False)
+    page.click('[data-close=authModal]')
+    page.click('#allApps')
+    expect(page.locator('.info')).to_have_count(32)
+    for button in page.locator('.info').all():
+        button.click()
+        assert page.locator('.launch').get_attribute('href').startswith('https://')
+        page.click('[data-close=detailModal]')
 
 
 with sync_playwright() as playwright:
@@ -110,4 +120,4 @@ with sync_playwright() as playwright:
     cards(page)
     assert not errors, errors
     browser.close()
-    print("PASS: missing SDK, recovery, stale and closed card responses")
+    print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

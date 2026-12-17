@@ -18,11 +18,11 @@ assert.deepEqual(duplicateIds, [], 'Catalog HTML contains duplicate IDs');
 for (const required of ['search','cards','resultCount','authModal','detailModal','adminModal','adminOpen']) {
   assert.ok(ids.includes(required), 'Catalog is missing element: ' + required);
 }
-for (const required of ['signInWithPassword','auth.signUp','resetPasswordForEmail','catalog_public_apps','veylo-catalog-admin']) {
+for (const required of ['signInWithPassword','auth.signUp','resetPasswordForEmail','showService','switchTab','storageKey','veylo-catalog-admin']) {
   assert.ok(html.includes(required), 'Catalog feature is missing: ' + required);
 }
 assert.ok(!/Игры|Музыка и медиа/.test(html), 'Unrequested catalog categories must not appear');
-assert.ok(html.includes('Готовим первую подборку'), 'Catalog must show an honest empty state');
+assert.ok(!html.includes('catalog_public_versions'), 'Store must not load IPA versions');
 assert.ok(!/href=["'][^"']+\.ipa/i.test(html), 'Catalog must not expose raw IPA links');
 assert.ok(!/service_role|sb_secret_/i.test(config), 'A privileged Supabase key must never be shipped to the browser');
 assert.ok(config.includes('sb_publishable_'), 'Catalog frontend must use a publishable Supabase key');

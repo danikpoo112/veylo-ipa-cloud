@@ -149,7 +149,6 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; font-size: 12px; co
   .version-row .btn { width: 100% }
 }
 
-#signedInPanel > p.muted { display: none }
 .account-summary::before {
   content: "Электронная почта";
   display: block;
@@ -222,7 +221,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  <path fill="#237e70" d="M25 92 179 36 83 126Z"/><path fill="#0f594e" d="M83 126 80 165 179 36Z"/>
  <path fill="#fff" d="M14 88 179 36 68 111Z"/><path fill="#46b49c" d="M80 165 114 136 92 116Z"/><path fill="white" d="M92 116 179 36 150 156Z"/>
  </svg>
- <span class="cap">СЕРВИС ДНЯ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
+ <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
  </button>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
  <p hidden id="saveError" role="alert">Закладки доступны только до перезагрузки.</p>
@@ -253,7 +252,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   <button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
- <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Подписки и история установок появятся в личном кабинете после подключения платёжного этапа.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
+ <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Избранное сохраняется только в этом браузере и остаётся после выхода.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
 
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box">
@@ -262,7 +261,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </div></div>
 
 <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal-box wide"><p>Архив IPA. Записи здесь не меняют VEYLO Store.</p>
- <div class="modal-head"><h3 id="adminTitle">Управление каталогом</h3><button class="close" data-close="adminModal" aria-label="Закрыть">×</button></div>
+ <div class="modal-head"><h3 id="adminTitle">Архив каталога IPA</h3><button class="close" data-close="adminModal" aria-label="Закрыть">×</button></div>
  <div class="admin-intro">Административные действия проверяются сервером по роли в catalog_admins. Новая карточка сначала получает статус черновика. Для публикации нужно подтвердить право на распространение. Загрузка IPA через Cloud.ru подключается следующим этапом.</div>
  <div class="tabs"><button class="active" data-admin-tab="apps">Приложения</button><button data-admin-tab="new">Новая карточка</button><button data-admin-tab="category">Категория</button></div>
  <section id="adminAppsTab"><div class="admin-list" id="adminList"><p class="muted">Загружаем записи…</p></div></section>
@@ -447,7 +446,7 @@ switchTab('today');
   const list=result.apps||[];
   $('adminList').innerHTML=list.length?list.map(a=>'<div class="admin-item"><div><strong>'+escapeHtml(a.name)+'</strong><small>'+escapeHtml(a.slug)+' · '+escapeHtml(a.status)+' · права: '+escapeHtml(a.rights_status||'не указаны')+'</small></div><div class="admin-actions">'+(a.rights_record_id&&a.rights_status==='pending'&&['owner','reviewer'].includes(adminRole)?'<button class="btn small secondary" data-review="'+escapeHtml(a.rights_record_id)+'">Права подтверждены</button>':'')+(a.status!=='published'&&a.rights_status==='verified'?'<button class="btn small" data-publish="'+escapeHtml(a.id)+'">Опубликовать</button>':'')+'</div></div>').join(''):'<div class="empty"><div class="empty-inner"><div class="empty-mark">＋</div><h3>Каталог пока пуст</h3><p>Создай первую карточку во вкладке «Новая карточка».</p></div></div>';
   $('adminList').querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Подтвердить документированные права на распространение?'))return;try{await callAdmin('review-rights',{rights_record_id:b.dataset.review,status:'approved'});await loadAdmin()}catch(e){alert(e.message)}}));
-  $('adminList').querySelectorAll('[data-publish]').forEach(b=>b.addEventListener('click',async()=>{try{await callAdmin('publish-app',{app_id:b.dataset.publish});await loadAdmin();}catch(e){alert(e.message)}}));
+  $('adminList').querySelectorAll('[data-publish]').forEach(b=>b.addEventListener('click',async()=>{try{await callAdmin('publish-app',{app_id:b.dataset.publish});await loadAdmin()}catch(e){alert(e.message)}}));
  }
  function setAuthMode(mode){authMode=mode;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('forgotPassword').classList.toggle('hidden',mode!=='login')}
  document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));

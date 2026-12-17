@@ -1,7 +1,7 @@
 # VEYLO AI Collaboration
 
-## Product direction (confirmed 2026-12-14)
-VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source iPhone app catalog with subscriptions. The public product is a catalog; IPA ingestion and storage are administrator-managed.
+## Product direction (2026-12-17)
+VEYLO Store is a web directory for iPhone. The public catalog lives in the services array in index.html. Use official HTTPS links, manual Safari instructions and local bookmarks. Never infer regional availability or iPhone compatibility from an HTTP response. Existing Supabase Auth and the separate legacy admin panel remain.
 
 ## Repository
 - Repository: https://github.com/danikpoo112/veylo-ipa-cloud
@@ -10,7 +10,7 @@ VEYLO is being redesigned from a personal IPA cloud locker into a mixed-source i
 - Original catalog branch: `feature/veylo-app-catalog`
 - Current implementation branch: `feature/veylo-catalog-release`
 
-## Confirmed scope
+## Historical IPA scope (superseded for the public site)
 - Public catalog with search, categories, app detail pages and app versions.
 - Mixed sources: VEYLO Original, partners with permission, and community/open-source builds only where redistribution rights are documented.
 - Administrator-managed IPA ingestion; never personal user cloud storage.

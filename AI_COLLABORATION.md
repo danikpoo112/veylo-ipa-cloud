@@ -1,7 +1,7 @@
 # VEYLO AI Collaboration
 
 ## Product direction (2026-12-17)
-VEYLO Store is a web directory for iPhone. The public catalog lives in the services array in index.html. Use official HTTPS links, manual Safari instructions and local bookmarks. Never infer regional availability or iPhone compatibility from an HTTP response. Existing Supabase Auth and the separate legacy admin panel remain.
+VEYLO Store is a web directory for iPhone. The public catalog lives in the services array in index.html. Use official HTTPS links, manual Safari instructions and separate guest and account bookmarks. Never infer regional availability or iPhone compatibility from an HTTP response. Existing Supabase Auth and the separate legacy admin panel remain.
 
 ## Repository
 - Repository: https://github.com/danikpoo112/veylo-ipa-cloud

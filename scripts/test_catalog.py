@@ -8,7 +8,7 @@ HTML = Path("index.html").read_text()
 URL = "https://catalog.test/veylo-ipa-cloud/"
 SDK = """
 const userSession = {user:{id:'test', email:'test@example.org'}};
-window.saved = []; window.rows=[];
+window.leads={};window.saved = []; window.rows=[];
 
 window.supabase = {createClient: () => ({
   auth: {
@@ -26,6 +26,16 @@ window.supabase = {createClient: () => ({
       emitAuth('USER_UPDATED', userSession);
       return {};
     }
+  },
+  rpc:async (method,{op,item,val,msg}={})=>{
+    if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{},rf:{}}};
+    if(op==='requests')return {data:{...window.leads}};
+    if(op==='request')window.leads[item]='new';
+    if(op==='withdraw')delete window.leads[item];
+    if(op==='comments')return {data:[{stars:4,note:'<img src=x>',submitted:'2026-12-15'}]};
+    if(op==='mine')return {data:{report:window.vote??null,review:null}};
+    if(op==='report')window.vote=val==='true';
+    return {data:true};
   },
   from: table => ({
     select(){return this},
@@ -113,13 +123,48 @@ def sync_bookmarks(page):
     page.click('.row [data-save]')
 
 
+def community(page):
+    load(page,True)
+    page.click('[data-close=authModal]')
+    page.click('#theme')
+    expect(page.locator('html')).to_have_class('dark')
+    page.click('#newLabel')
+    expect(page.locator('.info')).to_have_count(68)
+    page.locator('#categories').get_by_text('Популярные').click()
+    expect(page.locator('.info')).to_have_count(1)
+    page.evaluate("emitAuth('SIGNED_IN',userSession)")
+    expect(page.locator('#accountOpen')).to_have_text('Аккаунт')
+    page.click('.info')
+    expect(page.locator('[data-comments]')).to_contain_text('<img src=x>')
+    expect(page.locator('[data-comments] img')).to_have_count(0)
+    page.click('[data-vote=true]')
+    expect(page.locator('[data-vote=true]')).to_have_attribute('aria-pressed','true')
+    page.select_option('.review select','4')
+    page.fill('.review textarea','Проверка')
+    page.click('.review button')
+    expect(page.locator('[data-feedback]')).to_contain_text('отправлен')
+    page.keyboard.press('Escape')
+    page.click('#premiumOpen')
+    for kind in ['premium','partner','promote','placement']:
+        page.select_option('#businessBody select',kind)
+        page.fill('#businessBody textarea','Описание')
+        page.click('#businessBody form button')
+        expect(page.locator('[data-withdraw='+kind+']')).to_be_visible()
+    for kind in ['premium','partner','promote','placement']:
+        page.click('[data-withdraw='+kind+']')
+    expect(page.locator('[data-withdraw]')).to_have_count(0)
+    page.keyboard.press('Escape')
+    page.reload()
+    expect(page.locator('html')).to_have_class('dark')
+    expect(page.locator('#newLabel')).to_have_text('Новинки')
+
 def cards(page):
     for width in [320,390,430,768,1280]:
         page.set_viewport_size({"width":width,"height":844})
         page.click('[data-tab=today]')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if width==390: page.screenshot(path='/tmp/store.png')
-        expect(page.locator('.promo')).to_have_count(3)
+        expect(page.locator('.promo')).to_have_count(4)
         page.click('#feature')
         page.click('#detailContent summary')
         expect(page.locator('#detailContent ol')).to_be_visible()
@@ -128,15 +173,15 @@ def cards(page):
         page.click('.promo.pink')
         expect(page.locator('.launch')).to_have_attribute('href','https://squoosh.app/')
         page.click('.related >> nth=0')
-        expect(page.locator('.launch')).to_have_attribute('href','https://www.photopea.com/')
+        expect(page.locator('.launch')).to_have_attribute('href','https://tinypng.com/')
         page.keyboard.press('Escape')
         page.click('.promo.plum')
         expect(page.locator('.launch')).to_have_attribute('href','https://chat.deepseek.com/')
         page.click('[data-close=detailModal]')
         page.click('[data-tab=catalog]')
         expect(page.locator('#showcase')).to_be_hidden()
-        expect(page.locator('.info .tile svg')).to_have_count(39)
-        expect(page.locator('[data-app].info')).to_have_count(39)
+        expect(page.locator('.info .tile svg')).to_have_count(107)
+        expect(page.locator('[data-app].info')).to_have_count(107)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('button',name='Банки',exact=True).click()
         expect(page.locator('.info')).to_have_count(6)
@@ -165,14 +210,14 @@ def cards(page):
     load(page,False)
     page.click('[data-close=authModal]')
     page.click('#allApps')
-    expect(page.locator('.info')).to_have_count(39)
+    expect(page.locator('.info')).to_have_count(107)
     for button in page.locator('.info').all():
-        button.click()
+        button.evaluate('(button)=>button.click()')
         link = page.locator('.launch').get_attribute('href')
         assert link.startswith('https://')
         if page.locator('.evidence').count():
             assert page.locator('.evidence').get_attribute('href').startswith(('https://www.interfax.ru/','https://www.rbc.ru/'))
-        page.click('[data-close=detailModal]')
+        page.keyboard.press('Escape')
 
 
 with sync_playwright() as playwright:
@@ -184,6 +229,7 @@ with sync_playwright() as playwright:
     recovery(page)
     sync_bookmarks(page)
     cards(page)
+    community(page)
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

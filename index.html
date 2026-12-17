@@ -162,12 +162,12 @@ main{padding:24px 0 84px}
 #heading{font-size:36px;letter-spacing:-1.6px}
 .hero{gap:14px}
 .catalog{margin-top:20px}
-#feature{position:relative;overflow:hidden;text-align:left;width:100%;padding:clamp(20px,4vw,36px);background:#dff5ee;color:#153f39;border-radius:26px;margin:0 0 24px}
-#feature svg{position:absolute;height:106%;width:45%;right:-2%;top:0}
-#feature span{display:block;position:relative}
-#feature .cap{font-size:11px;font-weight:700;letter-spacing:1.6px}
-#feature .name{font-weight:750;font-size:clamp(22px,5vw,36px);letter-spacing:-1px;margin:9px 0 0}
-#feature .cta{display:inline-block;background:#153f39;color:white;padding:10px 17px;border-radius:30px;font-weight:600;font-size:14px;margin-top:18px}
+.promo{position:relative;overflow:hidden;text-align:left;width:100%;padding:clamp(20px,4vw,36px);background:#dff5ee;color:#153f39;border-radius:26px;margin:0 0 24px}
+.promo svg{position:absolute;height:106%;width:45%;right:-2%;top:0}
+.promo span{display:block;position:relative}
+.promo .cap{font-size:11px;font-weight:700;letter-spacing:1.6px}
+.promo .name{font-weight:750;font-size:clamp(22px,5vw,36px);letter-spacing:-1px;margin:9px 0 0}
+.promo .cta{display:inline-block;background:#153f39;color:white;padding:10px 17px;border-radius:30px;font-weight:600;font-size:14px;margin-top:18px}
 #resultCount{font-size:21px;letter-spacing:-.7px;font-weight:700;color:var(--ink);margin:0 0 6px}
 #cards{gap:0 28px}
 .row,.info{display:flex;align-items:center}
@@ -192,11 +192,51 @@ nav [aria-pressed=true]{color:#121418;font-weight:bold}
 nav [aria-pressed=true] svg{stroke-width:2.5}
 footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(max-width:640px){#cards{grid-template-columns:1fr}.hero{display:grid;grid-template-columns:1fr}.search{width:100%}}
-@media(max-width:370px){.wrap{padding-inline:13px}#feature{padding:16px}#feature svg{right:-7%}.brand{gap:5px}}
+@media(max-width:370px){.wrap{padding-inline:13px}.promo{padding:16px}.promo svg{right:-7%}.brand{gap:5px}}
 [hidden]{display:none!important}
 #syncBar,#profileNote{font-size:14px;color:var(--muted);margin:8px 0}
 #reloadSaved{font-weight:bold;text-decoration:underline}
 #profileForm{margin-bottom:20px}
+#showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.promo{padding:20px;margin:0;isolation:isolate}
+.promo .name{font-size:23px}
+.promo svg{width:43%;right:0;z-index:-1}
+.pink{background:#ffebe5;color:#682a40}
+.plum{background:#f0eafe;color:#40296b}
+.pink .cta{background:#682a40}
+.plum .cta{background:#40296b}
+.tile{overflow:hidden;box-shadow:0 0 0 1px #1517250c,0 3px 6px #15172508}
+.tile svg{width:100%;height:100%;display:block}
+.summary{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+.summary h2{line-height:1.15;letter-spacing:-.7px;font-size:23px}
+.summary p{margin-top:5px;font-size:14px}
+.summary .tile{width:68px;height:68px;border-radius:19px}
+#detailContent small{color:var(--muted)}
+#detailContent details{margin:18px 0;padding:0 15px;border-radius:16px;background:var(--soft)}
+#detailContent summary{padding:15px 0;cursor:pointer;font-weight:600}
+#detailContent ol{padding-bottom:12px;margin:0}
+#detailContent .related{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.related .tile{width:38px;height:38px;border-radius:11px}
+.related:after{content:"›";margin-left:auto;font-size:22px;color:#777}
+#detailContent .launch{margin-top:0}
+#detailContent p.muted{font-size:14px}
+@media(max-width:1020px){
+ #showcase{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:10px;scrollbar-width:none}
+ #showcase::-webkit-scrollbar{display:none}
+ .promo{flex:0 0 min(91%,390px);scroll-snap-align:start}
+ .promo:focus-visible{outline-offset:-3px}
+}
+@media(max-width:410px){.promo{padding:17px}.promo svg{width:40%;right:-2%}.promo .name{font-size:20px}.promo .cap{font-size:10px}}
+@media(max-width:355px){.promo svg{width:36%}.promo .name{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes reveal{from{opacity:0;transform:translateY(7px)}}
+ @keyframes mark{50%{transform:scale(1.18)}}
+ .modal.open .modal-box,#showcase{animation:reveal .22s ease-out}
+ .row [aria-pressed=true] svg{animation:mark .22s ease-out}
+ .promo,.info .tile,nav button,.btn{transition:transform .18s ease}
+ .promo:active,.btn:active,nav button:active,.info:active .tile{transform:scale(.97)}
+ @media(hover:hover){.info:hover .tile{transform:translateY(-2px)}.promo:hover .cta{opacity:.88}}
+}
 </style>
 </head>
 <body>
@@ -219,7 +259,8 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  </div>
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
- <button id="feature" data-app="web.telegram.org">
+ <div id="showcase" role="group" aria-label="Рекомендуем">
+ <button class="promo" id="feature" data-app="web.telegram.org">
  <svg viewBox="0 0 200 200" aria-hidden="true">
  <g fill="none" stroke="#a4dbcc"><circle cx="105" cy="100" r="95"/><circle cx="105" cy="100" r="76"/><circle cx="105" cy="100" r="58"/></g>
  <path fill="#237e70" d="M25 92 179 36 83 126Z"/><path fill="#0f594e" d="M83 126 80 165 179 36Z"/>
@@ -227,6 +268,23 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  </svg>
  <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
  </button>
+ <button class="promo pink" data-app="squoosh.app">
+ <svg viewBox="0 0 200 200" aria-hidden="true">
+ <g transform="rotate(13 108 100)"><rect x="48" y="33" width="130" height="135" rx="20" fill="#d66b80"/><rect x="42" y="26" width="130" height="135" rx="20" fill="#fff"/><rect x="52" y="36" width="110" height="115" rx="12" fill="#ffb799"/><circle cx="126" cy="68" r="20" fill="#fff6c4"/><path fill="#de6372" d="M52 119 95 69 162 145H52Z"/><path fill="#933f62" d="M52 143 119 96 162 129V139Q162 151 150 151H64Q52 151 52 143Z"/></g>
+ <circle cx="60" cy="139" r="28" fill="#5a253d"/><path stroke="white" fill="none" stroke-width="4" d="M44 123l12 12m-12 0h12v-12m20 32-12-12m0 12v-12h12"/>
+ </svg>
+ <span class="cap">ФОТО</span><span class="name">Squoosh</span><span>Сжатие фото</span><span class="cta">Подробнее ↗</span>
+ </button>
+ <button class="promo plum" data-app="chat.deepseek.com">
+ <svg viewBox="0 0 200 200" aria-hidden="true">
+ <g fill="none" stroke="#bdb0e3"><ellipse cx="104" cy="100" rx="95" ry="55" transform="rotate(-40 104 100)"/><ellipse cx="104" cy="100" rx="95" ry="55" transform="rotate(40 104 100)"/></g>
+ <path fill="#9475cf" d="M38 61Q38 35 64 35H143Q170 35 170 61V120Q170 145 145 145H95L53 177 59 145Q38 140 38 119Z"/>
+ <path fill="#fff" d="M30 54Q30 28 56 28H135Q162 28 162 54V112Q162 137 137 137H87L45 169 51 137Q30 132 30 111Z"/>
+ <path fill="#7051b2" d="M95 40Q98 78 137 82Q98 86 95 124Q92 86 53 82Q92 78 95 40M157 1Q158 24 181 25Q158 26 157 49Q156 26 133 25Q156 24 157 1"/>
+ </svg>
+ <span class="cap">НЕЙРОСЕТИ</span><span class="name">DeepSeek</span><span>Чат с ИИ</span><span class="cta">Подробнее ↗</span>
+ </button>
+ </div>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
  <div id="syncBar" hidden><span role="status" id="syncText"></span> <button id="reloadSaved">Обновить</button></div>
  <p class="catalog-count" id="resultCount" role="status"></p>
@@ -472,20 +530,68 @@ $('profileForm').onsubmit=async e=>{
  }finally{$('profileSubmit').disabled=false}
 };
 
+// Local vector artwork. No third-party icon requests or tracking pixels.
+const symbols={
+ 'web.telegram.org':'<path fill="white" d="M5 22 42 7 35 40 22 30 16 35 17 26 36 13 14 24Z"/>',
+ 'yandex.ru/maps':'<path fill="#fff" d="M24 44C22 34 8 31 8 20a16 16 0 1 1 32 0C40 31 26 34 24 44"/><circle cx="24" cy="20" r="7" fill="#ef4747"/>',
+ 'chat.deepseek.com':'<path fill="white" d="M5 20Q16 10 29 22L37 22Q32 17 34 11L39 16 45 13Q46 21 41 24Q35 40 18 36Q8 34 5 20"/><circle fill="#4664ef" cx="14" cy="24" r="2"/><path d="M18 10q5 1 6 6m6-8-4 5" stroke="white" stroke-width="2.5"/>',
+ 'squoosh.app':'<g fill="none" stroke="#fff" stroke-width="3"><circle cx="24" cy="24" r="15"/><path d="m6 24 10-7 8 14 8-14 10 7"/></g>',
+ 'disk.yandex.ru':'<ellipse cx="24" cy="25" rx="20" ry="11" fill="#a3e6ff" transform="rotate(-32 24 25)"/><ellipse cx="24" cy="22" rx="19" ry="9" fill="#fff" transform="rotate(-32 24 22)"/>',
+ 'rutube.ru':'<path fill="white" fill-rule="evenodd" d="M10 14h18q13 0 9 10l-5 4 7 8h-8l-7-8h-8v8h-6zm6 5v4h12q6-2 0-4z"/><circle cx="38" cy="10" r="5" fill="#ff3445"/>',
+ 'ru.wikipedia.org':word('W','serif'),
+ '2gis.ru':'<path fill="#c7ed51" d="M0 0h48v28L0 40Z"/><path stroke="white" stroke-width="4" d="M0 38 48 25M25 0l-4 48"/><circle cx="24" cy="22" r="12" fill="#243947" stroke="#fff" stroke-width="4"/>',
+ 'www.openstreetmap.org':lines('M5 13 17 8 30 13 42 8V35L30 40 17 35 5 40ZM17 8V35M30 13V40'),
+ 'alice.yandex.ru':'<path fill="#fff" d="M24 7C15 7 3 30 9 35Q24 43 39 35C45 30 33 7 24 7Z"/>',
+ 'chat.qwen.ai':lines('M24 5 28 17 41 14 32 24 41 34 28 31 24 43 20 31 7 34 16 24 7 14 20 17Z'),
+ 'translate.yandex.ru':word('Я')+'<path fill="#fc4539" d="M33 0H48V15Z"/>',
+ 'www.geogebra.org/calculator':'<ellipse fill="none" stroke="white" stroke-width="3" cx="24" cy="24" rx="18" ry="12" transform="rotate(-35 24 24)"/>'+[[10,26],[20,12],[39,17],[29,35],[12,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#e1dcff"/>`).join(''),
+ 'www.desmos.com/calculator':lines('M4 28H44M20 5V43M6 38Q14 38 24 20T42 10'),
+ 'www.wolframalpha.com':lines('M24 4 29 16 42 14 34 24 42 34 29 32 24 44 19 32 6 34 14 24 6 14 19 16Z M14 24H34M24 14V34'),
+ 'www.photopea.com':lines('M9 40V24A15 15 0 1 1 24 39H17V24A7 7 0 1 1 24 31'),
+ 'www.remove.bg/ru':'<path fill="#fed263" d="m4 30 20-12 20 12-20 12Z"/><path fill="white" d="m4 18 20-12 20 12-20 12Z"/>',
+ 'www.ilovepdf.com/ru':'<path fill="white" d="M10 5h19l9 9v29H10Z"/><path fill="#ffb5a9" d="M29 5v10h9Z"/><text x="24" y="33" font-size="12" font-weight="800" text-anchor="middle" fill="#cf3426">PDF</text>',
+ 'github.com':'<path fill="#fff" d="M12 16 11 7 20 11Q24 10 28 11L37 7 36 16C44 30 34 34 29 34L31 43H17L19 34C8 33 6 24 12 16"/><path d="M19 39Q10 40 8 33" stroke="white" stroke-width="3" fill="none"/>',
+ 'trello.com':'<rect x="7" y="7" width="34" height="34" rx="6" fill="white"/><path fill="#1462ba" d="M12 12h10v22H12Zm14 0h10v14H26Z"/>',
+ 'drive.google.com':'<path fill="#179c62" d="M4 32 18 7H30L16 32Z"/><path fill="#ffbd00" d="M18 7H30L44 32H32Z"/><path fill="#3676ed" d="M4 32H44L38 42H10Z"/><path fill="#ea4932" d="M32 32H44L38 42Z"/>',
+ 'docs.google.com':'<path fill="white" d="M11 5h18l9 10v28H11Z"/><path fill="#b9d1ff" d="M29 5v10h9Z"/><path stroke="#356fdb" stroke-width="2.5" d="M16 22H32M16 28H32M16 34H26"/>',
+ 'calendar.google.com':'<rect x="8" y="9" width="32" height="32" rx="4" fill="white"/><path stroke="#f8c024" stroke-width="4" d="M15 5V14M33 5V14"/><text x="24" y="34" fill="#356fdb" text-anchor="middle" font-size="21">31</text>',
+ 'keep.google.com':lines('M18 32C18 27 12 27 12 19A12 12 0 0 1 36 19C36 27 30 27 30 32ZM19 37H29M22 41H26'),
+ 'mail.ru':word('@','Arial','#ffbf23'),
+ 'mail.google.com':'<path fill="none" stroke-width="7" stroke="#4285f4" d="M7 39V13"/><path stroke-width="7" stroke="#249c63" d="M41 39V13"/><path fill="none" stroke-width="7" stroke="#ed4836" stroke-linejoin="round" d="M5 12 24 26 43 12"/>',
+ 'vk.com':lines('M6 14Q13 35 24 34V14M24 25Q35 25 41 14M25 25Q35 25 42 34'),
+ 'dzen.ru':'<path fill="white" d="M24 2C25 21 27 23 46 24C27 25 25 27 24 46C23 27 21 25 2 24C21 23 23 21 24 2"/>',
+ 'music.yandex.ru':lines('M22 5 26 18 36 8 31 20 44 19 32 26 43 33 29 31 30 44 23 33 14 42 17 29 5 31 16 23 5 15 19 18Z','#ffcb25'),
+ 'www.ozon.ru':'<ellipse cx="24" cy="24" rx="17" ry="12" transform="rotate(-32 24 24)" stroke="white" stroke-width="6" fill="none"/>',
+ 'www.wildberries.ru':'<text x="23" y="32" text-anchor="middle" font-size="22" fill="white">WB</text>',
+ 'market.yandex.ru':lines('M7 32 17 14 20 30 31 14 33 32 41 22','#272220')
+};
+function lines(d,color='white'){
+ return `<path d="${d}" stroke="${color}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
+}
+function word(letter,font='Arial',color='white'){
+ return `<text x="24" y="35" text-anchor="middle" fill="${color}" font-family="${font}" font-size="31">${letter}</text>`;
+}
+function tile(a){
+ const backgrounds={'drive.google.com':'#fff','mail.google.com':'#fff','market.yandex.ru':'#ffce23','www.wildberries.ru':'linear-gradient(145deg,#ee32ae,#6d22c6)'};
+ const art=symbols[a.path];
+ return `<span aria-hidden="true" class="tile" style="background:${backgrounds[a.path]||'#'+a.color}">${art?`<svg viewBox="0 0 48 48">${art}</svg>`:a.mark}</span>`;
+}
+
 function renderApps(){
  const q=$('search').value.toLowerCase().trim();
  const items=services.filter(a=>
   (section!=='saved'||saved.has(a.path)) && (category==='Все'||a.category===category) &&
   [a.name,a.path,a.category,a.summary,a.alias].join(' ').toLowerCase().includes(q));
  const today=section==='today'&&!q;
- $('feature').hidden=!today;
+ $('showcase').hidden=!today;
  $('categories').hidden=section!=='catalog';
  $('resultCount').textContent=today?'Выбор VEYLO':'Найдено · '+items.length;
- const list=today?items.slice(1,7):items;
+ const highlighted=new Set(Array.from($('showcase').children,b=>b.dataset.app));
+ const list=today?items.filter(a=>!highlighted.has(a.path)).slice(0,6):items;
  $('cards').innerHTML=list.map(a=>`
   <article class="row">
    <button class="info" data-app="${a.path}">
-    <span class="tile" style="background:#${a.color}">${a.mark}</span>
+    ${tile(a)}
     <span><b>${a.name}</b><small>${a.summary}</small></span>
    </button>
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
@@ -520,17 +626,23 @@ for(const label of new Set(['Все',...services.map(a=>a.category)])){
 function showService(a){
  $('detailTitle').textContent=a.name;
  $('detailContent').innerHTML=`
- <h2>${a.name}</h2><p class="muted">${a.summary} · ${a.category}</p>
+ <div class="summary">${tile(a)}<div><h2>${a.name}</h2><p class="muted">${a.summary} · ${a.category}</p></div></div>
  <a class="btn launch" href="${a.url.href}" target="_blank" rel="noopener noreferrer">Открыть ${a.url.hostname} ↗</a>
  <button class="btn secondary" data-save="${a.path}" aria-pressed="${saved.has(a.path)}">${saved.has(a.path)?'Убрать из избранного':'В избранное'}</button>
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
- <h3>Как добавить на iPhone</h3>
- <ol><li>Откройте сайт сервиса в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol>
- <p class="muted">Доступность в России и работа в Safari не проверены. Некоторые функции могут требовать входа или приложения.</p>`;
+ <details><summary>Как добавить на iPhone</summary>
+ <ol><li>Откройте сайт сервиса в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
+ <p class="muted">Доступность в России и работа в Safari не проверены. Некоторые функции могут требовать входа или приложения.</p>
+ <h3>В той же категории</h3>
+ ${services.filter(b=>b.category===a.category&&b!==a).slice(0,2).map(b=>`<button class="related" data-app="${b.path}">${tile(b)}${b.name}</button>`).join('')}`;
+ $('detailContent').parentElement.scrollTop=0;
  syncUI();
  showModal('detailModal');
  document.querySelector('[data-close=detailModal]').focus();
 }
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('detailModal').classList.contains('open'))closeModal('detailModal');
+});
 document.addEventListener('click',event=>{
  const button=event.target.closest('button');
  if(!button)return;

@@ -193,6 +193,10 @@ nav [aria-pressed=true] svg{stroke-width:2.5}
 footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(max-width:640px){#cards{grid-template-columns:1fr}.hero{display:grid;grid-template-columns:1fr}.search{width:100%}}
 @media(max-width:370px){.wrap{padding-inline:13px}#feature{padding:16px}#feature svg{right:-7%}.brand{gap:5px}}
+[hidden]{display:none!important}
+#syncBar,#profileNote{font-size:14px;color:var(--muted);margin:8px 0}
+#reloadSaved{font-weight:bold;text-decoration:underline}
+#profileForm{margin-bottom:20px}
 </style>
 </head>
 <body>
@@ -224,7 +228,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
  </button>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
- <p hidden id="saveError" role="alert">Закладки доступны только до перезагрузки.</p>
+ <div id="syncBar" hidden><span role="status" id="syncText"></span> <button id="reloadSaved">Обновить</button></div>
  <p class="catalog-count" id="resultCount" role="status"></p>
  <div class="cards" id="cards"></div>
  <button class="btn secondary" id="allApps">Весь каталог →</button>
@@ -249,10 +253,19 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  <form id="recoveryForm" class="hidden">
   <div class="field"><label for="newPassword">Новый пароль</label><input id="newPassword" type="password" autocomplete="new-password" required></div>
   <div class="field"><label for="confirmPassword">Повтори пароль</label><input id="confirmPassword" type="password" autocomplete="new-password" required></div>
-  <button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
+  <button type="button" class="btn ghost" id="cancelPassword">Отмена</button><button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
- <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div><p class="muted">Избранное сохраняется только в этом браузере и остаётся после выхода.</p><button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
+ <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div>
+ <form id="profileForm">
+  <div class="field"><label for="profileName">Никнейм</label><input id="profileName" maxlength="32" autocomplete="nickname" placeholder="Как вас называть?"></div>
+  <button class="btn" id="profileSubmit">Сохранить имя</button>
+  <div role="status" id="profileStatus"></div>
+ </form>
+ <div class="account-summary"><strong id="profileCount"></strong><p id="profileNote" class="muted"></p>
+ <button class="btn secondary" id="importSaved" hidden>Скопировать закладки гостя в аккаунт</button></div>
+ <button class="btn ghost" id="changePassword">Изменить пароль</button>
+<button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
 
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box">
@@ -301,6 +314,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
  async function refreshSession(){if(!supa)return;const {data}=await supa.auth.getSession();session=data.session;await updateAccountUI()}
  async function updateAccountUI(){
+  selectOwner();
   $('accountOpen').textContent=session?'Аккаунт':'Войти';
   const recovering=!!recoveryUser;
   $('recoveryForm').classList.toggle('hidden',!recovering);
@@ -308,7 +322,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   $('signedInPanel').classList.toggle('hidden',!session||recovering);
   if(session)$('accountEmail').textContent=session.user.email||'Аккаунт VEYLO';
   adminRole=null;$('adminOpen').classList.add('hidden');
-  if(session&&supa&&!recovering){const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role){adminRole=data.role;$('adminOpen').classList.remove('hidden')}}
+  if(session&&supa&&!recovering){const checkedUser=session.user.id;const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role&&session?.user.id===checkedUser){adminRole=data.role;$('adminOpen').classList.remove('hidden')}}
  }
  async function loadCategories(){
   if(!supa)return;
@@ -357,9 +371,107 @@ const storageKey='veylo.store.saved.v1';
 let saved=new Set(), section='today', category='Все';
 try {
  const list=JSON.parse(localStorage.getItem(storageKey));
- if(Array.isArray(list)) saved=new Set(list);
+ if(Array.isArray(list)) saved=new Set(services.filter(a=>list.includes(a.path)).map(a=>a.path));
 } catch {}
 const bookmark='<svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>';
+const guest=saved;
+let owner=null, revision=0, busy=false, ready=true, feedback='';
+function syncUI(){
+ const note=feedback || (busy?'Синхронизация…':owner?'Избранное синхронизируется с аккаунтом.':'Закладки хранятся в этом браузере.');
+ $('syncText').textContent=note;
+ $('syncBar').hidden=section!=='saved'&&!feedback;
+ $('reloadSaved').hidden=!owner;
+ $('reloadSaved').disabled=busy;
+ $('profileCount').textContent=owner&&ready?'В избранном · '+saved.size:note;
+ $('importSaved').hidden=!owner||!services.some(a=>guest.has(a.path)&&!saved.has(a.path));
+ $('importSaved').disabled=busy||!ready;
+ $('profileNote').textContent=note;
+ if($('saveNote'))$('saveNote').textContent=note;
+ for(const btn of document.querySelectorAll('[data-save]')){
+  btn.disabled=busy||!ready;
+  const marked=saved.has(btn.dataset.save);
+  btn.setAttribute('aria-pressed',marked);
+  if(btn.closest('#detailContent'))btn.textContent=marked?'Убрать из избранного':'В избранное';
+ }
+}
+function selectOwner(){
+ const id=session?.user.id||null;
+ if(id===owner)return;
+ revision++;
+ owner=id;
+ busy=false;
+ ready=!id;
+ saved=id?new Set():guest;
+ feedback='';
+ $('profileName').value=String(session?.user.user_metadata?.nickname||'').slice(0,32);
+ $('profileStatus').textContent='';
+ $('authPassword').value='';
+ renderApps();
+ if(id)refreshSaved();
+}
+async function refreshSaved(){
+ if(!owner||busy)return;
+ const token=++revision;
+ busy=true;
+ feedback='';
+ syncUI();
+ try{
+  const {data,error}=await supa.from('store_bookmarks').select('service_path').eq('user_id',owner);
+  if(token!==revision)return;
+  if(error)throw error;
+  const paths=new Set(data.map(row=>row.service_path));
+  saved=new Set(services.filter(a=>paths.has(a.path)).map(a=>a.path));
+  ready=true;
+ }catch{
+  if(token===revision)feedback='Не удалось обновить избранное. Повторите в разделе «Избранное».';
+ }finally{
+  if(token===revision){busy=false;renderApps()}
+ }
+}
+async function savePaths(paths,remove=false){
+ if(!ready||busy||owner!==(session?.user.id||null))return;
+ const token=++revision;
+ busy=true;
+ feedback='';
+ syncUI();
+ try{
+  if(owner){
+   const table=supa.from('store_bookmarks');
+   const {error}=remove
+    ?await table.delete().eq('user_id',owner).eq('service_path',paths[0])
+    :await table.upsert(paths.map(service_path=>({user_id:owner,service_path})),{ignoreDuplicates:true});
+   if(token!==revision)return;
+   if(error)throw error;
+  }
+  for(const path of paths)remove?saved.delete(path):saved.add(path);
+  if(!owner){
+   try{localStorage.setItem(storageKey,JSON.stringify([...guest]))}
+   catch{feedback='Закладки доступны до перезагрузки страницы.'}
+  }
+ }catch{
+  if(token===revision)feedback='Не удалось сохранить изменения. Повторите попытку.';
+ }finally{
+  if(token===revision){busy=false;renderApps()}
+ }
+}
+$('importSaved').onclick=()=>savePaths(services.filter(a=>guest.has(a.path)&&!saved.has(a.path)).map(a=>a.path));
+$('reloadSaved').onclick=refreshSaved;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSaved()});
+$('profileForm').onsubmit=async e=>{
+ e.preventDefault();
+ const id=owner;
+ if(!id)return;
+ const nickname=$('profileName').value.trim();
+ $('profileSubmit').disabled=true;
+ try{
+  const {error}=await supa.auth.updateUser({data:{nickname}});
+  if(error)throw error;
+  if(id===owner)status($('profileStatus'),'Имя сохранено.','success');
+ }catch{
+  if(id===owner)status($('profileStatus'),'Не удалось сохранить имя.','error');
+ }finally{$('profileSubmit').disabled=false}
+};
+
 function renderApps(){
  const q=$('search').value.toLowerCase().trim();
  const items=services.filter(a=>
@@ -379,6 +491,7 @@ function renderApps(){
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
   </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
  $('allApps').hidden=!today;
+ syncUI();
 }
 function switchTab(tab){
  if(tab==='profile')return $('accountOpen').click();
@@ -390,6 +503,7 @@ function switchTab(tab){
  for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',button.dataset.tab===tab);
  renderApps();
  scrollTo(0,0);
+ if(tab==='saved')refreshSaved();
  if(tab==='search')$('search').focus();
 }
 for(const label of new Set(['Все',...services.map(a=>a.category)])){
@@ -413,6 +527,7 @@ function showService(a){
  <h3>Как добавить на iPhone</h3>
  <ol><li>Откройте сайт сервиса в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol>
  <p class="muted">Доступность в России и работа в Safari не проверены. Некоторые функции могут требовать входа или приложения.</p>`;
+ syncUI();
  showModal('detailModal');
  document.querySelector('[data-close=detailModal]').focus();
 }
@@ -423,14 +538,7 @@ document.addEventListener('click',event=>{
  if(tab)return switchTab(tab);
  if(app)return showService(services.find(a=>a.path===app));
  if(!save)return;
- if(saved.has(save))saved.delete(save);else saved.add(save);
- try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}
- catch{ $('saveError').hidden=false; if($('saveNote'))$('saveNote').textContent='Закладки доступны только до перезагрузки.' }
- if(button.closest('#detailContent')){
-  button.textContent=saved.has(save)?'Убрать из избранного':'В избранное';
-  button.setAttribute('aria-pressed',saved.has(save));
- }
- renderApps();
+ savePaths([save],saved.has(save));
 });
 $('allApps').onclick=()=>switchTab('catalog');
 switchTab('today');
@@ -497,7 +605,20 @@ switchTab('today');
    status(result,'Не удалось изменить пароль. Проверь требования к паролю или запроси новую ссылку.','error');
   }finally{$('savePassword').disabled=false}
  });
- $('signOut').addEventListener('click',async()=>{await supa.auth.signOut();session=null;await updateAccountUI();closeModal('authModal')});
+ $('cancelPassword').onclick=()=>{
+  recoveryUser=null;
+  $('recoveryForm').reset();
+  $('recoveryStatus').classList.add('hidden');
+  updateAccountUI();
+ };
+ $('changePassword').onclick=()=>{
+  if(!session)return;
+  recoveryUser=session.user.id;
+  $('recoveryForm').reset();
+  status($('recoveryStatus'),'Введите новый пароль.');
+  updateAccountUI();
+ };
+ $('signOut').addEventListener('click',async()=>{const {error}=await supa.auth.signOut();if(error)return status($('profileStatus'),'Выход не выполнен. Повторите попытку.','error');session=null;await updateAccountUI();closeModal('authModal')});
  $('adminOpen').addEventListener('click',async()=>{showModal('adminModal');try{await Promise.all([loadAdmin(),loadCategories()])}catch(e){$('adminList').innerHTML='<p class="form-status error">'+escapeHtml(e.message)+'</p>'}});
  document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===b));['apps','new','category'].forEach(name=>$('admin'+name[0].toUpperCase()+name.slice(1)+'Tab').classList.toggle('hidden',name!==b.dataset.adminTab))}));
  $('newAppForm').elements.name.addEventListener('input',e=>{if(!$('newAppForm').elements.slug.dataset.edited)$('newAppForm').elements.slug.value=slugify(e.target.value)});

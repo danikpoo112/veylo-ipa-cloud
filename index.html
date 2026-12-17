@@ -286,9 +286,85 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 
 .amber{background:#ffead2;color:#612e14}.amber .cta{background:#71360d}
 @media(min-width:1021px){#showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#splash{position:fixed;inset:0;background:#111217;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;letter-spacing:4px;animation:dissolve .28s .45s forwards;pointer-events:none}
+#splash svg{height:82px;width:82px;animation:arrive .4s ease-out}
+@keyframes arrive{from{transform:translateY(12px) scale(.8);opacity:0}}
+@keyframes dissolve{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+.wrap{max-width:1090px}
+header{border:0;padding:16px 0 6px}
+main{padding-top:16px}
+#heading{font-weight:780;letter-spacing:-1.9px;line-height:1.04}
+#caption{font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:650;margin-bottom:5px}
+.search input{height:48px;border-radius:16px}
+.search svg{top:13px}
+#shortcuts{margin:0 0 20px;gap:7px}
+#shortcuts button{font-size:13px;letter-spacing:-.12px;padding:0 13px;border-radius:22px;min-height:40px}
+#shortcuts button:first-child{background:var(--ink);color:var(--soft)}
+#showcase{margin-bottom:20px}
+.promo{border-radius:26px;padding:25px 22px;min-height:203px}
+#feature{background:radial-gradient(ellipse at 85% 30%,#66d4fe,transparent 58%),linear-gradient(130deg,#023885,#058bec);color:#fff}
+#feature svg{width:53%;right:-2%;transform:rotate(-8deg)}
+#feature svg g{stroke:#ffffff42}
+#feature .cta{color:#05418e;background:white}
+.promo .name{font-size:27px;margin:12px 0 0}
+.promo .cta{padding:9px 16px;font-size:13px;margin-top:22px}
+#curated h2,#resultCount{font-size:22px;letter-spacing:-.85px}
+.railHead{display:flex;align-items:center;justify-content:space-between}
+.railHead button{font-weight:600;color:var(--muted);font-size:14px}
+.strip,#promotions{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:6px 0 18px}
+.strip button{scroll-snap-align:start;display:grid;gap:6px;justify-items:center;align-content:start;width:75px;flex:none;font-size:12px}
+.strip .tile{width:62px;height:62px;border-radius:17px}
+.strip button>span:last-child{max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placement{flex:0 0 min(94%,450px);border-radius:22px;background:var(--soft);text-align:left;overflow:hidden}
+.placement span{padding:16px;display:grid}
+.placement b{font-size:22px}
+.placement img{width:100%;max-height:210px;object-fit:cover}
+.placement small{color:var(--muted)}
+.tile{position:relative}
+.tile .logo,.tile img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .logo{background-image:url('./logos.webp');background-repeat:no-repeat}
+.info{padding:14px 0}
+.info small{font-size:13px}
+#detailModal .modal-box{width:min(100%,590px)}
+#detailModal .summary .tile{height:82px;width:82px;border-radius:21px}
+#detailModal .summary h2{font-size:25px}
+#detailModal .summary{margin-bottom:20px}
+#detailContent .facts{display:flex;padding:14px 0;margin:20px 0;border-block:1px solid var(--line);font-size:13px;text-align:center}
+.facts span{flex:1;display:grid;align-content:center;gap:5px}
+.facts span+span{border-left:1px solid var(--line)}
+.facts b{font-size:15px}
+.preview{margin-top:14px;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);width:220px}
+.preview img{display:block;width:100%;max-height:410px;object-fit:cover;object-position:top}
+.preview.big{width:100%}.preview.big img{max-height:none}
+#studioOpen{margin-bottom:10px}
+#studioTabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+#studioTabs button,.studioList button{padding:9px 12px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:600}
+#studioTabs button[aria-pressed=true]{background:var(--ink);color:var(--soft)}
+#studioBody .panel{white-space:pre-line}
+#studioBody .chip{margin:5px 5px 0 0}
+#studioBody .field input,#studioBody select{padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:5px;width:100%;background:var(--soft)}
+#studioBody .uploads img{width:75px;max-height:90px;object-fit:contain;vertical-align:middle}
+#studioBody .uploads div{margin-block:14px}
+#studioBody .uploads button{margin-left:10px}
+#studioStatus,#studioBody small{color:var(--muted)}
+#clearHistory{margin-bottom:12px}
+#suggest{font-size:14px;font-weight:650}
+#detailModal .modal-head,#studioModal .modal-head{position:sticky;top:0;background:white;z-index:2;padding:6px 0}
+.dark :is(#detailModal,#studioModal) .modal-head{background:#16171c}
+@media(max-width:600px){
+ #detailModal,#studioModal{padding:0;align-items:end}
+ #detailModal .modal-box,#studioModal .modal-box{max-height:93dvh;padding:0 19px calc(38px + env(safe-area-inset-bottom));border-radius:27px 27px 0 0}
+ .promo{padding:19px;min-height:192px;flex-basis:94%}
+ .promo .name{font-size:24px}
+ #feature svg{width:47%;right:-1%}
+ .strip{gap:9px}
+ .catalog{margin-top:15px}
+}
+
 </style>
 </head>
-<body>
+<body><div id="splash" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="white"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#121318"/></svg>VEYLO</div>
 <div class="wrap">
 <header>
  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="currentColor"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="white"/></svg>VEYLO <span>Store</span></div>
@@ -299,7 +375,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </header>
 <main>
 <section class="hero">
- <div><h1 id="heading">Сегодня</h1></div>
+ <div><p id="caption"></p><h1 id="heading">Сегодня</h1></div>
  <div class="search">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
    <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5" stroke-linecap="round"/>
@@ -309,6 +385,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
+ <button data-list="Работает без VPN">Без VPN</button><button data-list="Для вас">Для вас</button><button data-list="История">История</button>
  <button data-list="Новинки" id="newLabel">Новинки</button><button data-list="Популярные">Популярные</button><button data-list="Альтернативы">Альтернативы</button><button data-list="Зарубежные">Зарубежные</button>
  </div>
  <div id="showcase" role="group" aria-label="Рекомендуем">
@@ -340,6 +417,12 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-14 100 100)"><rect x="30" y="58" width="103" height="103" rx="28" fill="#ef9347"/><rect x="67" y="26" width="103" height="103" rx="28" fill="#fff"/><path d="M92 65h52l-14-14m14 14-14 14m11 14H89l14-14M89 93l14 14" stroke="#873915" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
  <span class="cap">ПОДБОРКА</span><span class="name">Альтернативы</span><span>Чаты, видео и музыка</span><span class="cta">Смотреть ↗</span></button>
  </div>
+ <div id="curated">
+ <div id="promotions" hidden></div>
+ <section id="forYou" hidden><div class="railHead"><h2>Для вас</h2><button data-list="Для вас">Ещё →</button></div><div class="strip" id="personal"></div></section>
+ <div class="railHead"><h2>Недавно добавили</h2><button data-list="Новинки">Все →</button></div>
+ <div class="strip" id="quick"></div></div>
+ <button class="chip" hidden id="clearHistory">Очистить историю</button>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
  <p id="collectionNote" class="notice" hidden></p>
  <div id="syncBar" hidden><span role="status" id="syncText"></span> <button id="reloadSaved">Обновить</button></div>
@@ -347,11 +430,15 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  <div class="cards" id="cards"></div>
  <button class="btn secondary" id="allApps">Весь каталог →</button>
 <div id="options"><details><summary>Настройки VEYLO</summary>
- <label><input id="updates" type="checkbox"> Показывать число новинок при открытии VEYLO</label>
+ <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок при открытии VEYLO</label>
  <h3>На экран «Домой»</h3><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой» → «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
  <button id="install" class="btn secondary" hidden>Установить VEYLO</button></details>
- <button class="btn" id="premiumOpen">Premium и бизнес ↗</button></div>
+ <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес ↗</button></div>
 </section></main>
+<div class="modal" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle"><div class="modal-box wide">
+<div class="modal-head"><h3 id="studioTitle">Управление VEYLO</h3><button data-close="studioModal" class="close" aria-label="Закрыть">×</button></div>
+<div id="studioTabs"><button data-pane="catalog">Каталог</button><button data-pane="new">+ Добавить</button><button data-pane="people">Пользователи</button><button data-pane="summary">Посещения</button><button data-pane="ads">Реклама</button><button id="reviewQueue">Модерация и заявки</button><button data-pane="published">Опубликованные отзывы</button></div>
+<p id="studioStatus" role="status"></p><div id="studioBody"></div></div></div>
 <div class="modal" id="businessModal" role="dialog" aria-modal="true" aria-labelledby="businessTitle"><div class="modal-box">
 <div class="modal-head"><h3 id="businessTitle">VEYLO Premium</h3><button class="close" data-close="businessModal" aria-label="Закрыть">×</button></div>
 <div id="businessBody"></div><p role="status" id="businessStatus"></p></div></div>
@@ -379,7 +466,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
  <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div>
- <button id="inbox" class="btn secondary" hidden>Заявки и модерация</button>
+ <button id="studioOpen" hidden class="btn">Управление VEYLO</button><button id="inbox" class="btn secondary" hidden>Заявки и модерация</button>
  <button class="btn secondary hidden" id="adminOpen">Архив IPA</button>
  <form id="profileForm">
   <div class="field"><label for="profileName">Никнейм</label><input id="profileName" maxlength="32" autocomplete="nickname" placeholder="Как вас называть?"></div>
@@ -432,7 +519,10 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  const supa=window.supabase?.createClient&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
  let session=null,adminRole=null,authMode='login',recoveryUser=null;
  function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
- function closeModal(id){$(id).classList.remove('open');document.body.style.overflow=''}
+ function closeModal(id){
+ if(id==='studioModal'){panelSeq++;$('studioBody').replaceChildren()}
+ if(id==='detailModal'&&(section==='today'||category==='История'||category==='Для вас'))renderApps();
+ $(id).classList.remove('open');document.body.style.overflow=''}
  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
  document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
@@ -445,8 +535,8 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   $('authForm').classList.toggle('hidden',!!session||recovering);
   $('signedInPanel').classList.toggle('hidden',!session||recovering);
   if(session)$('accountEmail').textContent=session.user.email||'Аккаунт VEYLO';
-  $('inbox').hidden=true;adminRole=null;$('adminOpen').classList.add('hidden');
-  if(session&&supa&&!recovering){const checkedUser=session.user.id;const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role&&session?.user.id===checkedUser){adminRole=data.role;$('inbox').hidden=adminRole!=='owner';$('adminOpen').classList.remove('hidden')}}
+  $('studioOpen').hidden=true;$('inbox').hidden=true;adminRole=null;$('adminOpen').classList.add('hidden');
+  if(session&&supa&&!recovering){const checkedUser=session.user.id;const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role&&session?.user.id===checkedUser){adminRole=data.role;$('studioOpen').hidden=adminRole!=='owner';$('inbox').hidden=adminRole!=='owner';$('adminOpen').classList.remove('hidden')}}
  }
  async function loadCategories(){
   if(!supa)return;
@@ -575,7 +665,117 @@ const services = [
 ["Convertio", "convertio.co/ru", "Инструменты", "Конвертация файлов", "155ede", "C", ""],
 ["Wolfram Cloud", "www.wolframcloud.com", "Инструменты", "Вычисления в облаке", "087866", "W", ""],
 ["Яндекс Погода", "yandex.ru/pogoda", "Инструменты", "Прогноз погоды", "8344cd", "Я", ""],
-["Яндекс Расписания", "rasp.yandex.ru", "Инструменты", "Расписание транспорта", "d94c31", "Я", ""]
+["Яндекс Расписания", "rasp.yandex.ru", "Инструменты", "Расписание транспорта", "d94c31", "Я", ""],
+["Dribbble", "dribbble.com", "Дизайн", "Галерея дизайна", "1f436c", "D", ""],
+["Behance", "www.behance.net", "Дизайн", "Портфолио дизайнеров", "4c3ed3", "B", ""],
+["Unsplash", "unsplash.com", "Дизайн", "Коллекции фотографий", "047d70", "U", ""],
+["Pexels", "www.pexels.com", "Дизайн", "Фотографии и видео", "ba344e", "P", ""],
+["Pixabay", "pixabay.com", "Дизайн", "Изображения и музыка", "22252f", "P", ""],
+["Flaticon", "www.flaticon.com", "Дизайн", "Значки и стикеры", "1063b4", "F", ""],
+["Icons8", "icons8.com", "Дизайн", "Иконки и иллюстрации", "1f436c", "I", ""],
+["Lucide", "lucide.dev", "Дизайн", "Набор линейных иконок", "4c3ed3", "L", ""],
+["Font Awesome", "fontawesome.com", "Дизайн", "Библиотека пиктограмм", "047d70", "F", ""],
+["Google Fonts", "fonts.google.com", "Дизайн", "Каталог шрифтов", "ba344e", "G", ""],
+["Penpot", "penpot.app", "Дизайн", "Дизайн и прототипы", "22252f", "P", ""],
+["Haikei", "haikei.app", "Дизайн", "Генератор SVG-фонов", "1063b4", "H", ""],
+["unDraw", "undraw.co", "Дизайн", "Векторные иллюстрации", "1f436c", "u", ""],
+["PhotoRoom", "www.photoroom.com", "Фото", "Фотографии товаров", "4c3ed3", "P", ""],
+["Fotor", "www.fotor.com", "Фото", "Ретушь и коллажи", "047d70", "F", ""],
+["iLoveIMG", "www.iloveimg.com/ru", "Фото", "Массовая обработка", "ba344e", "i", ""],
+["EZGIF", "ezgif.com", "Фото", "Редактор GIF", "22252f", "E", ""],
+["PDF24", "tools.pdf24.org/ru", "Полезное", "Инструменты PDF", "1063b4", "P", ""],
+["Smallpdf", "smallpdf.com/ru", "Полезное", "Сжатие и конвертация", "1f436c", "S", ""],
+["Sejda", "www.sejda.com", "Полезное", "Редактор PDF", "4c3ed3", "S", ""],
+["CloudConvert", "cloudconvert.com", "Полезное", "Конвертер форматов", "047d70", "C", ""],
+["Zamzar", "www.zamzar.com", "Полезное", "Преобразование файлов", "ba344e", "Z", ""],
+["123apps", "123apps.com/ru", "Полезное", "Набор редакторов", "22252f", "1", ""],
+["PairDrop", "pairdrop.net", "Полезное", "Передача между устройствами", "1063b4", "P", ""],
+["Time and Date", "www.timeanddate.com", "Полезное", "Время в городах", "1f436c", "T", ""],
+["Pomofocus", "pomofocus.io", "Полезное", "Таймер для работы", "4c3ed3", "P", ""],
+["Windy", "www.windy.com", "Полезное", "Карта ветра и осадков", "047d70", "W", ""],
+["Яндекс Интернетометр", "yandex.ru/internet", "Полезное", "Проверка скорости", "ba344e", "Я", ""],
+["Wiktionary", "ru.wiktionary.org", "Учёба", "Словарные статьи", "22252f", "W", ""],
+["Викитека", "ru.wikisource.org", "Учёба", "Первоисточники и книги", "1063b4", "В", ""],
+["Викиучебник", "ru.wikibooks.org", "Учёба", "Открытые учебники", "1f436c", "В", ""],
+["Викисклад", "commons.wikimedia.org", "Учёба", "Свободные медиафайлы", "4c3ed3", "В", ""],
+["Coursera", "www.coursera.org", "Учёба", "Университетские программы", "047d70", "C", ""],
+["edX", "www.edx.org", "Учёба", "Курсы и лекции", "ba344e", "e", ""],
+["Udemy", "www.udemy.com", "Учёба", "Практические курсы", "22252f", "U", ""],
+["TED", "www.ted.com", "Учёба", "Лекции и выступления", "1063b4", "T", ""],
+["Quizlet", "quizlet.com", "Учёба", "Карточки для запоминания", "1f436c", "Q", ""],
+["AnkiWeb", "ankiweb.net", "Учёба", "Повторение по карточкам", "4c3ed3", "A", ""],
+["Lingualeo", "lingualeo.com", "Учёба", "Английский язык", "047d70", "L", ""],
+["Reverso", "context.reverso.net", "Учёба", "Перевод в контексте", "ba344e", "R", ""],
+["DeepL", "www.deepl.com/translator", "Учёба", "Перевод текстов", "22252f", "D", ""],
+["Cambridge Dictionary", "dictionary.cambridge.org", "Учёба", "Английский словарь", "1063b4", "C", ""],
+["Google Scholar", "scholar.google.com", "Учёба", "Поиск научных статей", "1f436c", "G", ""],
+["arXiv", "arxiv.org", "Учёба", "Научные препринты", "4c3ed3", "a", ""],
+["OpenStax", "openstax.org", "Учёба", "Бесплатные учебники", "047d70", "O", ""],
+["MIT OpenCourseWare", "ocw.mit.edu", "Учёба", "Материалы курсов MIT", "ba344e", "M", ""],
+["freeCodeCamp", "www.freecodecamp.org", "Учёба", "Обучение программированию", "22252f", "f", ""],
+["HTML Academy", "htmlacademy.ru", "Учёба", "Курсы веб-разработки", "1063b4", "H", ""],
+["Яндекс Практикум", "practicum.yandex.ru", "Учёба", "Обучение профессиям", "1f436c", "Я", ""],
+["Лекториум", "www.lektorium.tv", "Учёба", "Образовательные проекты", "4c3ed3", "Л", ""],
+["Арзамас", "arzamas.academy", "Учёба", "Культура и история", "047d70", "А", ""],
+["MyBook", "mybook.ru", "Книги", "Библиотека по подписке", "ba344e", "M", ""],
+["НЭБ", "rusneb.ru", "Книги", "Национальная библиотека", "22252f", "Н", ""],
+["Project Gutenberg", "www.gutenberg.org", "Книги", "Классическая литература", "1063b4", "P", ""],
+["Open Library", "openlibrary.org", "Книги", "Каталог книг", "1f436c", "O", ""],
+["Goodreads", "www.goodreads.com", "Книги", "Книжные подборки", "4c3ed3", "G", ""],
+["CodePen", "codepen.io", "Разработка", "Примеры HTML и CSS", "047d70", "C", ""],
+["CodeSandbox", "codesandbox.io", "Разработка", "Среда разработки", "ba344e", "C", ""],
+["StackBlitz", "stackblitz.com", "Разработка", "Проекты в браузере", "22252f", "S", ""],
+["JSFiddle", "jsfiddle.net", "Разработка", "Проверка JavaScript", "1063b4", "J", ""],
+["Replit", "replit.com", "Разработка", "Код в браузере", "1f436c", "R", ""],
+["MDN", "developer.mozilla.org/ru", "Разработка", "Веб-справочник", "4c3ed3", "M", ""],
+["Can I use", "caniuse.com", "Разработка", "Поддержка браузеров", "047d70", "C", ""],
+["Stack Overflow", "stackoverflow.com", "Разработка", "Вопросы разработчиков", "ba344e", "S", ""],
+["DEV Community", "dev.to", "Разработка", "Статьи о разработке", "22252f", "D", ""],
+["Хабр", "habr.com/ru", "Разработка", "Публикации об ИТ", "1063b4", "Х", ""],
+["npm", "www.npmjs.com", "Разработка", "Пакеты JavaScript", "1f436c", "n", ""],
+["PyPI", "pypi.org", "Разработка", "Пакеты Python", "4c3ed3", "P", ""],
+["Docker Hub", "hub.docker.com", "Разработка", "Образы контейнеров", "047d70", "D", ""],
+["Bitbucket", "bitbucket.org", "Разработка", "Репозитории проектов", "ba344e", "B", ""],
+["SourceForge", "sourceforge.net", "Разработка", "Открытые проекты", "22252f", "S", ""],
+["Vercel", "vercel.com", "Разработка", "Веб-хостинг", "1063b4", "V", ""],
+["Netlify", "www.netlify.com", "Разработка", "Публикация сайтов", "1f436c", "N", ""],
+["Cloudflare", "www.cloudflare.com", "Разработка", "Веб-инфраструктура", "4c3ed3", "C", ""],
+["Supabase", "supabase.com", "Разработка", "Базы данных и вход", "047d70", "S", ""],
+["Firebase", "firebase.google.com", "Разработка", "Облачная разработка", "ba344e", "F", ""],
+["Kaggle", "www.kaggle.com", "Разработка", "Данные и соревнования", "22252f", "K", ""],
+["Google Colab", "colab.research.google.com", "Разработка", "Блокноты Python", "1063b4", "G", ""],
+["Regex101", "regex101.com", "Разработка", "Проверка выражений", "1f436c", "R", ""],
+["Mermaid Live", "mermaid.live", "Разработка", "Схемы из текста", "4c3ed3", "M", ""],
+["diagrams.net", "app.diagrams.net", "Разработка", "Диаграммы и схемы", "047d70", "d", ""],
+["Miro", "miro.com", "Работа", "Совместные доски", "ba344e", "M", ""],
+["Asana", "asana.com", "Работа", "Командные задачи", "22252f", "A", ""],
+["ClickUp", "clickup.com", "Работа", "Планирование проектов", "1063b4", "C", ""],
+["Linear", "linear.app", "Работа", "Задачи команды", "1f436c", "L", ""],
+["Slack", "slack.com", "Работа", "Общение в команде", "4c3ed3", "S", ""],
+["Jitsi Meet", "meet.jit.si", "Работа", "Видеоконференции", "047d70", "J", ""],
+["Calendly", "calendly.com", "Работа", "Расписание встреч", "ba344e", "C", ""],
+["Overleaf", "www.overleaf.com", "Работа", "Редактор LaTeX", "22252f", "O", ""],
+["Google Таблицы", "sheets.google.com", "Работа", "Таблицы и формулы", "1063b4", "G", ""],
+["Яндекс Календарь", "calendar.yandex.ru", "Работа", "События и встречи", "1f436c", "Я", ""],
+["Битрикс24", "www.bitrix24.ru", "Работа", "Командная работа", "4c3ed3", "Б", ""],
+["Kaiten", "kaiten.ru", "Работа", "Доски и проекты", "047d70", "K", ""],
+["hh.ru", "hh.ru", "Работа", "Поиск вакансий", "ba344e", "h", ""],
+["Хабр Карьера", "career.habr.com", "Работа", "Вакансии в ИТ", "22252f", "Х", ""],
+["Vimeo", "vimeo.com", "Медиа", "Видео и авторские проекты", "1063b4", "V", ""],
+["Dailymotion", "www.dailymotion.com", "Медиа", "Видеоплатформа", "1f436c", "D", ""],
+["Яндекс Афиша", "afisha.yandex.ru", "Медиа", "Билеты на события", "4c3ed3", "Я", ""],
+["Афиша", "www.afisha.ru", "Медиа", "Городские события", "047d70", "А", ""],
+["ТАСС", "tass.ru", "Медиа", "Новости агентства", "ba344e", "Т", ""],
+["Коммерсантъ", "www.kommersant.ru", "Медиа", "Газета и новости", "22252f", "К", ""],
+["vc.ru", "vc.ru", "Медиа", "Бизнес и технологии", "1063b4", "v", ""],
+["Hi-Tech Mail", "hi-tech.mail.ru", "Медиа", "Технологии и обзоры", "1f436c", "H", ""],
+["Bandcamp", "bandcamp.com", "Музыка", "Независимая музыка", "4c3ed3", "B", ""],
+["TuneIn", "tunein.com", "Музыка", "Радиостанции мира", "047d70", "T", ""],
+["Mixcloud", "www.mixcloud.com", "Музыка", "Радиошоу и миксы", "ba344e", "M", ""],
+["Викигид", "ru.wikivoyage.org", "Поездки", "Путеводители", "22252f", "В", ""],
+["Rome2Rio", "www.rome2rio.com", "Поездки", "Маршруты между городами", "1063b4", "R", ""],
+["ВкусВилл", "vkusvill.ru", "Покупки", "Продукты с доставкой", "1f436c", "В", ""],
+["Лента", "lenta.com", "Покупки", "Продукты и акции", "4c3ed3", "Л", ""]
 ].map(([name,path,category,summary,color,mark,alias=''])=>({
  name,path,category,summary,color,mark,alias,history:removalHistory[path],url:new URL('https://'+path)
 }));
@@ -583,7 +783,7 @@ const storageKey='veylo.store.saved.v1';
 let saved=new Set(), section='today', category='Все';
 try {
  const list=JSON.parse(localStorage.getItem(storageKey));
- if(Array.isArray(list)) saved=new Set(services.filter(a=>list.includes(a.path)).map(a=>a.path));
+ if(Array.isArray(list)) saved=new Set(list.filter(v=>typeof v==='string'&&/^[a-z0-9./-]{1,120}$/.test(v)));
 } catch {}
 const bookmark='<svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>';
 const guest=saved;
@@ -610,6 +810,7 @@ function selectOwner(){
  const id=session?.user.id||null;
  if(id===owner)return;
  pageToken++;
+ if($('studioModal').classList.contains('open'))closeModal('studioModal');
  if($('businessModal').classList.contains('open'))closeModal('businessModal');
  $('businessBody').replaceChildren();
  if($('community')){closeModal('detailModal');$('detailContent').replaceChildren()}
@@ -636,7 +837,7 @@ async function refreshSaved(){
   if(token!==revision)return;
   if(error)throw error;
   const paths=new Set(data.map(row=>row.service_path));
-  saved=new Set(services.filter(a=>paths.has(a.path)).map(a=>a.path));
+  saved=paths;
   ready=true;
  }catch{
   if(token===revision)feedback='Не удалось обновить избранное. Повторите в разделе «Избранное».';
@@ -762,14 +963,292 @@ function word(letter,font='Arial',color='white'){
 }
 const brandPaths={"www.adobe.com/express": "M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624Z", "www.canva.com": "M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z", "www.kinopoisk.ru": "M12.049 0C5.45 0 .104 5.373.104 12S5.45 24 12.049 24c3.928 0 7.414-1.904 9.592-4.844l-9.803-5.174 6.256 6.418h-3.559l-4.373-6.086V20.4h-2.89V3.6h2.89v6.095L14.535 3.6h3.559l-6.422 6.627 9.98-5.368C19.476 1.911 15.984 0 12.05 0zm10.924 7.133-9.994 4.027 10.917-.713a11.963 11.963 0 0 0-.923-3.314zm-10.065 5.68 10.065 4.054c.458-1.036.774-2.149.923-3.314l-10.988-.74z", "chatgpt.com": "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z", "onedrive.live.com": "M19.453 9.95q.961.058 1.787.468.826.41 1.442 1.066.615.657.966 1.512.352.856.352 1.816 0 1.008-.387 1.893-.386.885-1.049 1.547-.662.662-1.546 1.049-.885.387-1.893.387H6q-1.242 0-2.332-.475-1.09-.475-1.904-1.29-.815-.814-1.29-1.903Q0 14.93 0 13.688q0-.985.31-1.887.311-.903.862-1.658.55-.756 1.324-1.325.774-.568 1.711-.861.434-.129.85-.187.416-.06.861-.082h.012q.515-.786 1.207-1.413.691-.627 1.5-1.066.808-.44 1.705-.668.896-.229 1.845-.229 1.278 0 2.456.417 1.177.416 2.144 1.16.967.744 1.658 1.78.692 1.038 1.008 2.28zm-7.265-4.137q-1.325 0-2.52.544-1.195.545-2.04 1.565.446.117.85.299.405.181.792.416l4.78 2.86 2.731-1.15q.27-.117.545-.204.276-.088.58-.147-.293-.937-.855-1.705-.563-.768-1.319-1.318-.755-.551-1.658-.856-.902-.304-1.886-.304zM2.414 16.395l9.914-4.184-3.832-2.297q-.586-.351-1.23-.539-.645-.188-1.325-.188-.914 0-1.722.364-.809.363-1.412.978-.604.616-.955 1.436-.352.82-.352 1.723 0 .703.234 1.423.235.721.68 1.284zm16.711 1.793q.563 0 1.078-.176.516-.176.961-.516l-7.23-4.324-10.301 4.336q.527.328 1.13.504.604.175 1.237.175zm3.012-1.852q.363-.727.363-1.523 0-.774-.293-1.407t-.791-1.072q-.498-.44-1.166-.68-.668-.24-1.406-.24-.422 0-.838.1t-.815.252q-.398.152-.785.334-.386.181-.761.345Z","gemini.google.com": "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81", "www.perplexity.ai": "M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z", "huggingface.co": "M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624", "www.youtube.com": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", "open.spotify.com": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z", "soundcloud.com": "M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z", "music.apple.com": "M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z", "ok.ru": "M12 0a6.2 6.2 0 0 0-6.194 6.195 6.2 6.2 0 0 0 6.195 6.192 6.2 6.2 0 0 0 6.193-6.192A6.2 6.2 0 0 0 12.001 0zm0 3.63a2.567 2.567 0 0 1 2.565 2.565 2.568 2.568 0 0 1-2.564 2.564 2.568 2.568 0 0 1-2.565-2.564 2.567 2.567 0 0 1 2.565-2.564zM6.807 12.6a1.814 1.814 0 0 0-.91 3.35 11.611 11.611 0 0 0 3.597 1.49l-3.462 3.463a1.815 1.815 0 0 0 2.567 2.566L12 20.066l3.405 3.403a1.813 1.813 0 0 0 2.564 0c.71-.709.71-1.858 0-2.566l-3.462-3.462a11.593 11.593 0 0 0 3.596-1.49 1.814 1.814 0 1 0-1.932-3.073 7.867 7.867 0 0 1-8.34 0c-.318-.2-.674-.29-1.024-.278z", "web.whatsapp.com": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "discord.com": "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z", "www.reddit.com": "M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z", "www.dropbox.com": "M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z", "www.icloud.com": "M13.762 4.29a6.51 6.51 0 0 0-5.669 3.332 3.571 3.571 0 0 0-1.558-.36 3.571 3.571 0 0 0-3.516 3A4.918 4.918 0 0 0 0 14.796a4.918 4.918 0 0 0 4.92 4.914 4.93 4.93 0 0 0 .617-.045h14.42c2.305-.272 4.041-2.258 4.043-4.589v-.009a4.594 4.594 0 0 0-3.727-4.508 6.51 6.51 0 0 0-6.511-6.27z", "drive.proton.me": "M24 6.595v12.79c0 1.36-1.11 2.462-2.482 2.462h-1.62V9a2.925 2.925 0 0 0-2.93-2.914l-9.42.053a.943.943 0 0 1-.55-.172L4.905 4.493a2.918 2.918 0 0 0-1.694-.536H.1A2.47 2.47 0 0 1 2.482 2.15h4.657c.47 0 .928.148 1.305.424l1.559 1.134c.38.276.837.424 1.308.424h10.207A2.471 2.471 0 0 1 24 6.595zM18.897 9v12.85H2.482A2.471 2.471 0 0 1 0 19.387V4.957h3.21c.4 0 .792.122 1.118.353l2.095 1.476a1.94 1.94 0 0 0 1.13.353l9.402-.052A1.922 1.922 0 0 1 18.897 9z", "www.notion.com": "M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z", "zoom.us": "M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z", "meet.google.com": "M5.53 2.13 0 7.75h5.53zm.398 0v5.62h7.608v3.65l5.47-4.45c-.014-1.22.031-2.25-.025-3.46-.148-1.09-1.287-1.47-2.236-1.36zM23.1 4.32c-.802.295-1.358.995-2.047 1.49-2.506 2.05-4.982 4.12-7.468 6.19 3.025 2.59 6.04 5.18 9.065 7.76 1.218.671 1.428-.814 1.328-1.64v-13a.828.828 0 0 0-.877-.825zM.038 8.15v7.7h5.53v-7.7zm13.577 8.1H6.008v5.62c3.864-.006 7.737.011 11.58-.009 1.02-.07 1.618-1.12 1.468-2.07v-2.51l-5.47-4.68v3.65zm-13.577 0c.02 1.44-.041 2.88.033 4.31.162.948 1.158 1.43 2.047 1.31h3.464v-5.62z", "www.figma.com": "M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z", "excalidraw.com": "M23.9428 19.8058a.1962.1962 0 0 0-.1679-.0337c-1.26-1.8552-2.8727-3.6104-4.4186-5.3152l-.2521-.284c-.0016-.0732-.0667-.1207-.1342-.1504-.0284-.0277-.0562-.0558-.0843-.0837-.0505-.1005-.1685-.1673-.2858-.1005-.4706.2347-.9068.5855-1.3274.9195-.5536.4345-1.1085.8695-1.6296 1.354a5.0577 5.0577 0 0 0-.5879.6185c-.0842.1168-.0168.2172.0843.2672-.3701.3677-.7402.736-1.109 1.1198a.1896.1896 0 0 0-.0506.1342c0 .05.0337.1.0668.1168l.6559.5012v.0169c.9237.9194 2.5538 2.1729 4.2844 3.5268.2515.201.5205.4014.7727.6017.1173.1342.2346.2847.3357.4182.0506.0662.1685.0837.2353.0331.0337.0337.0843.0668.118.1005a.2395.2395 0 0 0 .1004.0337.1534.1534 0 0 0 .1348-.0668.2371.2371 0 0 0 .0331-.1004c.0175 0 .0169.0168.0337.0168a.1915.1915 0 0 0 .1348-.0505l3.058-3.3265c.1198-.1159.0135-.2668-.0005-.2672zm-7.6277-.1336-1.5459-1.1704-.151-.0998c-.0337-.0169-.0674-.0506-.1011-.0668l-.1174-.1005c.6597-.659 1.3297-1.3074 1.9996-1.9557-.4874.4844-1.4622 1.9057-1.2606 2.3733.0023 0 .0186.0419.0674.0842.3704.311.7398.6232 1.109.9357zm4.0997 3.1261-1.277-.97a26.9056 26.9056 0 0 0-1.5795-1.5044c.689.5181 1.2769.9694 1.3611 1.053.6722.585.6379.485 1.0922.8696l.5542.4008c-.0735.103-.151.1477-.151.151zm.3357.2503-.0337-.0168c.0506-.0331.1011-.0668.1517-.1168zM.5885 3.4751c.0331.2172.0843.4344.1174.6354.2015 1.103.4031 2.1061.7726 2.8583l.1516.568c.0506.2173.1342.485.2185.5519.8568.7521 2.1674 1.8714 3.5785 2.9419a.1775.1775 0 0 0 .2185 0s0 .0162.0168.0162a.1528.1528 0 0 0 .118.0506.1912.1912 0 0 0 .1341-.0506c1.798-1.9887 3.1418-3.6267 4.0997-4.9974.0674-.0668.0843-.1673.0843-.251.0668-.0668.1173-.1504.1847-.2004.0668-.0668.0668-.184 0-.2346l-.0168-.0163c0-.033-.0169-.0836-.0506-.1005-.42-.4007-.722-.6848-1.0416-.9856A93.5546 93.5546 0 0 1 6.822 1.9876c-.0169-.0169-.0337-.0337-.0674-.0337-.3358-.1168-1.0248-.2341-1.8817-.3845C3.596 1.3527 1.865 1.0519.3027.583c0 0-.1011 0-.118.0169L.1348.6505C.0498.7139.0222.7058 0 .7167.017.8172.017.884.0506 1.0013c0 .0331.0673.3009.0673.334zm7.1909 4.7802-.0337.0337a.0362.0362 0 0 1 .0337-.0337zM6.553 2.238c.101.1005.5211.5019.6216.5855-.4369-.201-1.5284-.7022-2.0333-.8695.5043.1005 1.1933.201 1.4117.284ZM.7901 1.4027c.2521.4344.4537 1.9388.6553 3.4095-.118-.4682-.2016-.9357-.3027-1.3708C.9917 2.673.84 1.9876.6385 1.3858c.1232 0 .1516.0212.1516.0169zm-.2858-.3683c0-.0162 0-.033-.0169-.033.0843 0 .1342.0168.2016.0499.0006.0057-.1448-.0169-.1847-.0169zM23.6738.8172c.0169-.0662-.3358-.367-.2184-.3845.2527-.0163.2527-.4008 0-.4008-.3358.0169-.6884.0999-1.008.1504-.5878.1168-1.1926.2341-1.781.3671-1.327.2846-2.6375.5855-3.9481.937-.4032.1167-.857.2003-1.2432.4007-.1348.0668-.118.2004-.0506.284-.0337.0169-.0505.0169-.0842.0337-.1174.0169-.2185.0337-.3358.05-.1011.0168-.1516.1004-.1348.201 0 .0162.0169.0499.0169.0661-.7059.9363-1.4954 1.9226-2.3523 2.9757-.84.9694-1.7306 1.9893-2.6212 3.0424-2.8396 3.3096-6.0487 7.0705-9.5936 10.38a.1613.1613 0 0 0 0 .2341c.0169.0163.0337.0331.0506.0331-.0506.0506-.1011.0843-.1517.1336-.0337.0337-.0505.0668-.0505.1005a.364.364 0 0 0-.0668.0837c-.0674.0667-.0674.1835.0169.234.0667.0662.1847.0662.2346-.0168.0175-.0169.0175-.0337.0337-.0337a.2648.2648 0 0 1 .3701 0c.2016.2178.4032.435.588.6186l-.4201-.3508c-.0674-.0668-.1847-.05-.2347.0168-.068.0662-.0511.1835.0163.234l4.4691 3.7273c.0337.0337.0674.0337.118.0337.0505 0 .0842-.0169.1173-.0506l.101-.0999c.017.0163.05.0163.0669.0163.0505 0 .0842-.0163.118-.05 6.0486-6.0505 10.9216-10.6141 16.4997-14.6927.05-.0331.0668-.1.0668-.1505.0674 0 .118-.05.151-.1167 1.0254-3.1255 1.227-5.9007 1.2938-7.2709 0-.0579.0169-.0371.0169-.0668.0168-.0337.0168-.0505.0168-.0505a.9784.9784 0 0 0-.0668-.6186zm-10.82 4.9144c.2684-.3008.5374-.6186.8064-.9026-1.7306 2.2734-4.6033 5.7665-8.67 9.9288C7.7626 11.699 10.5517 8.54 12.854 5.7316ZM5.1414 23.4662c-.0162-.0168-.0162-.0168 0-.0168zm2.5033-2.156c.1348-.1505.2695-.284.4206-.4345 0 0 0 .0163.0168.0163-.2236.1978-.4334.4182-.4374.4182zm.6896-.6686c.0994-.0993.14-.1724.2852-.3177.9917-1.0193 2.0164-2.0393 3.058-3.0755l.0169-.0168c.2521-.2004.5542-.4177.8232-.6186a228.0627 228.0627 0 0 0-4.1833 4.0286zm6.5187-16.732c-.5543.719-1.1759 1.6716-1.697 2.4238-1.6463 2.3733-6.9393 8.1735-7.0566 8.274A1189.6473 1189.6473 0 0 1 1.26 19.204l-.1005.1005c-.0843-.1005-.0843-.251.0168-.3346 7.476-7.0037 12.0132-12.837 13.845-15.3944-.0506.1167-.0843.2166-.1685.334zm2.9064 3.4269c-.6716-.3851-.9905-.9869-.8064-1.5712l.0506-.201a.7753.7753 0 0 1 .0842-.1666c.1848-.301.4538-.5518.7564-.7023.0163 0 .0331 0 .05-.0168-.0169-.0337-.0169-.0837-.0169-.1336.0169-.1005.0843-.1673.2016-.1673.2016 0 .8238.1841 1.059.3845.0669.05.1343.1168.2017.1836.0842.1004.2184.2677.2852.4013.0337.0169.0674.1841.118.2678.0336.1336.0667.284.0505.4176-.0169.0169 0 .1167-.0169.1167a1.6055 1.6055 0 0 1-.2184.6186c-.0307.0307.0064.0119-.0505.0668-.0843.1342-.2016.251-.319.3346-.3869.2672-.8238.3508-1.2606.234-.1105-.0473-.1672-.0667-.1685-.0667zm4.3692 1.4039c0 .0168-.0168.0499 0 .0667-.0337 0-.0505.0169-.0842.0337-1.3274.9689-2.6212 1.9888-3.915 3.0256 1.109-.9868 2.218-1.9894 3.3776-2.9756.3358-.3009.5711-.6854.6379-1.1199l.1685-1.003v-.0332c.0842-.201.4032-.1173.3526.1-.0042-.0012-.1731.795-.5374 1.9057z", "todoist.com": "M21 0H3C1.35 0 0 1.35 0 3v3.858s3.854 2.24 4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.608 8.136-4.675.279-.161.58-.107.748-.01.164.097.606.348.84.48.232.134.221.502.013.622l-9.712 5.59c-.346.2-.69.204-1.048.002C3.478 10.907.998 9.463 0 8.882v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.008.164.096.606.347.84.48.232.133.221.5.013.62-.208.121-9.288 5.346-9.712 5.59-.346.2-.69.205-1.048.002C3.478 14.951.998 13.506 0 12.926v2.02l4.098 2.38c.31.18.694.177 1.004 0 .26-.147 8.02-4.609 8.136-4.676.279-.16.58-.106.748-.009.164.097.606.348.84.48.232.133.221.502.013.622l-9.712 5.59c-.346.199-.69.204-1.048.001C3.478 18.994.998 17.55 0 16.97V21c0 1.65 1.35 3 3 3h18c1.65 0 3-1.35 3-3V3c0-1.65-1.35-3-3-3z", "gitlab.com": "m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z", "mail.proton.me": "m15.24 8.998 3.656-3.073v15.81H2.482C1.11 21.735 0 20.609 0 19.223V6.944l7.58 6.38a2.186 2.186 0 0 0 2.871-.042l4.792-4.284h-.003zm-5.456 3.538 1.809-1.616a2.438 2.438 0 0 1-1.178-.533L.905 2.395A.552.552 0 0 0 0 2.826v2.811l8.226 6.923a1.186 1.186 0 0 0 1.558-.024zM23.871 2.463a.551.551 0 0 0-.776-.068l-3.199 2.688v16.653h1.623c1.371 0 2.481-1.127 2.481-2.513V2.824a.551.551 0 0 0-.129-.36z", "www.duolingo.com": "M14.484 18.213c1.142 1.033 2.657 1.662 4.316 1.662l.294-.001c1.985-.038 3.749-.976 4.905-2.422v1.98c0 2.522-2.043 4.568-4.567 4.568H4.569C2.045 23.998.002 21.954.002 19.43v-1.92c1.181 1.443 2.976 2.365 4.985 2.365l.35-.001c1.61-.027 3.076-.646 4.191-1.648.555.764 1.456 1.26 2.473 1.26 1.023 0 1.928-.502 2.483-1.273zm-5.349-.996c-.989 1.022-2.375 1.658-3.909 1.658h-.239c-2.229 0-4.146-1.343-4.987-3.262v-7.16c.281-.64.68-1.216 1.169-1.699-.035-.731.132-1.469.511-2.128.256-.44.867-.504 1.21-.124l.766.851c.007-.003.014-.003.021-.005-.098-.78.037-1.587.419-2.308.24-.45.757-.53 1.114-.164 0 0 3.939 3.979 4.035 4.084 1.542 1.348 4.066 1.287 5.686-.18.002-.003.007-.005.009-.007.042-.042 3.855-3.9 3.855-3.9.3361-.3451.8619-.3101 1.113.164.385.724.518 1.535.417 2.32.002.001.003.001.004.002l.007.002c.001 0 .002 0 .003.001l.776-.86c.342-.38.954-.316 1.207.124.387.673.553 1.427.509 2.173.496.501.897 1.099 1.169 1.762v6.941c-.816 1.978-2.761 3.373-5.032 3.373H18.8c-1.547 0-2.945-.648-3.936-1.686a.8386.8386 0 0 0-.009-.067c.313-.017.528-.162.688-.33.152-.16.299-.397.299-.776 0 0-.022-.312-.024-.324.693.767 1.696 1.249 2.811 1.249 2.092 0 3.787-1.696 3.787-3.787v-2.243c0-2.092-1.697-3.787-3.787-3.787-2.093 0-3.787 1.695-3.787 3.787v2.243c0 .266.027.526.079.776-.712-.784-1.744-1.278-2.842-1.278-1.239 0-2.339.523-3.064 1.355.063-.274.097-.56.097-.853v-2.243c0-2.092-1.697-3.787-3.788-3.787-2.09 0-3.787 1.695-3.787 3.787v2.243c0 2.093 1.697 3.787 3.787 3.787 1.151 0 2.182-.513 2.876-1.322-.008.035-.039.395-.039.395 0 .378.147.616.298.775.16.168.374.312.688.331a.7783.7783 0 0 0-.012.097zm.997.073c.729.131 1.733.305 1.792.305h.157c.059 0 1.789-.303 1.789-.303-.327.705-1.041 1.194-1.869 1.194-.829 0-1.543-.49-1.869-1.196zm-.971-1.379c.246-1.313 1.462-2.259 2.918-2.259 1.324 0 2.521.97 2.763 2.259v.105c0 .082-.029.115-.103.106l-2.658.473h-.157l-2.66-.476c-.075.01-.103-.023-.103-.105Zm8.023-6.392c.255-.14.549-.22.861-.22.992 0 1.798.804 1.798 1.798v1.919c0 .991-.804 1.797-1.798 1.797-.991 0-1.797-.803-1.797-1.797v-1.542c.034.003.068.005.103.005.64 0 1.16-.518 1.16-1.156 0-.312-.125-.596-.327-.804zM5.162 9.461c.227-.104.48-.162.746-.162.991 0 1.798.804 1.798 1.798v1.919c0 .991-.804 1.797-1.798 1.797-.991 0-1.797-.803-1.797-1.797v-1.571c.089.022.182.034.278.034.641 0 1.16-.518 1.16-1.156 0-.342-.149-.65-.387-.862ZM.002 6.554V4.568C.002 2.044 2.045 0 4.569 0h14.865c2.522 0 4.565 2.044 4.565 4.568v2.041a5.1847 5.1847 0 0 0-.164-.197 4.8592 4.8592 0 0 0-.646-2.284c-.433-.754-1.315-1.037-2.07-.786a4.785 4.785 0 0 0-.327-.774h-.001c-.287-.54-.758-.835-1.248-.908-.493-.073-1.033.072-1.464.515l-3.82 3.864c-1.226 1.11-3.127 1.199-4.313.205-.103-.109-4.025-4.071-4.025-4.071-.427-.438-.966-.584-1.46-.51-.489.073-.961.367-1.248.907v.002c-.133.25-.241.508-.327.771-.753-.252-1.635.029-2.071.782 0 0-.001.001-.001.002-.4.694-.613 1.459-.645 2.23-.057.065-.113.13-.167.197z", "www.khanacademy.org": "M21.724 4.973L13.418.328a3.214 3.214 0 0 0-2.828 0L2.276 4.973A3.05 3.05 0 0 0 .862 7.371v9.256a3.05 3.05 0 0 0 1.414 2.4l8.306 4.645a3.214 3.214 0 0 0 2.828 0l8.314-4.645a3.05 3.05 0 0 0 1.414-2.4V7.373a3.05 3.05 0 0 0-1.414-2.4zM12 4.921a2.571 2.571 0 1 1 .001 5.143A2.571 2.571 0 0 1 12 4.92zm3.094 13.627a9.119 9.119 0 0 1-3.103.549 8.972 8.972 0 0 1-3.076-.55 8.493 8.493 0 0 1-5.486-7.987v-.857c4.646.017 8.074 3.823 8.074 8.51v.198h.926v-.197c0-4.688 3.445-8.51 8.056-8.51.026.29.043.582.086.856a8.502 8.502 0 0 1-5.477 7.988z", "translate.google.com": "M22.401 4.818h-9.927L10.927 0H1.599C.72 0 .002.719.002 1.599v16.275c0 .878.72 1.597 1.597 1.597h10L13.072 24H22.4c.878 0 1.597-.707 1.597-1.572V6.39c0-.865-.72-1.572-1.597-1.572zm-15.66 8.68c-2.07 0-3.75-1.68-3.75-3.75 0-2.07 1.68-3.75 3.75-3.75 1.012 0 1.86.375 2.512.976l-.99.952a2.194 2.194 0 0 0-1.522-.584c-1.305 0-2.363 1.08-2.363 2.409S5.436 12.16 6.74 12.16c1.507 0 2.13-1.08 2.19-1.808l-2.188-.002V9.066h3.51c.05.23.09.457.09.764 0 2.147-1.434 3.669-3.602 3.669zm16.757 8.93c0 .59-.492 1.072-1.097 1.072h-8.875l3.649-4.03h.005l-.74-2.302.006-.005s.568-.488 1.277-1.24c.712.771 1.63 1.699 2.818 2.805l.771-.772c-1.272-1.154-2.204-2.07-2.89-2.805.919-1.087 1.852-2.455 2.049-3.707h2.034v.002h.002v-.94h-4.532v-1.52h-1.471v1.52H14.3l-1.672-5.21.006.022h9.767c.605 0 1.097.48 1.097 1.072v16.038zm-6.484-7.311c-.536.548-.943.873-.943.873l-.008.004-1.46-4.548h4.764c-.307 1.084-.988 2.108-1.651 2.904-1.176-1.392-1.18-1.844-1.18-1.844h-1.222s.05.678 1.7 2.61z"};
 const world=new Set(["chatgpt.com", "gemini.google.com", "www.perplexity.ai", "huggingface.co", "www.youtube.com", "open.spotify.com", "soundcloud.com", "music.apple.com", "ok.ru", "web.whatsapp.com", "discord.com", "www.reddit.com", "www.dropbox.com", "www.icloud.com", "onedrive.live.com", "drive.proton.me", "www.notion.com", "zoom.us", "meet.google.com", "www.figma.com", "www.canva.com", "excalidraw.com", "todoist.com", "gitlab.com", "mail.proton.me", "www.duolingo.com", "www.khanacademy.org", "translate.google.com", "pixlr.com", "tinypng.com", "www.adobe.com/express", "fast.com", "convertio.co/ru", "www.wolframcloud.com", "web.telegram.org", "github.com", "mail.google.com", "drive.google.com", "docs.google.com", "www.openstreetmap.org", "squoosh.app", "www.photopea.com", "www.desmos.com/calculator", "www.geogebra.org/calculator", "www.wolframalpha.com", "calendar.google.com", "keep.google.com", "trello.com", "chat.qwen.ai", "chat.deepseek.com", "www.ilovepdf.com/ru", "www.remove.bg/ru"]);
+const logos={"web.telegram.org": 0, "yandex.ru/maps": 1, "squoosh.app": 2, "rutube.ru": 3, "cloud.mail.ru": 4, "2gis.ru": 5, "www.openstreetmap.org": 6, "alice.yandex.ru": 7, "translate.yandex.ru": 8, "www.geogebra.org/calculator": 9, "www.desmos.com/calculator": 10, "www.wolframalpha.com": 11, "www.photopea.com": 12, "www.remove.bg/ru": 13, "www.ilovepdf.com/ru": 14, "github.com": 15, "trello.com": 16, "dzen.ru": 17, "www.cbr.ru": 18, "fincult.info": 19, "giga.chat": 20, "chatgpt.com": 21, "www.perplexity.ai": 22, "huggingface.co": 23, "www.kinopoisk.ru": 24, "www.ivi.ru": 25, "okko.tv": 26, "vkvideo.ru": 27, "www.youtube.com": 28, "zvuk.com": 29, "open.spotify.com": 30, "soundcloud.com": 31, "music.apple.com": 32, "ok.ru": 33, "web.max.ru": 34, "web.whatsapp.com": 35, "www.reddit.com": 36, "www.gosuslugi.ru": 37, "sfr.gov.ru": 38, "www.icloud.com": 39, "onedrive.live.com": 40, "drive.proton.me": 41, "www.notion.com": 42, "telemost.yandex.ru": 43, "zoom.us": 44, "www.figma.com": 45, "www.canva.com": 46, "excalidraw.com": 47, "todoist.com": 48, "gitlab.com": 49, "mail.proton.me": 50, "cyberleninka.ru": 51, "stepik.org": 52, "openedu.ru": 53, "www.khanacademy.org": 54, "gramota.ru": 55, "www.aviasales.ru": 56, "travel.yandex.ru": 57, "ostrovok.ru": 58, "www.lamoda.ru": 59, "pixlr.com": 60, "tinypng.com": 61, "www.adobe.com/express": 62, "fast.com": 63, "convertio.co/ru": 64, "www.wolframcloud.com": 65, "yandex.ru/pogoda": 66, "rasp.yandex.ru": 67, "unsplash.com": 68, "icons8.com": 69, "lucide.dev": 70, "fontawesome.com": 71, "penpot.app": 72, "undraw.co": 73, "www.photoroom.com": 74, "www.fotor.com": 75, "www.iloveimg.com/ru": 76, "ezgif.com": 77, "tools.pdf24.org/ru": 78, "smallpdf.com/ru": 79, "www.sejda.com": 80, "cloudconvert.com": 81, "www.zamzar.com": 82, "123apps.com/ru": 83, "www.timeanddate.com": 84, "pomofocus.io": 85, "www.windy.com": 86, "yandex.ru/internet": 87, "www.coursera.org": 88, "www.edx.org": 89, "www.ted.com": 90, "quizlet.com": 91, "ankiweb.net": 92, "lingualeo.com": 93, "www.deepl.com/translator": 94, "scholar.google.com": 95, "arxiv.org": 96, "openstax.org": 97, "ocw.mit.edu": 98, "www.freecodecamp.org": 99, "htmlacademy.ru": 100, "practicum.yandex.ru": 101, "www.lektorium.tv": 102, "arzamas.academy": 103, "mybook.ru": 104, "www.gutenberg.org": 105, "openlibrary.org": 106, "www.goodreads.com": 107, "jsfiddle.net": 108, "developer.mozilla.org/ru": 109, "caniuse.com": 110, "stackoverflow.com": 111, "dev.to": 112, "habr.com/ru": 113, "hub.docker.com": 114, "bitbucket.org": 115, "sourceforge.net": 116, "vercel.com": 117, "www.netlify.com": 118, "www.cloudflare.com": 119, "supabase.com": 120, "firebase.google.com": 121, "www.kaggle.com": 122, "colab.research.google.com": 123, "regex101.com": 124, "mermaid.live": 125, "app.diagrams.net": 126, "miro.com": 127, "asana.com": 128, "clickup.com": 129, "linear.app": 130, "slack.com": 131, "meet.jit.si": 132, "calendly.com": 133, "www.overleaf.com": 134, "calendar.yandex.ru": 135, "www.bitrix24.ru": 136, "career.habr.com": 137, "vimeo.com": 138, "www.dailymotion.com": 139, "afisha.yandex.ru": 140, "www.afisha.ru": 141, "www.kommersant.ru": 142, "vc.ru": 143, "hi-tech.mail.ru": 144, "tunein.com": 145, "www.rome2rio.com": 146};
+const logoSide=13;
+const previews=new Set(["ezgif.com", "tinypng.com", "www.freecodecamp.org", "www.overleaf.com", "excalidraw.com", "haikei.app", "lucide.dev", "openlibrary.org", "pomofocus.io", "squoosh.app", "undraw.co", "unsplash.com", "www.desmos.com/calculator", "www.gutenberg.org", "www.photopea.com"]);
+Object.assign(brandPaths,{"dribbble.com": "M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z", "www.behance.net": "M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z", "www.pexels.com": "M1.5 0A1.5 1.5 0 000 1.5v21A1.5 1.5 0 001.5 24h21a1.5 1.5 0 001.5-1.5v-21A1.5 1.5 0 0022.5 0h-21zm6.75 6.75h5.2715a3.843 3.843 0 01.627 7.6348V17.25H8.25V6.75zm1.5 1.5v7.5h2.8984v-2.8145h.873a2.343 2.343 0 100-4.6855H9.75Z", "pixabay.com": "M2 0a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2Zm10.193 5.5h2.499l1.967 2.872L18.854 5.5h2.482l-3.579 4.592 3.91 4.813h-2.638l-2.395-3.064-2.15 3.064h-2.579l3.579-4.813zm-5.045.004c1.32.033 2.42.49 3.3 1.371.879.881 1.335 1.986 1.37 3.317-.035 1.331-.491 2.441-1.37 3.328-.88.887-1.98 1.346-3.3 1.38H4.346v3.768H2.5v-8.476c.032-1.33.486-2.436 1.359-3.317.873-.88 1.97-1.338 3.29-1.37Zm0 1.864c-.797.02-1.46.294-1.985.823-.525.53-.797 1.196-.817 2v2.847h2.802c.808-.019 1.476-.294 2.003-.826.528-.532.8-1.206.82-2.02-.02-.805-.292-1.47-.82-2-.527-.53-1.195-.805-2.003-.824Z", "fonts.google.com": "M4 2.8A3.6 3.6 0 1 0 4 10a3.6 3.6 0 0 0 0-7.2zm7.6 0v18.4h7.2a5.2 5.2 0 1 1 0-10.4 4 4 0 1 1 0-8zm7.2 0v8a4 4 0 1 0 0-8zm0 8v10.4A5.2 5.2 0 0 0 24 16a5.2 5.2 0 0 0-5.2-5.2zm-7.7-7.206L0 21.199h8.8l2.3-3.64Z", "www.udemy.com": "M12 0L5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573zM5.81 10.148v8.144c0 1.85.589 3.243 1.741 4.234S10.177 24 11.973 24s3.269-.482 4.448-1.474c1.179-.991 1.768-2.439 1.768-4.314v-8.064h-3.242v7.85c0 2.036-1.509 3.055-2.948 3.055-1.428 0-2.947-.991-2.947-3.027v-7.878z", "codepen.io": "M18.144 13.067v-2.134L16.55 12zm1.276 1.194a.628.628 0 01-.006.083l-.005.028-.011.053-.01.031c-.005.016-.01.031-.017.047l-.014.03a.78.78 0 01-.021.043l-.019.03a.57.57 0 01-.08.1l-.026.025a.602.602 0 01-.036.03l-.029.022-.01.008-6.782 4.522a.637.637 0 01-.708 0L4.864 14.79l-.01-.008a.599.599 0 01-.065-.052l-.026-.025-.032-.034-.021-.028a.588.588 0 01-.067-.11l-.014-.031a.644.644 0 01-.017-.047l-.01-.03c-.004-.018-.008-.036-.01-.054l-.006-.028a.628.628 0 01-.006-.083V9.739c0-.028.002-.055.006-.083l.005-.027.011-.054.01-.03a.574.574 0 01.12-.217l.031-.034.026-.025a.62.62 0 01.065-.052l.01-.008 6.782-4.521a.638.638 0 01.708 0l6.782 4.521.01.008.03.022.035.03c.01.008.017.016.026.025a.545.545 0 01.08.1l.019.03a.633.633 0 01.021.043l.014.03c.007.016.012.032.017.047l.01.031c.004.018.008.036.01.054l.006.027a.619.619 0 01.006.083zM12 0C5.373 0 0 5.372 0 12 0 18.627 5.373 24 12 24c6.628 0 12-5.372 12-12 0-6.627-5.372-12-12-12m0 10.492L9.745 12 12 13.51 14.255 12zm.638 4.124v2.975l4.996-3.33-2.232-1.493zm-6.272-.356l4.996 3.33v-2.974l-2.764-1.849zm11.268-4.52l-4.996-3.33v2.974l2.764 1.85zm-6.272-.356V6.41L6.366 9.74l2.232 1.493zm-5.506 1.549v2.134L7.45 12Z", "codesandbox.io": "M0 24H24V0H0V2.45455H21.5455V21.5455H2.45455V0H0Z", "stackblitz.com": "M10.797 14.182H3.635L16.728 0l-3.525 9.818h7.162L7.272 24l3.524-9.818Z", "replit.com": "M2 1.5A1.5 1.5 0 0 1 3.5 0h7A1.5 1.5 0 0 1 12 1.5V8H3.5A1.5 1.5 0 0 1 2 6.5ZM12 8h8.5A1.5 1.5 0 0 1 22 9.5v5a1.5 1.5 0 0 1-1.5 1.5H12ZM2 17.5A1.5 1.5 0 0 1 3.5 16H12v6.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 2 22.5Z", "www.npmjs.com": "M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z", "pypi.org": "M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092z M23.621 5.618l-3.04 1.107v3.912l3.339-1.215V5.509zM23.92 13.457V9.544l-3.336 1.215v3.913zM20.47 14.71V10.8L17.17 12v3.913zM17.034 19.996v-3.912l-3.313 1.206v3.912zM17.17 16.057v3.868l3.314-1.206V14.85l-3.314 1.206zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946z M13.225 9.315l.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zM20.507 10.664V6.751L17.17 7.965v3.913zM17.058 11.918V8.005l-3.302 1.202v3.912zM13.643 9.246l-3.336 1.215v3.913l3.336-1.215zM6.907 13.165l3.322 1.209v-3.913L6.907 9.252z M10.34 7.873l3.281 1.193V5.198l-3.28-1.193zM20.507 2.715L17.19 3.922v3.913l3.317-1.207zM16.95 3.903L13.724 2.73l-3.269 1.19 3.225 1.174zM15.365 4.606l-1.624.592v3.868l3.317-1.207V3.991l-1.693.615zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.074.663.464s-.297.813-.663.946z M10.229 18.41v-3.914l-3.322-1.209V17.2zM13.678 17.182v-3.913l-3.371 1.227v3.913z M13.756 17.154l3.3-1.2V12.04l-3.3 1.2zM13.678 21.217l-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037-.078-.027zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96L.078 18.752v-3.913l2.361.86.96.349v3.913zm.015-3.99L.335 14.85l-.182-.066 3.262-1.187v2.374zm3.399 5.231l-3.321-1.209v-3.912l3.321 1.209v3.912zM23.791 5.434l-3.21-1.17v2.338zM20.387 2.643l-3.24-1.18-3.27 1.19 3.247 1.182z", "sheets.google.com": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z", "bandcamp.com": "M0 18.75l7.437-13.5H24l-7.438 13.5H0z", "www.mixcloud.com": "M2.462 8.596l1.372 6.49h.319l1.372-6.49h2.462v6.808H6.742v-5.68l.232-.81h-.402l-1.43 6.49H2.854l-1.44-6.49h-.391l.222.81v5.68H0V8.596zM24 8.63v1.429L21.257 12 24 13.941v1.43l-3.235-2.329h-.348l-3.226 2.329v-1.43l2.734-1.94-2.733-1.942V8.63l3.225 2.338h.348zm-7.869 2.75v1.24H9.304v-1.24z"});
+const glyphs={
+ 'Дизайн':'M10 36L15 25L33 7L41 15L23 33Z M28 12L36 20M10 40H38',
+ 'Фото':'M7 14H16L19 9H29L32 14H41V37H7ZM31 25A7 7 0 1 1 17 25A7 7 0 1 1 31 25',
+ 'Полезное':'M13 18L6 25L13 32M35 18L42 25L35 32M29 9L19 39',
+ 'Разработка':'M15 14L6 24L15 34M33 14L42 24L33 34M28 10L20 38',
+ 'Учёба':'M4 20L24 10L44 20L24 30ZM12 25V34Q24 42 36 34V25',
+ 'Книги':'M24 13Q16 8 6 11V35Q16 33 24 38Q32 33 42 35V11Q32 8 24 13V38',
+ 'Работа':'M6 16H42V37H6ZM17 16V10H31V16M6 23L24 28L42 23',
+ 'Медиа':'M8 11H40V37H8ZM20 17L31 24L20 31Z',
+ 'Музыка':'M19 32V13L36 9V28M19 32A6 5 0 1 1 7 32A6 5 0 1 1 19 32M36 28A6 5 0 1 1 24 28A6 5 0 1 1 36 28',
+ 'Поездки':'M8 17H40V36H8ZM18 17V11H30V17M15 17V36M33 17V36',
+ 'Покупки':'M9 16H39L42 39H6ZM17 20V14A7 7 0 1 1 31 14V20'
+};
 function tile(a){
  const backgrounds={'drive.google.com':'#fff','mail.google.com':'#fff','market.yandex.ru':'#ffce23','www.wildberries.ru':'linear-gradient(145deg,#ee32ae,#6d22c6)'};
- const art=symbols[a.path]||(brandPaths[a.path]?'<path transform="translate(9 9) scale(1.25)" fill="white" d="'+brandPaths[a.path]+'"/>':word(a.mark));
- return `<span aria-hidden="true" class="tile" style="background:${backgrounds[a.path]||'#'+a.color}">${art?`<svg viewBox="0 0 48 48">${art}</svg>`:a.mark}</span>`;
+ const art=symbols[a.path]||(brandPaths[a.path]?'<path transform="translate(9 9) scale(1.25)" fill="white" d="'+brandPaths[a.path]+'"/>':lines(glyphs[a.category]||'M24 6L41 24L24 42L7 24ZM18 24H30'));
+ const i=logos[a.path];
+ const overlay=a.icon?'<img alt="" src="'+a.icon+'">':Number.isInteger(i)?`<span class="logo" style="background-size:${logoSide*100}% auto;background-position:${i%logoSide/(logoSide-1)*100}% ${Math.floor(i/logoSide)/(logoSide-1)*100}%"></span>`:'';
+ return `<span aria-hidden="true" class="tile" style="background:${backgrounds[a.path]||'#'+a.color}">${art?`<svg viewBox="0 0 48 48">${art}</svg>`:a.mark}${overlay}</span>`;
 }
 
-const fresh=services.slice(39,107);
-const kinds={premium:'VEYLO Premium',partner:'Партнёрская программа',promote:'Продвижение сервиса',placement:'Платное размещение'};
+const fresh=services.slice(107);
+const originals=services.slice();
+const database=new Map(originals.map(a=>[a.path,a]));
+
+const checkedPath=p=>typeof p==='string'&&p.length<=120&&/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,24}(\/[a-z0-9./-]*)?$/.test(p)&&!p.includes('..');
+const cleanMedia=v=>typeof v==='string'&&/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';
+const labelText=(s)=>String(s||'').replace(/[<>"'&]/g,c=>({'<':'‹','>':'›','"':'”',"'":'’','&':'＆'}[c]));
+async function studio(task,payload={}){
+ if(!supa?.rpc)throw Error('offline');
+ const {data,error}=await supa.rpc('store_studio',{task,payload});
+ if(error)throw error;
+ return data;
+}
+function countView(path){studio('view',{path}).catch(()=>{})}
+function historyKey(){return 'history.'+(owner||'guest')}
+function recent(){
+ try{const values=JSON.parse(local(historyKey())||'[]');return values.filter(p=>database.has(p)).slice(0,30)}catch{return []}
+}
+function track(a){
+ if(local('tracking')!=='off')remember(historyKey(),JSON.stringify([a.path,...recent().filter(p=>p!==a.path)].slice(0,30)));
+ countView(a.path);
+}
+function picks(){
+ const paths=recent(),points=new Map();
+ for(const [index,path] of [...paths,...saved].entries()){
+  const a=database.get(path);
+  if(!a||a.hidden)continue;
+  points.set(a.category,(points.get(a.category)||0)+(saved.has(path)?4:Math.max(1,4-index)));
+ }
+ return services.filter(a=>points.has(a.category)&&!paths.includes(a.path)&&!saved.has(a.path))
+ .sort((a,b)=>points.get(b.category)-points.get(a.category)).slice(0,12);
+}
+function withoutVPN(a){
+ const [yes,total]=stats?.rf?.[a.path]||[0,0];
+ return !statsFailed&&yes>=3&&yes/total>=.8;
+}
+function strip(el,list){
+ el.innerHTML=list.map(a=>`<button data-app="${a.path}">${tile(a)}<span>${a.name}</span></button>`).join('');
+}
+function homePanels(today){
+ $('curated').hidden=!today;
+ if(!today)return;
+ const chosen=picks().slice(0,7);
+ $('forYou').hidden=!chosen.length;
+ strip($('personal'),chosen);
+ strip($('quick'),fresh.filter(a=>!a.hidden).slice(0,9));
+ const promoted=services.filter(a=>a.sponsor||a.banner);
+ $('promotions').innerHTML=promoted.map(a=>`<button class="placement" data-app="${a.path}">${a.banner?'<img alt="" src="'+a.banner+'">':''}<span><small>${a.sponsor?'Реклама · '+a.sponsor:'Подборка VEYLO'}</small><b>${a.name}</b>${a.summary}</span></button>`).join('');
+ $('promotions').hidden=!promoted.length;
+}
+let feedVersion=0;
+async function loadFeed(){
+ const version=++feedVersion;
+ let feed;
+ try{
+  feed=await studio('feed');
+  if(Array.isArray(feed)&&version===feedVersion)remember('offlineEntries',JSON.stringify(feed.map(({icon,banner,sponsor,has_shot,...rest})=>rest)));
+ }catch(err){
+  if($('studioModal').classList.contains('open'))throw err;
+  feed=JSON.parse(local('offlineEntries')||'[]');
+ }
+ if(!Array.isArray(feed)||version!==feedVersion)return;
+ database.clear();
+ for(const a of originals)database.set(a.path,a);
+ for(const row of feed){
+  if(!row||!checkedPath(row.path))continue;
+  const path=row.path,base=database.get(path);
+
+  const a={...base,path,url:new URL('https://'+path),hidden:!!row.hidden,added:row.added,
+    color:base?.color||'333945',mark:base?.mark||'V',icon:cleanMedia(row.icon),banner:cleanMedia(row.banner),
+    sponsor:labelText(row.sponsor),hasShot:row.has_shot};
+  for(const key of ['name','summary','category'])a[key]=labelText(row[key])||base?.[key]||path;
+  database.set(path,a);
+ }
+ services.splice(0,services.length,...Array.from(database.values()).filter(a=>!a.hidden));
+ fresh.splice(0,fresh.length,...services.filter(a=>a.added).reverse(),...originals.slice(107).map(a=>database.get(a.path)).filter(a=>!a.hidden));
+ for(const b of $('showcase').querySelectorAll('[data-app]')){
+  const entry=database.get(b.dataset.app);
+  b.hidden=!entry||entry.hidden;
+  if(entry)b.querySelector('.name').textContent=entry.name;
+ }
+ $('categories').replaceChildren();createChips();
+ if(!Array.from($('categories').children).some(c=>c.textContent===category))category='Все';
+ release='2026-12-17.3:'+fresh.filter(a=>a.added).map(a=>a.path).sort().join(',');
+ news();renderApps();
+}
+let panelSeq=0;
+const panel=$('studioBody');
+function studioMessage(s){$('studioStatus').textContent=s}
+function panelOpen(){
+ closeModal('authModal');showModal('studioModal');pane('catalog');
+}
+$('studioOpen').onclick=panelOpen;
+$('reviewQueue').onclick=()=>{closeModal('studioModal');business(true)};
+$('studioTabs').onclick=e=>{if(e.target.dataset.pane)pane(e.target.dataset.pane)};
+function dialogFail(){studioMessage('Не удалось выполнить действие. Проверьте соединение и права владельца.')}
+function action(text,fn){
+ const b=document.createElement('button');b.textContent=text;b.className='chip';
+ b.onclick=async()=>{b.disabled=true;try{await fn()}catch{dialogFail()}finally{b.disabled=false}};
+ return b;
+}
+function card(title,sub){
+ const el=document.createElement('article');el.className='panel';
+ const b=document.createElement('b'),p=document.createElement('p');b.textContent=title;p.textContent=sub;
+ el.append(b,p);return el;
+}
+async function pane(tab,skip=0,q=''){
+ const seq=++panelSeq;
+ if(adminRole!=='owner')return;
+ panel.textContent='Загрузка…';studioMessage('');
+ document.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.pane)));
+ $('studioModal').querySelector('.modal-box').scrollTop=0;
+ try{
+  if(tab==='catalog'){
+   await loadFeed();
+   if(seq!==panelSeq)return;
+   panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название или адрес"></div><div class="studioList"></div>';
+   const input=panel.querySelector('input'),container=panel.lastChild;
+   input.value=q;
+   const update=()=>{
+    container.replaceChildren();
+    const filtered=[...database.values()].filter(a=>(a.name+' '+a.path).toLowerCase().includes(input.value.toLowerCase().trim()));
+    for(const a of filtered.slice(skip,skip+20)){
+     const item=card((a.hidden?'Скрыто · ':'')+a.name,a.path);
+     item.append(action('Изменить',()=>editor(a.path)),action(a.hidden?'Вернуть':'Убрать',async()=>{
+      if(!a.hidden&&!confirm('Убрать «'+a.name+'» из каталога? Запись можно восстановить.'))return;
+      await studio('hide',{path:a.path,hidden:!a.hidden});await pane('catalog',skip,input.value);
+     }));
+     container.append(item);
+    }
+    if(!filtered.length)container.textContent='Совпадений нет';
+    if(skip)container.append(action('Назад',()=>pane(tab,skip-20,input.value)));
+    if(skip+20<filtered.length)container.append(action('Далее',()=>pane(tab,skip+20,input.value)));
+   };
+   input.oninput=()=>{skip=0;update()};update();
+  }else if(tab==='new'){await editor('')}
+  else if(tab==='people'||tab==='published'){
+   const data=await studio(tab,{q,skip});if(seq!==panelSeq)return;
+   panel.replaceChildren();
+   if(tab==='people'){
+    panel.innerHTML='<form class="field"><input aria-label="Поиск по почте" type="search" placeholder="Адрес почты"><button class="btn">Найти</button></form><p>Ограничение запрещает новые отзывы, отметки и заявки. Вход и закладки сохраняются.</p>';
+    const input=panel.querySelector('input');input.value=q;
+    panel.querySelector('form').onsubmit=e=>{e.preventDefault();pane(tab,0,input.value.trim())};
+   }
+   for(const row of data){
+    if(tab==='people'){
+     const item=card(row.email||'Без почты',row.staff?'Команда':row.muted?'Публикации ограничены':'Участник');
+     if(!row.staff)item.append(action(row.muted?'Снять ограничение':'Ограничить публикации',async()=>{
+      if(!confirm('Изменить права публикации для '+row.email+'?'))return;
+      await studio('mute',{uid:row.id,muted:!row.muted});await pane(tab,skip,q);
+     }));
+     panel.append(item);
+    }else{
+     const item=card(row.path+' · ★ '+row.stars,row.note);
+     item.append(action('Снять с публикации',async()=>{
+      if(!confirm('Скрыть отзыв и оценку?'))return;
+      await studio('unpublish',{id:row.id});await pane(tab,skip);discovery();
+     }));panel.append(item);
+    }
+   }
+   if(!data.length)panel.append('Нет записей');
+   if(skip)panel.append(action('Назад',()=>pane(tab,skip-50,q)));
+   if(data.length===50)panel.append(action('Далее',()=>pane(tab,skip+50,q)));
+  }else{
+   const data=await studio('summary');if(seq!==panelSeq)return;
+   panel.replaceChildren();
+   if(tab==='ads'){
+    panel.append('Выберите сервис, укажите рекламодателя и последний день показа. Для остановки очистите рекламодателя и баннер.');
+    const select=document.createElement('select');select.setAttribute('aria-label','Разместить сервис');
+    services.forEach(a=>select.add(new Option(a.name,a.path)));panel.append(select,action('Оформить размещение',()=>editor(select.value)));
+    for(const ad of data.placements||[]){
+     const item=card(ad.path,ad.sponsor+' · до '+ad.until+(ad.hidden?' · скрыто':''));
+     item.append(action('Изменить',()=>editor(ad.path)));panel.append(item);
+    }
+   }else{
+    panel.append(card('Аккаунты',String(data.accounts)),card('Открытия VEYLO за 7 дней',(data.days||[]).map(d=>d.day+' · '+d.hits).join('\n')||'Пока нет данных'),
+     card('Просмотры карточек за 7 дней',(data.top||[]).map(a=>(database.get(a.path)?.name||a.path)+' · '+a.hits).join('\n')||'Пока нет данных'));
+    panel.insertAdjacentHTML('beforeend','<small>Открытия страниц по московскому времени. Повторные посещения учитываются.</small><p><a class="evidence" target="_blank" rel="noopener" href="https://github.com/danikpoo112/veylo-ipa-cloud/actions/workflows/store-links.yml">Отчёты проверки ссылок ↗</a></p>');
+   }
+  }
+ }catch{if(seq===panelSeq){panel.replaceChildren();dialogFail()}}
+}
+async function compress(file,limit){
+ if(!file.type.startsWith('image/')||file.size>15000000)throw Error();
+ const img=new Image(),url=URL.createObjectURL(file);
+ try{
+  img.src=url;await img.decode();
+  const canvas=document.createElement('canvas'),scale=Math.min(1,limit/Math.max(img.naturalWidth,img.naturalHeight));
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  let result=canvas.toDataURL('image/webp',.81);
+  if(result.length>390000)result=canvas.toDataURL('image/jpeg',.65);
+  if(result.length>400000)throw Error();
+  return result;
+ }finally{URL.revokeObjectURL(url)}
+}
+async function editor(path){
+ const seq=++panelSeq;
+ panel.textContent='Загрузка…';
+ const raw=path?await studio('one',{path}):{};
+ if(seq!==panelSeq)return;
+ const a={...database.get(path),...Object.fromEntries(Object.entries(raw).filter(([k,v])=>v!==null))};
+ panel.innerHTML=`<form class="field" id="entryForm">
+ <label>Официальная HTTPS-ссылка<input name="path" type="url" required placeholder="https://example.ru" ${path?'readonly':''}></label>
+ <small>Адрес без параметров. После добавления он служит ключом закладок.</small>
+ <label>Название<input name="name" maxlength="60" required></label>
+ <label>Раздел<input name="category" list="studioCats" maxlength="32" required></label>
+ <datalist id="studioCats"></datalist>
+ <label>Краткое описание<input name="summary" maxlength="120" required></label>
+ <div class="uploads"></div>
+ <label>Рекламодатель и маркировка<input name="sponsor" maxlength="80"></label>
+ <label>Последний день рекламы<input name="until_date" type="date"></label>
+ <small>Баннер без рекламодателя показывается как редакционная подборка. Рекламный баннер скрывается по окончании срока.</small>
+ <button class="btn">Сохранить</button><p role="status"></p></form>`;
+ const form=$('entryForm'),fields=form.elements,media={},status=form.querySelector('p');
+ for(const k of ['name','summary','category','sponsor','until_date'])fields.namedItem(k).value=a[k]||'';
+ fields.path.value=path?'https://'+path:'';
+ for(const c of new Set(services.map(s=>s.category)))$('studioCats').append(new Option(c,c));
+ let pending=0;
+ for(const [k,title,size] of [['icon','Иконка',160],['banner','Баннер на главной',900],['shot','Скриншот',960]]){
+  media[k]=cleanMedia(raw[k])||null;
+  const el=document.createElement('div');
+  el.innerHTML='<label>'+title+'<input type="file" accept="image/png,image/jpeg,image/webp"></label><img alt=""><button type="button">Убрать загрузку</button>';
+  const input=el.querySelector('input'),img=el.querySelector('img'),clear=el.querySelector('button');
+  function preview(){img.hidden=clear.hidden=!media[k];if(media[k])img.src=media[k];else img.removeAttribute('src')}
+  preview();
+  clear.onclick=()=>{media[k]=null;input.value='';preview()};
+  input.onchange=async()=>{
+   if(!input.files.length)return;
+   pending++;input.disabled=clear.disabled=true;
+   try{media[k]=await compress(input.files[0],size);preview();status.textContent=''}
+   catch{status.textContent='Не удалось загрузить изображение. Выберите JPEG или PNG до 15 МБ.';input.value=''}
+   finally{pending--;input.disabled=clear.disabled=false}
+  };
+  form.querySelector('.uploads').append(el);
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();if(pending){status.textContent='Дождитесь обработки фото.';return}
+  const payload=Object.fromEntries(new FormData(form));
+  let url;
+  try{url=new URL(payload.path)}catch{status.textContent='Проверьте ссылку.';return}
+  payload.path=path||url.hostname+(url.pathname==='/'?'':url.pathname);
+  if(url.protocol!=='https:'||url.port||url.search||url.hash||url.username||url.password||!checkedPath(payload.path)){
+   status.textContent='Нужна HTTPS-ссылка без параметров, с путём из строчных латинских букв, цифр, точек, дефисов и /.';return
+  }
+  if(!path&&[...database.keys()].some(p=>new URL('https://'+p).href===url.href)){status.textContent='Адрес уже есть в каталоге.';return}
+  if(!payload.name.trim()||!payload.category.trim()||!payload.summary.trim()){status.textContent='Заполните все обязательные поля.';return}
+  payload.sponsor=payload.sponsor.trim();
+  if(payload.sponsor&&!payload.until_date){status.textContent='Укажите срок показа.';return}
+  if(!payload.sponsor)payload.until_date=null;
+  const btn=form.querySelector('.btn');btn.disabled=true;status.textContent='Сохранение…';
+  try{
+   await studio('save',{...payload,...media});
+   if(seq!==panelSeq)return;
+   await pane('catalog',0,payload.path);studioMessage('Сохранено. '+(a.hidden?'Карточка остаётся скрытой.':''));
+  }catch{status.textContent='Не удалось сохранить. Проверьте поля и соединение.'}finally{btn.disabled=false}
+ };
+ $('studioModal').querySelector('.modal-box').scrollTop=0;
+}
+
+const kinds={suggest:'Предложить приложение',premium:'VEYLO Premium',partner:'Партнёрская программа',promote:'Продвижение сервиса',placement:'Платное размещение'};
 const states={new:'Отправлена',processing:'В работе',closed:'Закрыта',pending:'На проверке',published:'Опубликовано',rejected:'Отклонено'};
 const alternatives=[
  ['chatgpt.com','gemini.google.com','alice.yandex.ru','giga.chat','chat.deepseek.com','www.perplexity.ai','chat.qwen.ai'],
@@ -806,7 +1285,7 @@ function openCollection(label){
  switchTab('catalog');
  Array.from($('categories').children).find(c=>c.textContent===label)?.click();
 }
-const release='2026-12-17.2';
+let release='2026-12-17.3:';
 function news(){
  $('newLabel').textContent=local('updates')!=='off'&&local('seen')!==release?'Новинки · '+fresh.length:'Новинки';
  $('updates').checked=local('updates')!=='off';
@@ -829,7 +1308,7 @@ async function discovery(){
  }catch{statsFailed=true}
  renderApps();
  const active=$('community');
- if(active?.isConnected)active.querySelector('[data-rf]').textContent=rf(services.find(a=>a.path===active.dataset.path));
+ if(active?.isConnected&&database.has(active.dataset.path))active.querySelector('[data-rf]').textContent=rf(database.get(active.dataset.path));
 }
 function score(a){
  const rating=stats?.scores?.[a.path];
@@ -843,9 +1322,12 @@ function rf(a){
  return 'Открывается у '+votes[0]+' из '+votes[1]+' участников';
 }
 function matches(a){
+ if(category==='История')return recent().includes(a.path);
+ if(category==='Работает без VPN')return withoutVPN(a);
+ if(category==='Для вас')return picks().includes(a);
  if(category==='Новинки')return fresh.includes(a);
  if(category==='Популярные')return !!stats?.popular.includes(a.path);
- if(category==='Зарубежные')return world.has(a.path);
+ if(category==='Зарубежные')return world.has(a.path)||(!a.added&&fresh.includes(a)&&!a.url.hostname.endsWith('.ru')&&!/^(habr.com|arzamas.academy|lenta.com|kaiten.ru)/.test(a.path));
  if(category==='Альтернативы')return !!groupFor(a);
  return category==='Все'||(category===removedLabel?!!a.history:a.category===category);
 }
@@ -921,13 +1403,13 @@ function community(a){
  if(find('form'))find('form').onsubmit=e=>{e.preventDefault();submit(find('form button'),'review',find('select').value,find('textarea').value)};
 }
 let pageToken=0;
-function business(inbox=false){
+function business(inbox=false,suggest=false){
  const token=++pageToken,uid=session?.user.id;
  const box=$('businessBody');
  const current=()=>token===pageToken&&uid===session?.user.id;
- $('businessTitle').textContent=inbox?'Заявки и модерация':'VEYLO Premium';
+ $('businessTitle').textContent=inbox?'Заявки и модерация':suggest?'Предложить приложение':'VEYLO Premium';
  showModal('businessModal');
- box.innerHTML=inbox?'Загрузка…':`<div class="premium"><b>Ранний доступ</b><p>Планируем личные подборки и расширенные фильтры. Оставьте заявку, чтобы узнать о запуске.</p></div>
+ box.innerHTML=inbox?'Загрузка…':suggest?'<p>Укажите название и официальную ссылку. Предложение попадёт владельцу на проверку.</p><div data-requests></div>':`<div class="premium"><b>Ранний доступ</b><p>Планируем личные подборки и расширенные фильтры. Оставьте заявку, чтобы узнать о запуске.</p></div>
  <h3>Для бизнеса</h3><p class="muted">Предложите партнёрство, продвижение в подборке или платное размещение. Условия обсуждаются отдельно.</p>
  <p class="notice">Оплаты нет. Отправка заявки не активирует подписку и не публикует рекламу.</p>
  <div data-requests></div>`;
@@ -940,7 +1422,7 @@ function business(inbox=false){
  async function act(b,op,item,val='',msg=''){
   if(!current())return;
   b.disabled=true;
-  try{await rpc(op,item,val,msg);if(current()){business(inbox);if(op==='moderate')discovery()}}
+  try{await rpc(op,item,val,msg);if(current()){business(inbox,suggest);if(op==='moderate')discovery()}}
   catch{error()}finally{b.disabled=false}
  }
  if(inbox){
@@ -955,8 +1437,9 @@ function business(inbox=false){
  rpc('requests').then(data=>{
   if(!current())return;
   const target=box.querySelector('[data-requests]');
-  const choices=Object.keys(kinds).filter(k=>!data[k]);
-  target.innerHTML=Object.keys(kinds).filter(k=>data[k]).map(k=>`<div class="panel"><b>${kinds[k]} · ${states[data[k]]}</b><br><button data-withdraw="${k}">${data[k]==='closed'?'Удалить':'Отозвать заявку'}</button></div>`).join('')+
+  const options=Object.keys(kinds).filter(k=>suggest?k==='suggest':k!=='suggest');
+  const choices=options.filter(k=>!data[k]);
+  target.innerHTML=options.filter(k=>data[k]).map(k=>`<div class="panel"><b>${kinds[k]} · ${states[data[k]]}</b><br><button data-withdraw="${k}">${data[k]==='closed'?'Удалить':'Отозвать заявку'}</button></div>`).join('')+
   (choices.length?`<form class="field"><label>Тип заявки<select>${choices.map(k=>'<option value="'+k+'">'+kinds[k]+'</option>').join('')}</select></label>
   <textarea maxlength="450" aria-label="Описание заявки"></textarea>
   <p class="muted">Владелец VEYLO увидит адрес вашей почты и текст заявки. Не указывайте платёжные данные.</p>
@@ -967,12 +1450,13 @@ function business(inbox=false){
   const select=form.querySelector('select'),note=form.querySelector('textarea');
   select.onchange=()=>{
    note.required=select.value!=='premium';note.minLength=note.required?5:0;
-   note.placeholder=note.required?'Сервис, ссылка и цель заявки':'Комментарий по желанию';
+   note.placeholder=suggest?'Название и https://…':note.required?'Сервис, ссылка и цель заявки':'Комментарий по желанию';
    note.value='';
   };
   select.onchange();
   form.onsubmit=e=>{
    e.preventDefault();
+   if(suggest&&!/https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(note.value)){$('businessStatus').textContent='Добавьте официальную ссылку с https://';return}
    if(note.required&&note.value.trim().length<5){$('businessStatus').textContent='Опишите ваш сервис.';return}
    act(form.querySelector('button'),'request',select.value,'',note.value);
   };
@@ -982,6 +1466,10 @@ $('premiumOpen').onclick=()=>business();
 $('inbox').onclick=()=>{closeModal('authModal');business(true)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('businessModal').classList.contains('open'))closeModal('businessModal')});
 
+$('suggest').onclick=()=>business(false,true);
+$('clearHistory').onclick=()=>{remember(historyKey(),'[]');renderApps()};
+$('tracking').checked=local('tracking')!=='off';
+$('tracking').onchange=()=>{remember('tracking',$('tracking').checked?'on':'off');if(!$('tracking').checked)$('clearHistory').click()};
 function renderApps(){
  const q=$('search').value.toLowerCase().trim();
  for(const chip of $('categories').children){
@@ -989,16 +1477,21 @@ function renderApps(){
   chip.setAttribute('aria-pressed',chip.textContent===category);
  }
  const historyView=category===removedLabel;
+ $('clearHistory').hidden=category!=='История';
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
- note.textContent=category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Добавлено в каталог 17 декабря 2026 года.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ note.textContent=category==='История'?'Последние 30 карточек в этом браузере.':category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
  note.hidden=!note.textContent;
  const items=services.filter(a=>
   (section!=='saved'||saved.has(a.path)) && matches(a) &&
   [a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(q));
+ if(category==='История'){const order=recent();items.sort((a,b)=>order.indexOf(a.path)-order.indexOf(b.path))}
+ if(category==='Для вас'){const order=picks();items.sort((a,b)=>order.indexOf(a)-order.indexOf(b))}
  if(category==='Популярные')items.sort((a,b)=>stats.popular.indexOf(a.path)-stats.popular.indexOf(b.path));
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
+ homePanels(today);
+ $('caption').textContent=section==='today'?new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}):'VEYLO STORE';
  $('categories').hidden=section!=='catalog';
  $('resultCount').textContent=today?'Выбор VEYLO':'Найдено · '+items.length;
  const highlighted=new Set(Array.from($('showcase').children,b=>b.dataset.app));
@@ -1010,7 +1503,7 @@ function renderApps(){
     <span><b>${a.name}</b><small>${a.summary}${score(a)}</small></span>
    </button>
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
-  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
+  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
  $('allApps').hidden=!today;
  syncUI();
 }
@@ -1027,7 +1520,8 @@ function switchTab(tab){
  if(tab==='saved')refreshSaved();
  if(tab==='search')$('search').focus();
 }
-for(const label of new Set(['Все','Банки',removedLabel,'Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
+function createChips(){
+for(const label of new Set(['Все','Банки',removedLabel,'Работает без VPN','История','Для вас','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
  chip.setAttribute('aria-pressed',label===category);
@@ -1036,13 +1530,17 @@ for(const label of new Set(['Все','Банки',removedLabel,'Новинки',
   category=label;
   if(label==='Новинки'){remember('seen',release);news()}
   chip.scrollIntoView({inline:'nearest',block:'nearest'});
-  if(label==='Популярные')discovery();
+  if(label==='Популярные'||label==='Работает без VPN')discovery();
 
   renderApps();
  };
  $('categories').append(chip);
 }
+}
+createChips();
 function showService(a){
+ if(!a||a.hidden)return;
+ track(a);
  const bank=a.category==='Банки';
  const [year,source]=a.history||[];
  const guidance={
@@ -1058,11 +1556,22 @@ function showService(a){
  <button class="btn secondary" data-save="${a.path}" aria-pressed="${saved.has(a.path)}">${saved.has(a.path)?'Убрать из избранного':'В избранное'}</button>
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
  ${year?`<p class="notice">В ${year} году приложение исчезло из App Store. Сейчас оно может быть доступно. <a class="evidence" href="https://${source}" target="_blank" rel="noopener noreferrer">Источник · ${source.startsWith('www.rbc.ru/')?'РБК':'Интерфакс'} ↗</a></p>`:''}
+ <div class="facts"><span><small>Платформа</small><b>Веб</b></span><span><small>Раздел</small><b>${a.category}</b></span><span><small>Оценка</small><b>${stats?.scores?.[a.path]?.[0]||'—'}</b></span></div>
+ <div id="previewBox"></div>
  <details><summary>Как добавить на iPhone</summary>
  <ol><li>${bank?'Перейдите в интернет-банк в Safari. Убедитесь, что открыта страница входа.':'Откройте сайт сервиса в Safari.'}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
  <p class="muted">Возможности сайта зависят от региона и браузера. Для некоторых функций нужен вход или приложение.</p>
  <h3>${groupFor(a)?'Альтернативы':'В той же категории'}</h3>
  ${services.filter(b=>b!==a&&(groupFor(a)?groupFor(a).includes(b.path):b.category===a.category)).slice(0,4).map(b=>`<button class="related" data-app="${b.path}">${tile(b)}${b.name}</button>`).join('')}<div id="community"></div>`;
+ const box=$('previewBox');
+ const display=src=>{
+  if(!box.isConnected||!src)return;
+  box.innerHTML='<h3>Снимок экрана</h3><button class="preview" aria-label="Изменить размер снимка"><img alt="Интерфейс сервиса"></button>';
+  box.querySelector('img').src=src;
+  box.querySelector('button').onclick=e=>e.currentTarget.classList.toggle('big');
+ };
+ if(a.hasShot)studio('shot',{path:a.path}).then(s=>display(cleanMedia(s))).catch(()=>{});
+ else if(previews.has(a.path))display('./previews/'+a.path.replaceAll('/','_')+'.webp');
  community(a);
  $('detailContent').parentElement.scrollTop=0;
  syncUI();
@@ -1070,6 +1579,7 @@ function showService(a){
  document.querySelector('[data-close=detailModal]').focus();
 }
 document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('studioModal').classList.contains('open'))closeModal('studioModal');
  if(event.key==='Escape'&&$('detailModal').classList.contains('open'))closeModal('detailModal');
 });
 document.addEventListener('click',event=>{
@@ -1083,6 +1593,8 @@ document.addEventListener('click',event=>{
 });
 $('allApps').onclick=()=>switchTab('catalog');
 switchTab('today');
+loadFeed().catch(()=>{});
+countView('/');
 discovery();
  async function callAdmin(action,payload={}){
   if(!supa)throw new Error('Supabase не настроен');

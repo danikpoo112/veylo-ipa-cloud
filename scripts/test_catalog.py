@@ -27,8 +27,17 @@ window.supabase = {createClient: () => ({
       return {};
     }
   },
-  rpc:async (method,{op,item,val,msg}={})=>{
-    if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{},rf:{}}};
+  rpc:async (method,{op,item,val,msg,task,payload}={})=>{
+    if(method==='store_studio'){
+      if(task==='feed')return {data:window.demo?[window.demo]:[]};
+      if(task==='one')return {data:window.demo||{}};
+      if(task==='save')window.demo={...payload,added:true};
+      if(task==='hide')window.demo.hidden=payload.hidden;
+      if(task==='people')return {data:[{id:'sample',email:'tester@example.org',muted:false}]};
+      if(task==='summary')return {data:{accounts:1}};
+      return {data:true};
+    }
+    if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{},rf:{'lucide.dev':[4,5],'cloud.mail.ru':[2,2]}}};
     if(op==='requests')return {data:{...window.leads}};
     if(op==='request')window.leads[item]='new';
     if(op==='withdraw')delete window.leads[item];
@@ -47,7 +56,7 @@ window.supabase = {createClient: () => ({
     },
     delete(){return this},
     upsert(list){rows.push(...list);return {}},
-    maybeSingle(){return {data:null}},
+    maybeSingle(){return {data:window.isOwner?{role:'owner'}:null}},
   })
 })};
 """
@@ -56,6 +65,9 @@ window.supabase = {createClient: () => ({
 def load(page, sdk):
     def respond(route):
         url = route.request.url
+        if url.endswith('.webp'):
+            route.fulfill(path=Path(url[len(URL):]))
+            return
         if url == URL:
             route.fulfill(content_type="text/html", body=HTML)
         elif url == URL + "config.js":
@@ -129,7 +141,7 @@ def community(page):
     page.click('#theme')
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
-    expect(page.locator('.info')).to_have_count(68)
+    expect(page.locator('.info')).to_have_count(110)
     page.locator('#categories').get_by_text('Популярные').click()
     expect(page.locator('.info')).to_have_count(1)
     page.evaluate("emitAuth('SIGNED_IN',userSession)")
@@ -158,6 +170,51 @@ def community(page):
     expect(page.locator('html')).to_have_class('dark')
     expect(page.locator('#newLabel')).to_have_text('Новинки')
 
+def studio(page):
+    page.set_viewport_size({'width':375,'height':812})
+    load(page,True)
+    page.click('[data-close=authModal]')
+    page.click('[data-list="Работает без VPN"]')
+    expect(page.locator('.info')).to_have_count(1)
+    page.click('.info')
+    expect(page.locator('.preview')).to_be_visible()
+    page.click('.preview')
+    expect(page.locator('.preview.big')).to_be_visible()
+    page.keyboard.press('Escape')
+    page.locator('#categories').get_by_text('История',exact=True).click()
+    expect(page.locator('.info').first).to_contain_text('Lucide')
+    page.click('#clearHistory')
+    expect(page.locator('.info')).to_have_count(0)
+    page.evaluate("window.isOwner=true;emitAuth('SIGNED_IN',userSession)")
+    page.click('#accountOpen')
+    page.click('#studioOpen')
+    page.click('[data-pane=new]')
+    page.fill('#entryForm [name=path]','https://example.org')
+    page.fill('#entryForm [name=name]','Пример')
+    page.fill('#entryForm [name=summary]','Описание')
+    page.fill('#entryForm [name=category]','Тест')
+    page.locator('.uploads input').first.set_input_files('veylo-192.png')
+    expect(page.locator('.uploads img').first).to_be_visible()
+    page.click('#entryForm .btn')
+    expect(page.locator('.studioList')).to_contain_text('Пример')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.get_by_text('Убрать',exact=True).click()
+    expect(page.locator('.studioList')).to_contain_text('Скрыто')
+    page.get_by_text('Вернуть',exact=True).click()
+    expect(page.locator('.studioList')).not_to_contain_text('Скрыто')
+    page.click('[data-pane=people]')
+    expect(page.locator('#studioBody')).to_contain_text('tester@example.org')
+    page.click('[data-pane=summary]')
+    expect(page.locator('#studioBody')).to_contain_text('Аккаунты')
+    page.click('[data-pane=ads]')
+    expect(page.locator('#studioBody select')).to_be_visible()
+    page.keyboard.press('Escape')
+    page.click('#suggest')
+    page.fill('#businessBody textarea','Сервис https://example.org')
+    page.click('#businessBody form button')
+    expect(page.locator('[data-withdraw=suggest]')).to_be_visible()
+
 def cards(page):
     for width in [320,390,430,768,1280]:
         page.set_viewport_size({"width":width,"height":844})
@@ -180,8 +237,8 @@ def cards(page):
         page.click('[data-close=detailModal]')
         page.click('[data-tab=catalog]')
         expect(page.locator('#showcase')).to_be_hidden()
-        expect(page.locator('.info .tile svg')).to_have_count(107)
-        expect(page.locator('[data-app].info')).to_have_count(107)
+        expect(page.locator('.info .tile svg')).to_have_count(217)
+        expect(page.locator('[data-app].info')).to_have_count(217)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('button',name='Банки',exact=True).click()
         expect(page.locator('.info')).to_have_count(6)
@@ -210,7 +267,7 @@ def cards(page):
     load(page,False)
     page.click('[data-close=authModal]')
     page.click('#allApps')
-    expect(page.locator('.info')).to_have_count(107)
+    expect(page.locator('.info')).to_have_count(217)
     for button in page.locator('.info').all():
         button.evaluate('(button)=>button.click()')
         link = page.locator('.launch').get_attribute('href')
@@ -230,6 +287,7 @@ with sync_playwright() as playwright:
     sync_bookmarks(page)
     cards(page)
     community(page)
+    studio(page)
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

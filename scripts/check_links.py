@@ -1,6 +1,8 @@
-"""Weekly HTTPS check for reviewed, static catalog entries. No cookies or redirects."""
+"""Weekly HTTPS check for reviewed, catalog entries. No cookies or redirects."""
 import concurrent.futures
 import csv
+import json
+import urllib.request
 import ipaddress
 import re
 import socket
@@ -26,6 +28,22 @@ def check(path):
         return path,'network error'
 
 if __name__=='__main__':
+    config=Path("config.js").read_text()
+    api=re.search(r'SUPABASE_URL: "([^"]+)"',config)[1]
+    key=re.search(r'SUPABASE_ANON_KEY: "(sb_publishable_[^"]+)"',config)[1]
+    assert api=="https://hsebrtllstatcztmdpxe.supabase.co"
+    try:
+        req=urllib.request.Request(api+"/rest/v1/rpc/store_studio",data=b'{"task":"feed"}',
+            headers={"apikey":key,"Content-Type":"application/json"})
+        with urllib.request.urlopen(req,timeout=20) as res:
+            for row in json.load(res):
+                p=row.get('path','')
+                if not re.fullmatch(r'[a-z0-9][a-z0-9.-]+[.][a-z]{2,24}(/[a-z0-9./-]*)?',p) or len(p)>120:
+                    continue
+                if row.get('hidden') and p in paths:paths.remove(p)
+                elif not row.get('hidden') and p not in paths:paths.append(p)
+    except (OSError,ValueError):
+        print('::warning::Live feed unavailable, checking bundled entries only')
     with concurrent.futures.ThreadPoolExecutor(6) as pool,open('links.csv','w',newline='') as f:
         out=csv.writer(f)
         out.writerow(['service','HTTP HEAD'])

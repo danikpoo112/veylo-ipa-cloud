@@ -177,6 +177,8 @@ main{padding:24px 0 84px}
 .tile{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;color:white;font-size:19px;font-weight:bold;letter-spacing:-1px}
 .row [data-save]{color:#767a80}
 [data-save][aria-pressed=true] svg{fill:#202125;stroke:#202125}
+.evidence{display:inline-block;text-decoration:underline;color:#164b94}
+#collectionNote{line-height:1.45;color:#50555d}
 #categories{gap:6px}
 #categories[hidden]{display:none}
 .chip{padding:8px 12px;border-radius:22px}
@@ -286,6 +288,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  </button>
  </div>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
+ <p id="collectionNote" class="notice" hidden></p>
  <div id="syncBar" hidden><span role="status" id="syncText"></span> <button id="reloadSaved">Обновить</button></div>
  <p class="catalog-count" id="resultCount" role="status"></p>
  <div class="cards" id="cards"></div>
@@ -389,6 +392,19 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   $('appCategory').innerHTML='<option value="">Без категории</option>'+categories.map(c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.title)+'</option>').join('');
  }
 // Reviewed in Git. Never build outgoing URLs from a query parameter or user metadata.
+const removedLabel='Удалённые из App Store';
+const removalHistory={
+ 'online.sberbank.ru':[2022,'www.interfax.ru/business/857817'],
+ 'online.vtb.ru':[2022,'www.interfax.ru/business/857817'],
+ 'www.tbank.ru':[2023,'www.interfax.ru/business/889374'],
+ 'alfabank.ru/everyday/online/alfaonline/':[2022,'www.rbc.ru/finances/15/04/2022/62590e2b9a794702c5db442a'],
+ 'ib.online.gpb.ru':[2022,'www.rbc.ru/rbcfreenews/62ace9a89a7947e988adec1c'],
+ 'www.psbank.ru/personal/remote':[2022,'www.interfax.ru/business/824306'],
+ 'rutube.ru':[2024,'www.interfax.ru/russia/976053'],
+ 'vk.com':[2022,'www.interfax.ru/world/865022'],
+ 'mail.ru':[2022,'www.interfax.ru/world/865022'],
+ 'cloud.mail.ru':[2022,'www.interfax.ru/world/865022']
+};
 const services = [
  ['Telegram Web','web.telegram.org','Общение','Чаты и каналы','229ed9','TG','телеграм'],
  ['Яндекс Карты','yandex.ru/maps','Карты','Маршруты и места','ed4948','Я'],
@@ -396,6 +412,13 @@ const services = [
  ['Squoosh','squoosh.app','Фото','Сжатие изображений','d33972','Sq'],
  ['Яндекс Диск','disk.yandex.ru','Работа','Файлы в облаке','2484cf','Д'],
  ['RUTUBE','rutube.ru','Медиа','Видео и трансляции','182030','R','рутуб'],
+ ['СберБанк Онлайн','online.sberbank.ru','Банки','Веб-версия банка','119553','С','сбер сбол sberbank'],
+ ['Т-Банк','www.tbank.ru','Банки','Личный кабинет на сайте','ffdd2d','Т','тинькофф тиньков т банк tbank tinkoff'],
+ ['ВТБ Онлайн','online.vtb.ru','Банки','Веб-версия банка','1742a9','В','vtb'],
+ ['Альфа-Банк','alfabank.ru/everyday/online/alfaonline/','Банки','Вход в Альфа-Онлайн','ed3124','А','альфа банк alfabank alfa'],
+ ['Газпромбанк','ib.online.gpb.ru','Банки','Интернет-банк','123678','Г','гпб gazprombank'],
+ ['ПСБ','www.psbank.ru/personal/remote','Банки','Онлайн-обслуживание','213878','П','промсвязьбанк psb'],
+ ['Облако Mail','cloud.mail.ru','Работа','Файлы и фотографии','1284ec','М','майл cloud'],
  ['Википедия','ru.wikipedia.org','Учёба','Свободная энциклопедия','40444b','W'],
  ['2ГИС','2gis.ru','Карты','Городской справочник','319447','2','2gis'],
  ['OpenStreetMap','www.openstreetmap.org','Карты','Открытая карта мира','368974','OS'],
@@ -423,7 +446,7 @@ const services = [
  ['Wildberries','www.wildberries.ru','Покупки','Маркетплейс','ad239c','WB','вб вайлдберриз'],
  ['Яндекс Маркет','market.yandex.ru','Покупки','Товары и цены','ad6700','М']
 ].map(([name,path,category,summary,color,mark,alias=''])=>({
- name,path,category,summary,color,mark,alias,url:new URL('https://'+path)
+ name,path,category,summary,color,mark,alias,history:removalHistory[path],url:new URL('https://'+path)
 }));
 const storageKey='veylo.store.saved.v1';
 let saved=new Set(), section='today', category='Все';
@@ -532,6 +555,13 @@ $('profileForm').onsubmit=async e=>{
 
 // Local vector artwork. No third-party icon requests or tracking pixels.
 const symbols={
+ 'online.sberbank.ru':lines('M38 23A14 14 0 1 1 30 11 M15 20L23 26L39 13'),
+ 'www.tbank.ru':'<path fill="#191919" d="M9 10h30v8H28v21h-8V18H9Z"/>',
+ 'online.vtb.ru':'<path fill="white" d="M13 11h29l-3 6H10zm-4 10h29l-3 6H6zm-4 10h29l-3 6H2z"/>',
+ 'alfabank.ru/everyday/online/alfaonline/':lines('M10 39H38M14 30L22 10H26L34 30M18 24H30'),
+ 'ib.online.gpb.ru':lines('M10 36V12H37M16 36V18H32M22 36V24H28'),
+ 'www.psbank.ru/personal/remote':'<path fill="#ff7533" d="M8 8h32v22l-9-9v-4H17v14h5l9 9H8Z"/><path fill="white" d="M21 21h9l10 10v9h-9L21 30Z"/>',
+ 'cloud.mail.ru':'<path fill="white" d="M13 36A9 9 0 0 1 12 18A12 12 0 0 1 35 21A7.5 7.5 0 0 1 35 36Z"/>',
  'web.telegram.org':'<path fill="white" d="M5 22 42 7 35 40 22 30 16 35 17 26 36 13 14 24Z"/>',
  'yandex.ru/maps':'<path fill="#fff" d="M24 44C22 34 8 31 8 20a16 16 0 1 1 32 0C40 31 26 34 24 44"/><circle cx="24" cy="20" r="7" fill="#ef4747"/>',
  'chat.deepseek.com':'<path fill="white" d="M5 20Q16 10 29 22L37 22Q32 17 34 11L39 16 45 13Q46 21 41 24Q35 40 18 36Q8 34 5 20"/><circle fill="#4664ef" cx="14" cy="24" r="2"/><path d="M18 10q5 1 6 6m6-8-4 5" stroke="white" stroke-width="2.5"/>',
@@ -579,9 +609,17 @@ function tile(a){
 
 function renderApps(){
  const q=$('search').value.toLowerCase().trim();
+ for(const chip of $('categories').children){
+  chip.classList.toggle('active',chip.textContent===category);
+  chip.setAttribute('aria-pressed',chip.textContent===category);
+ }
+ const historyView=category===removedLabel;
+ const note=$('collectionNote');
+ note.textContent=historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ note.hidden=!note.textContent;
  const items=services.filter(a=>
-  (section!=='saved'||saved.has(a.path)) && (category==='Все'||a.category===category) &&
-  [a.name,a.path,a.category,a.summary,a.alias].join(' ').toLowerCase().includes(q));
+  (section!=='saved'||saved.has(a.path)) && (historyView?!!a.history:category==='Все'||a.category===category) &&
+  [a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(q));
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
  $('categories').hidden=section!=='catalog';
@@ -605,33 +643,43 @@ function switchTab(tab){
  $('heading').textContent={today:'Сегодня',catalog:'Каталог',saved:'Избранное',search:'Поиск'}[tab];
  $('search').value='';
  category='Все';
- for(const chip of $('categories').children)chip.classList.toggle('active',chip.textContent===category);
+
  for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',button.dataset.tab===tab);
  renderApps();
  scrollTo(0,0);
  if(tab==='saved')refreshSaved();
  if(tab==='search')$('search').focus();
 }
-for(const label of new Set(['Все',...services.map(a=>a.category)])){
+for(const label of new Set(['Все','Банки',removedLabel,...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
+ chip.setAttribute('aria-pressed',label===category);
  chip.textContent=label;
  chip.onclick=()=>{
   category=label;
-  for(const other of $('categories').children)other.classList.toggle('active',chip===other);
+
   renderApps();
  };
  $('categories').append(chip);
 }
 function showService(a){
+ const bank=a.category==='Банки';
+ const [year,source]=a.history||[];
+ const guidance={
+  'www.tbank.ru':'На сайте банка откройте личный кабинет.',
+  'www.psbank.ru/personal/remote':'В разделе «Интернет-банк» выберите «Подробнее» и перейдите к входу.',
+  'alfabank.ru/everyday/online/alfaonline/':'На странице банка нажмите «Войти в Альфа-Онлайн».'
+ };
  $('detailTitle').textContent=a.name;
  $('detailContent').innerHTML=`
  <div class="summary">${tile(a)}<div><h2>${a.name}</h2><p class="muted">${a.summary} · ${a.category}</p></div></div>
+ ${bank?`<p class="notice">${guidance[a.path]||'Откроется интернет-банк.'} Перед входом проверьте адрес в Safari. Не продолжайте при предупреждении о сертификате.</p>`:''}
  <a class="btn launch" href="${a.url.href}" target="_blank" rel="noopener noreferrer">Открыть ${a.url.hostname} ↗</a>
  <button class="btn secondary" data-save="${a.path}" aria-pressed="${saved.has(a.path)}">${saved.has(a.path)?'Убрать из избранного':'В избранное'}</button>
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
+ ${year?`<p class="notice">В ${year} году приложение исчезло из App Store. Сейчас оно может быть доступно. <a class="evidence" href="https://${source}" target="_blank" rel="noopener noreferrer">Источник · ${source.startsWith('www.rbc.ru/')?'РБК':'Интерфакс'} ↗</a></p>`:''}
  <details><summary>Как добавить на iPhone</summary>
- <ol><li>Откройте сайт сервиса в Safari.</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
+ <ol><li>${bank?'Перейдите в интернет-банк в Safari. Убедитесь, что открыта страница входа.':'Откройте сайт сервиса в Safari.'}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
  <p class="muted">Доступность в России и работа в Safari не проверены. Некоторые функции могут требовать входа или приложения.</p>
  <h3>В той же категории</h3>
  ${services.filter(b=>b.category===a.category&&b!==a).slice(0,2).map(b=>`<button class="related" data-app="${b.path}">${tile(b)}${b.name}</button>`).join('')}`;

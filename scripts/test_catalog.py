@@ -56,7 +56,13 @@ window.supabase = {createClient: () => ({
       return {};
     }
   },
-  rpc:async (method,{op,item,val,msg,task,payload}={})=>{
+  rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
+    if(method==='store_plus'){
+      if(op==='issues')return {data:{'lucide.dev':2}};
+      if(op==='clicks')return {data:{'lucide.dev':42}};
+      if(op==='save')window.prefs=body;
+      return {data:window.prefs||{}};
+    }
     if(method==='store_studio'){
       if(task==='shelves')return {data:window.shelves||{}};
       if(task==='curate')window.shelves={[payload.slot]:payload.paths};
@@ -180,8 +186,8 @@ def community(page):
     page.click('#theme')
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
-    expect(page.locator('.info')).to_have_count(393)
-    expect(page.locator('.info').first).to_contain_text('Гидрометцентр')
+    expect(page.locator('.info')).to_have_count(893)
+    expect(page.locator('.info').first).to_contain_text('Россельхозбанк')
     page.locator('#categories').get_by_text('Популярные').click()
     expect(page.locator('.info')).to_have_count(1)
     page.evaluate("emitAuth('SIGNED_IN',userSession)")
@@ -278,7 +284,7 @@ def studio(page):
     expect(page.locator('.studioList article')).to_have_count(20)
     expect(page.locator('#entryTotal')).to_contain_text(f'из {SHOTS}')
     page.select_option('#entryFilter','missing')
-    expect(page.locator('#entryTotal')).to_contain_text(str(500-SHOTS))
+    expect(page.locator('#entryTotal')).to_contain_text(str(1000-SHOTS))
     page.get_by_role('searchbox',name='Найти в каталоге').fill('Telegram')
     page.locator('.studioList').get_by_text('Изменить',exact=True).first.click()
     page.click('#entryBack')
@@ -356,11 +362,11 @@ def cards(page):
         page.click('[data-close=detailModal]')
         page.click('[data-tab=catalog]')
         expect(page.locator('#showcase')).to_be_hidden()
-        expect(page.locator('.info .tile svg')).to_have_count(500)
-        expect(page.locator('[data-app].info')).to_have_count(500)
+        expect(page.locator('.info .tile svg')).to_have_count(1000)
+        expect(page.locator('[data-app].info')).to_have_count(1000)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('button',name='Банки',exact=True).click()
-        expect(page.locator('.info')).to_have_count(6)
+        expect(page.locator('.info')).to_have_count(8)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.fill('#search','тинькофф')
         expect(page.locator('.info')).to_have_count(1)
@@ -369,7 +375,7 @@ def cards(page):
         page.keyboard.press('Escape')
         page.fill('#search','')
         page.get_by_role('button',name='Удалённые из App Store').click()
-        expect(page.locator('.info')).to_have_count(10)
+        expect(page.locator('.info')).to_have_count(11)
         expect(page.locator('#collectionNote')).to_be_visible()
         page.get_by_role('button',name='Карты',exact=True).click()
         expect(page.locator('.info')).to_have_count(3)
@@ -386,14 +392,62 @@ def cards(page):
     load(page,False)
     page.click('[data-close=authModal]')
     page.click('#allApps')
-    expect(page.locator('.info')).to_have_count(500)
-    for button in page.locator('.info').all():
-        button.evaluate('(button)=>button.click()')
-        link = page.locator('.launch').get_attribute('href')
-        assert link.startswith('https://')
-        if page.locator('.evidence').count():
-            assert page.locator('.evidence').get_attribute('href').startswith(('https://www.interfax.ru/','https://www.rbc.ru/'))
-        page.keyboard.press('Escape')
+    expect(page.locator('.info')).to_have_count(1000)
+    # Exercise every card in the browser without repeated cross-process lookups.
+    for offset in range(0,1000,25):
+        page.evaluate("""offset=>{
+          for(const button of [...document.querySelectorAll('.info')].slice(offset,offset+25)){
+            button.click();
+            const link=document.querySelector('.launch');
+            if(link.href!==new URL('https://'+button.dataset.app).href)throw Error(button.dataset.app);
+            const ref=document.querySelector('.evidence');
+            if(ref&&!['www.interfax.ru','www.rbc.ru'].includes(new URL(ref.href).hostname))throw Error(ref.href);
+            document.querySelector('[data-close=detailModal]').click();
+          }
+        }""",offset)
+
+
+def plus_features(page):
+    page.set_viewport_size({'width':390,'height':844})
+    page.add_init_script("""window.SpeechRecognition=class {
+     start(){this.onresult({results:[[{transcript:'сжать фото'}]]});setTimeout(()=>this.onend(),10)}
+    }""")
+    load(page,True)
+    page.click('[data-close=authModal]')
+    page.click('#setup')
+    expect(page.locator('#options details')).to_have_attribute('open','')
+    page.click('[data-list="Сбои сегодня"]')
+    expect(page.locator('.info')).to_have_count(1)
+    expect(page.locator('.info')).to_contain_text('Жалоб сегодня · 2')
+    page.click('[data-tab=today]')
+    page.click('[data-list="Надёжность"]')
+    expect(page.locator('.info')).to_have_count(1)
+    expect(page.locator('.info')).to_contain_text('80%')
+    page.click('[data-tab=search]')
+    page.click('#mic')
+    expect(page.locator('#hints [data-app="squoosh.app"]')).to_be_visible()
+    page.click('#hints [data-app="squoosh.app"]')
+    expect(page.locator('.launch')).to_have_attribute('href','https://squoosh.app/')
+    page.keyboard.press('Escape')
+    page.goto(URL+'?list=lucide.dev,not-a-site,vuejs.org,vuejs.org')
+    expect(page.locator('#publicItems button')).to_have_count(2)
+    page.click('#saveList')
+    page.click('[data-tab=saved]')
+    expect(page.locator('.info')).to_have_count(2)
+    page.evaluate("window.isOwner=true;emitAuth('SIGNED_IN',userSession)")
+    page.click('#accountOpen')
+    page.set_input_files('#avatarFile','veylo-192.png')
+    expect(page.locator('#avatarPreview')).to_be_visible()
+    page.click('#syncPrefs')
+    expect(page.locator('#prefsNote')).to_contain_text('Сохранено')
+    page.click('#clearAvatar')
+    page.click('#retryPrefs')
+    expect(page.locator('#avatarPreview')).to_be_visible()
+    page.click('#studioOpen')
+    page.click('[data-pane=diagnostics]')
+    expect(page.locator('#studioBody')).to_contain_text('42 переходов')
+    page.get_by_text('Баннеры',exact=True).click()
+    expect(page.locator('#entryFilter')).to_have_value('banners')
 
 
 def extensions(page):
@@ -408,14 +462,14 @@ def extensions(page):
     page.click('#authSubmit')
     expect(page.locator('#profileName')).to_be_visible()
     page.click('[data-close=authModal]')
-    expect(page.locator('#alerts')).to_contain_text('· 150 →')
+    expect(page.locator('#alerts')).to_contain_text('· 500 →')
     page.click('#alerts')
-    expect(page.locator('#alertsList button')).to_have_count(150)
-    page.click('#alertsList [data-app="meteoinfo.ru"]')
+    expect(page.locator('#alertsList button')).to_have_count(500)
+    page.click('#alertsList [data-app="mkb.ru/mobile"]')
     page.keyboard.press('Escape')
-    expect(page.locator('#newLabel')).to_have_text('Новинки · 149')
+    expect(page.locator('#newLabel')).to_have_text('Новинки · 499')
     page.click('#alerts')
-    expect(page.locator('#alertsList [data-app="meteoinfo.ru"]')).to_have_count(0)
+    expect(page.locator('#alertsList [data-app="mkb.ru/mobile"]')).to_have_count(0)
     page.click('#readAll')
     expect(page.locator('#alerts')).to_be_hidden()
     page.click('[data-tab=catalog]')
@@ -436,6 +490,9 @@ def extensions(page):
     page.click('[data-tab=saved]')
     page.select_option('#folders select','0')
     expect(page.locator('.info')).to_have_count(1)
+    page.once('dialog',lambda d:d.accept())
+    page.get_by_text('Поделиться подборкой',exact=True).click()
+    assert page.evaluate('testShare')==URL+'?list=vuejs.org'
     page.evaluate("window.isOwner=true;emitAuth('SIGNED_IN',userSession)")
     page.click('#accountOpen')
     page.click('#studioOpen')
@@ -456,7 +513,7 @@ def extensions(page):
     page.click('[data-pane=backup]')
     with page.expect_download() as download:
         page.get_by_text('Скачать JSON',exact=True).click()
-    assert len(json.loads(download.value.path().read_text())['base'])==500
+    assert len(json.loads(download.value.path().read_text())['base'])==1000
     page.click('[data-close=studioModal]')
     page.click('[data-tab=today]')
     expect(page.locator('#editorStrip button')).to_have_count(1)
@@ -481,6 +538,10 @@ with sync_playwright() as playwright:
     fresh.set_default_timeout(6000)
     fresh.on("pageerror", lambda error: errors.append(str(error)))
     extensions(fresh)
+    features=browser.new_page()
+    features.on("pageerror", lambda error: errors.append(str(error)))
+    features.set_default_timeout(6500)
+    plus_features(features)
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

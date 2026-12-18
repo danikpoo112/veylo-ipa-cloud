@@ -15,6 +15,21 @@ source = Path('index.html').read_text().split('const services = [',1)[1].split('
 paths = re.findall(r'''^\s*\[["'][^"'\n]+["'],\s*["']([^"']+)''',source,re.M)
 assert len(paths)==len(set(paths)) and len(paths)>=500
 
+def classify(status):
+    if status.startswith('2'):
+        return 'Успешный ответ'
+    if status.startswith('3'):
+        return 'Перенаправление не проверено'
+    if status in ('404','410'):
+        return 'Страница не найдена'
+    if status in ('401','403','418','429','451'):
+        return 'Запрос ограничен'
+    if status == 'network error':
+        return 'Ошибка сети'
+    if status == 'skipped':
+        return 'Проверка пропущена'
+    return 'Другой ответ HTTP'
+
 def check(path):
     assert re.fullmatch(r'[a-z0-9][a-z0-9.-]+[.][a-z]{2,24}(/[a-z0-9./-]*)?',path)
     host = path.split('/')[0]
@@ -27,12 +42,15 @@ def check(path):
                        '--proto','=https','-o','/dev/null','-w','%{http_code}']
             # No redirects or cookies. Bound downloads on servers rejecting HEAD.
             command += ['--head'] if head else ['--max-filesize','1048576']
-            result = subprocess.run(command+['https://'+path],capture_output=True,text=True,timeout=17)
+            try:
+                result = subprocess.run(command+['https://'+path],capture_output=True,text=True,timeout=17)
+            except (OSError,subprocess.TimeoutExpired):
+                return 'network error'
             if result.returncode not in (0,63) or not re.fullmatch('[1-5][0-9]{2}',result.stdout):
                 return 'network error'
             return result.stdout
         status=request(True)
-        fallback=request(False) if status in ('400','404','405','410','501','network error') else ''
+        fallback=request(False) if status in ('400','403','404','405','410','418','501','network error') else ''
         return path,status,fallback
     except (OSError,subprocess.TimeoutExpired):
         return path,'network error',''
@@ -58,13 +76,13 @@ if __name__=='__main__':
     missing=[]
     with concurrent.futures.ThreadPoolExecutor(6) as pool,open('links.csv','w',newline='') as f:
         out=csv.writer(f)
-        out.writerow(['service','HTTP HEAD','HTTP GET','final status'])
+        out.writerow(['service','HTTP HEAD','HTTP GET','final status','classification'])
         for path,head,get in pool.map(check,paths):
             status=get or head
             counts[status]+=1
             if status in ('404','410'):
                 missing.append(path)
-            out.writerow([path,head,get,status])
+            out.writerow([path,head,get,status,classify(status)])
             if get:
                 print(f"{path} HEAD {head} -> GET {get}")
             if not status.startswith('2'):
@@ -76,9 +94,9 @@ if __name__=='__main__':
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
             print(f'### VEYLO · {sum(counts.values())} адресов',file=summary)
             print('Проверка из GitHub Actions. Доступность из России оценивается отдельно.\n',file=summary)
-            print('| Ответ | Количество |\n|---|---:|',file=summary)
+            print('| Ответ | Результат | Количество |\n|---|---|---:|',file=summary)
             for status,n in sorted(counts.items()):
-                print(f'| {status} | {n} |',file=summary)
+                print(f'| {status} | {classify(status)} | {n} |',file=summary)
             if missing:
                 print('\n**Проверить вручную (404 или 410)**\n',file=summary)
                 for path in missing:

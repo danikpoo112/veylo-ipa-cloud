@@ -342,6 +342,13 @@ main{padding-top:16px}
 #studioTabs button,.studioList button{padding:9px 12px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:600}
 #studioTabs button[aria-pressed=true]{background:var(--ink);color:var(--soft)}
 #studioBody .panel{white-space:pre-line}
+.studioList .tile{float:left;margin:0 12px 10px 0;width:44px;height:44px;border-radius:12px}
+.studioList small{display:block;clear:both;margin:9px 0}
+.studioList p{font-size:13px;color:var(--muted)}
+#gallery{padding-bottom:14px}
+#galleryRail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px 0}
+#galleryRail button{flex:0 0 145px;scroll-snap-align:start;text-align:left;font-size:14px;font-weight:600;align-self:start}
+#galleryRail img{display:block;width:100%;height:222px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:18px;margin-bottom:8px;background:var(--soft)}
 #studioBody .chip{margin:5px 5px 0 0}
 #studioBody .field input,#studioBody select{padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:5px;width:100%;background:var(--soft)}
 #studioBody .uploads img{width:75px;max-height:90px;object-fit:contain;vertical-align:middle}
@@ -421,7 +428,8 @@ main{padding-top:16px}
  <div id="promotions" hidden></div>
  <section id="forYou" hidden><div class="railHead"><h2>Для вас</h2><button data-list="Для вас">Ещё →</button></div><div class="strip" id="personal"></div></section>
  <div class="railHead"><h2>Недавно добавили</h2><button data-list="Новинки">Все →</button></div>
- <div class="strip" id="quick"></div></div>
+ <div class="strip" id="quick"></div>
+ <section id="gallery"><div class="railHead"><h2>Взгляд на приложения</h2><button data-list="Со скриншотами">Все →</button></div><div id="galleryRail"></div></section></div>
  <button class="chip" hidden id="clearHistory">Очистить историю</button>
  <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
  <p id="collectionNote" class="notice" hidden></p>
@@ -1038,6 +1046,13 @@ function homePanels(today){
  const chosen=picks().slice(0,7);
  $('forYou').hidden=!chosen.length;
  strip($('personal'),chosen);
+ const gallery=[...previews].map(p=>database.get(p)).filter(a=>a&&!a.hidden&&!a.hasShot);
+ $('gallery').hidden=!gallery.length;
+ const signature=JSON.stringify(gallery.map(a=>[a.path,a.name]));
+ if($('galleryRail').dataset.signature!==signature){
+  $('galleryRail').dataset.signature=signature;
+  $('galleryRail').innerHTML=gallery.map(a=>`<button data-app="${a.path}"><img loading="lazy" src="./previews/${a.path.replaceAll('/','_')}.webp" alt="">${a.name}</button>`).join('');
+ }
  strip($('quick'),fresh.filter(a=>!a.hidden).slice(0,9));
  const promoted=services.filter(a=>a.sponsor||a.banner);
  $('promotions').innerHTML=promoted.map(a=>`<button class="placement" data-app="${a.path}">${a.banner?'<img alt="" src="'+a.banner+'">':''}<span><small>${a.sponsor?'Реклама · '+a.sponsor:'Подборка VEYLO'}</small><b>${a.name}</b>${a.summary}</span></button>`).join('');
@@ -1099,7 +1114,8 @@ function card(title,sub){
  const b=document.createElement('b'),p=document.createElement('p');b.textContent=title;p.textContent=sub;
  el.append(b,p);return el;
 }
-async function pane(tab,skip=0,q=''){
+const hasPreview=a=>!!a.hasShot||previews.has(a.path);
+async function pane(tab,skip=0,q='',filter='all'){
  const seq=++panelSeq;
  if(adminRole!=='owner')return;
  panel.textContent='Загрузка…';studioMessage('');
@@ -1109,25 +1125,42 @@ async function pane(tab,skip=0,q=''){
   if(tab==='catalog'){
    await loadFeed();
    if(seq!==panelSeq)return;
-   panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название или адрес"></div><div class="studioList"></div>';
+   panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название, раздел или адрес"><select id="entryFilter" aria-label="Фильтр карточек"><option value="all">Все карточки</option><option value="live">Опубликованные</option><option value="hidden">Скрытые</option><option value="shot">Со скриншотом</option><option value="missing">Без скриншота</option><option value="ad">Активная реклама</option></select><small id="entryTotal" role="status"></small></div><div class="studioList"></div>';
    const input=panel.querySelector('input'),container=panel.lastChild;
    input.value=q;
+   const mode=$('entryFilter');
+   mode.value=filter;
    const update=()=>{
     container.replaceChildren();
-    const filtered=[...database.values()].filter(a=>(a.name+' '+a.path).toLowerCase().includes(input.value.toLowerCase().trim()));
+    const query=input.value.toLowerCase().trim();
+    const filtered=[...database.values()].filter(a=>{
+     if(!(a.name+' '+a.category+' '+a.path).toLowerCase().includes(query))return false;
+     if(mode.value==='live')return !a.hidden;
+     if(mode.value==='hidden')return a.hidden;
+     if(mode.value==='ad')return !!a.sponsor&&!a.hidden;
+     if(mode.value==='missing')return !a.hidden&&!hasPreview(a);
+     if(mode.value==='shot')return !a.hidden&&hasPreview(a);
+     return true;
+    });
+    if(skip>=filtered.length)skip=Math.max(0,Math.floor((filtered.length-1)/20)*20);
+    $('entryTotal').textContent=filtered.length?(skip+1)+'–'+Math.min(filtered.length,skip+20)+' из '+filtered.length:'Найдено · 0';
     for(const a of filtered.slice(skip,skip+20)){
      const item=card((a.hidden?'Скрыто · ':'')+a.name,a.path);
+     item.insertAdjacentHTML('afterbegin',tile(a));
+     const meta=document.createElement('small');
+     meta.textContent=a.hidden?'Скрытая карточка':a.category+(hasPreview(a)?' · Есть скриншот':' · Без скриншота')+(a.sponsor?' · Реклама':'');
+     item.append(meta);
      item.append(action('Изменить',()=>editor(a.path)),action(a.hidden?'Вернуть':'Убрать',async()=>{
       if(!a.hidden&&!confirm('Убрать «'+a.name+'» из каталога? Запись можно восстановить.'))return;
-      await studio('hide',{path:a.path,hidden:!a.hidden});await pane('catalog',skip,input.value);
+      await studio('hide',{path:a.path,hidden:!a.hidden});await pane('catalog',skip,input.value,mode.value);
      }));
      container.append(item);
     }
     if(!filtered.length)container.textContent='Совпадений нет';
-    if(skip)container.append(action('Назад',()=>pane(tab,skip-20,input.value)));
-    if(skip+20<filtered.length)container.append(action('Далее',()=>pane(tab,skip+20,input.value)));
+    if(skip)container.append(action('Назад',()=>pane(tab,skip-20,input.value,mode.value)));
+    if(skip+20<filtered.length)container.append(action('Далее',()=>pane(tab,skip+20,input.value,mode.value)));
    };
-   input.oninput=()=>{skip=0;update()};update();
+   mode.onchange=input.oninput=()=>{skip=0;update()};update();
   }else if(tab==='new'){await editor('')}
   else if(tab==='people'||tab==='published'){
    const data=await studio(tab,{q,skip});if(seq!==panelSeq)return;
@@ -1327,6 +1360,7 @@ function rf(a){
  return 'Открывается у '+votes[0]+' из '+votes[1]+' участников';
 }
 function matches(a){
+ if(category==='Со скриншотами')return hasPreview(a);
  if(category==='Работает без VPN')return withoutVPN(a);
 
  if(category==='Новинки')return fresh.includes(a);
@@ -1484,7 +1518,7 @@ function renderApps(){
  $('clearHistory').hidden=category!=='История'||!recent().length;
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
- note.textContent=category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ note.textContent=category==='Со скриншотами'?'Откройте карточку и нажмите на снимок, чтобы увеличить его.':category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
  note.hidden=!note.textContent;
  const source=category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
   category==='Для вас'?picks():services.filter(matches);
@@ -1525,7 +1559,7 @@ function switchTab(tab){
  if(tab==='search')$('search').focus();
 }
 function createChips(){
-for(const label of new Set(['Все','Банки',removedLabel,'Работает без VPN','История','Для вас','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
+for(const label of new Set(['Все','Банки',removedLabel,'Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
  chip.setAttribute('aria-pressed',label===category);

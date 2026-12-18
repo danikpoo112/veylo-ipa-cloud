@@ -369,6 +369,30 @@ main{padding-top:16px}
  .catalog{margin-top:15px}
 }
 
+ 
+.dark{color-scheme:dark;--soft:#23242b;--muted:#b6b8c2;--line:#393b44}
+.dark .panel,.dark .facts,.dark .notice,.dark .related{background:#202127;color:var(--ink)}
+.dark .field :is(input,textarea,select),.dark #businessBody :is(input,select){background:#292a32;color:#fafafa;border-color:#494b57}
+.dark .chip[aria-pressed=true]{color:#14151b;background:#fafafa}
+#detailContent .facts{border-radius:18px;padding:14px 0;border:1px solid var(--line)}
+#detailContent .summary h2{letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere}
+#detailContent .launch{border-radius:24px;overflow-wrap:anywhere}
+#detailContent .preview{box-shadow:0 6px 22px #0001}
+#detailContent .region,.region{font-size:12px;color:var(--muted);line-height:1.45}
+.region.good,.dark .region.good{color:#148258;font-weight:600}
+.dark .region.good{color:#75dfad}
+#bulk,.queueFilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#bulk button{white-space:normal}
+.studioList label{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px}
+.studioList input[type=checkbox]{width:21px;height:21px;margin:0}
+#draft{border-radius:20px;padding:14px;border:1px solid var(--line);overflow-wrap:anywhere}
+#draft img:not(.tile img){width:100%;max-height:210px;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ .preview{transition:width .23s ease}
+ .modal.open .modal-box,#detailContent .summary,#galleryRail button img{animation:reveal .22s ease-out}
+ .row .info,.related,#galleryRail button,.launch{transition:transform .16s ease,opacity .16s}
+ :is(.row .info,.related,#galleryRail button,.launch):active{transform:scale(.97);opacity:.84}
+}
 </style>
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="white"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#121318"/></svg>VEYLO</div>
@@ -392,7 +416,7 @@ main{padding-top:16px}
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
- <button data-list="Работает без VPN">Без VPN</button><button data-list="Для вас">Для вас</button><button data-list="История">История</button>
+ <button data-list="Работает без VPN">Без VPN</button><button data-list="Для вас">Для вас</button><button data-list="Топ недели">Топ недели</button><button data-list="Выбор редакции">Выбор редакции</button><button data-list="История">История</button>
  <button data-list="Новинки" id="newLabel">Новинки</button><button data-list="Популярные">Популярные</button><button data-list="Альтернативы">Альтернативы</button><button data-list="Зарубежные">Зарубежные</button>
  </div>
  <div id="showcase" role="group" aria-label="Рекомендуем">
@@ -783,7 +807,140 @@ const services = [
 ["Викигид", "ru.wikivoyage.org", "Поездки", "Путеводители", "22252f", "В", ""],
 ["Rome2Rio", "www.rome2rio.com", "Поездки", "Маршруты между городами", "1063b4", "R", ""],
 ["ВкусВилл", "vkusvill.ru", "Покупки", "Продукты с доставкой", "1f436c", "В", ""],
-["Лента", "lenta.com", "Покупки", "Продукты и акции", "4c3ed3", "Л", ""]
+["Лента", "lenta.com", "Покупки", "Продукты и акции", "4c3ed3", "Л", ""],
+["Python", "python.org", "Учёба", "Документация и загрузки Python", "245170", "P", ""],
+["W3Schools", "www.w3schools.com", "Учёба", "Уроки программирования с практикой", "ad4b21", "W", ""],
+["JavaScript.info", "javascript.info", "Учёба", "Современный учебник JavaScript", "02689d", "J", ""],
+["Microsoft Learn", "learn.microsoft.com", "Учёба", "Учебные модули для разработчиков", "902478", "ML", ""],
+["web.dev", "web.dev", "Учёба", "Руководства по веб-технологиям", "372f60", "W", ""],
+["Codecademy", "www.codecademy.com", "Учёба", "Интерактивные курсы по коду", "245170", "C", ""],
+["Exercism", "exercism.org", "Учёба", "Практика языков программирования", "9e3749", "E", ""],
+["Codewars", "www.codewars.com", "Учёба", "Тренировки для программистов", "3253ad", "C", ""],
+["Roadmap.sh", "roadmap.sh", "Учёба", "Планы обучения разработчиков", "ad4b21", "R", ""],
+["Brilliant", "brilliant.org", "Учёба", "Интерактивная математика", "372f60", "B", ""],
+["Symbolab", "www.symbolab.com", "Учёба", "Математические вычисления", "3253ad", "S", ""],
+["Maths Is Fun", "www.mathsisfun.com", "Учёба", "Математика на примерах", "127a70", "MI", ""],
+["PhET", "phet.colorado.edu", "Учёба", "Наглядные опыты по физике", "433fdb", "P", ""],
+["NASA", "www.nasa.gov", "Учёба", "Исследования космоса", "ad4b21", "N", ""],
+["NASA Science", "science.nasa.gov", "Учёба", "Планеты и космические миссии", "1d2434", "NS", ""],
+["ESA", "www.esa.int", "Учёба", "Европейские космические миссии", "372f60", "E", ""],
+["Stellarium Web", "stellarium-web.org", "Учёба", "Карта звёздного неба", "6a3eb8", "SW", ""],
+["National Geographic", "www.nationalgeographic.com", "Учёба", "Природа и экспедиции", "02689d", "NG", ""],
+["Britannica", "www.britannica.com", "Учёба", "Энциклопедия для учёбы", "245170", "B", ""],
+["Google Arts and Culture", "artsandculture.google.com", "Учёба", "Виртуальные экскурсии", "372f60", "GA", ""],
+["Louvre", "www.louvre.fr", "Учёба", "Путеводитель по Лувру", "6a3eb8", "L", ""],
+["Третьяковская галерея", "www.tretyakovgallery.ru", "Учёба", "Выставки и билеты", "127a70", "ТГ", ""],
+["Пушкинский музей", "www.pushkinmuseum.art", "Учёба", "Искусство и выставки", "127a70", "ПМ", ""],
+["РГБ", "www.rsl.ru", "Книги", "Каталог Российской государственной библиотеки", "245170", "Р", ""],
+["Литрес", "www.litres.ru", "Книги", "Книги и аудиокниги", "372f60", "Л", ""],
+["Лабиринт", "www.labirint.ru", "Книги", "Поиск и заказ книг", "3253ad", "Л", ""],
+["Читай-город", "www.chitai-gorod.ru", "Книги", "Книжный магазин", "9e3749", "Ч", ""],
+["LiveLib", "www.livelib.ru", "Книги", "Отзывы о книгах", "365841", "L", ""],
+["Фантлаб", "fantlab.ru", "Книги", "Каталог фантастики", "9e3749", "Ф", ""],
+["Standard Ebooks", "standardebooks.org", "Книги", "Электронные издания классики", "1d2434", "SE", ""],
+["Library of Congress", "www.loc.gov", "Книги", "Цифровые архивы", "3253ad", "LO", ""],
+["Internet Archive", "archive.org", "Книги", "Архив книг и сайтов", "902478", "IA", ""],
+["Europeana", "www.europeana.eu", "Книги", "Цифровое наследие Европы", "ad4b21", "E", ""],
+["Semantic Scholar", "www.semanticscholar.org", "Учёба", "Поиск научных публикаций", "245170", "SS", ""],
+["Crossref", "www.crossref.org", "Учёба", "Поиск научных идентификаторов", "9e3749", "C", ""],
+["Zotero", "www.zotero.org", "Учёба", "Управление библиографией", "ad4b21", "Z", ""],
+["Our World in Data", "ourworldindata.org", "Учёба", "Графики по странам мира", "245170", "OW", ""],
+["Gapminder", "www.gapminder.org", "Учёба", "Сравнение стран на графиках", "6a3eb8", "G", ""],
+["Memrise", "www.memrise.com", "Учёба", "Практика иностранных языков", "3253ad", "M", ""],
+["Busuu", "www.busuu.com", "Учёба", "Изучение языков", "245170", "B", ""],
+["Babbel", "www.babbel.com", "Учёба", "Языковые курсы", "6a3eb8", "B", ""],
+["LingQ", "www.lingq.com", "Учёба", "Чтение на иностранном языке", "433fdb", "L", ""],
+["Thesaurus", "www.thesaurus.com", "Учёба", "Английские синонимы", "245170", "T", ""],
+["YouGlish", "youglish.com", "Учёба", "Произношение в видеопримерах", "245170", "Y", ""],
+["Oxford Learner’s", "www.oxfordlearnersdictionaries.com", "Учёба", "Учебный словарь английского", "6a3eb8", "O", ""],
+["Мультитран", "www.multitran.com", "Учёба", "Перевод терминов", "433fdb", "М", ""],
+["SVG Repo", "www.svgrepo.com", "Дизайн", "Библиотека векторных иконок", "1d2434", "SR", ""],
+["Heroicons", "heroicons.com", "Дизайн", "Иконки для интерфейсов", "3253ad", "H", ""],
+["Tabler", "tabler.io", "Дизайн", "Компоненты и иконки", "3253ad", "T", ""],
+["Phosphor", "phosphoricons.com", "Дизайн", "Наборы пиктограмм", "6a3eb8", "P", ""],
+["Remix Icon", "remixicon.com", "Дизайн", "Библиотека интерфейсных значков", "ad4b21", "RI", ""],
+["Simple Icons", "simpleicons.org", "Дизайн", "Векторные логотипы брендов", "433fdb", "SI", ""],
+["Iconify", "iconify.design", "Дизайн", "Поиск по наборам иконок", "902478", "I", ""],
+["Vecteezy", "www.vecteezy.com", "Дизайн", "Векторная графика и фото", "ad4b21", "V", ""],
+["Framer", "www.framer.com", "Дизайн", "Создание сайтов", "6a3eb8", "F", ""],
+["Webflow", "webflow.com", "Дизайн", "Визуальный редактор сайтов", "902478", "W", ""],
+["Tilda", "tilda.cc", "Дизайн", "Конструктор страниц", "ad4b21", "T", ""],
+["Carrd", "carrd.co", "Дизайн", "Одностраничные сайты", "02689d", "C", ""],
+["Coolors", "coolors.co", "Дизайн", "Подбор цветовых сочетаний", "ad4b21", "C", ""],
+["Adobe Color", "color.adobe.com", "Дизайн", "Цветовой круг", "365841", "AC", ""],
+["Color Hunt", "colorhunt.co", "Дизайн", "Готовые палитры", "ad4b21", "CH", ""],
+["CSS Gradient", "cssgradient.io", "Дизайн", "Генератор градиентов", "245170", "CG", ""],
+["ColorHexa", "www.colorhexa.com", "Дизайн", "Пересчёт цветовых моделей", "902478", "C", ""],
+["Happy Hues", "www.happyhues.co", "Дизайн", "Примеры палитр в интерфейсах", "1d2434", "HH", ""],
+["Awwwards", "www.awwwards.com", "Дизайн", "Галерея веб-дизайна", "245170", "A", ""],
+["Mobbin", "mobbin.com", "Дизайн", "Галерея экранов приложений", "372f60", "M", ""],
+["Pinterest", "www.pinterest.com", "Дизайн", "Визуальные подборки", "3253ad", "P", ""],
+["Sketch", "www.sketch.com", "Дизайн", "Дизайн интерфейсов", "245170", "S", ""],
+["AutoDraw", "www.autodraw.com", "Дизайн", "Рисование с подсказками", "365841", "A", ""],
+["tldraw", "www.tldraw.com", "Дизайн", "Доска для набросков", "365841", "T", ""],
+["React", "react.dev", "Разработка", "Документация интерфейсной библиотеки", "902478", "R", ""],
+["Vue", "vuejs.org", "Разработка", "Руководство по Vue", "9e3749", "V", ""],
+["Angular", "angular.dev", "Разработка", "Компоненты и документация", "372f60", "A", ""],
+["Svelte", "svelte.dev", "Разработка", "Интерактивный учебник", "9e3749", "S", ""],
+["Next.js", "nextjs.org", "Разработка", "Справочник по Next.js", "02689d", "N", ""],
+["Nuxt", "nuxt.com", "Разработка", "Фреймворк для Vue", "365841", "N", ""],
+["Astro", "astro.build", "Разработка", "Создание контентных сайтов", "6a3eb8", "A", ""],
+["Vite", "vite.dev", "Разработка", "Сборка веб-проектов", "1d2434", "V", ""],
+["Node.js", "nodejs.org", "Разработка", "Среда JavaScript и документация", "127a70", "N", ""],
+["Deno", "deno.com", "Разработка", "Инструменты для TypeScript", "6a3eb8", "D", ""],
+["Bun", "bun.sh", "Разработка", "Среда запуска JavaScript", "ad4b21", "B", ""],
+["TypeScript", "www.typescriptlang.org", "Разработка", "Типы и онлайн-редактор", "433fdb", "T", ""],
+["Go", "go.dev", "Разработка", "Язык Go и примеры", "6a3eb8", "G", ""],
+["Rust", "rust-lang.org", "Разработка", "Руководства по Rust", "1d2434", "R", ""],
+["Flutter", "flutter.dev", "Разработка", "Разработка приложений", "433fdb", "F", ""],
+["Apple Developer", "developer.apple.com", "Разработка", "Документация платформ Apple", "02689d", "AD", ""],
+["Android Developers", "developer.android.com", "Разработка", "Руководства для Android", "372f60", "AD", ""],
+["Google Developers", "developers.google.com", "Разработка", "Сервисы и API Google", "127a70", "GD", ""],
+["PostgreSQL", "www.postgresql.org", "Разработка", "Справочник по базам данных", "245170", "P", ""],
+["SQLite", "www.sqlite.org", "Разработка", "Встраиваемая база данных", "3253ad", "S", ""],
+["MongoDB", "www.mongodb.com", "Разработка", "Документация и облачные базы", "1d2434", "M", ""],
+["Redis", "redis.io", "Разработка", "Хранилище данных", "9e3749", "R", ""],
+["MySQL", "www.mysql.com", "Разработка", "Руководства по MySQL", "372f60", "M", ""],
+["Kubernetes", "kubernetes.io", "Разработка", "Управление контейнерами", "9e3749", "K", ""],
+["Docker Docs", "docs.docker.com", "Разработка", "Справочник по контейнерам", "ad4b21", "DD", ""],
+["nginx", "nginx.org", "Разработка", "Настройка веб-сервера", "433fdb", "N", ""],
+["Tailwind CSS", "tailwindcss.com", "Разработка", "Справочник стилей", "372f60", "TC", ""],
+["Bootstrap", "getbootstrap.com", "Разработка", "Готовые компоненты сайта", "365841", "B", ""],
+["MUI", "mui.com", "Разработка", "Компоненты для React", "6a3eb8", "M", ""],
+["shadcn/ui", "ui.shadcn.com", "Разработка", "Примеры компонентов", "245170", "S", ""],
+["Storybook", "storybook.js.org", "Разработка", "Документация интерфейсов", "433fdb", "S", ""],
+["Three.js", "threejs.org", "Разработка", "Трёхмерная графика в браузере", "1d2434", "T", ""],
+["D3", "d3js.org", "Разработка", "Визуализация данных", "02689d", "D", ""],
+["Chart.js", "www.chartjs.org", "Разработка", "Диаграммы для сайта", "365841", "C", ""],
+["Postman", "www.postman.com", "Разработка", "Работа с API", "372f60", "P", ""],
+["Swagger", "swagger.io", "Разработка", "Документирование API", "245170", "S", ""],
+["Git", "git-scm.com", "Разработка", "Справочник контроля версий", "127a70", "G", ""],
+["VS Code", "code.visualstudio.com", "Разработка", "Редактор кода и расширения", "6a3eb8", "VC", ""],
+["VS Code Web", "vscode.dev", "Разработка", "Редактор кода в браузере", "245170", "VC", ""],
+["JetBrains", "www.jetbrains.com", "Разработка", "Инструменты разработчика", "3253ad", "J", ""],
+["monday.com", "monday.com", "Работа", "Управление проектами", "9e3749", "M", ""],
+["Typeform", "www.typeform.com", "Работа", "Интерактивные анкеты", "245170", "T", ""],
+["Jotform", "www.jotform.com", "Работа", "Онлайн-формы", "365841", "J", ""],
+["Tally", "tally.so", "Работа", "Создание опросов", "372f60", "T", ""],
+["Mentimeter", "www.mentimeter.com", "Работа", "Опросы для презентаций", "02689d", "M", ""],
+["Slido", "www.slido.com", "Работа", "Вопросы аудитории", "365841", "S", ""],
+["ONLYOFFICE", "www.onlyoffice.com", "Работа", "Работа с документами", "127a70", "O", ""],
+["LibreOffice", "www.libreoffice.org", "Работа", "Офисный пакет", "902478", "L", ""],
+["Grammarly", "www.grammarly.com", "Работа", "Проверка английского текста", "433fdb", "G", ""],
+["LanguageTool", "languagetool.org", "Работа", "Проверка орфографии", "245170", "L", ""],
+["Hemingway", "hemingwayapp.com", "Работа", "Читаемость английского текста", "02689d", "H", ""],
+["Loom", "www.loom.com", "Работа", "Видеосообщения", "1d2434", "L", ""],
+["Whereby", "whereby.com", "Работа", "Видеовстречи в браузере", "1d2434", "W", ""],
+["Webex", "www.webex.com", "Работа", "Видеоконференции", "3253ad", "W", ""],
+["FigJam", "www.figma.com/figjam", "Работа", "Командная доска", "372f60", "F", ""],
+["Dropbox Sign", "www.dropbox.com/sign", "Работа", "Подписание документов", "365841", "DS", ""],
+["Tripadvisor", "www.tripadvisor.com", "Поездки", "Отзывы путешественников", "245170", "T", ""],
+["Booking.com", "www.booking.com", "Поездки", "Поиск жилья", "245170", "B", ""],
+["Airbnb", "www.airbnb.com", "Поездки", "Аренда жилья в поездке", "245170", "A", ""],
+["AllTrails", "www.alltrails.com", "Поездки", "Пешие маршруты", "6a3eb8", "A", ""],
+["komoot", "www.komoot.com", "Поездки", "Планирование прогулок", "ad4b21", "K", ""],
+["Mapillary", "www.mapillary.com", "Поездки", "Уличные панорамы", "3253ad", "M", ""],
+["Waze", "www.waze.com", "Поездки", "Дорожная обстановка", "902478", "W", ""]
 ].map(([name,path,category,summary,color,mark,alias=''])=>({
  name,path,category,summary,color,mark,alias,history:removalHistory[path],url:new URL('https://'+path)
 }));
@@ -992,16 +1149,27 @@ const glyphs={
  'Поездки':'M8 17H40V36H8ZM18 17V11H30V17M15 17V36M33 17V36',
  'Покупки':'M9 16H39L42 39H6ZM17 20V14A7 7 0 1 1 31 14V20'
 };
+const shotPacks={"www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9"};
+const cacheShots=new Map();
+async function screenshotFor(path){
+ const pack=shotPacks[path];
+ if(!pack)return './previews/'+path.replaceAll('/','_')+'.webp';
+ if(!cacheShots.has(pack))cacheShots.set(pack,fetch('./previews/'+pack+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{cacheShots.delete(pack);throw e}));
+ const shots=await cacheShots.get(pack);
+ return cleanMedia(shots[path]);
+}
 function tile(a){
  const backgrounds={'drive.google.com':'#fff','mail.google.com':'#fff','market.yandex.ru':'#ffce23','www.wildberries.ru':'linear-gradient(145deg,#ee32ae,#6d22c6)'};
- const art=symbols[a.path]||(brandPaths[a.path]?'<path transform="translate(9 9) scale(1.25)" fill="white" d="'+brandPaths[a.path]+'"/>':lines(glyphs[a.category]||'M24 6L41 24L24 42L7 24ZM18 24H30'));
+ const mono=newMarks.has(a.path)&&/^[a-zа-яё0-9]{1,2}$/i.test(a.mark||'');
+ const art=mono?'<text x="24" y="31" text-anchor="middle" fill="white" font-size="20" font-weight="700">'+a.mark+'</text>':symbols[a.path]||(brandPaths[a.path]?'<path transform="translate(9 9) scale(1.25)" fill="white" d="'+brandPaths[a.path]+'"/>':lines(glyphs[a.category]||'M24 6L41 24L24 42L7 24ZM18 24H30'));
  const i=logos[a.path];
  const overlay=a.icon?'<img alt="" src="'+a.icon+'">':Number.isInteger(i)?`<span class="logo" style="background-size:${logoSide*100}% auto;background-position:${i%logoSide/(logoSide-1)*100}% ${Math.floor(i/logoSide)/(logoSide-1)*100}%"></span>`:'';
  return `<span aria-hidden="true" class="tile" style="background:${backgrounds[a.path]||'#'+a.color}">${art?`<svg viewBox="0 0 48 48">${art}</svg>`:a.mark}${overlay}</span>`;
 }
 
-const fresh=services.slice(107);
+const fresh=[...services.slice(217),...services.slice(107,217)];
 const originals=services.slice();
+const newMarks=new Set(originals.slice(217).map(a=>a.path));
 const database=new Map(originals.map(a=>[a.path,a]));
 
 const checkedPath=p=>typeof p==='string'&&p.length<=120&&/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,24}(\/[a-z0-9./-]*)?$/.test(p)&&!p.includes('..');
@@ -1040,18 +1208,30 @@ function withoutVPN(a){
 function strip(el,list){
  el.innerHTML=list.map(a=>`<button data-app="${a.path}">${tile(a)}<span>${a.name}</span></button>`).join('');
 }
+function loadPicture(img){
+ screenshotFor(img.dataset.picture).then(src=>{if(src&&img.isConnected)img.src=src}).catch(()=>{img.closest('button').hidden=true});
+}
+const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){
+  galleryObserver.unobserve(item.target);loadPicture(item.target);
+ }
+},{rootMargin:'100px'}):null;
 function homePanels(today){
  $('curated').hidden=!today;
  if(!today)return;
  const chosen=picks().slice(0,7);
  $('forYou').hidden=!chosen.length;
  strip($('personal'),chosen);
- const gallery=[...previews].map(p=>database.get(p)).filter(a=>a&&!a.hidden&&!a.hasShot);
+ const gallery=[...previews,...Object.keys(shotPacks)].map(p=>database.get(p)).filter(a=>a&&!a.hidden&&!a.hasShot);
  $('gallery').hidden=!gallery.length;
  const signature=JSON.stringify(gallery.map(a=>[a.path,a.name]));
  if($('galleryRail').dataset.signature!==signature){
   $('galleryRail').dataset.signature=signature;
-  $('galleryRail').innerHTML=gallery.map(a=>`<button data-app="${a.path}"><img loading="lazy" src="./previews/${a.path.replaceAll('/','_')}.webp" alt="">${a.name}</button>`).join('');
+  galleryObserver?.disconnect();
+  $('galleryRail').innerHTML=gallery.map(a=>`<button data-app="${a.path}"><img loading="lazy" data-picture="${a.path}" alt="">${a.name}</button>`).join('');
+  for(const img of $('galleryRail').querySelectorAll('[data-picture]')){
+   if(galleryObserver)galleryObserver.observe(img);else loadPicture(img);
+  }
  }
  strip($('quick'),fresh.filter(a=>!a.hidden).slice(0,9));
  const promoted=services.filter(a=>a.sponsor||a.banner);
@@ -1083,7 +1263,7 @@ async function loadFeed(){
   database.set(path,a);
  }
  services.splice(0,services.length,...Array.from(database.values()).filter(a=>!a.hidden));
- fresh.splice(0,fresh.length,...services.filter(a=>a.added).reverse(),...originals.slice(107).map(a=>database.get(a.path)).filter(a=>!a.hidden));
+ fresh.splice(0,fresh.length,...services.filter(a=>a.added).reverse(),...[...originals.slice(217),...originals.slice(107,217)].map(a=>database.get(a.path)).filter(a=>!a.hidden));
  for(const b of $('showcase').querySelectorAll('[data-app]')){
   const entry=database.get(b.dataset.app);
   b.hidden=!entry||entry.hidden;
@@ -1091,7 +1271,7 @@ async function loadFeed(){
  }
  $('categories').replaceChildren();createChips();
  if(!Array.from($('categories').children).some(c=>c.textContent===category))category='Все';
- release='2026-12-17.3:'+fresh.filter(a=>a.added).map(a=>a.path).sort().join(',');
+ release='2026-12-18.1:'+fresh.filter(a=>a.added).map(a=>a.path).sort().join(',');
  news();renderApps();
 }
 let panelSeq=0;
@@ -1114,7 +1294,7 @@ function card(title,sub){
  const b=document.createElement('b'),p=document.createElement('p');b.textContent=title;p.textContent=sub;
  el.append(b,p);return el;
 }
-const hasPreview=a=>!!a.hasShot||previews.has(a.path);
+const hasPreview=a=>!!a.hasShot||previews.has(a.path)||!!shotPacks[a.path];
 async function pane(tab,skip=0,q='',filter='all'){
  const seq=++panelSeq;
  if(adminRole!=='owner')return;
@@ -1128,6 +1308,7 @@ async function pane(tab,skip=0,q='',filter='all'){
    panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название, раздел или адрес"><select id="entryFilter" aria-label="Фильтр карточек"><option value="all">Все карточки</option><option value="live">Опубликованные</option><option value="hidden">Скрытые</option><option value="shot">Со скриншотом</option><option value="missing">Без скриншота</option><option value="ad">Активная реклама</option></select><small id="entryTotal" role="status"></small></div><div class="studioList"></div>';
    const input=panel.querySelector('input'),container=panel.lastChild;
    input.value=q;
+   const bulk=document.createElement('div');bulk.id='bulk';container.before(bulk);
    const mode=$('entryFilter');
    mode.value=filter;
    const update=()=>{
@@ -1144,12 +1325,37 @@ async function pane(tab,skip=0,q='',filter='all'){
     });
     if(skip>=filtered.length)skip=Math.max(0,Math.floor((filtered.length-1)/20)*20);
     $('entryTotal').textContent=filtered.length?(skip+1)+'–'+Math.min(filtered.length,skip+20)+' из '+filtered.length:'Найдено · 0';
-    for(const a of filtered.slice(skip,skip+20)){
+    const pageRows=filtered.slice(skip,skip+20),chosen=new Set();
+    const redraw=()=>{
+     bulk.replaceChildren();
+     if(!pageRows.length)return;
+     bulk.append(action(chosen.size===pageRows.length?'Снять выбор':'Выбрать страницу',()=>{
+      const checked=chosen.size!==pageRows.length;
+      for(const box of container.querySelectorAll('input[type=checkbox]')){box.checked=checked;box.onchange()}
+     }));
+     if(!chosen.size)return;
+     bulk.append('Выбрано · '+chosen.size);
+     for(const [key,title] of [['category','Сменить раздел'],['hide','Скрыть'],['show','Вернуть в каталог']]){
+      bulk.append(action(title,async()=>{
+       const paths=[...chosen];
+       const cat=key==='category'?prompt('Название раздела, до 32 символов')?.trim():'';
+       if(key==='category'&&(!cat||cat.length>32)){studioMessage('Укажите раздел длиной от 1 до 32 символов.');return}
+       if(!confirm(title+(cat?' · '+cat:'')+' для '+paths.length+' карточек?'))return;
+       await studio('batch',{paths,mode:key,category:cat});
+       if(seq===panelSeq)await pane(tab,skip,input.value,mode.value);
+      }));
+     }
+    };
+    redraw();
+    for(const a of pageRows){
      const item=card((a.hidden?'Скрыто · ':'')+a.name,a.path);
      item.insertAdjacentHTML('afterbegin',tile(a));
      const meta=document.createElement('small');
      meta.textContent=a.hidden?'Скрытая карточка':a.category+(hasPreview(a)?' · Есть скриншот':' · Без скриншота')+(a.sponsor?' · Реклама':'');
      item.append(meta);
+     const label=document.createElement('label'),check=document.createElement('input');
+     check.type='checkbox';check.onchange=()=>{if(check.checked)chosen.add(a.path);else chosen.delete(a.path);redraw()};
+     label.append(check,'Выбрать');item.append(label);
      item.append(action('Изменить',()=>editor(a.path)),action(a.hidden?'Вернуть':'Убрать',async()=>{
       if(!a.hidden&&!confirm('Убрать «'+a.name+'» из каталога? Запись можно восстановить.'))return;
       await studio('hide',{path:a.path,hidden:!a.hidden});await pane('catalog',skip,input.value,mode.value);
@@ -1163,19 +1369,21 @@ async function pane(tab,skip=0,q='',filter='all'){
    mode.onchange=input.oninput=()=>{skip=0;update()};update();
   }else if(tab==='new'){await editor('')}
   else if(tab==='people'||tab==='published'){
-   const data=await studio(tab,{q,skip});if(seq!==panelSeq)return;
+   const data=await studio(tab,{q,skip,role:filter});if(seq!==panelSeq)return;
    panel.replaceChildren();
    if(tab==='people'){
-    panel.innerHTML='<form class="field"><input aria-label="Поиск по почте" type="search" placeholder="Адрес почты"><button class="btn">Найти</button></form><p>Ограничение запрещает новые отзывы, отметки и заявки. Вход и закладки сохраняются.</p>';
+    panel.innerHTML='<form class="field"><input aria-label="Поиск по почте" type="search" placeholder="Адрес почты"><select aria-label="Группа пользователей" id="peopleRole"><option value="all">Все пользователи</option><option value="muted">С ограничениями</option><option value="staff">Команда</option></select><button class="btn">Найти</button></form><p>Ограничение запрещает новые отзывы, отметки и заявки. Вход и закладки сохраняются.</p>';
     const input=panel.querySelector('input');input.value=q;
-    panel.querySelector('form').onsubmit=e=>{e.preventDefault();pane(tab,0,input.value.trim())};
+    const role=$('peopleRole');role.value=filter;
+    role.onchange=()=>pane(tab,0,input.value.trim(),role.value);
+    panel.querySelector('form').onsubmit=e=>{e.preventDefault();pane(tab,0,input.value.trim(),role.value)};
    }
    for(const row of data){
     if(tab==='people'){
      const item=card(row.email||'Без почты',row.staff?'Команда':row.muted?'Публикации ограничены':'Участник');
      if(!row.staff)item.append(action(row.muted?'Снять ограничение':'Ограничить публикации',async()=>{
       if(!confirm('Изменить права публикации для '+row.email+'?'))return;
-      await studio('mute',{uid:row.id,muted:!row.muted});await pane(tab,skip,q);
+      await studio('mute',{uid:row.id,muted:!row.muted});await pane(tab,skip,q,filter);
      }));
      panel.append(item);
     }else{
@@ -1187,22 +1395,23 @@ async function pane(tab,skip=0,q='',filter='all'){
     }
    }
    if(!data.length)panel.append('Нет записей');
-   if(skip)panel.append(action('Назад',()=>pane(tab,skip-50,q)));
-   if(data.length===50)panel.append(action('Далее',()=>pane(tab,skip+50,q)));
+   if(skip)panel.append(action('Назад',()=>pane(tab,skip-50,q,filter)));
+   if(data.length===50)panel.append(action('Далее',()=>pane(tab,skip+50,q,filter)));
   }else{
    const data=await studio('summary');if(seq!==panelSeq)return;
    panel.replaceChildren();
    if(tab==='ads'){
-    panel.append('Выберите сервис, укажите рекламодателя и последний день показа. Для остановки очистите рекламодателя и баннер.');
+    panel.append('Выберите сервис, укажите рекламодателя и даты показа по Москве. Если не указать начало, показ начнётся сразу. Для остановки очистите рекламодателя и баннер.');
     const select=document.createElement('select');select.setAttribute('aria-label','Разместить сервис');
     services.forEach(a=>select.add(new Option(a.name,a.path)));panel.append(select,action('Оформить размещение',()=>editor(select.value)));
     for(const ad of data.placements||[]){
-     const item=card(ad.path,ad.sponsor+' · до '+ad.until+(ad.hidden?' · скрыто':''));
+     const item=card(ad.path,ad.sponsor+(ad.start?' · с '+ad.start:'')+' · до '+ad.until+(ad.hidden?' · скрыто':''));
      item.append(action('Изменить',()=>editor(ad.path)));panel.append(item);
     }
    }else{
     panel.append(card('Аккаунты',String(data.accounts)),card('Открытия VEYLO за 7 дней',(data.days||[]).map(d=>d.day+' · '+d.hits).join('\n')||'Пока нет данных'),
      card('Просмотры карточек за 7 дней',(data.top||[]).map(a=>(database.get(a.path)?.name||a.path)+' · '+a.hits).join('\n')||'Пока нет данных'));
+    if(data.trend?.length)panel.append(card('Динамика просмотров · 7 дней к предыдущим 7',data.trend.map(x=>(database.get(x.path)?.name||x.path)+' · '+x.previous_hits+' → '+x.current_hits).join('\n')));
     panel.insertAdjacentHTML('beforeend','<small>Открытия страниц по московскому времени. Повторные посещения учитываются.</small><p><a class="evidence" target="_blank" rel="noopener" href="https://github.com/danikpoo112/veylo-ipa-cloud/actions/workflows/store-links.yml">Отчёты проверки ссылок ↗</a></p>');
    }
   }
@@ -1237,11 +1446,11 @@ async function editor(path){
  <label>Краткое описание<input name="summary" maxlength="120" required></label>
  <div class="uploads"></div>
  <label>Рекламодатель и маркировка<input name="sponsor" maxlength="80"></label>
- <label>Последний день рекламы<input name="until_date" type="date"></label>
+ <label>Начало рекламы по Москве<input name="start_date" type="date"></label><label>Последний день рекламы<input name="until_date" type="date"></label>
  <small>Баннер без рекламодателя показывается как редакционная подборка. Рекламный баннер скрывается по окончании срока.</small>
- <button class="btn">Сохранить</button><p role="status"></p></form>`;
+ <details id="draft"><summary>Предпросмотр карточки</summary><div></div></details><button class="btn">Сохранить</button><p role="status"></p></form>`;
  const form=$('entryForm'),fields=form.elements,media={},status=form.querySelector('p');
- for(const k of ['name','summary','category','sponsor','until_date'])fields.namedItem(k).value=a[k]||'';
+ for(const k of ['name','summary','category','sponsor','start_date','until_date'])fields.namedItem(k).value=a[k]||'';
  fields.path.value=path?'https://'+path:'';
  for(const c of new Set(services.map(s=>s.category)))$('studioCats').append(new Option(c,c));
  let pending=0;
@@ -1250,7 +1459,7 @@ async function editor(path){
   const el=document.createElement('div');
   el.innerHTML='<label>'+title+'<input type="file" accept="image/png,image/jpeg,image/webp"></label><img alt=""><button type="button">Убрать загрузку</button>';
   const input=el.querySelector('input'),img=el.querySelector('img'),clear=el.querySelector('button');
-  function preview(){img.hidden=clear.hidden=!media[k];if(media[k])img.src=media[k];else img.removeAttribute('src')}
+  function preview(){img.hidden=clear.hidden=!media[k];if(media[k])img.src=media[k];else img.removeAttribute('src');if(form.querySelector('#draft').open)refreshDraft()}
   preview();
   clear.onclick=()=>{media[k]=null;input.value='';preview()};
   input.onchange=async()=>{
@@ -1262,6 +1471,23 @@ async function editor(path){
   };
   form.querySelector('.uploads').append(el);
  }
+ const draft=$('draft');
+ function refreshDraft(){
+  if(!draft.open)return;
+  const data=Object.fromEntries(new FormData(form)),out=draft.querySelector('div');
+  const summary=card(data.name||'Название',data.summary+' · '+data.category);
+  summary.insertAdjacentHTML('afterbegin',tile({path,color:a.color||'383941',icon:media.icon,category:labelText(data.category),mark:a.mark}));
+  out.replaceChildren(summary);
+  if(data.sponsor)out.append('Реклама · '+data.sponsor+' · '+(data.start_date||'сразу')+' — '+(data.until_date||'укажите дату'));
+  if(!media.shot&&path&&(previews.has(path)||shotPacks[path])){
+   const fallback=new Image();fallback.alt='Скриншот из каталога';out.append(fallback);
+   screenshotFor(path).then(src=>{if(fallback.isConnected)fallback.src=src}).catch(()=>fallback.remove());
+  }
+  for(const key of ['banner','shot'])if(media[key]){
+   const img=new Image();img.src=media[key];img.alt=key==='shot'?'Снимок экрана':'Баннер';out.append(img);
+  }
+ }
+ draft.ontoggle=form.oninput=refreshDraft;
  form.onsubmit=async e=>{
   e.preventDefault();if(pending){status.textContent='Дождитесь обработки фото.';return}
   const payload=Object.fromEntries(new FormData(form));
@@ -1275,6 +1501,8 @@ async function editor(path){
   if(!payload.name.trim()||!payload.category.trim()||!payload.summary.trim()){status.textContent='Заполните все обязательные поля.';return}
   payload.sponsor=payload.sponsor.trim();
   if(payload.sponsor&&!payload.until_date){status.textContent='Укажите срок показа.';return}
+  payload.start_date=payload.sponsor&&payload.start_date||null;
+  if(payload.start_date&&payload.start_date>payload.until_date){status.textContent='Начало показа позже окончания.';return}
   if(!payload.sponsor)payload.until_date=null;
   const btn=form.querySelector('.btn');btn.disabled=true;status.textContent='Сохранение…';
   try{
@@ -1323,7 +1551,7 @@ function openCollection(label){
  switchTab('catalog');
  Array.from($('categories').children).find(c=>c.textContent===label)?.click();
 }
-let release='2026-12-17.3:';
+let release='2026-12-18.1:';
 function news(){
  $('newLabel').textContent=local('updates')!=='off'&&local('seen')!==release?'Новинки · '+fresh.length:'Новинки';
  $('updates').checked=local('updates')!=='off';
@@ -1346,7 +1574,11 @@ async function discovery(){
  }catch{statsFailed=true}
  renderApps();
  const active=$('community');
- if(active?.isConnected&&database.has(active.dataset.path))active.querySelector('[data-rf]').textContent=rf(database.get(active.dataset.path));
+ if(active?.isConnected&&database.has(active.dataset.path)){
+  const a=database.get(active.dataset.path);
+  active.querySelector('[data-rf]').textContent=rf(a);
+  $('regionDetail').textContent='Россия · '+region(a)+' · по отметкам за 7 дней';
+ }
 }
 function score(a){
  const rating=stats?.scores?.[a.path];
@@ -1358,6 +1590,30 @@ function rf(a){
  if(statsFailed)return 'Данные временно недоступны';
  if(!votes)return 'Пока нет отметок';
  return 'Открывается у '+votes[0]+' из '+votes[1]+' участников';
+}
+const selection=['squoosh.app','www.openstreetmap.org','www.desmos.com/calculator','excalidraw.com','tools.pdf24.org/ru','ru.wikipedia.org','www.freecodecamp.org','lucide.dev','www.geogebra.org/calculator','www.gutenberg.org'];
+let week=[],weekState='loading';
+async function weekly(){
+ try{
+  const result=await studio('week');
+  if(!Array.isArray(result))throw Error();
+  week=result;weekState='ready';
+ }catch{weekState='error'}
+ if(category==='Топ недели')renderApps();
+}
+function region(a){
+ const v=stats?.rf?.[a.path];
+ if(statsFailed)return 'Нет связи с сервером';
+ if(!stats)return 'Загрузка…';
+ if(!v||v[1]<3)return 'Мало отметок';
+ return withoutVPN(a)?'Работает без VPN':v[0]/v[1]<=.2?'Часто недоступно':'Отзывы расходятся';
+}
+function near(word,query){
+ if(Math.abs(word.length-query.length)>1)return false;
+ let i=0;
+ while(i<query.length&&word[i]===query[i])i++;
+ if(word.length!==query.length)return word.slice(i+(word.length>query.length))===query.slice(i+(word.length<query.length));
+ return word.slice(i+1)===query.slice(i+1)||(word[i]===query[i+1]&&word[i+1]===query[i]&&word.slice(i+2)===query.slice(i+2));
 }
 function matches(a){
  if(category==='Со скриншотами')return hasPreview(a);
@@ -1428,6 +1684,7 @@ function community(a){
    await Promise.all([personal(),discovery()]);
    if(!connected())return;
    find('[data-rf]').textContent=rf(a);
+   $('regionDetail').textContent='Россия · '+region(a)+' · по отметкам за 7 дней';
    feedback(op==='review'?'Отзыв отправлен на проверку.':op==='report'?'Отметка сохранена.':'Запись удалена.');
   }catch{feedback(fail)}finally{btn.disabled=false}
  }
@@ -1466,9 +1723,20 @@ function business(inbox=false,suggest=false){
  if(inbox){
   rpc('inbox').then(data=>{
    if(!current())return;
-   box.innerHTML='<h3>Заявки</h3>'+(data.requests||[]).map(r=>`<article class="panel"><b>${kinds[r.kind]} · ${states[r.state]}</b><p>${escapeHtml(r.email)}</p><p>${escapeHtml(r.note)}</p><div class="inline"><button data-op="process" data-key="${r.id}" value="processing">В работу</button><button data-op="process" data-key="${r.id}" value="closed">Закрыть заявку</button></div></article>`).join('')+
+   box.innerHTML='<h3>Заявки</h3>'+(data.requests||[]).map(r=>`<article class="panel" data-state="${escapeHtml(r.state)}"><b>${kinds[r.kind]} · ${states[r.state]}</b><p>${escapeHtml(r.email)}</p><p>${escapeHtml(r.note)}</p><div class="inline"><button data-op="process" data-key="${r.id}" value="processing">В работу</button><button data-op="process" data-key="${r.id}" value="closed">Закрыть заявку</button></div></article>`).join('')+
    '<h3>Отзывы</h3>'+(data.reviews||[]).map(r=>`<article class="panel"><b>${escapeHtml(r.path)} · ★ ${r.stars}</b><p>${escapeHtml(r.note)}</p><div class="inline"><button data-op="moderate" data-key="${r.id}" value="published">Опубликовать</button><button data-op="moderate" data-key="${r.id}" value="rejected">Отклонить</button></div></article>`).join('');
    if(!box.querySelector('article'))box.insertAdjacentHTML('beforeend','<p>Очередь пуста.</p>');
+   box.insertAdjacentHTML('afterbegin','<div class="field queueFilters"><input type="search" aria-label="Поиск заявок" placeholder="Почта или текст"><select aria-label="Статус заявки"><option value="">Все заявки</option><option value="new">Новые</option><option value="processing">В работе</option></select><small role="status"></small></div>');
+   const filters=box.querySelector('.queueFilters');
+   filters.oninput=filters.onchange=()=>{
+    const [input,select,count]=filters.children;
+    let n=0;
+    for(const row of box.querySelectorAll('[data-state]')){
+     row.hidden=!!(select.value&&row.dataset.state!==select.value)||!row.textContent.toLowerCase().includes(input.value.toLowerCase().trim());
+     if(!row.hidden)n++;
+    }
+    count.textContent='Заявок в списке · '+n;
+   };filters.oninput();
    for(const b of box.querySelectorAll('button'))b.onclick=()=>act(b,b.dataset.op,b.dataset.key,b.value);
   }).catch(error);return;
  }
@@ -1518,13 +1786,17 @@ function renderApps(){
  $('clearHistory').hidden=category!=='История'||!recent().length;
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
- note.textContent=category==='Со скриншотами'?'Откройте карточку и нажмите на снимок, чтобы увеличить его.':category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ note.textContent=category==='Выбор редакции'?'Инструменты для работы, творчества и учёбы, которые выбрала редакция VEYLO.':category==='Топ недели'?(weekState==='error'?'Не удалось получить статистику. Попробуйте ещё раз.':weekState==='loading'?'Загрузка…':week.length?'По открытиям карточек за последние 7 дней по Москве. Повторные просмотры учитываются.':'За неделю ещё нет просмотров.'):category==='Со скриншотами'?'Откройте карточку и нажмите на снимок, чтобы увеличить его.':category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
  note.hidden=!note.textContent;
- const source=category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
+ const source=['Выбор редакции','Топ недели'].includes(category)?(category==='Топ недели'?week.map(x=>x.path):selection).map(p=>database.get(p)).filter(a=>a&&!a.hidden):category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
   category==='Для вас'?picks():services.filter(matches);
- const items=source.filter(a=>
+ let items=source.filter(a=>
   (section!=='saved'||saved.has(a.path)) &&
   [a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(q));
+ if(!items.length&&q.length>=4&&q.length<=48){
+  items=source.filter(a=>(section!=='saved'||saved.has(a.path))&&[a.name,a.alias,a.path.split('/')[0].replace(/^www[.]/,'').split('.')[0]].some(t=>t&&[t,...t.split(' ')].some(w=>near(w.toLowerCase(),q))));
+  if(items.length){note.hidden=false;note.textContent='Возможно, вы искали '+items.slice(0,3).map(a=>a.name).join(', ')+'?'}
+ }
  if(category==='Популярные')items.sort((a,b)=>stats.popular.indexOf(a.path)-stats.popular.indexOf(b.path));
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
@@ -1534,14 +1806,14 @@ function renderApps(){
  $('resultCount').textContent=today?'Выбор VEYLO':'Найдено · '+items.length;
  const highlighted=new Set(Array.from($('showcase').children,b=>b.dataset.app));
  const list=today?items.filter(a=>!highlighted.has(a.path)).slice(0,6):items;
- $('cards').innerHTML=list.map(a=>`
+ $('cards').innerHTML=list.map((a,i)=>`
   <article class="row">
    <button class="info" data-app="${a.path}">
     ${tile(a)}
-    <span><b>${a.name}</b><small>${a.summary}${score(a)}</small>${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
+    <span><b>${category==='Топ недели'?(i+1)+' · ':''}${a.name}</b><small>${a.summary}${score(a)}</small><small class="region ${withoutVPN(a)?'good':''}">Россия · ${region(a)}</small>${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
    </button>
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
-  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
+  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Топ недели'?'Рейтинг появится после загрузки данных о просмотрах.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
  $('allApps').hidden=!today;
  syncUI();
 }
@@ -1559,7 +1831,7 @@ function switchTab(tab){
  if(tab==='search')$('search').focus();
 }
 function createChips(){
-for(const label of new Set(['Все','Банки',removedLabel,'Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
+for(const label of new Set(['Все','Банки',removedLabel,'Топ недели','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
  chip.setAttribute('aria-pressed',label===category);
@@ -1568,6 +1840,7 @@ for(const label of new Set(['Все','Банки',removedLabel,'Работает
   category=label;
   if(label==='Новинки'){remember('seen',release);news()}
   chip.scrollIntoView({inline:'nearest',block:'nearest'});
+  if(label==='Топ недели')weekly();
   if(label==='Популярные'||label==='Работает без VPN')discovery();
 
   renderApps();
@@ -1595,6 +1868,7 @@ function showService(a){
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
  ${year?`<p class="notice">В ${year} году приложение исчезло из App Store. Сейчас оно может быть доступно. <a class="evidence" href="https://${source}" target="_blank" rel="noopener noreferrer">Источник · ${source.startsWith('www.rbc.ru/')?'РБК':'Интерфакс'} ↗</a></p>`:''}
  <div class="facts"><span><small>Платформа</small><b>Веб</b></span><span><small>Раздел</small><b>${a.category}</b></span><span><small>Оценка</small><b>${stats?.scores?.[a.path]?.[0]||'—'}</b></span></div>
+ <p class="region" id="regionDetail">Россия · ${region(a)} · по отметкам за 7 дней</p>
  <div id="previewBox"></div>
  <details><summary>Как добавить на iPhone</summary>
  <ol><li>${bank?'Перейдите в интернет-банк в Safari. Убедитесь, что открыта страница входа.':'Откройте сайт сервиса в Safari.'}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
@@ -1609,7 +1883,7 @@ function showService(a){
   box.querySelector('button').onclick=e=>e.currentTarget.classList.toggle('big');
  };
  if(a.hasShot)studio('shot',{path:a.path}).then(s=>display(cleanMedia(s))).catch(()=>{});
- else if(previews.has(a.path))display('./previews/'+a.path.replaceAll('/','_')+'.webp');
+ else if(hasPreview(a))screenshotFor(a.path).then(display).catch(()=>{});
  community(a);
  $('detailContent').parentElement.scrollTop=0;
  syncUI();

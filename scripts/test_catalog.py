@@ -469,7 +469,11 @@ with sync_playwright() as playwright:
     cards(page)
     community(page)
     studio(page)
-    extensions(page)
+    # Use a first-time visitor for the unread-updates scenario.
+    fresh = browser.new_page(viewport={"width": 320, "height": 660})
+    fresh.set_default_timeout(6000)
+    fresh.on("pageerror", lambda error: errors.append(str(error)))
+    extensions(fresh)
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

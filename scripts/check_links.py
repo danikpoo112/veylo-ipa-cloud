@@ -22,6 +22,8 @@ def classify(status):
         return 'Перенаправление не проверено'
     if status in ('404','410'):
         return 'Страница не найдена'
+    if status.startswith('5'):
+        return 'Сбой сервера'
     if status in ('401','403','418','429','451'):
         return 'Запрос ограничен'
     if status == 'network error':
@@ -50,7 +52,7 @@ def check(path):
                 return 'network error'
             return result.stdout
         status=request(True)
-        fallback=request(False) if status in ('400','403','404','405','410','418','501','network error') else ''
+        fallback=request(False) if status in ('400','403','404','405','406','410','418','500','501','502','504','network error') else ''
         return path,status,fallback
     except (OSError,subprocess.TimeoutExpired):
         return path,'network error',''

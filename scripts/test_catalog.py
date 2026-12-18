@@ -1,10 +1,37 @@
 """Offline catalog regressions. Requires Playwright and Chromium."""
 import os
+import re
+import json
+import base64
+import struct
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 HTML = Path("index.html").read_text()
+
+
+def validate_previews():
+    bundled = set(json.loads(re.search(r'const previews=new Set\((\[.*?\])\);', HTML)[1]))
+    packs = json.loads(re.search(r'const shotPacks=(\{.*?\});', HTML)[1])
+    services={row.split(',')[1].strip().strip(chr(34)+chr(39)) for row in HTML.split('const services = [',1)[1].split('].map',1)[0].splitlines() if row.lstrip().startswith('[')}
+    assert (bundled | set(packs)).issubset(services)
+    assert not bundled.intersection(packs)
+    for service in bundled:
+        assert Path('previews',service.replace('/','_')+'.webp').is_file()
+    for name in set(packs.values()):
+        data = json.loads(Path('previews',name+'.json').read_text())
+        assert set(data)=={k for k,v in packs.items() if v==name}
+        for image in data.values():
+            prefix,encoded=image.split(',',1)
+            assert prefix=='data:image/webp;base64'
+            raw=base64.b64decode(encoded,validate=True)
+            assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+            assert struct.unpack('<I',raw[4:8])[0]+8==len(raw)
+    return len(bundled)+len(packs)
+
+
+SHOTS=validate_previews()
 URL = "https://catalog.test/veylo-ipa-cloud/"
 SDK = """
 const userSession = {user:{id:'test', email:'test@example.org'}};
@@ -40,6 +67,7 @@ window.supabase = {createClient: () => ({
       return {data:true};
     }
     if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{},rf:{'lucide.dev':[4,5],'cloud.mail.ru':[2,2]}}};
+    if(op==='inbox')return {data:{requests:[{kind:'suggest',state:'new',note:'Service',email:'one@example.org',id:'a'},{kind:'partner',state:'processing',note:'Partner',email:'two@example.org',id:'b'}]}};
     if(op==='requests')return {data:{...window.leads}};
     if(op==='request')window.leads[item]='new';
     if(op==='withdraw')delete window.leads[item];
@@ -144,6 +172,7 @@ def community(page):
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
     expect(page.locator('.info')).to_have_count(243)
+    expect(page.locator('.info').first).to_contain_text('Python')
     page.locator('#categories').get_by_text('Популярные').click()
     expect(page.locator('.info')).to_have_count(1)
     page.evaluate("emitAuth('SIGNED_IN',userSession)")
@@ -191,7 +220,7 @@ def studio(page):
     page.fill('#search','')
     page.click('[data-tab=today]')
     page.click('#gallery [data-list]')
-    expect(page.locator('.info')).to_have_count(54)
+    expect(page.locator('.info')).to_have_count(SHOTS)
     page.click('[data-tab=today]')
     page.click('[data-list="Работает без VPN"]')
     expect(page.locator('.info')).to_have_count(1)
@@ -212,6 +241,14 @@ def studio(page):
     page.click('#accountOpen')
     expect(page.locator('.info')).to_have_count(0)
     expect(page.locator('#collectionNote')).to_contain_text('отключена')
+    page.click('#inbox')
+    page.select_option('.queueFilters select','processing')
+    expect(page.locator('[data-state]:visible')).to_have_count(1)
+    page.fill('.queueFilters input','one')
+    expect(page.locator('[data-state]:visible')).to_have_count(0)
+    page.click('[data-close=businessModal]')
+    if not page.locator('#studioOpen').is_visible():
+        page.click('#accountOpen')
     page.click('#studioOpen')
     page.locator('.studioList input').first.check()
     page.once('dialog',lambda dialog:dialog.accept())
@@ -219,9 +256,9 @@ def studio(page):
     assert page.evaluate('window.batch.mode==="hide" && window.batch.paths.length===1')
     page.select_option('#entryFilter','shot')
     expect(page.locator('.studioList article')).to_have_count(20)
-    expect(page.locator('#entryTotal')).to_contain_text('из 54')
+    expect(page.locator('#entryTotal')).to_contain_text(f'из {SHOTS}')
     page.select_option('#entryFilter','missing')
-    expect(page.locator('#entryTotal')).to_contain_text('296')
+    expect(page.locator('#entryTotal')).to_contain_text(str(350-SHOTS))
     page.select_option('#entryFilter','all')
     page.click('[data-pane=new]')
     page.fill('#entryForm [name=path]','https://example.org')
@@ -248,6 +285,8 @@ def studio(page):
     expect(page.locator('.studioList')).not_to_contain_text('Скрыто')
     page.click('[data-pane=people]')
     expect(page.locator('#studioBody')).to_contain_text('tester@example.org')
+    page.select_option('#peopleRole','muted')
+    expect(page.locator('#peopleRole')).to_have_value('muted')
     page.click('[data-pane=summary]')
     expect(page.locator('#studioBody')).to_contain_text('Аккаунты')
     page.click('[data-pane=ads]')

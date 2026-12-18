@@ -1008,6 +1008,7 @@ async function studio(task,payload={}){
 function countView(path){studio('view',{path}).catch(()=>{})}
 function historyKey(){return 'history.'+(owner||'guest')}
 function recent(){
+ if(local('tracking')==='off')return [];
  try{const values=JSON.parse(local(historyKey())||'[]');return values.filter(p=>database.has(p)).slice(0,30)}catch{return []}
 }
 function track(a){
@@ -1326,9 +1327,8 @@ function rf(a){
  return 'Открывается у '+votes[0]+' из '+votes[1]+' участников';
 }
 function matches(a){
- if(category==='История')return recent().includes(a.path);
  if(category==='Работает без VPN')return withoutVPN(a);
- if(category==='Для вас')return picks().includes(a);
+
  if(category==='Новинки')return fresh.includes(a);
  if(category==='Популярные')return !!stats?.popular.includes(a.path);
  if(category==='Зарубежные')return world.has(a.path)||(!a.added&&fresh.includes(a)&&!a.url.hostname.endsWith('.ru')&&!/^(habr.com|arzamas.academy|lenta.com|kaiten.ru)/.test(a.path));
@@ -1473,7 +1473,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('businessModal').
 $('suggest').onclick=()=>business(false,true);
 $('clearHistory').onclick=()=>{remember(historyKey(),'[]');renderApps()};
 $('tracking').checked=local('tracking')!=='off';
-$('tracking').onchange=()=>{remember('tracking',$('tracking').checked?'on':'off');if(!$('tracking').checked)$('clearHistory').click()};
+$('tracking').onchange=()=>{remember('tracking',$('tracking').checked?'on':'off');if(!$('tracking').checked)remember(historyKey(),'[]');renderApps()};
 function renderApps(){
  const q=$('search').value.toLowerCase().trim();
  for(const chip of $('categories').children){
@@ -1481,16 +1481,16 @@ function renderApps(){
   chip.setAttribute('aria-pressed',chip.textContent===category);
  }
  const historyView=category===removedLabel;
- $('clearHistory').hidden=category!=='История';
+ $('clearHistory').hidden=category!=='История'||!recent().length;
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
- note.textContent=category==='История'?'Последние 30 карточек в этом браузере.':category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ note.textContent=category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
  note.hidden=!note.textContent;
- const items=services.filter(a=>
-  (section!=='saved'||saved.has(a.path)) && matches(a) &&
+ const source=category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
+  category==='Для вас'?picks():services.filter(matches);
+ const items=source.filter(a=>
+  (section!=='saved'||saved.has(a.path)) &&
   [a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(q));
- if(category==='История'){const order=recent();items.sort((a,b)=>order.indexOf(a.path)-order.indexOf(b.path))}
- if(category==='Для вас'){const order=picks();items.sort((a,b)=>order.indexOf(a)-order.indexOf(b))}
  if(category==='Популярные')items.sort((a,b)=>stats.popular.indexOf(a.path)-stats.popular.indexOf(b.path));
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
@@ -1504,7 +1504,7 @@ function renderApps(){
   <article class="row">
    <button class="info" data-app="${a.path}">
     ${tile(a)}
-    <span><b>${a.name}</b><small>${a.summary}${score(a)}</small></span>
+    <span><b>${a.name}</b><small>${a.summary}${score(a)}</small>${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
    </button>
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
   </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';

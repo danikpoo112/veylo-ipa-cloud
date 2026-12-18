@@ -39,6 +39,8 @@ window.leads={};window.saved = []; window.rows=[];
 
 window.supabase = {createClient: () => ({
   auth: {
+    signUp:async()=>({data:{session:null}}),
+    signInWithPassword:async()=>({data:{session:userSession}}),
     getSession: () => ({data:{session:null}}),
     onAuthStateChange: callback => window.emitAuth = callback,
     resetPasswordForEmail: (email, options) => {
@@ -56,6 +58,12 @@ window.supabase = {createClient: () => ({
   },
   rpc:async (method,{op,item,val,msg,task,payload}={})=>{
     if(method==='store_studio'){
+      if(task==='shelves')return {data:window.shelves||{}};
+      if(task==='curate')window.shelves={[payload.slot]:payload.paths};
+      if(task==='log')return {data:[{operation:'import',subject:'1',created:'2026-12-18',admin:'admin'}]};
+      if(task==='backup')return {data:{overrides:[],shelves:{}}};
+      if(task==='folders')return {data:window.testFolders||{version:0,items:[]}};
+      if(task==='save_folders'){window.testFolders={items:payload.items,version:payload.version+1};return {data:window.testFolders}}
       if(task==='week')return {data:[{path:'lucide.dev',hits:5}]};
       if(task==='batch')window.batch=payload;
       if(task==='feed')return {data:window.demo?[window.demo]:[]};
@@ -96,10 +104,10 @@ window.supabase = {createClient: () => ({
 def load(page, sdk):
     def respond(route):
         url = route.request.url
-        if url.endswith(('.webp','.json')):
+        if url.endswith(('.webp','.json','.css')):
             route.fulfill(path=Path(url[len(URL):]))
             return
-        if url == URL:
+        if url.split('?')[0] == URL:
             route.fulfill(content_type="text/html", body=HTML)
         elif url == URL + "config.js":
             route.fulfill(content_type="text/javascript", body="window.VEYLO_CONFIG={SUPABASE_URL:'x',SUPABASE_ANON_KEY:'y'}")
@@ -172,8 +180,8 @@ def community(page):
     page.click('#theme')
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
-    expect(page.locator('.info')).to_have_count(243)
-    expect(page.locator('.info').first).to_contain_text('Python')
+    expect(page.locator('.info')).to_have_count(393)
+    expect(page.locator('.info').first).to_contain_text('Гидрометцентр')
     page.locator('#categories').get_by_text('Популярные').click()
     expect(page.locator('.info')).to_have_count(1)
     page.evaluate("emitAuth('SIGNED_IN',userSession)")
@@ -270,7 +278,7 @@ def studio(page):
     expect(page.locator('.studioList article')).to_have_count(20)
     expect(page.locator('#entryTotal')).to_contain_text(f'из {SHOTS}')
     page.select_option('#entryFilter','missing')
-    expect(page.locator('#entryTotal')).to_contain_text(str(350-SHOTS))
+    expect(page.locator('#entryTotal')).to_contain_text(str(500-SHOTS))
     page.get_by_role('searchbox',name='Найти в каталоге').fill('Telegram')
     page.locator('.studioList').get_by_text('Изменить',exact=True).first.click()
     page.click('#entryBack')
@@ -348,8 +356,8 @@ def cards(page):
         page.click('[data-close=detailModal]')
         page.click('[data-tab=catalog]')
         expect(page.locator('#showcase')).to_be_hidden()
-        expect(page.locator('.info .tile svg')).to_have_count(350)
-        expect(page.locator('[data-app].info')).to_have_count(350)
+        expect(page.locator('.info .tile svg')).to_have_count(500)
+        expect(page.locator('[data-app].info')).to_have_count(500)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('button',name='Банки',exact=True).click()
         expect(page.locator('.info')).to_have_count(6)
@@ -378,7 +386,7 @@ def cards(page):
     load(page,False)
     page.click('[data-close=authModal]')
     page.click('#allApps')
-    expect(page.locator('.info')).to_have_count(350)
+    expect(page.locator('.info')).to_have_count(500)
     for button in page.locator('.info').all():
         button.evaluate('(button)=>button.click()')
         link = page.locator('.launch').get_attribute('href')
@@ -386,6 +394,68 @@ def cards(page):
         if page.locator('.evidence').count():
             assert page.locator('.evidence').get_attribute('href').startswith(('https://www.interfax.ru/','https://www.rbc.ru/'))
         page.keyboard.press('Escape')
+
+
+def extensions(page):
+    page.set_viewport_size({'width':320,'height':660})
+    load(page,True)
+    page.click('[data-auth-mode=signup]')
+    page.fill('#authPassword','test-passphrase')
+    page.click('#authSubmit')
+    expect(page.locator('#authStatus')).to_contain_text('создан')
+    page.click('[data-auth-mode=login]')
+    page.fill('#authPassword','test-passphrase')
+    page.click('#authSubmit')
+    expect(page.locator('#profileName')).to_be_visible()
+    page.click('[data-close=authModal]')
+    page.click('#alerts')
+    page.click('#readAll')
+    expect(page.locator('#alerts')).to_be_hidden()
+    page.click('[data-tab=catalog]')
+    page.click('.info[data-app="vuejs.org"]')
+    page.click('#detailContent [data-save]')
+    page.once('dialog',lambda d:d.accept('Сайты'))
+    page.click('#picker button')
+    expect(page.locator('#picker')).to_contain_text('✓ Сайты')
+    page.evaluate("Object.defineProperty(navigator,'share',{value:async d=>window.testShare=d.url})")
+    page.click('#shareApp')
+    assert page.evaluate('testShare')==URL+'?app=vuejs.org'
+    page.click('#addCompare')
+    page.click('.info[data-app="react.dev"]')
+    page.click('#addCompare')
+    expect(page.locator('#comparison .matrix [data-app]')).to_have_count(2)
+    page.click('[data-close=compareModal]')
+    page.click('#compareClear')
+    page.click('[data-tab=saved]')
+    page.select_option('#folders select','0')
+    expect(page.locator('.info')).to_have_count(1)
+    page.evaluate("window.isOwner=true;emitAuth('SIGNED_IN',userSession)")
+    page.click('#accountOpen')
+    page.click('#studioOpen')
+    page.click('[data-pane=import]')
+    page.fill('#csvText','Название;Ссылка;Раздел;Описание\nVue;https://www.vuejs.org/;Тест;Повтор\nПроба;https://example.org;Работа;"Тест; CSV"\nОшибка;http://invalid;Тест;Нельзя')
+    page.locator('#importActions').get_by_text('Проверить').click()
+    expect(page.locator('#importReview')).to_contain_text('Пропущено · 2')
+    page.once('dialog',lambda d:d.accept())
+    page.locator('#importReview button').click()
+    expect(page.locator('#studioStatus')).to_contain_text('Добавлено · 1')
+    page.click('[data-pane=shelves]')
+    page.fill('#findSlot','react.dev')
+    page.locator('#slotHits button').first.click()
+    page.get_by_text('Сохранить подборку',exact=True).click()
+    expect(page.locator('#studioStatus')).to_contain_text('Подборка сохранена')
+    page.click('[data-pane=log]')
+    expect(page.locator('#studioBody')).to_contain_text('Импорт')
+    page.click('[data-pane=backup]')
+    with page.expect_download() as download:
+        page.get_by_text('Скачать JSON',exact=True).click()
+    assert len(json.loads(download.value.path().read_text())['base'])==500
+    page.click('[data-close=studioModal]')
+    page.click('[data-tab=today]')
+    expect(page.locator('#editorStrip button')).to_have_count(1)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.goto(URL+'?app=vuejs.org')
+    expect(page.locator('#detailTitle')).to_have_text('Vue')
 
 
 with sync_playwright() as playwright:
@@ -399,6 +469,11 @@ with sync_playwright() as playwright:
     cards(page)
     community(page)
     studio(page)
+    # Use a first-time visitor for the unread-updates scenario.
+    fresh = browser.new_page(viewport={"width": 320, "height": 660})
+    fresh.set_default_timeout(6000)
+    fresh.on("pageerror", lambda error: errors.append(str(error)))
+    extensions(fresh)
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

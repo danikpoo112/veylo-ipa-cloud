@@ -2,6 +2,8 @@
 import concurrent.futures
 import csv
 import json
+import os
+from collections import Counter
 import urllib.request
 import ipaddress
 import re
@@ -11,7 +13,7 @@ from pathlib import Path
 
 source = Path('index.html').read_text().split('const services = [',1)[1].split('].map',1)[0]
 paths = re.findall(r'''^\s*\[["'][^"'\n]+["'],\s*["']([^"']+)''',source,re.M)
-assert len(paths)==len(set(paths)) and len(paths)>=200
+assert len(paths)==len(set(paths)) and len(paths)>=350
 
 def check(path):
     assert re.fullmatch(r'[a-z0-9][a-z0-9.-]+[.][a-z]{2,24}(/[a-z0-9./-]*)?',path)
@@ -30,7 +32,7 @@ def check(path):
                 return 'network error'
             return result.stdout
         status=request(True)
-        fallback=request(False) if status in ('400','404','405','501') else ''
+        fallback=request(False) if status in ('400','404','405','410','501','network error') else ''
         return path,status,fallback
     except (OSError,subprocess.TimeoutExpired):
         return path,'network error',''
@@ -52,13 +54,32 @@ if __name__=='__main__':
                 elif not row.get('hidden') and p not in paths:paths.append(p)
     except (OSError,ValueError):
         print('::warning::Live feed unavailable, checking bundled entries only')
+    counts=Counter()
+    missing=[]
     with concurrent.futures.ThreadPoolExecutor(6) as pool,open('links.csv','w',newline='') as f:
         out=csv.writer(f)
         out.writerow(['service','HTTP HEAD','HTTP GET','final status'])
         for path,head,get in pool.map(check,paths):
             status=get or head
+            counts[status]+=1
+            if status in ('404','410'):
+                missing.append(path)
             out.writerow([path,head,get,status])
             if get:
                 print(f"{path} HEAD {head} -> GET {get}")
             if not status.startswith('2'):
                 print(path,status)
+
+    if missing:
+        print(f'::warning::{len(missing)} pages returned HTTP 404 or 410. Review links.csv')
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+            print(f'### VEYLO · {sum(counts.values())} адресов',file=summary)
+            print('Проверка из GitHub Actions. Доступность из России оценивается отдельно.\n',file=summary)
+            print('| Ответ | Количество |\n|---|---:|',file=summary)
+            for status,n in sorted(counts.items()):
+                print(f'| {status} | {n} |',file=summary)
+            if missing:
+                print('\n**Проверить вручную (404 или 410)**\n',file=summary)
+                for path in missing:
+                    print(f'- `{path}`',file=summary)

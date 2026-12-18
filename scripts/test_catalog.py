@@ -29,6 +29,8 @@ window.supabase = {createClient: () => ({
   },
   rpc:async (method,{op,item,val,msg,task,payload}={})=>{
     if(method==='store_studio'){
+      if(task==='week')return {data:[{path:'lucide.dev',hits:5}]};
+      if(task==='batch')window.batch=payload;
       if(task==='feed')return {data:window.demo?[window.demo]:[]};
       if(task==='one')return {data:window.demo||{}};
       if(task==='save')window.demo={...payload,added:true};
@@ -65,7 +67,7 @@ window.supabase = {createClient: () => ({
 def load(page, sdk):
     def respond(route):
         url = route.request.url
-        if url.endswith('.webp'):
+        if url.endswith(('.webp','.json')):
             route.fulfill(path=Path(url[len(URL):]))
             return
         if url == URL:
@@ -141,7 +143,7 @@ def community(page):
     page.click('#theme')
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
-    expect(page.locator('.info')).to_have_count(110)
+    expect(page.locator('.info')).to_have_count(243)
     page.locator('#categories').get_by_text('Популярные').click()
     expect(page.locator('.info')).to_have_count(1)
     page.evaluate("emitAuth('SIGNED_IN',userSession)")
@@ -174,8 +176,22 @@ def studio(page):
     page.set_viewport_size({'width':375,'height':812})
     load(page,True)
     page.click('[data-close=authModal]')
+    page.click('#galleryRail [data-app="www.wolframalpha.com"]')
+    expect(page.locator('.preview img')).to_have_js_property('complete',True)
+    assert page.locator('.preview img').evaluate('img=>img.naturalWidth>0')
+    page.keyboard.press('Escape')
+    page.click('[data-list="Топ недели"]')
+    expect(page.locator('.info')).to_have_count(1)
+    expect(page.locator('.info')).to_contain_text('1 · Lucide')
+    page.locator('#categories').get_by_text('Выбор редакции',exact=True).click()
+    expect(page.locator('.info')).to_have_count(10)
+    page.click('[data-tab=search]')
+    page.fill('#search','телегарм')
+    expect(page.locator('.info')).to_contain_text('Telegram')
+    page.fill('#search','')
+    page.click('[data-tab=today]')
     page.click('#gallery [data-list]')
-    expect(page.locator('.info')).to_have_count(15)
+    expect(page.locator('.info')).to_have_count(54)
     page.click('[data-tab=today]')
     page.click('[data-list="Работает без VPN"]')
     expect(page.locator('.info')).to_have_count(1)
@@ -197,10 +213,15 @@ def studio(page):
     expect(page.locator('.info')).to_have_count(0)
     expect(page.locator('#collectionNote')).to_contain_text('отключена')
     page.click('#studioOpen')
+    page.locator('.studioList input').first.check()
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#bulk').get_by_text('Скрыть',exact=True).click()
+    assert page.evaluate('window.batch.mode==="hide" && window.batch.paths.length===1')
     page.select_option('#entryFilter','shot')
-    expect(page.locator('.studioList article')).to_have_count(15)
+    expect(page.locator('.studioList article')).to_have_count(20)
+    expect(page.locator('#entryTotal')).to_contain_text('из 54')
     page.select_option('#entryFilter','missing')
-    expect(page.locator('#entryTotal')).to_contain_text('202')
+    expect(page.locator('#entryTotal')).to_contain_text('296')
     page.select_option('#entryFilter','all')
     page.click('[data-pane=new]')
     page.fill('#entryForm [name=path]','https://example.org')
@@ -209,6 +230,14 @@ def studio(page):
     page.fill('#entryForm [name=category]','Тест')
     page.locator('.uploads input').first.set_input_files('veylo-192.png')
     expect(page.locator('.uploads img').first).to_be_visible()
+    page.click('#draft summary')
+    expect(page.locator('#draft')).to_contain_text('Пример')
+    page.fill('[name=sponsor]','Проверка')
+    page.fill('[name=start_date]','2027-01-03')
+    page.fill('[name=until_date]','2027-01-01')
+    page.click('#entryForm .btn')
+    expect(page.locator('#entryForm [role=status]')).to_contain_text('позже')
+    page.fill('[name=sponsor]','')
     page.click('#entryForm .btn')
     expect(page.locator('.studioList')).to_contain_text('Пример')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -251,8 +280,8 @@ def cards(page):
         page.click('[data-close=detailModal]')
         page.click('[data-tab=catalog]')
         expect(page.locator('#showcase')).to_be_hidden()
-        expect(page.locator('.info .tile svg')).to_have_count(217)
-        expect(page.locator('[data-app].info')).to_have_count(217)
+        expect(page.locator('.info .tile svg')).to_have_count(350)
+        expect(page.locator('[data-app].info')).to_have_count(350)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_role('button',name='Банки',exact=True).click()
         expect(page.locator('.info')).to_have_count(6)
@@ -281,7 +310,7 @@ def cards(page):
     load(page,False)
     page.click('[data-close=authModal]')
     page.click('#allApps')
-    expect(page.locator('.info')).to_have_count(217)
+    expect(page.locator('.info')).to_have_count(350)
     for button in page.locator('.info').all():
         button.evaluate('(button)=>button.click()')
         link = page.locator('.launch').get_attribute('href')

@@ -396,6 +396,27 @@ main{padding-top:16px}
  .row .info,.related,#galleryRail button,.launch{transition:transform .16s ease,opacity .16s}
  :is(.row .info,.related,#galleryRail button,.launch):active{transform:scale(.97);opacity:.84}
 }
+
+#viewer{margin:0;border:0;padding:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#111216;color:#fff;overscroll-behavior:contain}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#viewer::backdrop{background:#111216}
+#viewer header,#viewer footer{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 16px;max-width:660px;width:100%;margin:auto;background:none;position:static}
+#viewer header{padding-top:max(12px,env(safe-area-inset-top))}
+#viewer footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#viewer button{background:#32343c;color:white;border:0;min-height:44px;padding:0 16px;border-radius:24px;font-weight:600}
+#viewer button:disabled{opacity:.35}
+#viewerName{font-size:18px;overflow-wrap:anywhere;letter-spacing:-.3px}
+#viewerCount{color:#c3c6d1;font-size:13px;margin-top:3px}
+#viewerStage{display:grid;place-items:center;min-height:0;touch-action:pan-y pinch-zoom;overflow:hidden}
+#viewerStage img{width:100%;height:100%;min-height:0;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#viewerStage>*{grid-area:1/1}
+#viewerStatus{background:#111216;border-radius:15px;padding:10px;text-align:center}
+#viewer #viewerCard{background:white;color:#1b1b20}
+#viewer #viewerClose{font-size:24px;width:44px;padding:0}
+#previewBox .railHead{margin:18px 0 0}
+#previewBox .railHead h3{margin:0}
+#previewBox .railHead button{font-size:14px}
+#entryBack{margin:0 0 12px}
 </style>
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="white"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#121318"/></svg>VEYLO</div>
@@ -514,6 +535,11 @@ main{padding-top:16px}
 <button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
 
+<dialog id="viewer" aria-labelledby="viewerName">
+ <header><div aria-live="polite"><div id="viewerName"></div><div id="viewerCount"></div></div><button id="viewerClose" aria-label="Закрыть просмотр" autofocus>×</button></header>
+ <div id="viewerStage"><img id="viewerImage" alt=""><div id="viewerStatus" role="status"></div></div>
+ <footer><button id="viewerPrev" aria-label="Предыдущий снимок">←</button><button id="viewerCard">К карточке</button><button id="viewerNext" aria-label="Следующий снимок">→</button></footer>
+</dialog>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box">
  <div class="modal-head"><h3>Приложение</h3><span id="detailTitle" hidden></span><button class="close" data-close="detailModal" aria-label="Закрыть">×</button></div>
  <div id="detailContent"></div>
@@ -1227,7 +1253,7 @@ Object.assign(brandPaths,{
 "developer.apple.com":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
 });
 const lightTiles=new Set(["www.w3schools.com", "exercism.org", "www.sketch.com", "www.tldraw.com", "react.dev", "svelte.dev", "nuxt.com", "astro.build", "nodejs.org", "go.dev", "www.mongodb.com", "redis.io", "nginx.org", "tailwindcss.com", "mui.com", "storybook.js.org", "d3js.org", "www.chartjs.org", "www.postman.com", "swagger.io", "www.libreoffice.org", "languagetool.org", "www.tripadvisor.com", "www.airbnb.com", "www.komoot.com", "www.mapillary.com", "www.waze.com", "tilda.cc", "vuejs.org", "developer.android.com"]);
-const shotPacks={"www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20"};
+const shotPacks={"www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20", "vuejs.org": "set21", "getbootstrap.com": "set21", "go.dev": "set21", "docs.docker.com": "set21", "git-scm.com": "set21", "javascript.info": "set22", "www.zotero.org": "set22", "www.nasa.gov": "set22", "kubernetes.io": "set22", "science.nasa.gov": "set23", "www.multitran.com": "set23", "www.svgrepo.com": "set23", "www.gapminder.org": "set23", "www.iloveimg.com/ru": "set24", "bitbucket.org": "set24", "vc.ru": "set24", "www.onlyoffice.com": "set24", "www.slido.com": "set25", "mui.com": "set25", "ui.shadcn.com": "set25", "www.memrise.com": "set25", "www.oxfordlearnersdictionaries.com": "set26", "www.semanticscholar.org": "set26", "www.vecteezy.com": "set26", "www.komoot.com": "set27"};
 const cacheShots=new Map();
 async function screenshotFor(path){
  const pack=shotPacks[path];
@@ -1287,8 +1313,21 @@ function withoutVPN(a){
 function strip(el,list){
  el.innerHTML=list.map(a=>`<button data-app="${a.path}">${tile(a)}<span>${a.name}</span></button>`).join('');
 }
+async function pictureOf(app){
+ if(!app||app.hidden)throw Error('hidden');
+ const src=app.hasShot?cleanMedia(await studio('shot',{path:app.path})):await screenshotFor(app.path);
+ if(!src)throw Error('missing');
+ return src;
+}
+function galleryItems(){
+ const custom=services.filter(a=>a.hasShot).map(a=>a.path);
+ return [...new Set([...custom,'cssgradient.io','roadmap.sh','tools.pdf24.org/ru',...previews,...Object.keys(shotPacks)])]
+  .map(p=>database.get(p)).filter(a=>a&&!a.hidden&&hasPreview(a));
+}
 function loadPicture(img){
- screenshotFor(img.dataset.picture).then(src=>{if(src&&img.isConnected)img.src=src}).catch(()=>{img.closest('button').hidden=true});
+ const fail=()=>{if(img.isConnected)img.closest('button').hidden=true};
+ img.onerror=fail;
+ pictureOf(database.get(img.dataset.picture)).then(src=>{if(img.isConnected)img.src=src}).catch(fail);
 }
 const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
  for(const item of entries)if(item.isIntersecting){
@@ -1301,9 +1340,9 @@ function homePanels(today){
  const chosen=picks().slice(0,7);
  $('forYou').hidden=!chosen.length;
  strip($('personal'),chosen);
- const gallery=[...new Set(['cssgradient.io','roadmap.sh','tools.pdf24.org/ru',...previews,...Object.keys(shotPacks)])].map(p=>database.get(p)).filter(a=>a&&!a.hidden&&!a.hasShot&&hasPreview(a));
+ const gallery=galleryItems();
  $('gallery').hidden=!gallery.length;
- const signature=JSON.stringify(gallery.map(a=>[a.path,a.name]));
+ const signature=JSON.stringify(gallery.map(a=>[a.path,a.name,a.hasShot?a.changed||feedVersion:null]));
  if($('galleryRail').dataset.signature!==signature){
   $('galleryRail').dataset.signature=signature;
   galleryObserver?.disconnect();
@@ -1337,7 +1376,7 @@ async function loadFeed(){
 
   const a={...base,path,url:new URL('https://'+path),hidden:!!row.hidden,added:row.added,
     color:base?.color||'333945',mark:base?.mark||'V',icon:cleanMedia(row.icon),banner:cleanMedia(row.banner),
-    sponsor:labelText(row.sponsor),hasShot:row.has_shot};
+    sponsor:labelText(row.sponsor),hasShot:row.has_shot,changed:row.changed};
   for(const key of ['name','summary','category'])a[key]=labelText(row[key])||base?.[key]||path;
   database.set(path,a);
  }
@@ -1438,7 +1477,7 @@ async function pane(tab,skip=0,q='',filter='all'){
      const label=document.createElement('label'),check=document.createElement('input');
      check.type='checkbox';check.onchange=()=>{if(check.checked)chosen.add(a.path);else chosen.delete(a.path);redraw()};
      label.append(check,'Выбрать');item.append(label);
-     item.append(action('Изменить',()=>editor(a.path)),action(a.hidden?'Вернуть':'Убрать',async()=>{
+     item.append(action('Изменить',()=>editor(a.path,()=>pane('catalog',skip,input.value,mode.value))),action(a.hidden?'Вернуть':'Убрать',async()=>{
       if(!a.hidden&&!confirm('Убрать «'+a.name+'» из каталога? Запись можно восстановить.'))return;
       await studio('hide',{path:a.path,hidden:!a.hidden});await pane('catalog',skip,input.value,mode.value);
      }));
@@ -1513,7 +1552,7 @@ async function compress(file,limit){
   return result;
  }finally{URL.revokeObjectURL(url)}
 }
-async function editor(path){
+async function editor(path,back){
  const seq=++panelSeq;
  panel.textContent='Загрузка…';
  const raw=path?await studio('one',{path}):{};
@@ -1531,6 +1570,9 @@ async function editor(path){
  <label>Начало рекламы по Москве<input name="start_date" type="date"></label><label>Последний день рекламы<input name="until_date" type="date"></label>
  <small>Баннер без рекламодателя показывается как редакционная подборка. Рекламный баннер скрывается по окончании срока.</small>
  <details id="draft"><summary>Предпросмотр карточки</summary><div></div></details><button class="btn">Сохранить</button><p role="status"></p></form>`;
+ if(back){
+  const btn=action('← К списку',back);btn.id='entryBack';panel.prepend(btn);
+ }
  const form=$('entryForm'),fields=form.elements,media={},status=form.querySelector('p');
  for(const k of ['name','summary','category','sponsor','start_date','until_date'])fields.namedItem(k).value=a[k]||'';
  fields.path.value=path?'https://'+path:'';
@@ -1590,7 +1632,7 @@ async function editor(path){
   try{
    await studio('save',{...payload,...media});
    if(seq!==panelSeq)return;
-   await pane('catalog',0,payload.path);studioMessage('Сохранено. '+(a.hidden?'Карточка остаётся скрытой.':''));
+   if(back)await back();else await pane('catalog',0,payload.path);studioMessage('Сохранено. '+(a.hidden?'Карточка остаётся скрытой.':''));
   }catch{status.textContent='Не удалось сохранить. Проверьте поля и соединение.'}finally{btn.disabled=false}
  };
  $('studioModal').querySelector('.modal-box').scrollTop=0;
@@ -1936,6 +1978,63 @@ for(const label of new Set(['Все','Банки',removedLabel,'Топ неде�
 }
 }
 createChips();
+const viewer=$('viewer');
+let slideIndex=0,slides=[],slideToken=0,touchStart=null;
+async function showSlide(index){
+ if(index<0||index>=slides.length)return;
+ slideIndex=index;
+ const token=++slideToken,app=database.get(slides[index]);
+ const img=$('viewerImage'),status=$('viewerStatus');
+ $('viewerPrev').disabled=index===0;
+ $('viewerNext').disabled=index===slides.length-1;
+ $('viewerName').textContent=app&&!app.hidden?app.name:'Недоступно';
+ $('viewerCount').textContent=(index+1)+' из '+slides.length;
+ $('viewerCard').disabled=!app||app.hidden;
+ status.hidden=false;status.textContent='Загрузка…';
+ img.hidden=true;img.removeAttribute('src');
+ try{
+  const src=await pictureOf(app);
+  if(token!==slideToken)return;
+  img.alt='Снимок экрана · '+app.name;img.src=src;
+  await img.decode();
+  if(token!==slideToken)return;
+  status.hidden=true;img.hidden=false;
+ }catch{
+  if(token!==slideToken)return;
+  status.textContent='Снимок не загрузился. ';
+  status.append(action('Повторить',()=>showSlide(index)));
+ }
+}
+function openViewer(app){
+ slides=galleryItems().map(a=>a.path);
+ const index=slides.indexOf(app.path);
+ if(index<0)return;
+ viewer.showModal();showSlide(index);
+}
+$('viewerNext').onclick=()=>showSlide(slideIndex+1);
+$('viewerPrev').onclick=()=>showSlide(slideIndex-1);
+$('viewerClose').onclick=()=>viewer.close();
+viewer.onclose=()=>{slideToken++;touchStart=null;$('viewerImage').removeAttribute('src')};
+$('viewerCard').onclick=()=>{
+ const app=database.get(slides[slideIndex]);
+ viewer.close();
+ if(app&&app.path!==$('community')?.dataset.path)showService(app);
+};
+viewer.onkeydown=e=>{
+ e.stopPropagation();
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();showSlide(slideIndex+(e.key==='ArrowRight'?1:-1));
+ }
+};
+$('viewerStage').addEventListener('touchstart',e=>{
+ touchStart=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+$('viewerStage').addEventListener('touchend',e=>{
+ const start=touchStart;touchStart=null;
+ if(!start||e.touches.length||window.visualViewport?.scale>1)return;
+ const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)showSlide(slideIndex+(x<0?1:-1));
+},{passive:true});
 function showService(a){
  if(!a||a.hidden)return;
  track(a);
@@ -1963,14 +2062,25 @@ function showService(a){
  <h3>${groupFor(a)?'Альтернативы':'В той же категории'}</h3>
  ${services.filter(b=>b!==a&&(groupFor(a)?groupFor(a).includes(b.path):b.category===a.category)).slice(0,4).map(b=>`<button class="related" data-app="${b.path}">${tile(b)}${b.name}</button>`).join('')}<div id="community"></div>`;
  const box=$('previewBox');
- const display=src=>{
-  if(!box.isConnected||!src)return;
-  box.innerHTML='<h3>Снимок экрана</h3><button class="preview" aria-label="Изменить размер снимка"><img alt="Интерфейс сервиса"></button>';
-  box.querySelector('img').src=src;
-  box.querySelector('button').onclick=e=>e.currentTarget.classList.toggle('big');
- };
- if(a.hasShot)studio('shot',{path:a.path}).then(s=>display(cleanMedia(s))).catch(()=>{});
- else if(hasPreview(a))screenshotFor(a.path).then(display).catch(()=>{});
+ async function display(){
+  box.textContent='Загрузка снимка…';
+  try{
+   const src=await pictureOf(a);
+   if(!box.isConnected)return;
+   const img=new Image();img.alt='Интерфейс сервиса';img.src=src;
+   await img.decode();
+   if(!box.isConnected)return;
+   box.innerHTML='<div class="railHead"><h3>Снимок экрана</h3><button id="expandShot">На весь экран</button></div><button class="preview" aria-label="Изменить размер снимка" aria-pressed="false"></button>';
+   const preview=box.querySelector('.preview');preview.append(img);
+   preview.onclick=()=>preview.setAttribute('aria-pressed',String(preview.classList.toggle('big')));
+   $('expandShot').onclick=()=>openViewer(a);
+  }catch{
+   if(!box.isConnected)return;
+   box.textContent='Не удалось загрузить снимок. ';
+   box.append(action('Повторить',display));
+  }
+ }
+ if(hasPreview(a))display();
  community(a);
  $('detailContent').parentElement.scrollTop=0;
  syncUI();
@@ -1978,6 +2088,7 @@ function showService(a){
  document.querySelector('[data-close=detailModal]').focus();
 }
 document.addEventListener('keydown',event=>{
+ if(viewer.open)return;
  if(event.key==='Escape'&&$('studioModal').classList.contains('open'))closeModal('studioModal');
  if(event.key==='Escape'&&$('detailModal').classList.contains('open'))closeModal('detailModal');
 });

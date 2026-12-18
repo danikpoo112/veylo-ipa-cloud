@@ -1,7 +1,7 @@
 // Only same-origin static resources. No account data, external requests or query URLs.
-const version='veylo-shell-5',media='veylo-previews-1';
+const version='veylo-shell-6',media='veylo-previews-1';
 const base=self.registration.scope;
-const shell=['./','./index.html','./logos.webp','./store-icons.css','./store-marks.css','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,base).href);
+const shell=['./','./index.html','./logos.webp','./store-icons.css','./store-marks.css','./card-icons.css','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,base).href);
 const allowedMedia=new RegExp('^previews/(set[0-9]{1,4}\\.json|[a-z0-9._-]+\\.webp)$');
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

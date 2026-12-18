@@ -19,13 +19,21 @@ def check(path):
     try:
         addr = socket.gethostbyname(host)
         if not ipaddress.ip_address(addr).is_global:
-            return path,'skipped'
-        result = subprocess.run(['curl','-q','--silent','--max-time','14','--resolve',f'{host}:443:{addr}',
-            '--proto','=https','--head','-o','/dev/null','-w','%{http_code}','https://'+path],
-            capture_output=True,text=True,timeout=17)
-        return path,result.stdout if not result.returncode else 'network error'
+            return path,'skipped',''
+        def request(head):
+            command = ['curl','-q','--silent','--max-time','14','--resolve',f'{host}:443:{addr}',
+                       '--proto','=https','-o','/dev/null','-w','%{http_code}']
+            # No redirects or cookies. Bound downloads on servers rejecting HEAD.
+            command += ['--head'] if head else ['--max-filesize','1048576']
+            result = subprocess.run(command+['https://'+path],capture_output=True,text=True,timeout=17)
+            if result.returncode not in (0,63) or not re.fullmatch('[1-5][0-9]{2}',result.stdout):
+                return 'network error'
+            return result.stdout
+        status=request(True)
+        fallback=request(False) if status in ('400','404','405','501') else ''
+        return path,status,fallback
     except (OSError,subprocess.TimeoutExpired):
-        return path,'network error'
+        return path,'network error',''
 
 if __name__=='__main__':
     config=Path("config.js").read_text()
@@ -46,8 +54,11 @@ if __name__=='__main__':
         print('::warning::Live feed unavailable, checking bundled entries only')
     with concurrent.futures.ThreadPoolExecutor(6) as pool,open('links.csv','w',newline='') as f:
         out=csv.writer(f)
-        out.writerow(['service','HTTP HEAD'])
-        for path,status in pool.map(check,paths):
-            out.writerow([path,status])
+        out.writerow(['service','HTTP HEAD','HTTP GET','final status'])
+        for path,head,get in pool.map(check,paths):
+            status=get or head
+            out.writerow([path,head,get,status])
+            if get:
+                print(f"{path} HEAD {head} -> GET {get}")
             if not status.startswith('2'):
                 print(path,status)

@@ -444,8 +444,35 @@ main{padding-top:16px}
 #csvText{resize:vertical;min-height:120px}
 .toolRow button{flex:1}
 @media(max-width:480px){input,textarea,select,.field input,.field select{font-size:16px}}
+#hints{display:flex;gap:7px;overflow:auto;scrollbar-width:none;margin-bottom:12px}
+#hints button{white-space:nowrap;flex:none}
+#voiceNote:empty{display:none}
+#mic{position:absolute;right:5px;top:4px;height:40px;width:40px;display:grid;place-items:center;color:var(--ink);border-radius:14px}
+#mic svg{position:static;color:inherit}
+.search:has(#mic:not([hidden])) input{padding-right:49px}
+#portrait{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}
+#avatarPreview{height:64px;width:64px;border-radius:50%;object-fit:cover}
+#avatarFile{max-width:100%;font-size:14px}
+#prefsNote{font-size:14px;line-height:1.45;color:var(--muted)}
+#cards{gap:10px 14px}
+#cards .row{padding:0 12px;border:1px solid var(--line);border-radius:21px;box-shadow:0 4px 14px #151A2805}
+.dark #cards .row{background:#1b1b20}
+.dark .promo{filter:brightness(.88) saturate(.85)}
+.promo{min-height:222px;box-shadow:inset 0 0 0 1px #151a2808}
+#cards .tile{box-shadow:0 1px 5px #10132212}
+#cards .info small{overflow-wrap:anywhere}
+#publicItems{margin-top:16px}
+#publicItems .related{display:flex;width:100%}
+#setup{font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+ .promo,.row{transition:transform .18s ease,box-shadow .18s ease}
+ .promo:active{transform:scale(.975)}
+ @media(hover:hover){#cards .row:hover{transform:translateY(-2px);box-shadow:0 8px 26px #10132210}}
+}
+@media(max-width:370px){#cards .row{padding:0 7px}.promo{min-height:205px}}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
+<link rel="stylesheet" href="./store-marks.css">
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="white"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#121318"/></svg>VEYLO</div>
 <div class="wrap">
@@ -464,10 +491,13 @@ main{padding-top:16px}
    <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5" stroke-linecap="round"/>
   </svg>
   <input id="search" type="search" placeholder="Поиск приложений" autocomplete="off" aria-label="Поиск приложений">
+ <button id="mic" aria-label="Голосовой поиск" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg></button>
  </div>
 </section>
+<p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
+ <button data-list="Сбои сегодня">Сбои сегодня</button><button data-list="Надёжность">Надёжность</button><button id="setup">Установить VEYLO</button>
  <button data-list="Работает без VPN">Без VPN</button><button data-list="Для вас">Для вас</button><button data-list="Топ недели">Топ недели</button><button data-list="Выбор редакции">Выбор редакции</button><button data-list="История">История</button>
  <button data-list="Новинки" id="newLabel">Новинки</button><button data-list="Популярные">Популярные</button><button data-list="Альтернативы">Альтернативы</button><button data-list="Зарубежные">Зарубежные</button>
  </div>
@@ -520,7 +550,7 @@ main{padding-top:16px}
  <button class="btn secondary" id="allApps">Весь каталог →</button>
 <div id="options"><details><summary>Настройки VEYLO</summary>
  <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок при открытии VEYLO</label>
- <h3>На экран «Домой»</h3><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой» → «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
+ <h3>На экран «Домой»</h3><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой». Включите «Открыть как веб-приложение», если этот пункт доступен, и нажмите «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
  <button id="install" class="btn secondary" hidden>Установить VEYLO</button></details>
  <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес ↗</button></div>
 </section></main>
@@ -532,7 +562,7 @@ main{padding-top:16px}
 <div id="comparison"></div></div></div>
 <div class="modal" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle"><div class="modal-box wide">
 <div class="modal-head"><h3 id="studioTitle">Управление VEYLO</h3><button data-close="studioModal" class="close" aria-label="Закрыть">×</button></div>
-<div id="studioTabs"><button data-pane="import">Импорт</button><button data-pane="shelves">Подборки</button><button data-pane="log">Журнал</button><button data-pane="backup">Копия</button><button data-pane="catalog">Каталог</button><button data-pane="new">+ Добавить</button><button data-pane="people">Пользователи</button><button data-pane="summary">Посещения</button><button data-pane="ads">Реклама</button><button id="reviewQueue">Модерация и заявки</button><button data-pane="published">Опубликованные отзывы</button></div>
+<div id="studioTabs"><button data-pane="diagnostics">Проверка и переходы</button><button data-pane="import">Импорт</button><button data-pane="shelves">Подборки</button><button data-pane="log">Журнал</button><button data-pane="backup">Копия</button><button data-pane="catalog">Каталог</button><button data-pane="new">+ Добавить</button><button data-pane="people">Пользователи</button><button data-pane="summary">Посещения</button><button data-pane="ads">Реклама</button><button id="reviewQueue">Модерация и заявки</button><button data-pane="published">Опубликованные отзывы</button></div>
 <p id="studioStatus" role="status"></p><div id="studioBody"></div></div></div>
 <div class="modal" id="businessModal" role="dialog" aria-modal="true" aria-labelledby="businessTitle"><div class="modal-box">
 <div class="modal-head"><h3 id="businessTitle">VEYLO Premium</h3><button class="close" data-close="businessModal" aria-label="Закрыть">×</button></div>
@@ -544,6 +574,9 @@ main{padding-top:16px}
 <button data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>Избранное</button>
 <button data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7"/></svg>Профиль</button>
 </nav></div>
+<div class="modal" id="publicModal" role="dialog" aria-modal="true" aria-label="Подборка"><div class="modal-box">
+<div class="modal-head"><h3>Подборка по ссылке</h3><button data-close="publicModal" class="close" aria-label="Закрыть">×</button></div>
+<button id="saveList" class="btn">Добавить в избранное</button><div id="publicItems"></div></div></div>
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-box">
  <div class="modal-head"><h3 id="authTitle">Аккаунт</h3><button class="close" data-close="authModal" aria-label="Закрыть">×</button></div>
  <div id="authForm">
@@ -561,6 +594,9 @@ main{padding-top:16px}
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
  <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div>
+<div id="portrait"><img id="avatarPreview" alt="Аватар" hidden><label>Аватар<input type="file" id="avatarFile" accept="image/*"></label><button class="chip" type="button" id="clearAvatar" hidden>Удалить фото</button></div>
+<p class="muted">Сохраните аватар, текущую тему и настройку уведомлений для других устройств.</p>
+<div class="toolRow"><button class="chip" id="syncPrefs" type="button">Сохранить настройки</button><button class="chip" type="button" id="retryPrefs">Загрузить из аккаунта</button></div><p role="status" id="prefsNote"></p>
  <button id="studioOpen" hidden class="btn">Управление VEYLO</button><button id="inbox" class="btn secondary" hidden>Заявки и модерация</button>
  <button class="btn secondary hidden" id="adminOpen">Архив IPA</button>
  <form id="profileForm">
@@ -647,6 +683,7 @@ main{padding-top:16px}
 // Reviewed in Git. Never build outgoing URLs from a query parameter or user metadata.
 const removedLabel='Удалённые из App Store';
 const removalHistory={
+ 'www.rshb.ru/natural/dbo/mbank':[2022,'www.rbc.ru/finances/22/12/2022/63a471ff9a794703084b724b'],
  'online.sberbank.ru':[2022,'www.interfax.ru/business/857817'],
  'online.vtb.ru':[2022,'www.interfax.ru/business/857817'],
  'www.tbank.ru':[2023,'www.interfax.ru/business/889374'],
@@ -1158,7 +1195,507 @@ const services = [
 ["Clojure", "clojure.org", "Разработка", "Справочник языка", "5881D8", "C", ""],
 ["TensorFlow", "www.tensorflow.org", "Разработка", "Машинное обучение", "FF6F00", "T", ""],
 ["Jest", "jestjs.io", "Разработка", "Тесты JavaScript", "C21325", "J", ""],
-["Bulma", "bulma.io", "Разработка", "Оформление сайтов", "00D1B2", "B", ""]
+["Bulma", "bulma.io", "Разработка", "Оформление сайтов", "00D1B2", "B", ""],
+["Россельхозбанк", "www.rshb.ru/natural/dbo/mbank", "Банки", "Веб-версия и инструкции для iPhone", "127554", "Р", "рсхб"],
+["МКБ Онлайн", "mkb.ru/mobile", "Банки", "Московский кредитный банк", "CA1837", "М", "мкб"],
+["РИА Новости", "ria.ru", "Новости", "События в России и мире", "28608A", "Р", ""],
+["Лента.ру", "lenta.ru", "Новости", "События в России и мире", "314580", "Л", ""],
+["РБК", "www.rbc.ru", "Новости", "События в России и мире", "96350A", "Р", ""],
+["Известия", "iz.ru", "Новости", "События в России и мире", "303138", "И", ""],
+["Интерфакс", "www.interfax.ru", "Новости", "События в России и мире", "7151AA", "И", ""],
+["Ведомости", "www.vedomosti.ru", "Новости", "События в России и мире", "176655", "В", ""],
+["Газета.Ru", "www.gazeta.ru", "Новости", "События в России и мире", "A23150", "Г", ""],
+["Российская газета", "rg.ru", "Новости", "События в России и мире", "28608A", "Р", ""],
+["Аргументы и факты", "aif.ru", "Новости", "События в России и мире", "314580", "А", ""],
+["Фонтанка", "www.fontanka.ru", "Новости", "События в России и мире", "96350A", "Ф", ""],
+["Sports.ru", "www.sports.ru", "Новости", "Спортивные новости и результаты", "303138", "S", ""],
+["Чемпионат", "www.championat.com", "Новости", "Спортивные новости и результаты", "7151AA", "Ч", ""],
+["Спорт-Экспресс", "www.sport-express.ru", "Новости", "Спортивные новости и результаты", "176655", "С", ""],
+["F1News", "www.f1news.ru", "Новости", "Спортивные новости и результаты", "A23150", "F", ""],
+["Autonews", "www.autonews.ru", "Новости", "Новости и обзоры автомобилей", "28608A", "A", ""],
+["Motor", "motor.ru", "Новости", "Новости и обзоры автомобилей", "314580", "M", ""],
+["За рулём", "www.zr.ru", "Новости", "Новости и обзоры автомобилей", "96350A", "З", ""],
+["iXBT", "www.ixbt.com", "Новости", "Технологии и обзоры техники", "303138", "i", ""],
+["Ferra", "www.ferra.ru", "Новости", "Технологии и обзоры техники", "7151AA", "F", ""],
+["CNews", "www.cnews.ru", "Новости", "Технологии и обзоры техники", "176655", "C", ""],
+["RB.RU", "rb.ru", "Новости", "Технологии и обзоры техники", "A23150", "R", ""],
+["DTF", "dtf.ru", "Новости", "Технологии и обзоры техники", "28608A", "D", ""],
+["Афиша Daily", "daily.afisha.ru", "Новости", "Культура и образ жизни", "314580", "А", ""],
+["TechInsider", "www.techinsider.ru", "Новости", "Научные открытия", "96350A", "T", ""],
+["Naked Science", "naked-science.ru", "Новости", "Научные открытия", "303138", "N", ""],
+["N + 1", "nplus1.ru", "Новости", "Научные открытия", "7151AA", "N", ""],
+["Индикатор", "indicator.ru", "Новости", "Научные открытия", "176655", "И", ""],
+["The Verge", "www.theverge.com", "Новости", "Технологии и гаджеты", "A23150", "T", ""],
+["TechCrunch", "techcrunch.com", "Новости", "Технологии и гаджеты", "28608A", "T", ""],
+["WIRED", "www.wired.com", "Новости", "Технологии и гаджеты", "314580", "W", ""],
+["Engadget", "www.engadget.com", "Новости", "Технологии и гаджеты", "96350A", "E", ""],
+["Tom’s Hardware", "www.tomshardware.com", "Новости", "Технологии и гаджеты", "303138", "T", ""],
+["MacRumors", "www.macrumors.com", "Новости", "Новости Apple и iPhone", "7151AA", "M", ""],
+["9to5Mac", "9to5mac.com", "Новости", "Новости Apple и iPhone", "176655", "9", ""],
+["AppleInsider.ru", "appleinsider.ru", "Новости", "Новости Apple и iPhone", "A23150", "A", ""],
+["iPhones.ru", "www.iphones.ru", "Новости", "Новости Apple и iPhone", "28608A", "i", ""],
+["Droider", "droider.ru", "Новости", "Мобильные технологии", "314580", "D", ""],
+["iGuides", "www.iguides.ru", "Новости", "Мобильные технологии", "96350A", "i", ""],
+["Android Authority", "www.androidauthority.com", "Новости", "Мобильные технологии", "303138", "A", ""],
+["Android Police", "www.androidpolice.com", "Новости", "Мобильные технологии", "7151AA", "A", ""],
+["The Guardian", "www.theguardian.com", "Новости", "Международные новости", "052962", "T", ""],
+["NPR", "www.npr.org", "Новости", "Международные новости", "A23150", "N", ""],
+["Space.com", "www.space.com", "Новости", "Наука и космос", "28608A", "S", ""],
+["Live Science", "www.livescience.com", "Новости", "Наука и космос", "314580", "L", ""],
+["DNS", "www.dns-shop.ru", "Покупки", "Компьютеры и электроника", "96350A", "D", ""],
+["Ситилинк", "www.citilink.ru", "Покупки", "Компьютеры и электроника", "303138", "С", ""],
+["Регард", "www.regard.ru", "Покупки", "Компьютеры и электроника", "7151AA", "Р", ""],
+["НИКС", "www.nix.ru", "Покупки", "Компьютеры и электроника", "176655", "Н", ""],
+["XCOM-SHOP", "www.xcom-shop.ru", "Покупки", "Компьютеры и электроника", "A23150", "X", ""],
+["ВсеИнструменты.ру", "www.vseinstrumenti.ru", "Покупки", "Инструменты и ремонт", "28608A", "В", ""],
+["Петрович", "petrovich.ru", "Покупки", "Инструменты и ремонт", "314580", "П", ""],
+["Максидом", "www.maxidom.ru", "Покупки", "Инструменты и ремонт", "96350A", "М", ""],
+["Hoff", "www.hoff.ru", "Покупки", "Мебель и товары для дома", "303138", "H", ""],
+["Диван.ру", "www.divan.ru", "Покупки", "Мебель и товары для дома", "7151AA", "Д", ""],
+["Аскона", "www.askona.ru", "Покупки", "Мебель и товары для дома", "176655", "А", ""],
+["Спортмастер", "www.sportmaster.ru", "Покупки", "Спортивные товары", "A23150", "С", ""],
+["Кант", "www.kant.ru", "Покупки", "Спортивные товары", "28608A", "К", ""],
+["Триал-Спорт", "trial-sport.ru", "Покупки", "Спортивные товары", "314580", "Т", ""],
+["Адамас", "adamas.ru", "Покупки", "Ювелирные изделия", "96350A", "А", ""],
+["SUNLIGHT", "sunlight.net", "Покупки", "Ювелирные изделия", "303138", "S", ""],
+["SOKOLOV", "sokolov.ru", "Покупки", "Ювелирные изделия", "7151AA", "S", ""],
+["Лэтуаль", "www.letu.ru", "Покупки", "Косметика и парфюмерия", "176655", "Л", ""],
+["Подружка", "www.podrygka.ru", "Покупки", "Косметика и парфюмерия", "A23150", "П", ""],
+["ФарПост", "www.farpost.ru", "Покупки", "Объявления и автомобили", "28608A", "Ф", ""],
+["Авто.ру", "auto.ru", "Покупки", "Объявления и автомобили", "314580", "А", ""],
+["EXIST", "www.exist.ru", "Покупки", "Автозапчасти", "96350A", "E", ""],
+["Автодок", "www.autodoc.ru", "Покупки", "Автозапчасти", "303138", "А", ""],
+["Колёса.ру", "www.kolesa.ru", "Покупки", "Автомобильный журнал", "7151AA", "К", ""],
+["Перекрёсток", "www.perekrestok.ru", "Покупки", "Продукты и доставка", "176655", "П", ""],
+["Пятёрочка", "5ka.ru", "Покупки", "Продукты и доставка", "A23150", "П", ""],
+["Магнит", "magnit.ru", "Покупки", "Продукты и доставка", "28608A", "М", ""],
+["Самокат", "samokat.ru", "Покупки", "Продукты и доставка", "314580", "С", ""],
+["Яндекс Лавка", "lavka.yandex.ru", "Покупки", "Продукты и доставка", "96350A", "Я", ""],
+["Додо Пицца", "dodopizza.ru", "Покупки", "Заказ пиццы", "303138", "Д", ""],
+["Папа Джонс", "www.papajohns.ru", "Покупки", "Заказ пиццы", "7151AA", "П", ""],
+["Аэрофлот", "www.aeroflot.ru", "Транспорт", "Авиабилеты и регистрация на рейс", "176655", "А", ""],
+["S7 Airlines", "www.s7.ru", "Транспорт", "Авиабилеты и регистрация на рейс", "A23150", "S", ""],
+["Utair", "www.utair.ru", "Транспорт", "Авиабилеты и регистрация на рейс", "28608A", "U", ""],
+["Победа", "www.pobeda.aero", "Транспорт", "Авиабилеты и регистрация на рейс", "314580", "П", ""],
+["Уральские авиалинии", "www.uralairlines.ru", "Транспорт", "Авиабилеты и регистрация на рейс", "96350A", "У", ""],
+["Red Wings", "flyredwings.com", "Транспорт", "Авиабилеты и регистрация на рейс", "303138", "R", ""],
+["Smartavia", "flysmartavia.com", "Транспорт", "Авиабилеты и регистрация на рейс", "7151AA", "S", ""],
+["Внуково", "www.vnukovo.ru", "Транспорт", "Табло аэропорта", "176655", "В", ""],
+["Мосгортранс", "mosgortrans.ru", "Транспорт", "Городские маршруты", "A23150", "М", ""],
+["Flightradar24", "www.flightradar24.com", "Транспорт", "Самолёты на карте", "28608A", "F", ""],
+["RadarBox", "www.radarbox.com", "Транспорт", "Самолёты на карте", "314580", "R", ""],
+["VesselFinder", "www.vesselfinder.com", "Транспорт", "Суда на карте", "96350A", "V", ""],
+["Автовокзалы.ру", "www.avtovokzaly.ru", "Транспорт", "Билеты на автобус", "303138", "А", ""],
+["Яндекс Такси", "taxi.yandex.ru", "Транспорт", "Заказ такси", "7151AA", "Я", ""],
+["Ситидрайв", "citydrive.ru", "Транспорт", "Каршеринг и тарифы", "176655", "С", ""],
+["Делимобиль", "delimobil.ru", "Транспорт", "Каршеринг и тарифы", "A23150", "Д", ""],
+["СДЭК", "www.cdek.ru", "Транспорт", "Доставка и отслеживание отправлений", "28608A", "С", ""],
+["Деловые Линии", "www.dellin.ru", "Транспорт", "Доставка и отслеживание отправлений", "314580", "Д", ""],
+["DPD", "www.dpd.ru", "Транспорт", "Доставка и отслеживание отправлений", "DC0032", "D", ""],
+["UPS", "www.ups.com", "Транспорт", "Доставка и отслеживание отправлений", "150400", "U", ""],
+["DHL", "www.dhl.com", "Транспорт", "Доставка и отслеживание отправлений", "7151AA", "D", ""],
+["USPS", "www.usps.com", "Транспорт", "Доставка и отслеживание отправлений", "333366", "U", ""],
+["Agoda", "www.agoda.com", "Путешествия", "Поиск жилья и отзывы", "A23150", "A", ""],
+["Hotels.com", "www.hotels.com", "Путешествия", "Поиск жилья и отзывы", "28608A", "H", ""],
+["Expedia", "www.expedia.com", "Путешествия", "Поиск жилья и отзывы", "314580", "E", ""],
+["KAYAK", "www.kayak.com", "Путешествия", "Сравнение цен на авиабилеты", "96350A", "K", ""],
+["Skyscanner", "www.skyscanner.net", "Путешествия", "Сравнение цен на авиабилеты", "303138", "S", ""],
+["Momondo", "www.momondo.com", "Путешествия", "Сравнение цен на авиабилеты", "7151AA", "M", ""],
+["Hostelworld", "www.hostelworld.com", "Путешествия", "Бронирование хостелов", "176655", "H", ""],
+["TripIt", "www.tripit.com", "Путешествия", "План поездки", "A23150", "T", ""],
+["Atlas Obscura", "www.atlasobscura.com", "Путешествия", "Путеводители", "28608A", "A", ""],
+["Strava", "www.strava.com", "Путешествия", "Маршруты для активного отдыха", "FC4C02", "S", ""],
+["Wikiloc", "www.wikiloc.com", "Путешествия", "Маршруты для активного отдыха", "96350A", "W", ""],
+["GetYourGuide", "www.getyourguide.com", "Путешествия", "Экскурсии и развлечения", "303138", "G", ""],
+["Viator", "www.viator.com", "Путешествия", "Экскурсии и развлечения", "7151AA", "V", ""],
+["Klook", "www.klook.com", "Путешествия", "Экскурсии и развлечения", "FF5722", "K", ""],
+["Turkish Airlines", "www.turkishairlines.com", "Путешествия", "Авиабилеты и расписание", "C70A0C", "T", ""],
+["flydubai", "www.flydubai.com", "Путешествия", "Авиабилеты и расписание", "28608A", "f", ""],
+["Air Arabia", "www.airarabia.com", "Путешествия", "Авиабилеты и расписание", "314580", "A", ""],
+["Lufthansa", "www.lufthansa.com", "Путешествия", "Авиабилеты и расписание", "05164D", "L", ""],
+["British Airways", "www.britishairways.com", "Путешествия", "Авиабилеты и расписание", "2E5C99", "B", ""],
+["Finnair", "www.finnair.com", "Путешествия", "Авиабилеты и расписание", "7151AA", "F", ""],
+["Japan Airlines", "www.jal.co.jp", "Путешествия", "Авиабилеты и расписание", "C00000", "J", ""],
+["ANA", "www.ana.co.jp", "Путешествия", "Авиабилеты и расписание", "A23150", "A", ""],
+["Qantas", "www.qantas.com", "Путешествия", "Авиабилеты и расписание", "E40000", "Q", ""],
+["Delta", "www.delta.com", "Путешествия", "Авиабилеты и расписание", "314580", "D", ""],
+["Ryanair", "www.ryanair.com", "Путешествия", "Авиабилеты и расписание", "073590", "R", ""],
+["easyJet", "www.easyjet.com", "Путешествия", "Авиабилеты и расписание", "303138", "e", ""],
+["Deutsche Bahn", "www.bahn.de", "Путешествия", "Наземный транспорт и билеты", "7151AA", "D", ""],
+["FlixBus", "www.flixbus.com", "Путешествия", "Наземный транспорт и билеты", "176655", "F", ""],
+["Omio", "www.omio.com", "Путешествия", "Наземный транспорт и билеты", "A23150", "O", ""],
+["Trainline", "www.thetrainline.com", "Путешествия", "Наземный транспорт и билеты", "28608A", "T", ""],
+["Грузинская железная дорога", "www.railway.ge", "Путешествия", "Наземный транспорт и билеты", "314580", "Г", ""],
+["Суточно.ру", "sutochno.ru", "Путешествия", "Посуточная аренда жилья", "96350A", "С", ""],
+["Фоксфорд", "foxford.ru", "Образование", "Школьные онлайн-занятия", "303138", "Ф", ""],
+["Учи.ру", "uchi.ru", "Образование", "Школьные онлайн-занятия", "7151AA", "У", ""],
+["МГУ", "www.msu.ru", "Образование", "Факультеты и поступление", "176655", "М", ""],
+["ТГУ", "tsu.ru", "Образование", "Факультеты и поступление", "A23150", "Т", ""],
+["РУДН", "www.rudn.ru", "Образование", "Факультеты и поступление", "28608A", "Р", ""],
+["МГИМО", "www.mgimo.ru", "Образование", "Факультеты и поступление", "314580", "М", ""],
+["СПбПУ", "www.spbstu.ru", "Образование", "Факультеты и поступление", "96350A", "С", ""],
+["КФУ Казань", "www.kpfu.ru", "Образование", "Факультеты и поступление", "303138", "К", ""],
+["Сколтех", "www.skoltech.ru", "Образование", "Факультеты и поступление", "7151AA", "С", ""],
+["Полка", "polka.academy", "Образование", "Материалы о русской литературе", "176655", "П", ""],
+["Инглекс", "englex.ru", "Образование", "Английский онлайн", "A23150", "И", ""],
+["Skypro", "sky.pro", "Образование", "Онлайн-курсы и профессии", "28608A", "S", ""],
+["SkillFactory", "skillfactory.ru", "Образование", "Онлайн-курсы и профессии", "314580", "S", ""],
+["Хекслет", "hexlet.io", "Образование", "Онлайн-курсы и профессии", "96350A", "Х", ""],
+["Яндекс Образование", "education.yandex.ru", "Образование", "Онлайн-курсы и профессии", "303138", "Я", ""],
+["ФИПИ", "fipi.ru", "Образование", "Подготовка к экзаменам", "7151AA", "Ф", ""],
+["Олимпиада.ру", "olimpiada.ru", "Образование", "Школьные олимпиады", "176655", "О", ""],
+["Русский музей", "rusmuseum.ru", "Культура", "Выставки и коллекции", "A23150", "Р", ""],
+["Музей Москвы", "www.mosmuseum.ru", "Культура", "Выставки и коллекции", "28608A", "М", ""],
+["Музеи Московского Кремля", "www.kreml.ru", "Культура", "Выставки и коллекции", "314580", "М", ""],
+["Музей «Гараж»", "garagemca.org", "Культура", "Выставки и коллекции", "96350A", "М", ""],
+["Мариинский театр", "www.mariinsky.ru", "Культура", "Афиша и билеты", "303138", "М", ""],
+["Московская филармония", "meloman.ru", "Культура", "Афиша и билеты", "7151AA", "М", ""],
+["Ticketland", "www.ticketland.ru", "Культура", "Афиша и билеты", "176655", "T", ""],
+["Kassir.ru", "kassir.ru", "Культура", "Афиша и билеты", "A23150", "K", ""],
+["MoMA", "www.moma.org", "Культура", "Искусство и музейные коллекции", "28608A", "M", ""],
+["The Met", "www.metmuseum.org", "Культура", "Искусство и музейные коллекции", "314580", "T", ""],
+["Музей Орсе", "www.musee-orsay.fr", "Культура", "Искусство и музейные коллекции", "96350A", "М", ""],
+["Национальная галерея Лондона", "www.nationalgallery.org.uk", "Культура", "Искусство и музейные коллекции", "303138", "Н", ""],
+["Рейксмюсеум", "www.rijksmuseum.nl", "Культура", "Искусство и музейные коллекции", "7151AA", "Р", ""],
+["Музей Ван Гога", "www.vangoghmuseum.nl", "Культура", "Искусство и музейные коллекции", "176655", "М", ""],
+["Британская библиотека", "www.bl.uk", "Культура", "Искусство и музейные коллекции", "A23150", "Б", ""],
+["Национальная галерея США", "www.nga.gov", "Культура", "Искусство и музейные коллекции", "28608A", "Н", ""],
+["Artsy", "www.artsy.net", "Культура", "Искусство и музейные коллекции", "314580", "A", ""],
+["Музеи России", "www.museum.ru", "Культура", "Искусство и музейные коллекции", "96350A", "М", ""],
+["NASA JPL", "www.jpl.nasa.gov", "Наука", "Космические миссии", "303138", "N", ""],
+["SpaceX", "www.spacex.com", "Наука", "Космические миссии", "7151AA", "S", ""],
+["Blue Origin", "www.blueorigin.com", "Наука", "Космические миссии", "176655", "B", ""],
+["NOAA", "www.noaa.gov", "Наука", "Науки о Земле", "A23150", "N", ""],
+["USGS", "www.usgs.gov", "Наука", "Науки о Земле", "28608A", "U", ""],
+["CERN", "home.cern", "Наука", "Физика частиц", "314580", "C", ""],
+["Quanta Magazine", "www.quantamagazine.org", "Наука", "Научные новости", "96350A", "Q", ""],
+["Popular Science", "www.popsci.com", "Наука", "Научные новости", "303138", "P", ""],
+["ScienceAlert", "www.sciencealert.com", "Наука", "Научные новости", "7151AA", "S", ""],
+["Frontiers", "www.frontiersin.org", "Наука", "Журналы и научные статьи", "176655", "F", ""],
+["MDPI", "www.mdpi.com", "Наука", "Журналы и научные статьи", "A23150", "M", ""],
+["ScienceDirect", "www.sciencedirect.com", "Наука", "Журналы и научные статьи", "28608A", "S", ""],
+["Springer Nature Link", "link.springer.com", "Наука", "Журналы и научные статьи", "314580", "S", ""],
+["Wiley Online Library", "onlinelibrary.wiley.com", "Наука", "Журналы и научные статьи", "96350A", "W", ""],
+["Cambridge University Press", "www.cambridge.org", "Наука", "Журналы и научные статьи", "303138", "C", ""],
+["Oxford Academic", "academic.oup.com", "Наука", "Журналы и научные статьи", "7151AA", "O", ""],
+["JSTOR", "www.jstor.org", "Наука", "Журналы и научные статьи", "176655", "J", ""],
+["PubMed", "pubmed.ncbi.nlm.nih.gov", "Наука", "Биомедицинская литература", "326599", "P", ""],
+["ResearchGate", "www.researchgate.net", "Наука", "Работа с исследованиями", "28608A", "R", ""],
+["Academia.edu", "www.academia.edu", "Наука", "Работа с исследованиями", "314580", "A", ""],
+["Mendeley", "www.mendeley.com", "Наука", "Работа с исследованиями", "9D1620", "M", ""],
+["ORCID", "orcid.org", "Наука", "Работа с исследованиями", "303138", "O", ""],
+["OpenAlex", "openalex.org", "Наука", "Работа с исследованиями", "7151AA", "O", ""],
+["Connected Papers", "www.connectedpapers.com", "Наука", "Работа с исследованиями", "176655", "C", ""],
+["LaTeX", "www.latex-project.org", "Наука", "Вёрстка научных работ", "A23150", "L", ""],
+["Mathway", "www.mathway.com", "Наука", "Математика и вычисления", "28608A", "M", ""],
+["CalculatorSoup", "www.calculatorsoup.com", "Наука", "Математика и вычисления", "314580", "C", ""],
+["SageMath", "www.sagemath.org", "Наука", "Математика и вычисления", "3333FF", "S", ""],
+["Maplesoft", "www.maplesoft.com", "Наука", "Математика и вычисления", "303138", "M", ""],
+["Statista", "www.statista.com", "Наука", "Статистика и наборы данных", "7151AA", "S", ""],
+["US Census", "www.census.gov", "Наука", "Статистика и наборы данных", "176655", "U", ""],
+["Natural History Museum", "www.nhm.ac.uk", "Наука", "Естественная история", "A23150", "N", ""],
+["Earth Nullschool", "earth.nullschool.net", "Наука", "Погода и ветер на глобусе", "28608A", "E", ""],
+["Heavens-Above", "heavens-above.com", "Наука", "Наблюдения за небом", "314580", "H", ""],
+["Geography Realm", "www.geographyrealm.com", "Наука", "География и картография", "96350A", "G", ""],
+["LinkedIn", "www.linkedin.com", "Работа", "Вакансии и карьера", "303138", "L", ""],
+["Indeed", "www.indeed.com", "Работа", "Вакансии и карьера", "003A9B", "I", ""],
+["Glassdoor", "www.glassdoor.com", "Работа", "Вакансии и карьера", "00A162", "G", ""],
+["Dice", "www.dice.com", "Работа", "Вакансии и карьера", "A23150", "D", ""],
+["Remote OK", "remoteok.com", "Работа", "Вакансии и карьера", "28608A", "R", ""],
+["Wellfound", "wellfound.com", "Работа", "Вакансии и карьера", "000000", "W", ""],
+["Fiverr", "www.fiverr.com", "Работа", "Фриланс и проекты", "1DBF73", "F", ""],
+["Freelancer", "www.freelancer.com", "Работа", "Фриланс и проекты", "29B2FE", "F", ""],
+["PeoplePerHour", "www.peopleperhour.com", "Работа", "Фриланс и проекты", "7151AA", "P", ""],
+["Toptal", "www.toptal.com", "Работа", "Фриланс и проекты", "3863A0", "T", ""],
+["Product Hunt", "www.producthunt.com", "Работа", "Сервисы, стартапы и отзывы", "DA552F", "P", ""],
+["Crunchbase", "www.crunchbase.com", "Работа", "Сервисы, стартапы и отзывы", "0288D1", "C", ""],
+["Y Combinator", "www.ycombinator.com", "Работа", "Сервисы, стартапы и отзывы", "F0652F", "Y", ""],
+["G2", "www.g2.com", "Работа", "Сервисы, стартапы и отзывы", "96350A", "G", ""],
+["AlternativeTo", "alternativeto.net", "Работа", "Сервисы, стартапы и отзывы", "0289D5", "A", ""],
+["Trustpilot", "www.trustpilot.com", "Работа", "Сервисы, стартапы и отзывы", "00B67A", "T", ""],
+["Salesforce", "www.salesforce.com", "Работа", "Продажи и работа с клиентами", "176655", "S", ""],
+["HubSpot", "www.hubspot.com", "Работа", "Продажи и работа с клиентами", "A23150", "H", ""],
+["Pipedrive", "www.pipedrive.com", "Работа", "Продажи и работа с клиентами", "28608A", "P", ""],
+["Freshworks", "www.freshworks.com", "Работа", "Продажи и работа с клиентами", "314580", "F", ""],
+["Zendesk", "www.zendesk.com", "Работа", "Продажи и работа с клиентами", "03363D", "Z", ""],
+["Intercom", "www.intercom.com", "Работа", "Продажи и работа с клиентами", "303138", "I", ""],
+["Teamwork", "www.teamwork.com", "Работа", "Организация задач", "7151AA", "T", ""],
+["Basecamp", "basecamp.com", "Работа", "Организация задач", "1D2D35", "B", ""],
+["Smartsheet", "www.smartsheet.com", "Работа", "Организация задач", "A23150", "S", ""],
+["Taskade", "www.taskade.com", "Работа", "Организация задач", "28608A", "T", ""],
+["Any.do", "www.any.do", "Работа", "Организация задач", "314580", "A", ""],
+["Remember The Milk", "www.rememberthemilk.com", "Работа", "Организация задач", "96350A", "R", ""],
+["Toggl", "www.toggl.com", "Работа", "Учёт рабочего времени", "303138", "T", ""],
+["Clockify", "clockify.me", "Работа", "Учёт рабочего времени", "03A9F4", "C", ""],
+["Everhour", "everhour.com", "Работа", "Учёт рабочего времени", "176655", "E", ""],
+["RescueTime", "www.rescuetime.com", "Работа", "Учёт рабочего времени", "161A3B", "R", ""],
+["Paymo", "www.paymoapp.com", "Работа", "Учёт рабочего времени", "28608A", "P", ""],
+["Microsoft Teams", "teams.microsoft.com", "Работа", "Видеовстречи", "314580", "M", ""],
+["GoTo Meeting", "www.gotomeeting.com", "Работа", "Видеовстречи", "96350A", "G", ""],
+["Doodle", "doodle.com", "Работа", "Выбор времени встречи", "303138", "D", ""],
+["When2meet", "www.when2meet.com", "Работа", "Выбор времени встречи", "7151AA", "W", ""],
+["Rotten Tomatoes", "www.rottentomatoes.com", "Медиа", "Рейтинги и поиск фильмов", "FA320A", "R", ""],
+["Letterboxd", "letterboxd.com", "Медиа", "Рейтинги и поиск фильмов", "202830", "L", ""],
+["JustWatch", "www.justwatch.com", "Медиа", "Рейтинги и поиск фильмов", "28608A", "J", ""],
+["TheTVDB", "www.thetvdb.com", "Медиа", "Рейтинги и поиск фильмов", "314580", "T", ""],
+["TV Time", "www.tvtime.com", "Медиа", "Рейтинги и поиск фильмов", "96350A", "T", ""],
+["Netflix", "www.netflix.com", "Медиа", "Фильмы и сериалы", "E50914", "N", ""],
+["Hulu", "www.hulu.com", "Медиа", "Фильмы и сериалы", "7151AA", "H", ""],
+["Disney+", "www.disneyplus.com", "Медиа", "Фильмы и сериалы", "176655", "D", ""],
+["Prime Video", "www.primevideo.com", "Медиа", "Фильмы и сериалы", "A23150", "P", ""],
+["Apple TV", "tv.apple.com", "Медиа", "Фильмы и сериалы", "000000", "A", ""],
+["Paramount+", "www.paramountplus.com", "Медиа", "Фильмы и сериалы", "314580", "P", ""],
+["Peacock", "www.peacocktv.com", "Медиа", "Фильмы и сериалы", "96350A", "P", ""],
+["Crunchyroll", "www.crunchyroll.com", "Медиа", "Фильмы и сериалы", "FF5E00", "C", ""],
+["Criterion", "www.criterion.com", "Медиа", "Фильмы и сериалы", "7151AA", "C", ""],
+["MusicBrainz", "musicbrainz.org", "Медиа", "Музыкальная энциклопедия", "BA478F", "M", ""],
+["Deezer", "www.deezer.com", "Медиа", "Музыкальный стриминг", "A238FF", "D", ""],
+["TIDAL", "www.tidal.com", "Медиа", "Музыкальный стриминг", "000000", "T", ""],
+["YouTube Music", "music.youtube.com", "Медиа", "Музыкальный стриминг", "FF0000", "Y", ""],
+["Shazam", "www.shazam.com", "Медиа", "Распознавание музыки", "0088FF", "S", ""],
+["Bandsintown", "www.bandsintown.com", "Медиа", "Афиша концертов", "00CEC8", "B", ""],
+["iHeart", "www.iheart.com", "Медиа", "Радиостанции онлайн", "7151AA", "i", ""],
+["Radio Garden", "radio.garden", "Медиа", "Радиостанции онлайн", "176655", "R", ""],
+["Radio.net", "www.radio.net", "Медиа", "Радиостанции онлайн", "A23150", "R", ""],
+["Radio Browser", "www.radio-browser.info", "Медиа", "Радиостанции онлайн", "28608A", "R", ""],
+["Podbean", "www.podbean.com", "Медиа", "Подкасты", "314580", "P", ""],
+["Apple Podcasts", "podcasts.apple.com", "Медиа", "Подкасты", "9933CC", "A", ""],
+["Spreaker", "www.spreaker.com", "Медиа", "Подкасты", "303138", "S", ""],
+["Soundtrap", "www.soundtrap.com", "Медиа", "Создание музыки", "7151AA", "S", ""],
+["BandLab", "www.bandlab.com", "Медиа", "Создание музыки", "F12C18", "B", ""],
+["Audiotool", "www.audiotool.com", "Медиа", "Создание музыки", "A23150", "A", ""],
+["Merriam-Webster", "www.merriam-webster.com", "Словари", "Значения и перевод слов", "28608A", "M", ""],
+["Collins Dictionary", "www.collinsdictionary.com", "Словари", "Значения и перевод слов", "314580", "C", ""],
+["Dictionary.com", "www.dictionary.com", "Словари", "Значения и перевод слов", "0049D7", "D", ""],
+["WordReference", "www.wordreference.com", "Словари", "Значения и перевод слов", "303138", "W", ""],
+["PONS", "www.pons.com", "Словари", "Словари и этимология", "7151AA", "P", ""],
+["dict.cc", "www.dict.cc", "Словари", "Словари и этимология", "176655", "d", ""],
+["Etymonline", "www.etymonline.com", "Словари", "Словари и этимология", "A23150", "E", ""],
+["Forvo", "forvo.com", "Словари", "Произношение", "28608A", "F", ""],
+["HowToPronounce", "www.howtopronounce.com", "Словари", "Произношение", "314580", "H", ""],
+["RhymeZone", "www.rhymezone.com", "Словари", "Рифмы и синонимы", "96350A", "R", ""],
+["Power Thesaurus", "www.powerthesaurus.org", "Словари", "Рифмы и синонимы", "303138", "P", ""],
+["Lexilogos", "www.lexilogos.com", "Словари", "Поиск слов", "7151AA", "L", ""],
+["Duden", "www.duden.de", "Словари", "Немецкий словарь", "176655", "D", ""],
+["Larousse", "www.larousse.fr", "Словари", "Французский словарь", "A23150", "L", ""],
+["RAE", "www.rae.es", "Словари", "Испанский язык", "28608A", "R", ""],
+["Jisho", "jisho.org", "Словари", "Японский словарь", "314580", "J", ""],
+["Weblio", "www.weblio.jp", "Словари", "Японский словарь", "96350A", "W", ""],
+["Pleco", "www.pleco.com", "Словари", "Китайский словарь", "303138", "P", ""],
+["Викицитатник", "www.wikiquote.org", "Словари", "Открытые справочники", "7151AA", "В", ""],
+["Викивиды", "species.wikimedia.org", "Словари", "Открытые справочники", "176655", "В", ""],
+["Викиверситет", "www.wikiversity.org", "Словари", "Открытые справочники", "A23150", "В", ""],
+["Google Книги", "books.google.com", "Книги", "Поиск и чтение книг", "4285F4", "G", ""],
+["LibraryThing", "www.librarything.com", "Книги", "Поиск и чтение книг", "251A15", "L", ""],
+["BookBub", "www.bookbub.com", "Книги", "Поиск и чтение книг", "F44336", "B", ""],
+["Kobo", "www.kobo.com", "Книги", "Поиск и чтение книг", "303138", "K", ""],
+["Audible", "www.audible.com", "Книги", "Аудиокниги", "7151AA", "A", ""],
+["LibriVox", "librivox.org", "Книги", "Аудиокниги", "176655", "L", ""],
+["Wattpad", "www.wattpad.com", "Книги", "Рассказы и романы", "A23150", "W", ""],
+["Royal Road", "www.royalroad.com", "Книги", "Рассказы и романы", "28608A", "R", ""],
+["Scribd", "www.scribd.com", "Книги", "Документы и публикации", "314580", "S", ""],
+["Penguin Random House", "www.penguinrandomhouse.com", "Книги", "Книжные каталоги", "96350A", "P", ""],
+["HarperCollins", "www.harpercollins.com", "Книги", "Книжные каталоги", "303138", "H", ""],
+["Simon ＆ Schuster", "www.simonandschuster.com", "Книги", "Книжные каталоги", "7151AA", "S", ""],
+["Barnes ＆ Noble", "www.barnesandnoble.com", "Книги", "Книжные каталоги", "176655", "B", ""],
+["WorldCat", "www.worldcat.org", "Книги", "Книжные каталоги", "A23150", "W", ""],
+["HathiTrust", "www.hathitrust.org", "Книги", "Книжные каталоги", "28608A", "H", ""],
+["Poets.org", "poets.org", "Книги", "Поэзия и проза", "314580", "P", ""],
+["Poem Hunter", "www.poemhunter.com", "Книги", "Поэзия и проза", "96350A", "P", ""],
+["The Paris Review", "www.theparisreview.org", "Книги", "Поэзия и проза", "303138", "T", ""],
+["The New Yorker", "www.newyorker.com", "Книги", "Поэзия и проза", "7151AA", "T", ""],
+["Shortform", "www.shortform.com", "Книги", "Краткие изложения книг", "176655", "S", ""],
+["Blinkist", "www.blinkist.com", "Книги", "Краткие изложения книг", "A23150", "B", ""],
+["getAbstract", "www.getabstract.com", "Книги", "Краткие изложения книг", "28608A", "g", ""],
+["Flickr", "www.flickr.com", "Фото", "Галерея работ и фотографий", "0063DC", "F", ""],
+["500px", "500px.com", "Фото", "Галерея работ и фотографий", "222222", "5", ""],
+["DeviantArt", "www.deviantart.com", "Фото", "Галерея работ и фотографий", "05CC47", "D", ""],
+["ArtStation", "www.artstation.com", "Фото", "Галерея работ и фотографий", "13AFF0", "A", ""],
+["Shutterstock", "www.shutterstock.com", "Фото", "Фотографии и иллюстрации", "176655", "S", ""],
+["Getty Images", "www.gettyimages.com", "Фото", "Фотографии и иллюстрации", "A23150", "G", ""],
+["Stocksy", "www.stocksy.com", "Фото", "Фотографии и иллюстрации", "28608A", "S", ""],
+["Rawpixel", "www.rawpixel.com", "Фото", "Фотографии и иллюстрации", "314580", "R", ""],
+["Dreamstime", "www.dreamstime.com", "Фото", "Фотографии и иллюстрации", "50A901", "D", ""],
+["Depositphotos", "www.depositphotos.com", "Фото", "Фотографии и иллюстрации", "000000", "D", ""],
+["Alamy", "www.alamy.com", "Фото", "Фотографии и иллюстрации", "7151AA", "A", ""],
+["Pond5", "www.pond5.com", "Фото", "Видео и медиаматериалы", "000000", "P", ""],
+["Storyblocks", "www.storyblocks.com", "Фото", "Видео и медиаматериалы", "A23150", "S", ""],
+["Videvo", "www.videvo.net", "Фото", "Видео и медиаматериалы", "28608A", "V", ""],
+["Mixkit", "mixkit.co", "Фото", "Видео и медиаматериалы", "314580", "M", ""],
+["Iconfinder", "www.iconfinder.com", "Фото", "Поиск иконок", "1A1B1F", "I", ""],
+["IconArchive", "www.iconarchive.com", "Фото", "Поиск иконок", "303138", "I", ""],
+["Bootstrap Icons", "icons.getbootstrap.com", "Фото", "Поиск иконок", "7151AA", "B", ""],
+["Feather Icons", "feathericons.com", "Фото", "Поиск иконок", "176655", "F", ""],
+["Fontello", "fontello.com", "Фото", "Поиск иконок", "A23150", "F", ""],
+["IcoMoon", "icomoon.io", "Фото", "Поиск иконок", "825794", "I", ""],
+["Adobe Fonts", "fonts.adobe.com", "Фото", "Шрифты и типографика", "314580", "A", ""],
+["MyFonts", "www.myfonts.com", "Фото", "Шрифты и типографика", "96350A", "M", ""],
+["1001 Fonts", "www.1001fonts.com", "Фото", "Шрифты и типографика", "303138", "1", ""],
+["Typewolf", "www.typewolf.com", "Фото", "Шрифты и типографика", "7151AA", "T", ""],
+["Fontshare", "www.fontshare.com", "Фото", "Шрифты и типографика", "176655", "F", ""],
+["Fontpair", "www.fontpair.co", "Фото", "Шрифты и типографика", "A23150", "F", ""],
+["CorelDRAW", "www.coreldraw.com", "Фото", "Обработка и создание изображений", "000000", "C", ""],
+["Affinity", "www.affinity.studio", "Фото", "Обработка и создание изображений", "314580", "A", ""],
+["Recraft", "www.recraft.ai", "Фото", "Обработка и создание изображений", "96350A", "R", ""],
+["Polarr", "www.polarr.com", "Фото", "Обработка и создание изображений", "303138", "P", ""],
+["Picsart", "www.picsart.com", "Фото", "Обработка и создание изображений", "C209C1", "P", ""],
+["Pixelcut", "www.pixelcut.ai", "Фото", "Обработка и создание изображений", "176655", "P", ""],
+["Bookmark OS", "bookmarkos.com", "Команды", "Организация закладок", "A23150", "B", ""],
+["Chanty", "www.chanty.com", "Команды", "Совместная работа", "28608A", "C", ""],
+["Dubble", "dubble.so", "Команды", "Совместная работа", "314580", "D", ""],
+["Enchant", "www.enchant.com", "Команды", "Совместная работа", "96350A", "E", ""],
+["Fibery", "fibery.com", "Команды", "Совместная работа", "303138", "F", ""],
+["Fizzy", "www.fizzy.do", "Команды", "Совместная работа", "7151AA", "F", ""],
+["Flock", "www.flock.com", "Команды", "Совместная работа", "176655", "F", ""],
+["GitBook", "www.gitbook.com", "Команды", "Базы знаний и заметки", "A23150", "G", ""],
+["HackMD", "hackmd.io", "Команды", "Базы знаний и заметки", "453AFF", "H", ""],
+["Huly", "huly.io", "Команды", "Задачи и командный чат", "314580", "H", ""],
+["Pumble", "pumble.com", "Команды", "Задачи и командный чат", "96350A", "P", ""],
+["Raindrop.io", "raindrop.io", "Команды", "Менеджер закладок", "303138", "R", ""],
+["Ruttl", "www.ruttl.com", "Команды", "Организация проектов", "7151AA", "R", ""],
+["Teamcamp", "www.teamcamp.app", "Команды", "Организация проектов", "176655", "T", ""],
+["Teamhood", "teamhood.com", "Команды", "Организация проектов", "A23150", "T", ""],
+["Teamplify", "teamplify.com", "Команды", "Организация проектов", "28608A", "T", ""],
+["Twist", "twist.com", "Команды", "Организация проектов", "314580", "T", ""],
+["Userforge", "userforge.com", "Команды", "Организация проектов", "96350A", "U", ""],
+["Webvizio", "webvizio.com", "Команды", "Организация проектов", "303138", "W", ""],
+["Windmill", "www.windmill.dev", "Команды", "Автоматизация процессов", "7151AA", "W", ""],
+["Wistia", "wistia.com", "Команды", "Видеохостинг для команд", "176655", "W", ""],
+["Zulip", "zulip.com", "Команды", "Командный чат", "6492FE", "Z", ""],
+["Cloudcraft", "www.cloudcraft.co", "Команды", "Схемы и организация проектов", "28608A", "C", ""],
+["EasyRetro", "easyretro.io", "Команды", "Схемы и организация проектов", "314580", "E", ""],
+["Freedcamp", "freedcamp.com", "Команды", "Схемы и организация проектов", "96350A", "F", ""],
+["Gleek", "gleek.io", "Команды", "Схемы и организация проектов", "303138", "G", ""],
+["KanbanFlow", "kanbanflow.com", "Команды", "Схемы и организация проектов", "7151AA", "K", ""],
+["Pulse", "pulse.red", "Команды", "Схемы и организация проектов", "176655", "P", ""],
+["Shortcut", "www.shortcut.com", "Команды", "Схемы и организация проектов", "494BCB", "S", ""],
+["Taiga", "taiga.io", "Команды", "Схемы и организация проектов", "28608A", "T", ""],
+["Tweek", "tweek.so", "Команды", "Схемы и организация проектов", "314580", "T", ""],
+["Zube", "zube.io", "Команды", "Схемы и организация проектов", "96350A", "Z", ""],
+["Cloudinary", "cloudinary.com", "Мультимедиа", "Хранение и обработка файлов", "303138", "C", ""],
+["Gumlet", "www.gumlet.com", "Мультимедиа", "Хранение и обработка файлов", "7151AA", "G", ""],
+["Icedrive", "icedrive.net", "Мультимедиа", "Хранение и обработка файлов", "176655", "I", ""],
+["Image-Charts", "www.image-charts.com", "Мультимедиа", "Хранение и обработка файлов", "A23150", "I", ""],
+["ImageKit", "imagekit.io", "Мультимедиа", "Хранение и обработка файлов", "28608A", "I", ""],
+["ImgBB", "imgbb.com", "Мультимедиа", "Хранение и обработка файлов", "314580", "I", ""],
+["Imgix", "www.imgix.com", "Мультимедиа", "Хранение и обработка файлов", "96350A", "I", ""],
+["Internxt", "internxt.com", "Мультимедиа", "Хранение и обработка файлов", "303138", "I", ""],
+["Kraken.io", "kraken.io", "Мультимедиа", "Хранение и обработка файлов", "7151AA", "K", ""],
+["MConverter", "mconverter.eu", "Мультимедиа", "Хранение и обработка файлов", "176655", "M", ""],
+["QuickChart", "quickchart.io", "Мультимедиа", "Хранение и обработка файлов", "A23150", "Q", ""],
+["Sirv", "sirv.com", "Мультимедиа", "Хранение и обработка файлов", "28608A", "S", ""],
+["Transloadit", "transloadit.com", "Мультимедиа", "Хранение и обработка файлов", "314580", "T", ""],
+["TwicPics", "www.twicpics.com", "Мультимедиа", "Хранение и обработка файлов", "96350A", "T", ""],
+["Marvel", "marvelapp.com", "Мультимедиа", "Прототипы и схемы", "303138", "M", ""],
+["MindMup", "mindmup.com", "Мультимедиа", "Прототипы и схемы", "7151AA", "M", ""],
+["Proto.io", "proto.io", "Мультимедиа", "Прототипы и схемы", "176655", "P", ""],
+["Quant-UX", "quant-ux.com", "Мультимедиа", "Прототипы и схемы", "A23150", "Q", ""],
+["Whimsical", "whimsical.com", "Мультимедиа", "Прототипы и схемы", "28608A", "W", ""],
+["Zeplin", "zeplin.io", "Мультимедиа", "Прототипы и схемы", "314580", "Z", ""],
+["Bunny Fonts", "fonts.bunny.net", "Мультимедиа", "Шрифты", "96350A", "B", ""],
+["VideoScribe", "www.videoscribe.co", "Мультимедиа", "Монтаж видео и анимация", "303138", "V", ""],
+["Descript", "www.descript.com", "Мультимедиа", "Монтаж видео и анимация", "7151AA", "D", ""],
+["VEED", "www.veed.io", "Мультимедиа", "Монтаж видео и анимация", "176655", "V", ""],
+["Kapwing", "www.kapwing.com", "Мультимедиа", "Монтаж видео и анимация", "A23150", "K", ""],
+["FlexClip", "www.flexclip.com", "Мультимедиа", "Монтаж видео и анимация", "28608A", "F", ""],
+["Animaker", "www.animaker.com", "Мультимедиа", "Монтаж видео и анимация", "314580", "A", ""],
+["Powtoon", "www.powtoon.com", "Мультимедиа", "Монтаж видео и анимация", "96350A", "P", ""],
+["Renderforest", "www.renderforest.com", "Мультимедиа", "Монтаж видео и анимация", "303138", "R", ""],
+["CapCut", "www.capcut.com", "Мультимедиа", "Монтаж видео и анимация", "7151AA", "C", ""],
+["Blackmagic Design", "www.blackmagicdesign.com", "Мультимедиа", "Монтаж видео и анимация", "176655", "B", ""],
+["Audacity", "www.audacityteam.org", "Мультимедиа", "Редактор звука", "A23150", "A", ""],
+["OBS Studio", "obsproject.com", "Мультимедиа", "Трансляции и запись", "28608A", "O", ""],
+["VideoLAN", "www.videolan.org", "Мультимедиа", "Медиаплеер VLC", "314580", "V", ""],
+["HandBrake", "handbrake.fr", "Мультимедиа", "Обработка видео", "96350A", "H", ""],
+["OpenShot", "www.openshot.org", "Мультимедиа", "Обработка видео", "303138", "O", ""],
+["Kdenlive", "kdenlive.org", "Мультимедиа", "Обработка видео", "7151AA", "K", ""],
+["FFmpeg", "ffmpeg.org", "Мультимедиа", "Обработка видео", "176655", "F", ""],
+["Lichess", "lichess.org", "Досуг", "Шахматы и турниры", "000000", "L", ""],
+["Chess.com", "www.chess.com", "Досуг", "Шахматы и турниры", "81B64C", "C", ""],
+["Федерация шахмат России", "chess.ru", "Досуг", "Шахматы и турниры", "314580", "Ф", ""],
+["Chess-Results", "chess-results.com", "Досуг", "Шахматы и турниры", "96350A", "C", ""],
+["Рейтинги FIDE", "ratings.fide.com", "Досуг", "Шахматы и турниры", "303138", "Р", ""],
+["FIDE", "www.fide.com", "Досуг", "Шахматы и турниры", "7151AA", "F", ""],
+["UEFA", "www.uefa.com", "Досуг", "Спортивные новости и результаты", "176655", "U", ""],
+["NHL", "www.nhl.com", "Досуг", "Спортивные новости и результаты", "000000", "N", ""],
+["NBA", "www.nba.com", "Досуг", "Спортивные новости и результаты", "253B73", "N", ""],
+["NFL", "www.nfl.com", "Досуг", "Спортивные новости и результаты", "314580", "N", ""],
+["MLB", "www.mlb.com", "Досуг", "Спортивные новости и результаты", "041E42", "M", ""],
+["ESPN", "www.espn.com", "Досуг", "Спортивные новости и результаты", "303138", "E", ""],
+["Sky Sports", "www.skysports.com", "Досуг", "Спортивные новости и результаты", "7151AA", "S", ""],
+["Eurosport", "www.eurosport.com", "Досуг", "Спортивные новости и результаты", "176655", "E", ""],
+["WTA", "www.wtatennis.com", "Досуг", "Спортивные новости и результаты", "A23150", "W", ""],
+["Tennis.com", "www.tennis.com", "Досуг", "Спортивные новости и результаты", "28608A", "T", ""],
+["Formula 1", "www.formula1.com", "Досуг", "Спортивные новости и результаты", "314580", "F", ""],
+["Flashscore", "www.flashscore.com", "Досуг", "Спортивные новости и результаты", "96350A", "F", ""],
+["Sofascore", "www.sofascore.com", "Досуг", "Спортивные новости и результаты", "303138", "S", ""],
+["Transfermarkt", "www.transfermarkt.com", "Досуг", "Спортивные новости и результаты", "7151AA", "T", ""],
+["Goal", "www.goal.com", "Досуг", "Спортивные новости и результаты", "176655", "G", ""],
+["Premier League", "www.premierleague.com", "Досуг", "Спортивные новости и результаты", "360D3A", "P", ""],
+["Bundesliga", "www.bundesliga.com", "Досуг", "Спортивные новости и результаты", "28608A", "B", ""],
+["LaLiga", "www.laliga.com", "Досуг", "Спортивные новости и результаты", "314580", "L", ""],
+["КХЛ", "www.khl.ru", "Досуг", "Спортивные новости и результаты", "96350A", "К", ""],
+["Еда.ру", "eda.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "303138", "Е", ""],
+["Гастроном", "www.gastronom.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "7151AA", "Г", ""],
+["Едим Дома", "www.edimdoma.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "176655", "Е", ""],
+["RussianFood", "www.russianfood.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "A23150", "R", ""],
+["Food.ru", "food.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "28608A", "F", ""],
+["Аймкук", "www.iamcook.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "314580", "А", ""],
+["Say7", "www.say7.info", "Кулинария", "Рецепты с пошаговыми инструкциями", "96350A", "S", ""],
+["Кулинар", "www.koolinar.ru", "Кулинария", "Рецепты с пошаговыми инструкциями", "303138", "К", ""],
+["Food Network", "www.foodnetwork.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "7151AA", "F", ""],
+["Delish", "www.delish.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "176655", "D", ""],
+["Simply Recipes", "www.simplyrecipes.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "A23150", "S", ""],
+["Serious Eats", "www.seriouseats.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "28608A", "S", ""],
+["Epicurious", "www.epicurious.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "314580", "E", ""],
+["Bon Appétit", "www.bonappetit.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "96350A", "B", ""],
+["Food.com", "www.food.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "303138", "F", ""],
+["EatingWell", "www.eatingwell.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "7151AA", "E", ""],
+["The Kitchn", "www.thekitchn.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "176655", "T", ""],
+["King Arthur Baking", "www.kingarthurbaking.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "A23150", "K", ""],
+["Джейми Оливер", "www.jamieoliver.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "28608A", "Д", ""],
+["Love and Lemons", "www.loveandlemons.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "314580", "L", ""],
+["RecipeTin Eats", "www.recipetineats.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "96350A", "R", ""],
+["Maangchi", "www.maangchi.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "303138", "M", ""],
+["Just One Cookbook", "www.justonecookbook.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "7151AA", "J", ""],
+["Baking Mad", "www.bakingmad.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "176655", "B", ""],
+["Food ＆ Wine", "www.foodandwine.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "A23150", "F", ""],
+["The Pioneer Woman", "www.thepioneerwoman.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "28608A", "T", ""],
+["Martha Stewart", "www.marthastewart.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "314580", "M", ""],
+["Forks Over Knives", "www.forksoverknives.com", "Кулинария", "Рецепты с пошаговыми инструкциями", "96350A", "F", ""],
+["Adobe", "www.adobe.com", "Техника", "Программы для творчества", "303138", "A", ""],
+["Apple", "www.apple.com", "Техника", "Устройства и поддержка", "000000", "A", ""],
+["Поддержка Apple", "support.apple.com", "Техника", "Устройства и поддержка", "000000", "П", ""],
+["Samsung", "www.samsung.com", "Техника", "Устройства и поддержка", "1428A0", "S", ""],
+["Xiaomi", "www.mi.com", "Техника", "Устройства и поддержка", "FF6900", "X", ""],
+["realme", "www.realme.com", "Техника", "Устройства и поддержка", "314580", "r", ""],
+["OPPO", "www.oppo.com", "Техника", "Устройства и поддержка", "2D683D", "O", ""],
+["HONOR", "www.honor.com", "Техника", "Устройства и поддержка", "000000", "H", ""],
+["Huawei", "consumer.huawei.com", "Техника", "Устройства и поддержка", "FF0000", "H", ""],
+["Nokia", "www.nokia.com", "Техника", "Устройства и поддержка", "005AFF", "N", ""],
+["Sony", "www.sony.com", "Техника", "Устройства и поддержка", "A23150", "S", ""],
+["Panasonic", "www.panasonic.com", "Техника", "Устройства и поддержка", "28608A", "P", ""],
+["LG", "www.lg.com", "Техника", "Устройства и поддержка", "314580", "L", ""],
+["ASUS", "www.asus.com", "Техника", "Устройства и поддержка", "000000", "A", ""],
+["MSI", "www.msi.com", "Техника", "Устройства и поддержка", "303138", "M", ""],
+["Gigabyte", "www.gigabyte.com", "Техника", "Устройства и поддержка", "7151AA", "G", ""],
+["Acer", "www.acer.com", "Техника", "Устройства и поддержка", "83B81A", "A", ""],
+["Lenovo", "www.lenovo.com", "Техника", "Устройства и поддержка", "E2231A", "L", ""],
+["Intel", "www.intel.com", "Техника", "Устройства и поддержка", "0071C5", "I", ""],
+["AMD", "www.amd.com", "Техника", "Устройства и поддержка", "ED1C24", "A", ""],
+["NVIDIA", "www.nvidia.com", "Техника", "Устройства и поддержка", "76B900", "N", ""],
+["Qualcomm", "www.qualcomm.com", "Техника", "Устройства и поддержка", "3253DC", "Q", ""],
+["MediaTek", "www.mediatek.com", "Техника", "Устройства и поддержка", "7151AA", "M", ""],
+["Kingston", "www.kingston.com", "Техника", "Устройства и поддержка", "176655", "K", ""],
+["Crucial", "www.crucial.com", "Техника", "Устройства и поддержка", "A23150", "C", ""],
+["Western Digital", "www.westerndigital.com", "Техника", "Устройства и поддержка", "28608A", "W", ""],
+["Razer", "www.razer.com", "Техника", "Устройства и поддержка", "314580", "R", ""],
+["Logitech", "www.logitech.com", "Техника", "Устройства и поддержка", "96350A", "L", ""],
+["SteelSeries", "www.steelseries.com", "Техника", "Устройства и поддержка", "FF5200", "S", ""],
+["TP-Link", "www.tp-link.com", "Техника", "Устройства и поддержка", "7151AA", "T", ""],
+["Netgear", "www.netgear.com", "Техника", "Устройства и поддержка", "2C262D", "N", ""],
+["Synology", "www.synology.com", "Техника", "Устройства и поддержка", "A23150", "S", ""],
+["QNAP", "www.qnap.com", "Техника", "Устройства и поддержка", "0C2E82", "Q", ""]
 ].map(([name,path,category,summary,color,mark,alias=''])=>({
  name,path,category,summary,color,mark,alias,history:removalHistory[path],url:new URL('https://'+path)
 }));
@@ -1199,7 +1736,7 @@ function selectOwner(){
  $('businessBody').replaceChildren();
  if($('community')){closeModal('detailModal');$('detailContent').replaceChildren()}
  revision++;
- owner=id;
+ owner=id;accountPreferences(id);
  folderTicket++;folderVersion=0;folderIndex=-1;folderOK=!id;folderBusy=false;
  folders=id?[]:guestFolders();
  comparing=[];
@@ -1235,7 +1772,7 @@ async function refreshSaved(){
  }
 }
 async function savePaths(paths,remove=false){
- if(!ready||busy||folderBusy||owner!==(session?.user.id||null))return;
+ if(!paths.length||!ready||busy||folderBusy||owner!==(session?.user.id||null))return;
  const token=++revision;
  busy=true;
  feedback='';
@@ -1452,7 +1989,7 @@ Object.assign(brandPaths,{
 "developer.apple.com":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
 });
 const lightTiles=new Set(["www.w3schools.com", "exercism.org", "www.sketch.com", "www.tldraw.com", "react.dev", "svelte.dev", "nuxt.com", "astro.build", "nodejs.org", "go.dev", "www.mongodb.com", "redis.io", "nginx.org", "tailwindcss.com", "mui.com", "storybook.js.org", "d3js.org", "www.chartjs.org", "www.postman.com", "swagger.io", "www.libreoffice.org", "languagetool.org", "www.tripadvisor.com", "www.airbnb.com", "www.komoot.com", "www.mapillary.com", "www.waze.com", "tilda.cc", "vuejs.org", "developer.android.com"]);
-const shotPacks={"skyeng.ru": "set31", "itmo.ru": "set31", "elementy.ru": "set31", "skillbox.ru": "set31", "selectel.ru": "set31", "www.mathplanet.com": "set32", "fullstackopen.com": "set32", "www.mindmeister.com": "set32", "www.trivago.com": "set32", "www.newscientist.com": "set32", "www.pluralsight.com": "set33", "www.pdfescape.com": "set33", "www.metric-conversions.org": "set33", "mathworld.wolfram.com": "set33", "www.codechef.com": "set33", "www.physicsclassroom.com": "set34", "www.vam.ac.uk": "set34", "postnauka.org": "set34", "www.onetwotrip.com": "set34", "www.hackerrank.com": "set34", "ghost.org": "set35", "www.sciencedaily.com": "set35", "www.omnicalculator.com": "set35", "www.theodinproject.com": "set35", "www.pdf2go.com": "set36", "www.calculator.net": "set36", "projecteuler.net": "set36", "www.atlassian.com": "set36", "www.meistertask.com": "set37", "wordpress.com": "set37", "mochajs.org": "set37", "esbuild.github.io": "set37", "eslint.org": "set37", "pkg.go.dev": "set38", "capacitorjs.com": "set38", "babeljs.io": "set38", "www.php.net": "set38", "vitest.dev": "set38", "alpinejs.dev": "set38", "gradio.app": "set39", "gohugo.io": "set39", "webpack.js.org": "set39", "www.radix-ui.com": "set39", "symfony.com": "set39", "preactjs.com": "set40", "learnxinyminutes.com": "set40", "reactnative.dev": "set40", "www.gatsbyjs.com": "set40", "streamlit.io": "set40", "daisyui.com": "set40", "www.solidjs.com": "set41", "testing-library.com": "set41", "tauri.app": "set41", "pnpm.io": "set41", "chakra-ui.com": "set41", "postcss.org": "set42", "rollupjs.org": "set42", "www.fastly.com": "set42", "dart.dev": "set42", "superuser.com": "set42", "www.diffchecker.com": "set42", "www.electronjs.org": "set43", "clojure.org": "set43", "www.erlang.org": "set43", "bulma.io": "set43","trello.com": "set28", "practicum.yandex.ru": "set28", "stackblitz.com": "set28", "hub.docker.com": "set28", "app.diagrams.net": "set29", "asana.com": "set29", "www.rome2rio.com": "set29", "www.babbel.com": "set29", "flutter.dev": "set29", "angular.dev": "set29", "www.mongodb.com": "set29", "tailwindcss.com": "set30", "swagger.io": "set30", "www.webex.com": "set30","www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20", "vuejs.org": "set21", "getbootstrap.com": "set21", "go.dev": "set21", "docs.docker.com": "set21", "git-scm.com": "set21", "javascript.info": "set22", "www.zotero.org": "set22", "www.nasa.gov": "set22", "kubernetes.io": "set22", "science.nasa.gov": "set23", "www.multitran.com": "set23", "www.svgrepo.com": "set23", "www.gapminder.org": "set23", "www.iloveimg.com/ru": "set24", "bitbucket.org": "set24", "vc.ru": "set24", "www.onlyoffice.com": "set24", "www.slido.com": "set25", "mui.com": "set25", "ui.shadcn.com": "set25", "www.memrise.com": "set25", "www.oxfordlearnersdictionaries.com": "set26", "www.semanticscholar.org": "set26", "www.vecteezy.com": "set26", "www.komoot.com": "set27"};
+const shotPacks={"hackmd.io": "set44", "huly.io": "set44", "pumble.com": "set44", "raindrop.io": "set44", "teamhood.com": "set44", "userforge.com": "set45", "webvizio.com": "set45", "www.cambridge.org": "set45", "www.flock.com": "set45", "www.frontiersin.org": "set46", "www.latex-project.org": "set46", "www.sciencealert.com": "set46", "www.teamcamp.app": "set46","skyeng.ru": "set31", "itmo.ru": "set31", "elementy.ru": "set31", "skillbox.ru": "set31", "selectel.ru": "set31", "www.mathplanet.com": "set32", "fullstackopen.com": "set32", "www.mindmeister.com": "set32", "www.trivago.com": "set32", "www.newscientist.com": "set32", "www.pluralsight.com": "set33", "www.pdfescape.com": "set33", "www.metric-conversions.org": "set33", "mathworld.wolfram.com": "set33", "www.codechef.com": "set33", "www.physicsclassroom.com": "set34", "www.vam.ac.uk": "set34", "postnauka.org": "set34", "www.onetwotrip.com": "set34", "www.hackerrank.com": "set34", "ghost.org": "set35", "www.sciencedaily.com": "set35", "www.omnicalculator.com": "set35", "www.theodinproject.com": "set35", "www.pdf2go.com": "set36", "www.calculator.net": "set36", "projecteuler.net": "set36", "www.atlassian.com": "set36", "www.meistertask.com": "set37", "wordpress.com": "set37", "mochajs.org": "set37", "esbuild.github.io": "set37", "eslint.org": "set37", "pkg.go.dev": "set38", "capacitorjs.com": "set38", "babeljs.io": "set38", "www.php.net": "set38", "vitest.dev": "set38", "alpinejs.dev": "set38", "gradio.app": "set39", "gohugo.io": "set39", "webpack.js.org": "set39", "www.radix-ui.com": "set39", "symfony.com": "set39", "preactjs.com": "set40", "learnxinyminutes.com": "set40", "reactnative.dev": "set40", "www.gatsbyjs.com": "set40", "streamlit.io": "set40", "daisyui.com": "set40", "www.solidjs.com": "set41", "testing-library.com": "set41", "tauri.app": "set41", "pnpm.io": "set41", "chakra-ui.com": "set41", "postcss.org": "set42", "rollupjs.org": "set42", "www.fastly.com": "set42", "dart.dev": "set42", "superuser.com": "set42", "www.diffchecker.com": "set42", "www.electronjs.org": "set43", "clojure.org": "set43", "www.erlang.org": "set43", "bulma.io": "set43","trello.com": "set28", "practicum.yandex.ru": "set28", "stackblitz.com": "set28", "hub.docker.com": "set28", "app.diagrams.net": "set29", "asana.com": "set29", "www.rome2rio.com": "set29", "www.babbel.com": "set29", "flutter.dev": "set29", "angular.dev": "set29", "www.mongodb.com": "set29", "tailwindcss.com": "set30", "swagger.io": "set30", "www.webex.com": "set30","www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20", "vuejs.org": "set21", "getbootstrap.com": "set21", "go.dev": "set21", "docs.docker.com": "set21", "git-scm.com": "set21", "javascript.info": "set22", "www.zotero.org": "set22", "www.nasa.gov": "set22", "kubernetes.io": "set22", "science.nasa.gov": "set23", "www.multitran.com": "set23", "www.svgrepo.com": "set23", "www.gapminder.org": "set23", "www.iloveimg.com/ru": "set24", "bitbucket.org": "set24", "vc.ru": "set24", "www.onlyoffice.com": "set24", "www.slido.com": "set25", "mui.com": "set25", "ui.shadcn.com": "set25", "www.memrise.com": "set25", "www.oxfordlearnersdictionaries.com": "set26", "www.semanticscholar.org": "set26", "www.vecteezy.com": "set26", "www.komoot.com": "set27"};
 const cacheShots=new Map();
 async function screenshotFor(path){
  const pack=shotPacks[path];
@@ -1547,6 +2084,8 @@ Object.assign(brandPaths,{
 });
 ["krita.org", "www.surveymonkey.com", "www.sololearn.com", "www.pluralsight.com", "prezi.com", "www.blogger.com", "www.datacamp.com", "www.accuweather.com", "www.yr.no", "www.hackerrank.com", "www.skillshare.com", "www.gimp.org", "www.theodinproject.com", "www.udacity.com", "www.airtable.com", "www.slideshare.net", "esbuild.github.io", "capacitorjs.com", "sass-lang.com", "babeljs.io", "vitest.dev", "alpinejs.dev", "www.pythonanywhere.com", "gradio.app", "gohugo.io", "webpack.js.org", "www.gitkraken.com", "pages.cloudflare.com", "streamlit.io", "daisyui.com", "flask.palletsprojects.com", "tauri.app", "www.smashingmagazine.com", "chakra-ui.com", "pnpm.io", "www.fastly.com", "scipy.org", "superuser.com", "clojure.org", "www.tensorflow.org", "bulma.io"].forEach(p=>lightTiles.add(p));
 const official={"brilliant.org": 0, "cdnjs.com": 1, "code.visualstudio.com": 2, "cs50.harvard.edu": 3, "cssgradient.io": 4, "devdocs.io": 5, "developers.google.com": 6, "docs.python.org": 7, "elementy.ru": 8, "en.wiktionary.org": 9, "fantlab.ru": 10, "hemingwayapp.com": 11, "heroicons.com": 12, "learn.microsoft.com": 13, "learnxinyminutes.com": 14, "mobbin.com": 15, "ourworldindata.org": 16, "phet.colorado.edu": 17, "pkg.go.dev": 18, "reactnative.dev": 19, "remixicon.com": 20, "selectel.ru": 21, "skillbox.ru": 22, "tabler.io": 23, "tally.so": 24, "www.adobe.com/acrobat": 25, "www.babbel.com": 26, "www.beautiful.ai": 27, "www.busuu.com": 28, "www.calculator.net": 29, "www.chitai-gorod.ru": 30, "www.colorhexa.com": 31, "www.crossref.org": 32, "www.dafont.com": 33, "www.diffchecker.com": 34, "www.eldorado.ru": 35, "www.figma.com/figjam": 36, "www.gapminder.org": 37, "www.jotform.com": 38, "www.labirint.ru": 39, "www.lingq.com": 40, "www.litres.ru": 41, "www.louvre.fr": 42, "www.mathsisfun.com": 43, "www.mathworks.com": 44, "www.meistertask.com": 45, "www.mentimeter.com": 46, "www.meteoblue.com": 47, "www.metric-conversions.org": 48, "www.mindmeister.com": 49, "www.mindomo.com": 50, "www.multitran.com": 51, "www.mvideo.ru": 52, "www.onetwotrip.com": 53, "www.ovhcloud.com": 54, "www.oxfordlearnersdictionaries.com": 55, "www.pdf2go.com": 56, "www.pdfescape.com": 57, "www.pdffiller.com": 58, "www.rsl.ru": 59, "www.sciencedaily.com": 60, "www.scientificamerican.com": 61, "www.sima-land.ru": 62, "www.slido.com": 63, "www.svgrepo.com": 64, "www.tate.org.uk": 65, "www.thesaurus.com": 66, "www.unitconverters.net": 67, "www.vam.ac.uk": 68, "www.vecteezy.com": 69, "www.weebly.com": 70, "www.worldtimebuddy.com": 71, "www.wrike.com": 72, "www.wunderground.com": 73, "youglish.com": 74};
+Object.assign(brandPaths,{"www.theguardian.com": "m9.272 8.129-1.16.207V8.4l.32.127v3.577l-.28.16v.103h1.52v-.103l-.264-.145V9.961a.64.64 0 0 1 .4-.129c.24 0 .368.112.368.408v1.871l-.272.145v.111h1.512v-.111l-.271-.145v-1.863c0-.536-.225-.816-.729-.816a1.54 1.54 0 0 0-.992.361l-.031.031V8.13zm-4.512.566-.047 1.121H4.8l.744-1.007h.318v3.23l-.416.217v.111H7.36v-.119l-.416-.217V8.81h.32L8 9.816h.111l-.047-1.12zm8.033.785c-.888 0-1.434.569-1.434 1.489 0 .936.505 1.478 1.48 1.478.553 0 .952-.303 1.104-.52v-.11c-.2.103-.414.24-.718.24-.632 0-.896-.457-.928-1.05h1.752v-.023c0-1.088-.432-1.504-1.256-1.504m-.033.12c.256 0 .385.488.385 1.224l-.866.047c.002-.715.218-1.271.48-1.271m2.577 1.896-1.217.217v.08l.328.111v.928c-.088-.048-.271-.088-.511-.088-.84 0-1.4.52-1.4 1.6 0 1.024.48 1.52 1.128 1.52a1.07 1.07 0 0 0 .8-.329h.032v.32l.096.016 1.201-.158v-.106l-.338-.119v-3.976zm1.367 0a.513.513 0 0 0-.527.512.51.51 0 0 0 .527.511c.288 0 .537-.215.537-.511 0-.288-.249-.512-.537-.512m-14.52.184C1.04 11.68 0 12.233 0 13.793c0 1.456.84 2.07 2.145 2.07a4 4 0 0 0 1.359-.23v-1.465l.367-.2v-.136H2.072v.12l.375.216v1.48a.8.8 0 0 1-.336.055c-.568 0-.806-.624-.814-2.008-.008-1.16.302-1.863.91-1.863.208 0 .314.016.434.072l.664 1.047h.111l-.023-1.088c-.248-.104-.721-.183-1.21-.183m20.714 1.033c-.36.016-.714.157-.954.375h-.039v-.367h-.12l-1.2.214v.122l.336.111v2.36l-.287.16v.113h1.566v-.114l-.271-.152v-2.264a.65.65 0 0 1 .408-.127c.248 0 .385.12.385.424v1.951l-.281.16v.114H24v-.113l-.28-.16v-2.008c0-.56-.231-.8-.751-.8zm-5.772.04-1.236.224v.096l.336.127v2.32l-.282.16v.114h1.56v-.113l-.27-.153v-2.76zM5 12.76l-1.2.217v.087l.329.143v1.8c0 .52.264.856.84.856a1.34 1.34 0 0 0 .902-.375h.033v.36l.12.007 1.193-.152v-.08l-.32-.135v-2.72l-.13-.008-1.199.217v.087l.328.143v2.129a.49.49 0 0 1-.392.183c-.232 0-.367-.087-.367-.375v-2.369zm3.545 0a3.5 3.5 0 0 0-1.098.191v.809h.088l.656-.88.13-.017c.367 0 .495.201.495.793v.393l-.007-.01-.649.129c-.624.12-.928.393-.928.897s.32.798.8.798c.375 0 .617-.127.777-.351h.03c.089.216.273.343.673.343.248 0 .472-.063.584-.127v-.08l-.287-.08v-1.92c0-.664-.464-.888-1.264-.888m2.879 0-.008.008-1.2.224v.08l.329.096v2.352l-.281.16v.113h1.56v-.113l-.271-.153v-1.734c.176-.08.382-.129.654-.129.088 0 .192 0 .248.016v-.897c-.032-.016-.094-.015-.15-.015-.344 0-.632.24-.76.88h-.026v-.88zm7.488 0c-.464 0-.816.103-1.096.191v.809h.088l.657-.88.127-.017c.36 0 .496.201.496.793v.393h-.008l-.64.127c-.633.12-.936.384-.936.888s.32.8.8.8c.376 0 .616-.128.776-.352h.023c.088.216.272.343.672.343.256 0 .482-.063.594-.127v-.08l-.29-.08v-1.92c0-.664-.463-.888-1.263-.888m-4.8.144c.2-.008.255.056.335.104v2.377a.42.42 0 0 1-.279.103c-.432.016-.584-.425-.584-1.209 0-.872.207-1.359.527-1.375m-5.295 1.287v1.186c-.056.064-.128.103-.248.103-.216 0-.377-.129-.377-.609 0-.44.104-.64.424-.664zm10.368 0v1.186h-.008c-.048.064-.12.103-.24.103-.225 0-.383-.129-.383-.609 0-.44.111-.64.431-.664z", "www.s7.ru": "M12.004 0C5.375 0 0 5.373 0 12.002 0 18.632 5.375 24 12.004 24 18.63 24 24 18.632 24 12.002 24 5.373 18.631 0 12.004 0zm-.875 5.739h1.705L12 7.825h-1.168c-1.255 0-2.061.004-2.496.148-.423.132-.735.29-.906.54-.157.202-.21.477-.21.716 0 .25.027.487.275.806.305.305.809.699 1.797 1.307 1.97 1.229 2.552 2.204 2.552 3.487 0 2.09-1.97 4.084-5.272 4.084-.992 0-2.377-.146-2.961-.332l-.307-.09c.12-.397.512-1.493.685-1.956l.31.078c.648.16 1.664.252 2.338.252 1.932 0 2.682-.872 2.682-1.638 0-.7-.382-1.084-2.299-2.246-1.796-1.11-2.417-2.076-2.417-3.409 0-1.6 1.03-2.818 2.522-3.399.888-.33 2.114-.434 4.004-.434zm2.959 0h5.871c.276 0 .329.195.223.407-.384.952-4.007 10.028-4.007 10.028h-2.421s2.861-7.291 3.336-8.377c-.33 0-.581.028-1.89.028h-1.947Z", "www.dpd.ru": "M16.01 10.71a.364.364 0 01-.343-.006l-.558-.331a.43.43 0 01-.182-.312l-.014-.65a.363.363 0 01.165-.3l6.7-3.902L12.377.085A.799.799 0 0012 0a.798.798 0 00-.377.085l-9.4 5.124 10.53 6.13c.098.054.172.181.172.295v8.944c0 .112-.08.241-.178.294l-.567.315c-.171.062-.256.043-.361 0l-.569-.315a.362.362 0 01-.175-.294v-7.973a.223.223 0 00-.095-.156L1.702 7.048v10.579c0 .236.167.528.371.648l9.556 5.636c.102.06.237.09.371.089a.745.745 0 00.371-.09l9.557-5.635a.835.835 0 00.37-.648V7.047Z", "www.ups.com": "M11.668 14.544l-.028-5.226c.138-.055.387-.111.608-.111.995 0 1.41.774 1.41 2.682 0 1.853-.47 2.765-1.438 2.765-.22 0-.441-.055-.552-.11zM3.124 7.438c4.203-3.843 9.29-4.866 14.018-4.866 1.3 0 2.544.083 3.76.194h-.028v11.253c0 2.184-.774 3.926-2.295 5.171-1.355 1.134-5.447 2.959-6.581 3.456-1.161-.525-5.253-2.378-6.581-3.456-1.493-1.244-2.295-3.014-2.295-5.171V7.438zm12.664 2.599c.028.912.276 1.576 1.687 2.406.747.442 1.051.747 1.051 1.272 0 .581-.387.94-1.023.94-.553 0-1.189-.304-1.631-.691v1.576c.553.304 1.217.525 1.88.525 1.687 0 2.433-1.189 2.461-2.267.028-.995-.249-1.742-1.659-2.571-.608-.387-1.134-.636-1.106-1.244 0-.581.525-.802.995-.802.581 0 1.161.332 1.521.691V8.378c-.304-.221-.94-.581-1.88-.553-1.135.028-2.296.829-2.296 2.212zm-5.834 9.484h1.714l-.028-3.594c.166.028.415.083.774.083 1.908 0 2.986-1.687 2.986-4.175 0-2.461-1.106-4.009-3.152-4.009-.94 0-1.687.221-2.295.608v11.087zm-5.945-6.166c0 1.797.829 2.71 2.516 2.71 1.051 0 1.908-.249 2.571-.691V7.991H7.41v6.387c-.194.138-.47.221-.802.221-.774 0-.885-.719-.885-1.189V7.991H4.009v5.364zM22.12 2.295v11.723c0 2.516-.94 4.645-2.765 6.111-1.549 1.3-6.332 3.429-7.355 3.871-1.023-.442-5.806-2.571-7.355-3.843-1.797-1.465-2.765-3.594-2.765-6.111V2.295C4.756.747 8.074 0 12 0s7.244.747 10.12 2.295zm-.304.221c-2.71-1.465-6-2.184-9.788-2.184s-7.079.746-9.788 2.184v11.502c0 2.433.912 4.452 2.627 5.862 1.576 1.3 6.581 3.484 7.161 3.76.581-.249 5.585-2.433 7.161-3.733 1.714-1.41 2.627-3.429 2.627-5.862V2.516zm-2.433 20.295c0 .47-.387.829-.829.829a.831.831 0 0 1-.829-.829c0-.47.387-.829.829-.829.441 0 .801.359.829.829zm-.166 0a.679.679 0 0 0-.664-.691c-.359 0-.664.332-.664.691 0 .359.304.664.664.664a.673.673 0 0 0 .664-.664zm-.553.055c.028.055.304.442.304.442h-.221s-.276-.387-.276-.415h-.028v.415h-.194v-.995l.304-.028c.249 0 .332.166.332.304s-.083.25-.221.277zm.027-.276c0-.055 0-.138-.166-.138h-.083v.304h.028c.194 0 .221-.083.221-.166z", "www.dhl.com": "M4.22 10.303l-.767 1.043h4.18c.21 0 .208.078.105.218-.105.142-.28.39-.386.534-.054.073-.154.207.171.207h1.71l.505-.69c.314-.426.028-1.312-1.095-1.312H4.22zm7.204 0l-1.475 2.002h5.39l1.473-2.002H14.61l-.843 1.146h-.985l.846-1.146h-2.203zm6.105 0l-1.474 2.002h2.334l1.472-2.002H17.53zm-12.845 1.3l-1.54 2.094h3.754c1.24 0 1.932-.844 2.145-1.136h-2.56c-.326 0-.226-.133-.172-.207.107-.143.283-.388.388-.53.104-.14.107-.22-.105-.22h-1.91zM0 12.562v.242h3.398l.176-.242H0zm9.762 0l-.836 1.136h2.203l.836-1.136H9.762zm3.185 0l-.836 1.136h2.203l.836-1.136h-2.203zm2.918 0s-.159.22-.238.326c-.276.374-.033.81.87.81h3.538l.834-1.136h-5.004zm5.408 0l-.177.242H24v-.242h-2.727zM0 13.01v.24h3.068l.178-.24H0zm20.943 0l-.175.24H24v-.24h-3.057zM0 13.457v.24h2.74l.176-.24H0zm20.615 0l-.177.24H24v-.24h-3.385z", "www.usps.com": "M3.145 4.577L0 19.423h20.855L24 4.577H3.145zm-.157 3.806h9.436c.157 0 5.064 0 5.159.975H9.09l1.321 4.026c1.51-.723 5.222-2.233 7.455-2.328.944-.031 1.321.126 1.132.252-.126.063-1.038.189-1.761.377-1.258.315-1.321.315-2.642.755-1.478.503-2.705 1.069-4.53 1.919L.723 18.983l2.265-10.6zm16.483 1.698c-.535-.094-2.768.063-3.334.063-.126 0-.472.031-.472-.063 0-.063.126-.063.377-.094s1.006-.157 1.258-.283c.063-.063.22-.157.315-.252.031-.063.063-.094.157-.094h1.164c.755 0 1.195.094 1.132.723-.031.315-.472 1.132-.629 1.384-.063.094-.189.189-.157 0 .126-.503.597-1.321.189-1.384zm.88 8.902H2.076s17.363-6.794 17.552-6.92c0 0 1.541-2.076.629-2.925-.283-.283-.692-.283-2.265-.283 0 0-.063-.598-2.485-1.164-.283-.063-11.858-2.517-11.858-2.517h19.628l-2.926 13.809zm2.925-.695c0-.195-.114-.293-.358-.293h-.406v1.008h.146v-.439h.179l.276.455h.179L23 18.564c.162-.016.276-.097.276-.276zm-.455.146h-.163v-.341h.211c.114 0 .228.016.228.163 0 .162-.13.178-.276.178zm.016-.829a.868.868 0 0 0-.894.878c0 .504.406.894.894.894s.894-.39.894-.894a.878.878 0 0 0-.894-.878zm0 1.642c-.423 0-.731-.325-.731-.764 0-.423.325-.748.731-.748.406 0 .731.325.731.748 0 .439-.325.764-.731.764z", "www.strava.com": "M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169", "www.klook.com": "M4.8 0A4.79 4.79 0 0 0 0 4.8v14.4C0 21.86 2.14 24 4.8 24h14.4c2.66 0 4.8-2.14 4.8-4.8V4.8C24 2.14 21.86 0 19.2 0H4.8zM12 3.449v.001c4.242 0 7.833 1.904 7.833 6.17 0 2.932-3.86 7.815-6.164 10.164-.99 1.008-2.32 1.036-3.338 0-2.303-2.349-6.164-7.232-6.164-10.164 0-4.162 3.476-6.171 7.833-6.171zm3.54 2.155l-5.05 4.96 5.05 4.956a1.84 1.84 0 0 0 0-2.634v-.001l-2.366-2.323 2.366-2.323a1.84 1.84 0 0 0 0-2.635zm-7.349.144v9.772a1.86 1.86 0 0 0 1.868-1.852V7.602a1.86 1.86 0 0 0-1.866-1.854h-.002z", "www.turkishairlines.com": "M.168 13.988c.272 1.623.86 3.115 1.69 4.423 3.095-.863 5.817-2.495 6.785-6.132 1.065-4.003-.15-8.199-3.057-10.422C1.626 4.364-.657 9.077.168 13.988m23.664-3.975c1.098 6.534-3.308 12.722-9.844 13.819-1.1.185-2.19.214-3.245.103a12.023 12.023 0 0 1-8.46-4.892l19.428-5.57c.279-.08.207-.349-.024-.333l-8.145.569c1.148-1.108 2.021-2.467 1.915-4.345-.214-3.043-3.311-6.013-9.071-7.967a12.016 12.016 0 0 1 6.87-1.333c5.228.548 9.663 4.512 10.576 9.95", "www.lufthansa.com": "M24,12c0-6.648-5.352-12-12-12C5.376,0,0,5.352,0,12c0,6.624,5.376,12,12,12C18.648,24,24,18.624,24,12z M23.136,12c0,6.12-4.992,11.136-11.136,11.136C5.88,23.136,0.864,18.121,0.864,12C0.864,5.856,5.88,0.864,12,0.864 C18.144,0.864,23.136,5.856,23.136,12z M16.248,11.28c-0.264,0-0.6,0-1.032,0.024l0.312-0.528h0.504c1.8,0,3.144,0.096,4.368,0.312 l0.552-0.528c-1.368-0.24-3.024-0.384-4.704-0.384H15.84l0.264-0.504h0.456c1.752,0,3.336,0.144,4.872,0.432l0.576-0.552 c-1.728-0.336-3.576-0.503-5.568-0.503c-0.849,0.003-1.698,0.043-2.544,0.12c-0.96,2.063-2.496,3.264-4.224,3.24 C9,12.384,8.159,12.097,7.08,11.52l-1.008-0.576l0.312-0.288l2.328,1.008l0.504-0.384L4.512,9.144l-0.72,0.552L2.112,9l0.024,0.696 c2.256,1.032,3.192,1.608,5.568,3.312c3.096,2.208,5.856,3.408,9.696,4.176l1.008-0.96h-0.24c-2.544,0-4.824-0.84-6.144-2.256 c1.104-0.672,2.471-0.983,4.368-0.983c0.504,0,1.224,0.047,1.896,0.119l0.576-0.552c-0.9-0.11-1.805-0.166-2.712-0.168 c-0.609-0.001-1.217,0.023-1.824,0.072l0.432-0.528c0.511-0.03,1.024-0.046,1.536-0.048c1.272,0,2.112,0.048,3.072,0.192 l0.552-0.528C18.912,11.377,17.52,11.28,16.248,11.28z", "www.britishairways.com": "M23.489 13.252c-.25.212-.605.444-1.241.767-1.347.72-2.198.983-2.198.983s-1.617-.234-4.207-1.007c0 0 1.306-.378 1.93-.581a40.11 40.11 0 0 0 1.958-.681c1.055-.396 1.73-.761 2.18-1.088.03-.022.058-.046.085-.068 0 0 .32.036.593.113.294.083.604.245.786.386.191.147.28.308.308.358a.681.681 0 0 1 .071.226s.014.085-.003.177a.579.579 0 0 1-.147.313zM24 12.196a.662.662 0 0 0-.08-.157 1.348 1.348 0 0 0-.197-.23 1.685 1.685 0 0 0-.227-.178c-.354-.232-.81-.362-1.215-.416-.627-.083-1.342-.07-1.411-.07-.23-.005-1.722.007-2.105.015-1.702.034-3.787.039-4.333.038-5.636.027-8.089-.094-10.82-.642C1.289 10.094 0 9.658 0 9.658c2.05-.073 14.004-.568 16.186-.627 1.427-.04 2.44-.048 3.253 0 .413.023.802.058 1.287.14a6.2 6.2 0 0 1 1.064.286c.486.18.893.442 1.096.707 0 0 .06.06.14.17.093.126.197.282.234.34.294.447.434.73.484.828.052.102.1.209.145.315.044.104.063.166.076.21.02.064.03.125.035.17Z", "www.jal.co.jp": "M11.1381.0342a11.9956 11.9956 0 0 0-8.789 4.8388 9.3446 9.3446 0 0 0 1.3511 7.8206.014.014 0 1 1-.0219.0172A8.229 8.229 0 0 1 1.598 6.0554c0-.0152-.0116-.019-.0188-.0078A11.8789 11.8789 0 0 0 .3624 9.0653a8.7616 8.7616 0 0 0 2.421 5.3574.015.015 0 0 1-.0188.0234A7.1718 7.1718 0 0 1 .125 10.4023c0-.0152-.0195-.0152-.0203 0a12.1316 12.1316 0 0 0-.0578 2.6552 7.2198 7.2198 0 0 0 2.193 3.1536c.0159.0144.0003.0353-.0157.0265a6.5064 6.5064 0 0 1-1.954-1.7806c-.0072-.0112-.0204-.0074-.0172.0062a11.9956 11.9956 0 0 0 23.4805 0c0-.0136-.0092-.0174-.0172-.0062a6.5008 6.5008 0 0 1-1.9555 1.7806c-.0176.0088-.0316-.0121-.0156-.0265a7.223 7.223 0 0 0 2.196-3.1536h.0125a12.1284 12.1284 0 0 0-.0593-2.6552c0-.0152-.0171-.0152-.0203 0a7.1742 7.1742 0 0 1-2.6397 4.0438.015.015 0 0 1-.0187-.0234 8.7576 8.7576 0 0 0 2.4194-5.3574 11.8789 11.8789 0 0 0-1.2167-3.0177c-.008-.0112-.022-.0074-.0188.0078a8.2322 8.2322 0 0 1-2.079 6.6554.0145.0145 0 1 1-.0233-.0172 9.3422 9.3422 0 0 0 1.3526-7.8206A11.9956 11.9956 0 0 0 11.138.0342zm.0438.3108a7.7212 7.7212 0 0 1 6.2383 13.1733l-.0016.0016c-2.4535 2.3871-6.1174.8622-5.7448-2.0695.2863-2.26 3.0575-4.5112 5.156-5.7323a.016.016 0 0 0 0-.0266c-.2751-.2623-.8466-.8526-1.2136-1.2964a2.4127 2.4127 0 0 0-3.8549.0672l-6.0321.5591a.0188.0188 0 0 0 0 .0375l6.4663.3749c1.1468.0647 1.5207 1.1057.4155 1.943-4.1073 3.1133-4.8401 6.4075-3.9189 9.0186a.0171.0171 0 0 1-.0312.014 5.3045 5.3045 0 0 1-.8138-1.8758A7.7212 7.7212 0 0 1 11.1818.345ZM9.12 17.3357h1.6353l-.8746 2.2804a2.1952 2.1952 0 0 1-2.3382 1.262 5.3005 5.3005 0 0 1-1.1387-.1124l.2796-.7279c.7485.0872 1.3905.0216 1.6416-.6326zm3.8658 0h1.4635l.328 3.43h-1.6369l-.025-.678H11.638l-.5435.678h-1.351l2.7395-3.1754a.7005.7005 0 0 1 .503-.2546zm3.5456 0h1.6353l-1.0387 2.7037h2.079l-.2796.7263h-3.7112zm-3.4707.998-.8793 1.0965h.92z", "www.qantas.com": "M0 3.47l.218.572c1.925 5.006 5.566 2.689 10.415 7.139l.056.05c.652.599 1.1.044.888-.306a.76.76 0 0 1-.165-.532 6.7 6.7 0 0 1 2.606 1.369l-.06.126c-.366.73-3.959.421-4 1.943a.969.969 0 0 0 .607.923l.71.287a17.34 17.34 0 0 1 6.086 4.146.086.086 0 0 1-.063.147.079.079 0 0 1-.054-.018 17.32 17.32 0 0 0-8.173-3.61.467.467 0 0 1-.39-.41c-.548-5.089-5.575-5.434-7.492-8.705l5.313 13.94H24L9.979 6.449a10.022 10.022 0 0 0-7.045-2.98Z", "www.ryanair.com": "M9.847.008c-.718.047-1.464.288-1.986.81-.796.996-1.692 1.891-2.787 2.488a.3.3 0 0 1-.396 0c-.1-.299.198-.497.198-.696.1-.398.2-.895 0-1.393C4.478.72 3.583.62 2.886.72c-.298 0-.596.1-.994.2-.1 0-.3.098-.3.297.1.398-.098.897-.198 1.195-.1.2 0 .298 0 .597-.1 0 0 .099-.099.099 0 .497.697.298.995.596 0 .1.1.2.1.3.099.099.098.298.098.398C1.991 5.198.6 5.694.201 6.092-.396 6.888.7 7.187.7 7.585v.198c0 .497.198.797.198 1.195.398.995.994 1.89 1.591 2.885.2.299.4.696.698 1.193.1.2.197.398.396.498 1.99 1.99 4.676 3.183 6.467 5.172l1.195 1.493c.597.796 1.193 1.592 1.69 2.487.299.398.498.896.896 1.294.299-.1.1-.497.1-.696.099 0-.1-.001 0-.1-.1-.399-.3-.796-.4-1.194-.099-.1-.098-.198-.098-.198-.1-.497-.299-.995-.498-1.492-.398-.796-.695-1.692-1.193-2.487-.497-.796-1.193-1.593-2.089-2.19a5.537 5.537 0 0 1-1.593-1.394c-.597-.795-1.094-1.69-1.591-2.586-.2-.398-.298-.894-.597-1.292-.497-.696-1.59-1.095-1.69-1.89.1-.995.497-1.791 1.094-2.587 1.094-1.492 2.984-2.29 4.974-2.19 2.09-.1 4.08.797 6.368.896 1.193.1 2.486-.1 3.58-.398l.896-.298a9.874 9.874 0 0 0 2.686-1.393c.199-.1.198-.299.198-.398-.1-.1-.198 0-.297 0-.697.1-1.195.398-1.89.398h-1.095c-1.691-.199-3.284-.596-4.776-1.094C14.129.92 12.437.322 10.546.024a4.011 4.011 0 0 0-.7-.016zm.264 4.685c-.303.056-.51.28-.659.504a18.378 18.378 0 0 0-1.492 5.671c0 .2.001.498.2.597 0 .1.198.1.198 0 .796-1.89 1.195-3.78 2.29-5.57.099-.3.496-.598.197-.996-.099-.1-.199-.2-.398-.2a.88.88 0 0 0-.336-.006zm2.922.504c-.199 0-.197.1-.297.2-1.094 1.79-1.89 3.878-2.487 5.868-.299.895-.498 1.89-.3 2.786 0 .1.101.1.2.1.1 0 .2-.1.2-.199.596-2.387 1.988-4.577 3.083-6.766.199-.597.597-1.093.497-1.79-.199-.198-.597-.2-.896-.2zm6.568 0c-.398.1-.697.498-.797.796-.994 2.487-2.387 4.775-3.482 7.163-.795 2.188-1.79 4.279-1.89 6.666 0 .2 0 .398.2.597.1 0 .198.1.198 0 .299-.498.398-1.096.597-1.693.696-1.89 1.392-3.78 2.487-5.57 1.293-2.09 2.886-4.08 3.682-6.368.1-.398.298-.696.1-1.094-.2-.298-.597-.398-1.095-.497zm-3.284.099c-.398.1-.597.399-.796.697-.498 1.095-1.094 1.99-1.592 3.084-1.194 2.189-1.79 4.477-2.089 6.964 0 .299 0 .696.1.995.099 0 .299 0 .299-.1.199-.696.397-1.392.596-1.989.896-3.084 2.986-5.571 4.279-8.456.1-.2.298-.697 0-.896-.199-.1-.498-.2-.797-.3z", "pubmed.ncbi.nlm.nih.gov": "M8.23 7.982l.006-1.005C7.846 1.417 5.096 0 5.096 0l.048 2.291C3.73 1.056 2.6 1.444 2.6 1.444l.118 15.307s4.218-1.796 5.428 5.505C10.238 13.535 21.401 24 21.401 24V9S10.52-.18 8.231 7.982zm9.79 9.941l-1.046-5.232-1.904 4.507h-.96l-1.72-4.301-1.046 5.04H9.321l2.093-9.39h.802l2.491 5.543 2.508-5.557h.869l2.075 9.39h-2.138z", "www.mendeley.com": "M12.0037 9.1684h.019a2.355 2.355 0 011.5038 4.1655 1.8076 1.8076 0 01-.8561.452 2.348 2.348 0 01-.6487.0923h-.019c-.2246 0-.4421-.033-.6487-.0922a1.8126 1.8126 0 01-.8561-.4521 2.346 2.346 0 01-.8511-1.8106 2.358 2.358 0 012.3569-2.355m-9.9731 9.474c1.2652.1583 2.388-.762 2.5073-2.0573a2.4442 2.4442 0 00-.2136-1.236c-1.7724-3.8889 6.9726-3.978 5.4949-.3078l-.01.016c-.6988 1.1178-.3198 2.5695.841 3.2402.4272.2486.9003.3508 1.3625.3308.4622.02.9354-.0822 1.3624-.3308 1.161-.6717 1.54-2.1224.8412-3.2402l-.01-.016c-1.4778-3.6703 7.2682-3.581 5.4938.3077a2.4462 2.4462 0 00-.2126 1.2361c.1203 1.2953 1.2422 2.2156 2.5083 2.0572a2.345 2.345 0 001.4246-.7368s.5885-.4883.5795-1.7334c-.008-1.0156-.5795-1.578-.5795-1.578a2.2116 2.2116 0 00-1.8145-.6456c-1.6231-.036-1.8637-1.3073-1.4056-3.7033.1685-.4251.2416-.8802.2266-1.3354a3.4166 3.4166 0 00-2.1304-3.2953c-.039-.017-.0782-.03-.1183-.0461a1.5138 1.5138 0 00-.1343-.0461 3.4156 3.4156 0 00-4.004 1.4526c-.8171.8973-1.187 1.4417-2.0272 1.4417-.799 0-1.211-.5444-2.0271-1.4417a3.4126 3.4126 0 00-4.1374-1.4075c-.0401.016-.0792.029-.1193.0461a3.4156 3.4156 0 00-2.1294 3.2953c-.016.4552.0582.9103.2256 1.3354.4581 2.397.2175 3.6672-1.4045 3.7033-.795-.0852-1.3885.2426-1.988.8431-.6016.5995-.5514 2.2056 0 2.9063.4.5103.9423.8632 1.598.9454", "orcid.org": "M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z", "www.sagemath.org": "M8.122 0a.9.9 0 0 0-.9.9.9.9 0 0 0 .165.514l-2.21 2.563a1.094 1.094 0 0 0-.307-.044 1.094 1.094 0 0 0-1.093 1.094 1.094 1.094 0 0 0 .006.091l-1.95 1.284a.9.9 0 0 0-.516-.165.9.9 0 0 0-.9.9.9.9 0 0 0 .4.746L.46 14.586a.705.705 0 0 0-.375.62.705.705 0 0 0 .706.706.705.705 0 0 0 .095-.007l4.889 5.016a.705.705 0 0 0-.004.051.705.705 0 0 0 .705.705.705.705 0 0 0 .386-.115l2.651 1.426a.9.9 0 0 0-.008.113.9.9 0 0 0 .9.899.9.9 0 0 0 .895-.819l7.183-2.097a.9.9 0 0 0 .718.361.9.9 0 0 0 .9-.9.9.9 0 0 0-.197-.556l3.11-6.845a.9.9 0 0 0 .899-.9.9.9 0 0 0-.723-.879l-.975-3.259a.705.705 0 0 0 .256-.543.705.705 0 0 0-.705-.705.705.705 0 0 0-.137.015L17.163 1.4a.705.705 0 0 0 .011-.12.705.705 0 0 0-.705-.706.705.705 0 0 0-.549.266L8.968.6a.9.9 0 0 0-.846-.6zm.84 1.218 6.825.235a.705.705 0 0 0 .276.4l-.161.768a1.094 1.094 0 0 0-.75.605l-7.64.89.512-2.324a.9.9 0 0 0 .098.007.9.9 0 0 0 .84-.58zm7.82.692 4.356 5.337a.705.705 0 0 0-.076.316.705.705 0 0 0 .225.515L20.93 9.08l-3.82-4.886a1.094 1.094 0 0 0 .127-.51 1.094 1.094 0 0 0-.713-1.022l.149-.709a.705.705 0 0 0 .11-.044zm-9.132.145-.462 2.099-1.48.172a1.094 1.094 0 0 0-.008-.01zm7.554 2.408-2.215 8.64a1.363 1.363 0 0 0-.178.054L7.097 6.692l2.663-.297a.705.705 0 0 0 .618.371.705.705 0 0 0 .705-.704.705.705 0 0 0-.02-.16l3.747-1.393zm-1.685.196-2.59.964a.705.705 0 0 0-.55-.266.705.705 0 0 0-.705.705.705.705 0 0 0 .002.031l-2.664.298.22-.999zm2.877.125 4.166 5.33-.86 2.417-5.233 1.218a1.363 1.363 0 0 0-.282-.347zm-9.489.646-.184.84-.655-.742zm-2.892.275a1.094 1.094 0 0 0 .209.2l-.156.816-1.878.21a.9.9 0 0 0-.005-.022zm.797.41a1.094 1.094 0 0 0 .058.005 1.094 1.094 0 0 0 .071-.002l.407.46-.639.071zm.786.745.797.902-.343 1.56a.705.705 0 0 0-.679.703.705.705 0 0 0 .25.538l-2.355 3.614 1.38-7.21zm-1.59.178-1.496 7.808a.9.9 0 0 0-.59.423l-.427-.08a.705.705 0 0 0-.415-.625l.347-6.535a.9.9 0 0 0 .782-.79zm2.64 1.01 5.328 6.029a1.363 1.363 0 0 0-.02.095l-8.62.925a.9.9 0 0 0-.2-.153L5.9 10.705a.705.705 0 0 0 .18.024.705.705 0 0 0 .704-.704.705.705 0 0 0-.428-.647zm14.91.188a.705.705 0 0 0 .057.013l.827 2.766-1.287-1.646zm-.77 2.166 1.24 1.588-1.969.458zm1.31 2.522-2.828 6.224.057-3.885a.66.66 0 0 0 .546-.65.66.66 0 0 0-.374-.593l.19-.535zm-2.766.644-.138.388a.66.66 0 0 0-.64.658.66.66 0 0 0 .464.63l-.065 4.438a.9.9 0 0 0-.525.41l-3.924-.847a.705.705 0 0 0-.705-.699.705.705 0 0 0-.702.67l-.961.235 1.183-3.66a1.363 1.363 0 0 0 1.314-1.13zm-7.23 1.52a1.363 1.363 0 0 0 .34.402l-1.363 4.22-2.927.717-4.629-4.353a.9.9 0 0 0 .026-.068zm-10.4.768.109.02a.9.9 0 0 0 .029.121zm.697.715a.9.9 0 0 0 .296.053.9.9 0 0 0 .06-.002l3.902 3.67a.705.705 0 0 0-.18-.025.705.705 0 0 0-.372.107zm10.75 2.95a.705.705 0 0 0 .65.435.705.705 0 0 0 .64-.41l3.453.746-6.655 1.943.787-2.439zm-2.181.534-.697 2.157a.9.9 0 0 0-.173.046L8.42 20.679zm-3.62.887.446.42-.615-.331a.705.705 0 0 0 .002-.049z", "www.indeed.com": "M11.566 21.5633v-8.762c.2553.0231.5009.0346.758.0346 1.2225 0 2.3739-.3206 3.3506-.8928v9.6182c0 .8219-.1957 1.4287-.5757 1.8338-.378.4033-.8808.6049-1.491.6049-.6007 0-1.0766-.2016-1.468-.6183-.3781-.4032-.5739-1.01-.5739-1.8184zM11.589.5659c2.5447-.8929 5.4424-.8449 7.6186.987.405.3687.8673.8334 1.0515 1.3806.2207.6913-.7695-.073-.9057-.167-.71-.4532-1.4182-.8334-2.2127-1.0946C12.8614.3873 8.8122 2.709 6.2945 6.315c-1.0516 1.5939-1.7367 3.2721-2.299 5.1174-.0614.2017-.1094.4647-.2207.6413-.1113.2036-.048-.5453-.048-.5702.0845-.7623.2438-1.4997.4414-2.237C5.3292 5.3375 7.897 2.0655 11.5891.5658zm4.9281 7.0587c0 1.6686-1.353 3.0224-3.0205 3.0224-1.6677 0-3.0186-1.3538-3.0186-3.0224 0-1.6687 1.351-3.0224 3.0186-3.0224 1.6676 0 3.0205 1.3518 3.0205 3.0224Z", "www.glassdoor.com": "M14.1093.0006c-.0749-.0074-.1348.0522-.1348.127v3.451c0 .0673.0537.1194.121.127 2.619.172 4.6092.9501 4.6092 3.6814H13.086a.1343.1343 0 0 0-.1348.1347v8.9644c0 .0748.06.1347.1348.1347h10.0034c.0748 0 .1347-.0599.1347-.1347V7.342c0-2.2374-.7996-4.0558-2.4159-5.3279C19.3191.8469 17.0874.1428 14.1093.0006ZM.9107 7.387a.1342.1342 0 0 0-.1347.1347v8.9566c0 .0748.06.1347.1347.1347h5.6189c0 2.7313-1.9902 3.5094-4.6091 3.6815-.0674.0075-.1192.0596-.1192.127v3.451c0 .0747.06.1343.1348.1269 2.9781-.1422 5.2078-.8463 6.6969-2.0136 1.6163-1.272 2.4159-3.0905 2.4159-5.3278V7.5217a.1343.1343 0 0 0-.1348-.1347z", "wellfound.com": "M23.998 8.128c.063-1.379-1.612-2.376-2.795-1.664-1.23.598-1.322 2.52-.156 3.234 1.2.862 2.995-.09 2.951-1.57zm0 7.748c.063-1.38-1.612-2.377-2.795-1.665-1.23.598-1.322 2.52-.156 3.234 1.2.863 2.995-.09 2.951-1.57zm-20.5 1.762L0 6.364h3.257l2.066 8.106 2.245-8.106h3.267l2.244 8.106 2.065-8.106h3.257l-3.54 11.274H11.39c-.73-2.713-1.46-5.426-2.188-8.14l-2.233 8.14H3.5z", "www.fiverr.com": "M23.004 15.588a.995.995 0 1 0 .002-1.99.995.995 0 0 0-.002 1.99zm-.996-3.705h-.85c-.546 0-.84.41-.84 1.092v2.466h-1.61v-3.558h-.684c-.547 0-.84.41-.84 1.092v2.466h-1.61v-4.874h1.61v.74c.264-.574.626-.74 1.163-.74h1.972v.74c.264-.574.625-.74 1.162-.74h.527v1.316zm-6.786 1.501h-3.359c.088.546.43.858 1.006.858.43 0 .732-.175.83-.487l1.425.4c-.351.848-1.22 1.364-2.255 1.364-1.748 0-2.549-1.355-2.549-2.515 0-1.14.703-2.505 2.45-2.505 1.856 0 2.471 1.384 2.471 2.408 0 .224-.01.37-.02.477zm-1.562-.945c-.04-.42-.342-.81-.889-.81-.508 0-.81.225-.908.81h1.797zM7.508 15.44h1.416l1.767-4.874h-1.62l-.86 2.837-.878-2.837H5.72l1.787 4.874zm-6.6 0H2.51v-3.558h1.524v3.558h1.591v-4.874H2.51v-.302c0-.332.235-.536.606-.536h.918V8.412H2.85c-1.162 0-1.943.712-1.943 1.755v.4H0v1.316h.908v3.558z", "www.freelancer.com": "M14.096 3.076l1.634 2.292L24 3.076M5.503 20.924l4.474-4.374-2.692-2.89m6.133-10.584L11.027 5.23l4.022.15M4.124 3.077l.857 1.76 4.734.294m-3.058 7.072l3.497-6.522L0 5.13m7.064 7.485l3.303 3.548 3.643-3.57 1.13-6.652-4.439-.228Z", "www.toptal.com": "M20.227 10.038L10.188 0l-2.04 2.04 3.773 3.769-8.155 8.153L13.807 24l2.039-2.039-3.772-3.771 8.16-8.152h-.007zM8.301 14.269l6.066-6.063 1.223 1.223-6.064 6.113-1.223-1.26-.002-.013z", "www.producthunt.com": "M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.801 0-.993-.805-1.799-1.801-1.799zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.199 0 2.321-1.881 4.201-4.201 4.201z", "www.crunchbase.com": "M21.6 0H2.4A2.41 2.41 0 0 0 0 2.4v19.2A2.41 2.41 0 0 0 2.4 24h19.2a2.41 2.41 0 0 0 2.4-2.4V2.4A2.41 2.41 0 0 0 21.6 0zM7.045 14.465A2.11 2.11 0 0 0 9.84 13.42h1.66a3.69 3.69 0 1 1 0-1.75H9.84a2.11 2.11 0 1 0-2.795 2.795zm11.345.845a3.55 3.55 0 0 1-1.06.63 3.68 3.68 0 0 1-3.39-.38v.38h-1.51V5.37h1.5v4.11a3.74 3.74 0 0 1 1.8-.63H16a3.67 3.67 0 0 1 2.39 6.46zm-.223-2.766a2.104 2.104 0 1 1-4.207 0 2.104 2.104 0 0 1 4.207 0z", "www.ycombinator.com": "M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896h-1.88z", "alternativeto.net": "M12 .416C18.398.416 23.584 5.602 23.584 12S18.398 23.584 12 23.584.416 18.397.416 12 5.602.416 12 .416M12 0C5.383 0 0 5.383 0 12s5.383 12 12 12 12-5.383 12-12S18.616 0 12 0m6.509 18.136-.056.012q.051.177.094.345l.202.812q.688-.639 1.249-1.394c-.305.036-.618.074-.923.117-.188.026-.372.066-.567.108zm.931-4.295c-3.783-.612-7.762.613-10.989 2.561-.757.457-1.59.91-2.129 1.632-.368.494-.561 1.081-.679 1.68q.464.381.975.704l.002-.099c.013-.41.064-.827.229-1.206.182-.42.478-.679.843-.938.756-.538 1.598-.967 2.412-1.392.055-.03.134-.029.202-.043.015.062.048.125.043.185-.02.283-.014.567-.007.85.022 1.016.088 2.032.157 3.047q.035.525.072 1.049.693.096 1.391.097a9.94 9.94 0 0 0 6.093-2.074l-.425-1.471q-.009-.032-.02-.063l-.064.017c-1.237.343-2.495.826-3.845 1.476l-.036.018c-.059.031-.14.074-.237.074h-.002c-.118 0-.278-.065-.34-.189-.064-.128-.017-.305.064-.398.066-.075.152-.121.22-.158l.038-.02a18.3 18.3 0 0 1 3.913-1.63l-.07-.179c-.101-.26-.205-.53-.32-.789-.148-.333-.317-.666-.48-.988l-.084-.167c-.054-.107-.109-.248-.055-.388a.34.34 0 0 1 .205-.192c.175-.064.436.065.511.214.415.816.77 1.546 1.087 2.23l.029.056.047-.008a9 9 0 0 1 2.342-.229 10 10 0 0 0 .886-1.91c-.545-.699-1.194-1.231-1.98-1.358zm2.428-2.827a8 8 0 0 0-.098-.649q-.046-.24-.096-.478c-.036-.171-.066-.344-.109-.514a9.2 9.2 0 0 0-1.158-2.73 9 9 0 0 0-.867-1.165 10 10 0 0 0-1.026-1.015 10.2 10.2 0 0 0-5.943-2.409 10 10 0 0 0-1.47.013 9.8 9.8 0 0 0-2.922.716 9 9 0 0 0-.709.33q-.164.085-.325.175a10.1 10.1 0 0 0-5.017 7.83c-.05.942.017 1.886.194 2.813h-.001s.191 1.124.298 1.334c.526 1.989 1.443 3.744 2.648 3.419a.167.167 0 0 0 .111-.208q-.003-.011-.008-.021a.95.95 0 0 1-.523-.377c-.666-1.117 2.723-3.509 7.351-5.269 4.252-1.619 8.091-2.144 8.965-1.285.173.141.24.376.168.588a3.03 3.03 0 0 1-.934 1.43.19.19 0 0 0 0 .269.18.18 0 0 0 .244.011 3.54 3.54 0 0 0 1.17-1.682c.028-.085.034-.187.045-.276a3.8 3.8 0 0 0 .011-.851zM6.253 14.668c-.566.402-1.553 1.122-1.967 1.925-.161.31-.312.069-.406-.107a10 10 0 0 1-.541-1.518l-.001-.003c-.066-.241-.282-1.04-.303-1.277l.001-.001a10.8 10.8 0 0 1-.187-2.638 9.35 9.35 0 0 1 4.635-7.227 10 10 0 0 1 .715-.362c.236-.107 1.191-.463.246.375a8.4 8.4 0 0 0-2.727 5.482c-.092 1.076.221 3.091.773 4.57.173.463.031.592-.238.782zM17.46 9.7a.44.44 0 0 1-.296.193c-1.068.149-2.12.398-3.14.745a.45.45 0 0 1-.356-.044.44.44 0 0 1-.203-.295l-.08-.369a.2.2 0 0 1 .114-.227 12.6 12.6 0 0 1 3.736-.863.19.19 0 0 1 .198.157l.084.354c.03.119.01.246-.057.349m2.032-1.876a.166.166 0 0 1-.183.106c-2.948-.438-7.069 1.073-7.069 1.073a17.7 17.7 0 0 0-4.049 1.912.493.493 0 0 1-.754-.319 8 8 0 0 1-.131-1.14 5.8 5.8 0 0 1 .575-3.012q.04-.078.087-.154a.1.1 0 0 1 .018-.037l.015-.025.035-.06.017-.027c1.429-2.34 4.636-3.273 7.197-2.511a7.43 7.43 0 0 1 3.335 2.123c.141.165 1.09 1.485.907 2.071m-1.533-1.599-.002.005a4 4 0 0 0-1.907-1.67 5.84 5.84 0 0 0-2.824-.43 3.8 3.8 0 0 0-1 .22.14.14 0 0 0-.097.148.135.135 0 0 0 .132.117 8.3 8.3 0 0 1 2.177.058c2.651.53 3.5 1.806 3.593 1.856.027.013.058-.013.045-.039a3 3 0 0 0-.117-.265", "www.trustpilot.com": "M17.227 16.67l2.19 6.742-7.413-5.388 5.223-1.354zM24 9.31h-9.165L12.005.589l-2.84 8.723L0 9.3l7.422 5.397-2.84 8.714 7.422-5.388 4.583-3.326L24 9.311z", "www.hubspot.com": "M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z", "www.zendesk.com": "M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z", "www.intercom.com": "M21 0H3C1.343 0 0 1.343 0 3v18c0 1.658 1.343 3 3 3h18c1.658 0 3-1.342 3-3V3c0-1.657-1.342-3-3-3zm-5.801 4.399c0-.44.36-.8.802-.8.44 0 .8.36.8.8v10.688c0 .442-.36.801-.8.801-.443 0-.802-.359-.802-.801V4.399zM11.2 3.994c0-.44.357-.799.8-.799s.8.359.8.799v11.602c0 .44-.357.8-.8.8s-.8-.36-.8-.8V3.994zm-4 .405c0-.44.359-.8.799-.8.443 0 .802.36.802.8v10.688c0 .442-.36.801-.802.801-.44 0-.799-.359-.799-.801V4.399zM3.199 6c0-.442.36-.8.802-.8.44 0 .799.358.799.8v7.195c0 .441-.359.8-.799.8-.443 0-.802-.36-.802-.8V6zM20.52 18.202c-.123.105-3.086 2.593-8.52 2.593-5.433 0-8.397-2.486-8.521-2.593-.335-.288-.375-.792-.086-1.128.285-.334.79-.375 1.125-.09.047.041 2.693 2.211 7.481 2.211 4.848 0 7.456-2.186 7.479-2.207.334-.289.839-.25 1.128.086.289.336.25.84-.086 1.128zm.281-5.007c0 .441-.36.8-.801.8-.441 0-.801-.36-.801-.8V6c0-.442.361-.8.801-.8.441 0 .801.357.801.8v7.195z", "basecamp.com": "M12.6516 22.453c-4.0328 0-7.575-1.5542-10.244-4.4946a1.11 1.11 0 0 1-.219-1.1338c.7008-1.8884 2.5935-6.2808 5.0205-6.2948h.0125c1.219 0 2.1312.9655 2.8648 1.7412.2192.2324.555.5875.7818.7611.5656-.5587 1.6775-2.4158 2.5422-4.2779.259-.5567.9203-.7985 1.4765-.5402.557.2584.7988.919.5404 1.4762-2.6217 5.6503-4.019 5.6503-4.478 5.6503-1.022 0-1.7628-.7843-2.4791-1.5422-.3208-.339-.9878-1.045-1.2482-1.045h-.0004c-.5665.095-1.8085 2.0531-2.6966 4.2034 2.1925 2.1722 4.9232 3.2726 8.1266 3.2726 4.3955 0 7.683-1.1964 9.0996-3.2953-.4888-5.585-3.5642-13.1634-9.0996-13.1634-4.6855 0-8.2152 3.264-10.4915 9.7007-.205.579-.8416.8828-1.4187.6776-.5789-.2047-.882-.8398-.6776-1.4185 2.624-7.421 6.859-11.1833 12.5878-11.1833 7.4826 0 10.9304 9.5613 11.3458 15.588a1.1154 1.1154 0 0 1-.1456.6314c-1.7407 3.0221-5.7182 4.6864-11.2002 4.6864Z", "www.toggl.com": "M1.356 7.446v.64c0 .711-.541 1.286-1.209 1.286-.05 0-.098-.003-.147-.009v1.58h.82v1.588c0 .625.112 1.107.338 1.434.347.501.734.83 1.676.83.546 0 1.004-.126 1.304-.293v-1.868a1.266 1.266 0 0 1-.444.074c-.363 0-.512-.112-.647-.282-.087-.112-.13-.276-.13-.489v-.994h1.22V9.161h-1.22V7.446zm19.862 0v5.04c0 .627.093 1.149.319 1.478.347.5.816.827 1.75.83a1.76 1.76 0 0 0 .713-.173v-1.92c-.441.055-.594-.256-.594-.565v-4.69zm-6.552.519-.722 1.004a2.885 2.885 0 0 0-.883-.133c-.628 0-1.258.185-1.718.617-.449.419-.658 1.005-.658 1.605 0 .6.21 1.186.658 1.605.039.038.08.071.12.104l-.084.045c-.21.12-.402.273-.568.451-.284.303-.568.756-.568 1.36 0 0-.039 1.286 1.438 1.286h1.071c.247 0 .498.157.498.403 0 .086-.025.17-.072.242h2.048c.309-.351.475-.806.466-1.274-.014-.403-.133-.831-.435-1.113-.34-.316-.831-.46-1.288-.46h-2.038c-.2 0-.379-.151-.379-.338a.338.338 0 0 1 .252-.326s.034-.008.072-.02c.371.171.776.258 1.185.254.627 0 1.256-.185 1.717-.617.449-.419.658-1.005.658-1.605 0-.6-.21-1.186-.658-1.605a2.095 2.095 0 0 0-.433-.31c.432.1.879-.023 1.186-.553zm5.182 0-.722 1.004a2.883 2.883 0 0 0-.882-.133c-.628 0-1.257.185-1.717.617-.449.419-.658 1.005-.658 1.605 0 .6.21 1.186.658 1.605.131.122.278.228.436.313a2.621 2.621 0 0 0-.32.287c-.284.303-.568.756-.568 1.36 0 0-.039 1.286 1.438 1.286h1.07c.247 0 .498.157.498.403 0 .086-.024.17-.071.242h2.048c.309-.351.475-.806.466-1.274-.015-.403-.135-.831-.439-1.113-.34-.316-.831-.46-1.288-.46l-2.362-.017c-.15 0-.263-.094-.263-.232 0-.115.057-.283.2-.311.282.088.576.132.872.13.628 0 1.257-.185 1.718-.616.448-.42.658-1.006.658-1.606 0-.6-.21-1.185-.658-1.604a2.085 2.085 0 0 0-.435-.31c.433.1.879-.024 1.186-.554zm-12.45.886c-.771 0-1.542.247-2.107.823-.552.561-.808 1.346-.808 2.149 0 .803.257 1.587.807 2.149.566.576 1.337.823 2.107.823.77 0 1.541-.247 2.106-.823.55-.562.807-1.346.807-2.149 0-.803-.257-1.588-.807-2.15-.565-.575-1.335-.822-2.106-.822zm5.74 1.622a.566.566 0 1 1-.582.565.527.527 0 0 1 .143-.378h.001a.565.565 0 0 1 .438-.187zm5.194.001a.564.564 0 1 1-.581.564.526.526 0 0 1 .144-.378.564.564 0 0 1 .437-.186zm-10.872.593a.73.73 0 1 1-.75.732.678.678 0 0 1 .186-.49.73.73 0 0 1 .564-.242z", "clockify.me": "M13.3512 20.4035c1.1108 0 2.169-.2217 3.139-.6157l2.6913 2.6944C17.4555 23.4458 15.4688 24 13.3512 24 6.729 24 1.3594 18.627 1.3594 12.0006 1.3594 5.3729 6.7289 0 13.3512 0c2.0964 0 4.0652.5406 5.7789 1.4865L16.4834 4.136c-.9687-.3918-2.0236-.6134-3.1322-.6134-4.6379 0-8.3976 3.779-8.3976 8.441 0 4.6609 3.7597 8.4399 8.3976 8.4399zm2.176-12.1544l5.5104-5.5139 1.5773 1.5772-5.5104 5.514zm-2.2328 5.6348c-1.0784 0-1.952-.8775-1.952-1.961 0-1.0825.8736-1.9611 1.952-1.9611 1.0784 0 1.952.8786 1.952 1.961 0 1.0836-.8736 1.9611-1.952 1.9611zm9.3462 5.6953l-1.5772 1.5783-5.5105-5.514 1.5774-1.5783z", "www.rescuetime.com": "m24 7.626v8.749c0 .597-.485 1.092-1.091 1.092h-5.447v5.452c0 .596-.485 1.092-1.091 1.092h-8.742c-.596 0-1.091-.486-1.091-1.092v-5.452h-5.447c-.596 0-1.091-.485-1.091-1.092v-8.749c0-.597.485-1.092 1.091-1.092h5.447v-5.452c0-.596.485-1.092 1.091-1.092h8.742c.596 0 1.091.485 1.091 1.092v5.452h5.447c.596 0 1.091.495 1.091 1.092zm-3.325 4.339-2.192-1.649.333 1.042-4.891-.344c.152.304.243.638.243.992 0 .343-.081.667-.213.95l4.871-.364-.323 1.022zm-7.579.03-.495-8 1.021.324-1.647-2.185-1.647 2.195 1.04-.334-.454 8c0 .597.485 1.093 1.091 1.093.596 0 1.091-.486 1.091-1.093z", "www.gotomeeting.com": "M21.3 13.72a3.158 3.158 0 0 0-3.462.124.632.632 0 0 1-.682.035l-3.137-1.81a.08.08 0 0 1 0-.137l3.12-1.8a.632.632 0 0 1 .685.036 3.158 3.158 0 0 0 3.47.139A3.194 3.194 0 0 0 22.442 6.1a3.158 3.158 0 0 0-5.924 1.773.633.633 0 0 1-.311.606l-3.136 1.811a.08.08 0 0 1-.118-.068V6.6a.632.632 0 0 1 .372-.573 3.158 3.158 0 1 0-2.64 0 .632.632 0 0 1 .373.573v3.622a.08.08 0 0 1-.119.068L7.804 8.48a.632.632 0 0 1-.311-.605 3.157 3.157 0 1 0-1.307 2.294.633.633 0 0 1 .687-.038l3.12 1.8a.08.08 0 0 1 0 .137L6.854 13.88a.632.632 0 0 1-.683-.035 3.158 3.158 0 0 0-3.461-.124 3.194 3.194 0 0 0-1.143 4.202 3.159 3.159 0 0 0 5.924-1.792.633.633 0 0 1 .31-.61l3.137-1.81a.08.08 0 0 1 .119.068V17.4a.632.632 0 0 1-.372.573 3.158 3.158 0 1 0 2.64 0 .633.633 0 0 1-.373-.573v-3.621a.08.08 0 0 1 .118-.069l3.137 1.812a.631.631 0 0 1 .31.609 3.159 3.159 0 0 0 5.924 1.792A3.194 3.194 0 0 0 21.3 13.72Z", "www.rottentomatoes.com": "M5.866 0L4.335 1.262l2.082 1.8c-2.629-.989-4.842 1.4-5.012 2.338 1.384-.323 2.24-.422 3.344-.335-7.042 4.634-4.978 13.148-1.434 16.094 5.784 4.612 13.77 3.202 17.91-1.316C27.26 13.363 22.993.65 10.86 2.766c.107-1.17.633-1.503 1.243-1.602-.89-1.493-3.67-.734-4.556 1.374C7.52 2.602 5.866 0 5.866 0zM4.422 7.217H6.9c2.673 0 2.898.012 3.55.202 1.06.307 1.868.973 2.313 1.904.05.106.092.206.13.305l7.623.008.027 2.912-2.745-.024v7.549l-2.982-.016v-7.522l-2.127.016a2.92 2.92 0 0 1-1.056 1.134c-.287.176-.3.19-.254.264.127.2 2.125 3.642 2.125 3.659l-3.39.019-2.013-3.376c-.034-.047-.122-.068-.344-.084l-.297-.02.037 3.48-3.075-.038zm3.016 2.288l.024.338c.014.186.024.729.024 1.206v.867l.582-.025c.32-.013.695-.049.833-.078.694-.146 1.048-.478 1.087-1.018.027-.378-.063-.636-.303-.87-.318-.309-.761-.416-1.733-.418Z", "letterboxd.com": "M8.224 14.352a4.447 4.447 0 0 1-3.775 2.092C1.992 16.444 0 14.454 0 12s1.992-4.444 4.45-4.444c1.592 0 2.988.836 3.774 2.092-.427.682-.673 1.488-.673 2.352s.246 1.67.673 2.352zM15.101 12c0-.864.247-1.67.674-2.352-.786-1.256-2.183-2.092-3.775-2.092s-2.989.836-3.775 2.092c.427.682.674 1.488.674 2.352s-.247 1.67-.674 2.352c.786 1.256 2.183 2.092 3.775 2.092s2.989-.836 3.775-2.092A4.42 4.42 0 0 1 15.1 12zm4.45-4.444a4.447 4.447 0 0 0-3.775 2.092c.427.682.673 1.488.673 2.352s-.246 1.67-.673 2.352a4.447 4.447 0 0 0 3.775 2.092C22.008 16.444 24 14.454 24 12s-1.992-4.444-4.45-4.444z", "www.tvtime.com": "M0 0v24h24V0zm4.8 4.8h14.4v4.8h-4.8v9.6H9.6V9.6H4.8Z", "www.netflix.com": "m5.398 0 8.348 23.602c2.346.059 4.856.398 4.856.398L10.113 0H5.398zm8.489 0v9.172l4.715 13.33V0h-4.715zM5.398 1.5V24c1.873-.225 2.81-.312 4.715-.398V14.83L5.398 1.5z", "tv.apple.com": "M20.57 17.735h-1.815l-3.34-9.203h1.633l2.02 5.987c.075.231.273.9.586 2.012l.297-.997.33-1.006 2.094-6.004H24zm-5.344-.066a5.76 5.76 0 0 1-1.55.207c-1.23 0-1.84-.693-1.84-2.087V9.646h-1.063V8.532h1.121V7.081l1.476-.602v2.062h1.707v1.113H13.38v5.805c0 .446.074.75.214.932.14.182.396.264.75.264.207 0 .495-.041.883-.115zm-7.29-5.343c.017 1.764 1.55 2.358 1.567 2.366-.017.042-.248.842-.808 1.658-.487.71-.99 1.418-1.79 1.435-.783.016-1.03-.462-1.93-.462-.89 0-1.17.445-1.913.478-.758.025-1.344-.775-1.838-1.484-.998-1.451-1.765-4.098-.734-5.88.51-.89 1.426-1.451 2.416-1.46.75-.016 1.468.512 1.93.512.461 0 1.327-.627 2.234-.536.38.016 1.452.157 2.136 1.154-.058.033-1.278.743-1.27 2.219M6.468 7.988c.404-.495.685-1.18.61-1.864-.585.025-1.294.388-1.723.883-.38.437-.71 1.138-.619 1.806.652.05 1.328-.338 1.732-.825Z", "www.crunchyroll.com": "M2.909 13.436C2.914 7.61 7.642 2.893 13.468 2.898c5.576.005 10.137 4.339 10.51 9.819q.021-.351.022-.706C24.007 5.385 18.64.006 12.012 0S.007 5.36 0 11.988 5.36 23.994 11.988 24q.412 0 .815-.027c-5.526-.338-9.9-4.928-9.894-10.538Zm16.284.155a4.1 4.1 0 0 1-4.095-4.103 4.1 4.1 0 0 1 2.712-3.855 8.95 8.95 0 0 0-4.187-1.037 9.007 9.007 0 1 0 8.997 9.016q-.001-.847-.15-1.651a4.1 4.1 0 0 1-3.278 1.63Z", "musicbrainz.org": "M11.582 0L1.418 5.832v12.336L11.582 24V10.01L7.1 12.668v3.664c.01.111.01.225 0 .336-.103.435-.54.804-1 1.111-.802.537-1.752.509-2.166-.111-.413-.62-.141-1.631.666-2.168.384-.28.863-.399 1.334-.332V6.619c0-.154.134-.252.226-.308L11.582 3zm.836 0v6.162c.574.03 1.14.16 1.668.387a2.225 2.225 0 0 0 1.656-.717 1.02 1.02 0 1 1 1.832-.803l.004.006a1.022 1.022 0 0 1-1.295 1.197c-.34.403-.792.698-1.297.85.34.263.641.576.891.928a1.04 1.04 0 0 1 .777.125c.768.486.568 1.657-.318 1.857-.886.2-1.574-.77-1.09-1.539.02-.03.042-.06.065-.09a3.598 3.598 0 0 0-1.436-1.166 4.142 4.142 0 0 0-1.457-.369v4.01c.855.06 1.256.493 1.555.834.227.256.356.39.578.402.323.018.568.008.806 0a5.44 5.44 0 0 1 .895.022c.94-.017 1.272-.226 1.605-.446a2.533 2.533 0 0 1 1.131-.463 1.027 1.027 0 0 1 .12-.263 1.04 1.04 0 0 1 .105-.137c.023-.025.047-.044.07-.066a4.775 4.775 0 0 1 0-2.405l-.012-.01a1.02 1.02 0 1 1 .692.272h-.057a4.288 4.288 0 0 0 0 1.877h.063a1.02 1.02 0 1 1-.545 1.883l-.047-.033a1 1 0 0 1-.352-.442 1.885 1.885 0 0 0-.814.354 3.03 3.03 0 0 1-.703.365c.757.555 1.772 1.6 2.199 2.299a1.03 1.03 0 0 1 .256-.033 1.02 1.02 0 1 1-.545 1.88l-.047-.03a1.017 1.017 0 0 1-.27-1.376.72.72 0 0 1 .051-.072c-.445-.775-2.026-2.28-2.46-2.387a4.037 4.037 0 0 0-1.31-.117c-.24.008-.513.018-.866 0-.515-.027-.783-.333-1.043-.629-.26-.296-.51-.56-1.055-.611V18.5a1.877 1.877 0 0 0 .426-.135.333.333 0 0 1 .058-.027c.56-.267 1.421-.91 2.096-2.447a1.02 1.02 0 0 1-.27-1.344 1.02 1.02 0 1 1 .915 1.54 6.273 6.273 0 0 1-1.432 2.136 1.785 1.785 0 0 1 .691.306.667.667 0 0 0 .37.168 3.31 3.31 0 0 0 .888-.222 1.02 1.02 0 0 1 1.787-.79v-.005a1.02 1.02 0 0 1-.773 1.683 1.022 1.022 0 0 1-.719-.287 3.935 3.935 0 0 1-1.168.287h-.05a1.313 1.313 0 0 1-.71-.275c-.262-.177-.51-.345-1.402-.12a2.098 2.098 0 0 1-.707.2V24l10.164-5.832V5.832zm4.154 4.904a.352.352 0 0 0-.197.639l.018.01c.163.1.378.053.484-.108v-.002a.352.352 0 0 0-.303-.539zm-4.99 1.928L7.082 9.5v2l4.5-2.668zm8.385.38a.352.352 0 0 0-.295.165v.002a.35.35 0 0 0 .096.473l.013.01a.357.357 0 0 0 .487-.108.352.352 0 0 0-.301-.541zM16.09 8.647a.352.352 0 0 0-.277.163.355.355 0 0 0 .296.54c.482 0 .463-.73-.02-.703zm3.877 2.477a.352.352 0 0 0-.295.164.35.35 0 0 0 .094.475l.015.01a.357.357 0 0 0 .485-.11.352.352 0 0 0-.3-.539zm-4.375 3.594a.352.352 0 0 0-.291.172.35.35 0 0 0-.04.265.352.352 0 1 0 .33-.437zm4.375.789a.352.352 0 0 0-.295.164v.002a.352.352 0 0 0 .094.473l.015.01a.357.357 0 0 0 .485-.108.352.352 0 0 0-.3-.54zm-2.803 2.488v.002a.347.347 0 0 0-.223.084.352.352 0 0 0 .23.62.347.347 0 0 0 .23-.085.348.348 0 0 0 .12-.24.353.353 0 0 0-.35-.38.347.347 0 0 0-.007 0Z", "www.deezer.com": "M.693 10.024c.381 0 .693-1.256.693-2.807 0-1.55-.312-2.807-.693-2.807C.312 4.41 0 5.666 0 7.217s.312 2.808.693 2.808ZM21.038 1.56c-.364 0-.684.805-.91 2.096C19.765 1.446 19.184 0 18.526 0c-.78 0-1.464 2.036-1.784 5-.312-2.158-.788-3.536-1.325-3.536-.745 0-1.386 2.704-1.62 6.472-.442-1.932-1.083-3.145-1.793-3.145s-1.35 1.213-1.793 3.145c-.242-3.76-.874-6.463-1.628-6.463-.537 0-1.013 1.378-1.325 3.535C6.938 2.036 6.262 0 5.474 0c-.658 0-1.247 1.447-1.602 3.665-.217-1.291-.546-2.105-.91-2.105-.675 0-1.221 2.807-1.221 6.272 0 3.466.546 6.273 1.221 6.273.277 0 .537-.476.736-1.273.32 2.928.996 4.938 1.776 4.938.606 0 1.143-1.204 1.507-3.11.251 3.622.875 6.195 1.602 6.195.46 0 .875-1.023 1.187-2.677C10.142 21.6 11 24 12.004 24c1.005 0 1.863-2.4 2.235-5.822.312 1.654.727 2.677 1.186 2.677.728 0 1.352-2.573 1.603-6.195.364 1.906.9 3.11 1.507 3.11.78 0 1.455-2.01 1.775-4.938.208.797.46 1.273.737 1.273.675 0 1.22-2.807 1.22-6.273-.008-3.457-.553-6.272-1.23-6.272ZM23.307 10.024c.381 0 .693-1.256.693-2.807 0-1.55-.312-2.807-.693-2.807-.381 0-.693 1.256-.693 2.807s.312 2.808.693 2.808Z", "www.tidal.com": "M12.012 3.992L8.008 7.996 4.004 3.992 0 7.996 4.004 12l4.004-4.004L12.012 12l-4.004 4.004 4.004 4.004 4.004-4.004L12.012 12l4.004-4.004-4.004-4.004zM16.042 7.996l3.979-3.979L24 7.996l-3.979 3.979z", "music.youtube.com": "M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z", "www.shazam.com": "M12 0C5.373 0-.001 5.371-.001 12c0 6.625 5.374 12 12.001 12s12-5.375 12-12c0-6.629-5.373-12-12-12M9.872 16.736c-1.287 0-2.573-.426-3.561-1.281-1.214-1.049-1.934-2.479-2.029-4.024-.09-1.499.42-2.944 1.436-4.067C6.86 6.101 8.907 4.139 8.993 4.055c.555-.532 1.435-.511 1.966.045.53.557.512 1.439-.044 1.971-.021.02-2.061 1.976-3.137 3.164-.508.564-.764 1.283-.719 2.027.049.789.428 1.529 1.07 2.086.844.73 2.51.891 3.553-.043.619-.559 1.372-1.377 1.38-1.386.52-.567 1.4-.603 1.965-.081.565.52.603 1.402.083 1.969-.035.035-.852.924-1.572 1.572-1.005.902-2.336 1.357-3.666 1.357m8.41-.099c-1.143 1.262-3.189 3.225-3.276 3.309-.27.256-.615.385-.96.385-.368 0-.732-.145-1.006-.43-.531-.559-.512-1.439.044-1.971.021-.02 2.063-1.977 3.137-3.166.508-.563.764-1.283.719-2.027-.048-.789-.428-1.529-1.07-2.084-.844-.73-2.51-.893-3.552.044-.621.556-1.373 1.376-1.38 1.384-.521.566-1.399.604-1.966.084-.564-.521-.604-1.404-.082-1.971.034-.037.85-.926 1.571-1.573 1.979-1.778 5.221-1.813 7.227-.077 1.214 1.051 1.935 2.48 2.028 4.025.092 1.497-.419 2.945-1.434 4.068", "www.bandsintown.com": "M6.399 12.8v4.8H19.2v1.6H4.799V0H0v24h24V12.8H6.399Zm4.801-8H6.399v6.4H11.2V4.8Zm6.4 0h-4.8v6.4h4.8V4.8ZM24 0h-4.8v11.2H24V0Z", "podcasts.apple.com": "M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z", "www.spreaker.com": "M14.615 0l-5.64 6.54L.529 4.718l8.68 7.372-8.537 7.463 8.411-1.984L14.843 24l.71-8.601 7.918-3.483-7.963-3.33L14.621 0h-.006z", "www.bandlab.com": "m19.32 6.076 3.567 6.164A8.835 8.835 0 0 1 24 16.255C24 20.76 20.455 24 15.425 24h-6.85C3.545 24 0 20.76 0 16.255a8.925 8.925 0 0 1 1.102-4.015l3.567-6.164h3.349L3.84 13.342a6.033 6.033 0 0 0-.829 2.869c0 2.869 1.964 4.909 5.651 4.909h6.654c3.709 0 5.662-2.04 5.662-4.909a6.043 6.043 0 0 0-.829-2.869l-4.167-7.266h3.338Zm-8.444 11.509c-1.581 0-2.531-.927-2.531-2.236 0-1.789 1.822-3.349 3.819-3.785L7.473 0h8.182l1.505 2.891h-5.727l3.414 8.345c.295.655.448 1.364.448 2.073 0 2.476-2.455 4.276-4.419 4.276Z", "www.dictionary.com": "M11.894.087 1.043 0a.3.3 0 0 0-.305.293V18.97a.331.331 0 0 0 .166.28l8.13 4.713a.268.268 0 0 0 .364-.092.27.27 0 0 0 .038-.138V6.275a.33.33 0 0 0-.176-.292L4.944 3.625a.173.173 0 0 1-.084-.21.173.173 0 0 1 .197-.112l7.804 1.333a.31.31 0 0 1 .252.302v15.717a.307.307 0 0 0 .309.308h.035c5.781-.645 9.72-4.693 9.804-10.308.078-6.28-4.595-10.48-11.367-10.568Z", "books.google.com": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z", "www.librarything.com": "M8.16 0h7.68c2.66 0 3.508 0 4.708.4 1.4.5 2.552 1.65 3.052 3.05.4 1.2.4 2.05.4 4.71v7.68c0 2.66 0 3.51-.4 4.71a5.04 5.04 0 0 1-3.05 3.05c-1.2.4-2.05.4-4.71.4H8.16c-2.66 0-3.51 0-4.71-.4A5.043 5.043 0 0 1 .4 20.55C0 19.35 0 18.5 0 15.84V8.16C0 5.5 0 4.65.4 3.45A5.04 5.04 0 0 1 3.45.4C4.65 0 5.5 0 8.16 0zm2.834 6.682v-.297l-.023-.321c0-.092-.03-.23-.091-.412a1.552 1.552 0 0 1-.092-.481c0-.092.038-.168.115-.23a5.55 5.55 0 0 0 .24-.194c.1-.084.24-.126.424-.126.107 0 .282.015.527.046.214 0 .374-.046.481-.138.046-.03.13-.091.252-.183s.183-.199.183-.32c0-.2-.11-.36-.332-.482-.221-.122-.5-.183-.836-.183l-.94.069c-.213 0-.618.05-1.214.149-.595.099-1.061.149-1.397.149a5.04 5.04 0 0 1-.7-.08 5.174 5.174 0 0 0-.79-.08c-.168.06-.34.118-.515.171-.176.053-.263.134-.263.24l.045.207c.092.198.23.35.413.458l.183.091c.092.03.168.046.23.046.075 0 .19-.007.343-.023.122 0 .237.03.343.092l.252.229c.123.137.21.271.264.4.053.13.08.249.08.356 0 .076-.015.206-.046.39a2.86 2.86 0 0 0-.046.434c0 .138.035.336.104.596.068.26.103.473.103.641-.016.26-.023.52-.023.78v.778c0 .198.015.458.046.779.03.32.045.572.045.755l-.045.962-.023 1.535-.07 1.26c0 .168.031.39.093.664.06.275.091.496.091.664 0 .168-.023.382-.069.642-.045.26-.068.465-.068.618 0 .076.007.176.023.298a.808.808 0 0 1 0 .275.56.56 0 0 1-.126.263 37.9 37.9 0 0 1-.218.264c-.137.168-.29.297-.458.389-.168.092-.405.145-.71.16-.306.016-.527.08-.665.195-.137.115-.206.202-.206.263 0 .397.367.596 1.1.596l.16-.023a35.207 35.207 0 0 1 1.317-.137c.222-.016.478-.023.768-.023h.275c.275.015.55.023.825.023h2.2c.213-.016.415-.035.606-.058a4.37 4.37 0 0 1 .516-.034c.198 0 .473.05.825.149.35.1.649.133.893.103.015 0 .103-.023.264-.069a1.69 1.69 0 0 1 .47-.068c.014 0 .118.011.308.034.191.023.348.034.47.034.061 0 .168-.015.32-.046.383-.076.65-.221.803-.435a.767.767 0 0 0 .16-.435 3.704 3.704 0 0 1-.069-.435 2.77 2.77 0 0 1 0-.504c.077-.153.16-.305.252-.458.077-.199.13-.47.16-.813.031-.344.058-.573.081-.687a2.79 2.79 0 0 1 .195-.527c.107-.237.16-.44.16-.607a.974.974 0 0 0-.114-.481c-.077-.138-.176-.206-.298-.206-.077 0-.199.068-.367.206-.076.06-.141.175-.195.343a2.778 2.778 0 0 1-.126.344c-.183.275-.366.542-.55.802a3.768 3.768 0 0 0-.229.435c-.152.32-.274.542-.366.664-.03.046-.153.16-.367.344a1.124 1.124 0 0 0-.217.24c-.07.1-.165.256-.287.47l-.39.206-.274.069a1.894 1.894 0 0 0-.367.114c-.152.061-.267.1-.343.115a1.571 1.571 0 0 1-.298.022c-.138 0-.344-.022-.619-.068a4.242 4.242 0 0 0-.664-.069l-.481.023c-.55 0-.955-.298-1.215-.893-.168-.382-.297-.978-.39-1.787a2.327 2.327 0 0 1-.022-.366c0-.123.008-.329.023-.619 0-.076.019-.237.057-.48a4.07 4.07 0 0 0 .057-.596v-1.604c0-.137.008-.313.023-.527.016-.213.023-.366.023-.458a2.14 2.14 0 0 0-.023-.343c0-.092-.03-.222-.091-.39a1.244 1.244 0 0 1-.092-.389c0-.076.015-.183.046-.32.03-.138.046-.245.046-.321 0-.168-.008-.397-.023-.688a13.83 13.83 0 0 1-.023-.687c0-.198.03-.442.092-.733a3.6 3.6 0 0 0 .091-.71z", "www.bookbub.com": "M0 20V4h5.4c1.6 0 2.8.3 3.8 1 .9.7 1.4 1.6 1.4 2.7 0 .8-.3 1.6-.8 2.3-.6.7-1.3 1.2-2.2 1.4 1.1.1 2 .6 2.7 1.3.7.7 1 1.6 1 2.6 0 1.4-.5 2.6-1.5 3.4-1 .9-2.4 1.3-4.1 1.3H0zM3 6.4v4.2h1.7c.8 0 1.5-.2 1.9-.6.4-.4.7-1 .7-1.7 0-1.3-.9-1.9-2.7-1.9H3zM3 13v4.7h2.1c.9 0 1.6-.2 2.1-.6.5-.5.8-1.1.8-1.9C8 13.7 7 13 5 13H3zm9.7 7V4h5.4c1.6 0 2.8.3 3.8 1 .9.7 1.4 1.6 1.4 2.7 0 .8-.3 1.6-.8 2.3-.6.7-1.3 1.2-2.2 1.4 1.1.1 2 .6 2.7 1.3.7.7 1 1.6 1 2.6 0 1.4-.5 2.6-1.5 3.4-1 .9-2.4 1.3-4.1 1.3h-5.7zm3-13.6v4.2h1.7c.8 0 1.5-.2 1.9-.6s.7-1 .7-1.7c0-1.3-.9-1.9-2.7-1.9h-1.6zm0 6.6v4.7h2.1c.9 0 1.6-.2 2.1-.6.5-.4.7-1 .7-1.8 0-1.5-1-2.3-3-2.3h-1.9z", "www.audible.com": "M12.008 17.362L24 9.885v2.028l-11.992 7.509L0 11.912V9.886l12.008 7.477zm0-9.378c-2.709 0-5.085 1.363-6.448 3.47.111-.111.175-.175.286-.254 3.374-2.804 8.237-2.17 10.883 1.362l1.758-1.124c-1.394-2.044-3.786-3.454-6.48-3.454m0 3.47a4.392 4.392 0 0 0-3.548 1.821 3.597 3.597 0 0 1 2.139-.697c1.299 0 2.455.666 3.232 1.79l1.679-1.045c-.729-1.157-2.028-1.87-3.501-1.87M3.897 8.412c4.943-3.897 11.929-2.836 15.652 2.344l.031.032 1.822-1.125a11.214 11.214 0 0 0-9.394-5.085c-3.897 0-7.366 1.996-9.394 5.085.364-.412.824-.903 1.283-1.251", "www.flickr.com": "M5.334 6.666C2.3884 6.666 0 9.055 0 12c0 2.9456 2.3884 5.334 5.334 5.334 2.9456 0 5.332-2.3884 5.332-5.334 0-2.945-2.3864-5.334-5.332-5.334zm13.332 0c-2.9456 0-5.332 2.389-5.332 5.334 0 2.9456 2.3864 5.334 5.332 5.334C21.6116 17.334 24 14.9456 24 12c0-2.945-2.3884-5.334-5.334-5.334Z", "500px.com": "M7.451 8.9995A3.0005 3.0005 0 1 0 10.4514 12a3.0275 3.0275 0 0 0-3.0006-3.0005Zm0 5.371A2.3554 2.3554 0 1 1 9.7912 12a2.3704 2.3704 0 0 1-2.3404 2.3704Zm6.448-5.371A3.0005 3.0005 0 1 0 16.8997 12a3.0005 3.0005 0 0 0-3.0005-3.0005Zm0 5.371A2.3554 2.3554 0 1 1 16.2396 12a2.3314 2.3314 0 0 1-2.3404 2.3704zM2.29 10.7997a2.0224 2.0224 0 0 0-1.5903.42V9.6297h2.7005c.09 0 .15-.03.15-.3 0-.2701-.12-.2701-.18-.2701H.3997a.27.27 0 0 0-.27.27V11.97c0 .15.09.18.24.21a.228.228 0 0 0 .27-.06A1.7073 1.7073 0 0 1 2.14 11.4 1.5603 1.5603 0 0 1 3.4902 12.72 1.5183 1.5183 0 0 1 2.17 14.4004h-.18a1.5303 1.5303 0 0 1-1.4103-.9901c-.03-.09-.09-.15-.33-.06-.2401.09-.2701.15-.2401.24a2.1274 2.1274 0 0 0 2.7005 1.2602A2.1274 2.1274 0 0 0 3.9703 12.15 2.1004 2.1004 0 0 0 2.29 10.7998zm16.65-1.7703a1.6263 1.6263 0 0 0-1.4403 1.6203v2.6704c0 .15.12.18.3.18s.3001-.03.3001-.18v-2.6704a1.0082 1.0082 0 0 1 .8702-1.0202.9872.9872 0 0 1 .7501.24.9572.9572 0 0 1 .33.7202 1.2002 1.2002 0 0 1-.21.57A.9452.9452 0 0 1 19 11.55c-.12 0-.21 0-.24.27 0 .1801 0 .2701.15.3001a1.4763 1.4763 0 0 0 .8701-.18 1.6113 1.6113 0 0 0 .8702-1.2602 1.5543 1.5543 0 0 0-1.4463-1.6803.8311.8311 0 0 1-.264.03zm3.9307 1.5602 1.0802-1.0801c.03-.03.12-.12-.06-.3301a.3.3 0 0 0-.2101-.12.156.156 0 0 0-.12.06l-1.0802 1.0802-1.0802-1.1102c-.09-.09-.18-.06-.33.06-.15.12-.15.24-.06.33l1.0801 1.0802-1.0862 1.1102a.228.228 0 0 0-.06.12.252.252 0 0 0 .12.2101.483.483 0 0 0 .21.12.318.318 0 0 0 .1501-.06l1.0802-1.0802 1.0802 1.0802a.156.156 0 0 0 .12.06.3.3 0 0 0 .21-.12c.09-.12.12-.24.03-.3z", "www.deviantart.com": "M19.207 4.794l.23-.43V0H15.07l-.436.44-2.058 3.925-.646.436H4.58v5.993h4.04l.36.436-4.175 7.98-.24.43V24H8.93l.436-.44 2.07-3.925.644-.436h7.35v-5.993h-4.05l-.36-.438 4.186-7.977z", "www.artstation.com": "M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z", "www.dreamstime.com": "M21.532 5.153C16.952-1.604 7.118-.402 2.764 4.628.586 7.105-.241 10.558.059 13.711c.3 2.478 1.201 4.73 2.478 6.231 3.378 4.13 9.234 4.58 13.063 1.953 5.405-3.755 5.03-9.834 2.102-13.214-5.255-6.006-14.264-.075-10.885 6.757.825 1.65 2.7 2.552 4.429 2.552 2.402 0 4.279-2.852 3.153-4.579-1.126-1.802-3.078 0-2.253 1.35.676 1.052-.75 1.653-1.35 1.503-1.577-.376-2.329-2.553-1.802-4.354.45-1.577 2.1-2.628 3.678-2.553 2.177.15 4.58 1.877 4.354 5.63-.525 6.082-8.484 7.208-11.636 2.853-4.955-6.982.9-16.366 9.835-13.513 4.58 1.5 7.958 6.907 5.855 12.688-.825 2.177-1.275 3.002-1.35 3.754-.377 2.777 8.408-5.856 1.8-15.617z", "www.depositphotos.com": "M12 24c5.119 0 9.061-3.942 9.061-9.06S17.119 5.88 12 5.88c-5.117 0-9.059 3.942-9.059 9.06S6.883 24 12 24Zm0-5.598c-1.954 0-3.461-1.508-3.461-3.462 0-1.955 1.507-3.462 3.461-3.462 1.955 0 3.462 1.507 3.462 3.462 0 1.954-1.507 3.462-3.462 3.462Zm2.634-12.241h6.161V0h-6.161v6.161Z", "www.alamy.com": "M12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12s5.373 12 12 12Zm.058-18.533c2.515 0 3.482 1.404 3.482 3.959v7.04c0 .78 0 1.21.193 1.872H13.47c-.406-.331-.503-1.072-.503-1.423-.464 1.111-1.102 1.618-2.224 1.618-1.354 0-2.476-1.014-2.476-3.257 0-2.626 1.618-3.566 2.956-4.343.937-.545 1.736-1.009 1.744-1.917 0-.858-.29-1.15-.909-1.15-.696 0-.987.468-.987 1.56v.429H8.5v-.37c0-2.614 1.006-4.018 3.559-4.018Zm-.213 10.667c.6 0 .948-.526 1.122-.8v-3.393c-.209.345-.544.621-.887.904-.608.5-1.24 1.023-1.24 1.983 0 .838.367 1.306 1.005 1.306Z", "www.pond5.com": "M21.504 11.385h.755c.92 0 1.747.286 1.741 1.388 0 1.047-.932 1.412-1.717 1.412-.993 0-1.75-.359-1.754-1.37v-.14h.944v.14c0 .384.442.53.798.53.233 0 .784-.085.784-.572.006-.475-.508-.572-.797-.572h-1.644V9.875h3.146v.853h-2.256Zm-4.167 2.745h-1.76V9.87h1.76c1.478 0 2.134.985 2.134 2.1 0 1.113-.632 2.16-2.134 2.16zm0-3.402h-.816v2.526h.816c.932 0 1.19-.682 1.19-1.297 0-.615-.295-1.23-1.19-1.23zm-6.055 1.14v2.262h-.955V9.81l.134-.023 2.598 2.33V9.869h.957v4.333l-.1.017-2.634-2.351zm-4.431 2.367c-1.374 0-2.319-.848-2.319-2.235 0-1.388.945-2.235 2.319-2.235 1.373 0 2.318.847 2.318 2.235 0 1.387-.944 2.234-2.318 2.234zm0-3.618c-.816 0-1.38.61-1.38 1.382 0 .798.564 1.376 1.38 1.376.834 0 1.38-.584 1.38-1.376 0-.779-.546-1.382-1.38-1.382zm-4.827 2.308h-.587v-.87h.587c.46 0 .686-.299.686-.64 0-.34-.232-.645-.686-.645H.957v3.36H0V9.87h2.024c1.097 0 1.642.705 1.642 1.527 0 .852-.552 1.516-1.643 1.528z", "www.iconfinder.com": "M12 0C4.492 2.746-.885 11.312.502 19.963.502 19.963 4.989 24 12 24c7.01 0 11.496-4.037 11.496-4.037C24.882 11.312 19.508 2.746 12 0zm0 1.846s2.032.726 3.945 2.488c.073.067.13.163.129.277-.001.168-.128.287-.301.287a.496.496 0 01-.137-.027 6.537 6.537 0 00-2.316-.4 6.625 6.625 0 00-3.914 1.273l-.002.002a7.978 7.978 0 016.808.768C20.48 9.11 22.597 14.179 21.902 19c0 0-1.646 1.396-4.129 2.172a.369.369 0 01-.303-.026c-.144-.084-.185-.255-.1-.404a.492.492 0 01.094-.103 6.562 6.562 0 001.504-1.809 6.632 6.632 0 00.856-4.027l-.002-.002a7.949 7.949 0 01-3.838 5.383c-4.42 2.552-9.99 1.882-13.885-1.184 0 0-.388-2.124.182-4.662a.373.373 0 01.176-.25c.145-.084.31-.033.396.117a.448.448 0 01.045.13c.126.762.405 1.5.814 2.208a6.637 6.637 0 003.059 2.756 7.96 7.96 0 01-1.672-2.033 7.928 7.928 0 01-1.066-4.205C4.128 8.047 7.464 3.659 12 1.846zm0 7.623c-2.726 0-5.117.93-6.483 2.332-.064.32-.1.65-.1.984 0 3.146 2.947 5.695 6.583 5.695 3.635 0 6.584-2.549 6.584-5.695 0-.334-.038-.664-.102-.984C17.116 10.4 14.724 9.469 12 9.469zm0 .693a3.12 3.12 0 010 6.238 3.118 3.118 0 01-2.872-4.336 1.3 1.3 0 101.657-1.656A3.108 3.108 0 0112 10.162z", "icomoon.io": "M12 0C10.34 0 8.79 .313 7.34 .938A12 12 0 0 0 3.5 3.5A12 12 0 0 0 .937 7.34C.313 8.79 0 10.34 0 12C0 13.66 .313 15.21 .938 16.66A12 12 0 0 0 3.5 20.5A12 12 0 0 0 7.34 23.06C8.79 23.69 10.34 24 12 24C13.66 24 15.21 23.69 16.66 23.06A12 12 0 0 0 20.5 20.5A12 12 0 0 0 23.06 16.66C23.69 15.21 24 13.66 24 12C24 10.34 23.69 8.79 23.06 7.34A12 12 0 0 0 20.5 3.5A12 12 0 0 0 16.66 .937C15.21 .313 13.66 0 12 0M8.88 1.5A11.65 11.65 0 0 1 11.37 3.42A12.31 12.31 0 0 1 13.27 5.87C13.8 6.77 14.2 7.73 14.5 8.77C14.78 9.8 14.93 10.88 14.93 12S14.78 14.2 14.5 15.23A11.71 11.71 0 0 1 13.27 18.13A12.31 12.31 0 0 1 11.37 20.58C10.62 21.33 9.79 21.96 8.88 22.5A11.91 11.91 0 0 1 6.42 20.58A12.31 12.31 0 0 1 4.5 18.13A11.71 11.71 0 0 1 3.31 15.23A11.63 11.63 0 0 1 2.86 12C2.86 10.88 3 9.8 3.31 8.77A11.71 11.71 0 0 1 4.5 5.87A12.31 12.31 0 0 1 6.42 3.42C7.17 2.67 8 2.04 8.88 1.5M8.86 9.23C8.09 9.23 7.44 9.5 6.9 10.04A2.67 2.67 0 0 0 6.09 12C6.09 12.77 6.36 13.42 6.9 13.96C7.44 14.5 8.09 14.77 8.86 14.77C9.63 14.77 10.28 14.5 10.82 13.96C11.36 13.42 11.63 12.77 11.63 12S11.36 10.58 10.82 10.04A2.67 2.67 0 0 0 8.86 9.23Z", "www.coreldraw.com": "M10.651 0C10.265.019 9.4.272 8.584.657c-.816.39-3.696 2.161-3.752 6.536.072 4.145 3.847 11.191 6.397 13.455 0 0-4.141-6.952-4.439-13.013C6.488 1.575 10.651 0 10.651 0Zm2.679 0s4.159 1.575 3.861 7.635c-.299 6.061-4.439 13.013-4.439 13.013 2.547-2.264 6.324-9.31 6.396-13.455-.057-4.375-2.936-6.146-3.752-6.536C14.58.272 13.715.019 13.33 0Zm-1.38.019a1.088 1.088 0 0 0-.555.144C9.864.99 8.909 3.982 9.177 8.66c.185 3.242 1.009 7.291 2.422 11.988h.7c1.413-4.697 2.24-8.742 2.425-11.984.268-4.677-.688-7.674-2.219-8.501a1.088 1.088 0 0 0-.555-.144ZM7.017 1.066S2.543 2.909 3.431 8.225c.884 5.32 5.588 10.995 6.986 12.2.503.457-5.777-6.548-6.386-12.699-.291-2.323.39-4.9 2.986-6.66Zm9.966 0c2.595 1.76 3.276 4.337 2.985 6.66-.608 6.151-6.888 13.156-6.386 12.699 1.398-1.205 6.103-6.88 6.987-12.2.888-5.316-3.586-7.159-3.586-7.159Zm-6.815 20.78L10.647 24h2.599l.488-2.154h-3.566Z", "www.picsart.com": "M11.999 0h-.012c-2.21 0-4.3.863-5.888 2.432-.15.148-.428.458-.428.458-.096.11-.188.22-.276.334l-.036.047a8.683 8.683 0 0 0-1.836 5.016v15.41a.32.32 0 0 0 .05.17.304.304 0 0 0 .254.133h2.881a.303.303 0 0 0 .305-.304v-7.843c0-.054.037-.08.053-.087a.1.1 0 0 1 .104.008 8.293 8.293 0 0 0 4.815 1.525c1.32 0 2.547-.305 3.68-.86 2.847-1.392 4.812-4.356 4.812-7.793 0-4.78-3.796-8.645-8.478-8.645zm-.013 13.994c-2.841 0-5.152-2.396-5.152-5.34 0-2.946 2.31-5.342 5.152-5.342 2.841 0 5.152 2.396 5.152 5.341 0 2.945-2.31 5.341-5.152 5.341z", "www.gitbook.com": "M12.513 1.097c-.645 0-1.233.34-2.407 1.017L3.675 5.82A7.233 7.233 0 0 0 0 12.063v.236a7.233 7.233 0 0 0 3.667 6.238L7.69 20.86c2.354 1.36 3.531 2.042 4.824 2.042 1.292.001 2.47-.678 4.825-2.038l4.251-2.453c1.177-.68 1.764-1.02 2.087-1.579.323-.56.324-1.24.323-2.6v-2.63a1.04 1.04 0 0 0-1.558-.903l-8.728 5.024c-.587.337-.88.507-1.201.507-.323 0-.616-.168-1.204-.506l-5.904-3.393c-.297-.171-.446-.256-.565-.271a.603.603 0 0 0-.634.368c-.045.111-.045.282-.043.625.002.252 0 .378.025.494.053.259.189.493.387.667.089.077.198.14.416.266l6.315 3.65c.589.34.884.51 1.207.51.324 0 .617-.17 1.206-.509l7.74-4.469c.202-.116.302-.172.377-.13.075.044.075.16.075.392v1.193c0 .34.001.51-.08.649-.08.14-.227.224-.522.394l-6.382 3.685c-1.178.68-1.767 1.02-2.413 1.02-.646 0-1.236-.34-2.412-1.022l-5.97-3.452-.043-.025a4.106 4.106 0 0 1-2.031-3.52V11.7c0-.801.427-1.541 1.12-1.944a1.979 1.979 0 0 1 1.982-.001l4.946 2.858c1.174.679 1.762 1.019 2.407 1.02.645 0 1.233-.34 2.41-1.017l7.482-4.306a1.091 1.091 0 0 0 0-1.891L14.92 2.11c-1.175-.675-1.762-1.013-2.406-1.013Z", "hackmd.io": "M23.93 12.987c.006-.954-.289-1.489-1.035-1.86l-4.559-2.275q-.271-.135-.551-.239l-.03-3.085c-.02-.907-.293-1.485-1.039-1.857l-4.56-2.274a5.49 5.49 0 0 0-5.025.06l-5.86 3.1c-.648.343-.983.98-.998 1.626l-.272 4.67c-.012.441.157.914.576 1.166l4.878 2.924q.436.26.9.434l-.149 2.95c-.018.468.13.895.55 1.147l4.878 2.924a5.49 5.49 0 0 0 5.583.044l6.213-3.593c.43-.248.57-.68.57-1.152l-.071-4.71zM6.21 9.07c-1.035-.478-3.854-1.977-4.07-2.098-.487-.273-.51-.562-.484-.91a.96.96 0 0 1 .531-.793l5.579-2.838a4.26 4.26 0 0 1 3.819-.01c.994.496 2.984 1.488 3.978 1.986l.01.005a.96.96 0 0 1 .513 1.036.92.92 0 0 1-.495.678c-.077.042-4.35 2.346-5.202 2.804a4.67 4.67 0 0 1-4.178.14zm16.038 3.965c-.042.29-.204.567-.492.738l-5.313 3.159a4.34 4.34 0 0 1-4.31.076L8.235 14.87c-.708-.388-.712-1.418-.008-1.813l5.275-2.947a4.34 4.34 0 0 1 3.967-.14l4.201 1.976c.359.17.556.503.585.85q.01.12-.007.24z", "zulip.com": "M22.767 3.589c0 1.209-.543 2.283-1.37 2.934l-8.034 7.174c-.149.128-.343-.078-.235-.25l2.946-5.9c.083-.165-.024-.368-.194-.368H4.452c-1.77 0-3.219-1.615-3.219-3.59C1.233 1.616 2.682 0 4.452 0h15.096c1.77-.001 3.219 1.614 3.219 3.589zM4.452 24h15.096c1.77 0 3.219-1.616 3.219-3.59 0-1.974-1.449-3.59-3.219-3.59H8.12c-.17 0-.277-.202-.194-.367l2.946-5.9c.108-.172-.086-.378-.235-.25l-8.033 7.173c-.828.65-1.37 1.725-1.37 2.934 0 1.974 1.448 3.59 3.218 3.59z", "www.shortcut.com": "M7.665.545H24L16.604 8.44l7.254 7.036-7.473 7.978L0 23.451l7.427-7.929L.202 8.514Zm1.095 16.27-4.476 4.78 9.406.002Zm7.19 4.387 5.304-5.663-5.92-5.742-5.304 5.663ZM14 8.503 8.11 2.788 2.805 8.452l5.892 5.714Zm1.27-1.356 4.445-4.745h-9.336Z", "www.blackmagicdesign.com": "M10.385 0c-1.15 0-2.076.93-2.076 2.076V5.31c0 1.148.929 2.076 2.076 2.076h3.23c1.15 0 2.076-.93 2.076-2.076V2.076A2.074 2.074 0 0 0 13.615 0h-3.23zm0 .924h3.23c.638 0 1.155.514 1.155 1.152V5.31c0 .638-.516 1.152-1.155 1.152h-3.23A1.152 1.152 0 0 1 9.23 5.309V2.076c0-.638.516-1.152 1.155-1.152zm0 7.385c-1.15 0-2.076.929-2.076 2.076v3.23c0 1.15.929 2.076 2.076 2.076h3.23c1.15 0 2.076-.929 2.076-2.076v-3.23c0-1.15-.929-2.076-2.076-2.076h-3.23zm0 .921h3.23c.638 0 1.155.516 1.155 1.155v3.23c0 .638-.516 1.155-1.155 1.155h-3.23a1.154 1.154 0 0 1-1.155-1.155v-3.23c0-.638.516-1.155 1.155-1.155zm0 7.385c-1.15 0-2.076.93-2.076 2.076v3.233c0 1.149.929 2.076 2.076 2.076h3.23c1.15 0 2.076-.93 2.076-2.076V18.69a2.075 2.075 0 0 0-2.076-2.076h-3.23zm0 .924h3.23c.638 0 1.155.514 1.155 1.152v3.233c0 .638-.516 1.152-1.155 1.152h-3.23a1.152 1.152 0 0 1-1.155-1.152V18.69c0-.638.516-1.152 1.155-1.152Z", "lichess.org": "M10.457 6.161a.237.237 0 0 0-.296.165c-.8 2.785 2.819 5.579 5.214 7.428.653.504 1.216.939 1.591 1.292 1.745 1.642 2.564 2.851 2.733 3.178a.24.24 0 0 0 .275.122c.047-.013 4.726-1.3 3.934-4.574a.257.257 0 0 0-.023-.06L18.204 3.407 18.93.295a.24.24 0 0 0-.262-.293c-1.7.201-3.115.435-4.5 1.425-4.844-.323-8.718.9-11.213 3.539C.334 7.737-.246 11.515.085 14.128c.763 5.655 5.191 8.631 9.081 9.532.993.229 1.974.34 2.923.34 3.344 0 6.297-1.381 7.946-3.85a.24.24 0 0 0-.372-.3c-3.411 3.527-9.002 4.134-13.296 1.444-4.485-2.81-6.202-8.41-3.91-12.749C4.741 4.221 8.801 2.362 13.888 3.31c.056.01.115 0 .165-.029l.335-.197c.926-.546 1.961-1.157 2.873-1.279l-.694 1.993a.243.243 0 0 0 .02.202l6.082 10.192c-.193 2.028-1.706 2.506-2.226 2.611-.287-.645-.814-1.364-2.306-2.803-.422-.407-1.21-.941-2.124-1.56-2.364-1.601-5.937-4.02-5.391-5.984a.239.239 0 0 0-.165-.295z", "www.chess.com": "M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.85c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.62 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561s8.038-1.46 8.038-1.561c0-2.227-.824-4.048-2.24-5.133-4.034-3.08-3.586-5.74-3.644-6.838h2.458c.29-.535.434-1.027.434-1.649l-2.79-1.836a3.86 3.86 0 0 0 1.604-3.123A3.873 3.873 0 0 0 13.445.275c-.004-.002-.01.004-.015.004A3.76 3.76 0 0 0 12 0Z", "www.nhl.com": "M5.455 0 4.61 2.314c-.262.72-.693 1.172-1.277 1.344l-1.914.565.812 1.843c.376.851.567 1.738.567 2.64 0 2.49-1.272 3.06-1.272 5.827 0 3.988 3.083 6.597 5.948 7.334 1.448.353 1.886.375 3.193.697L12 24l1.334-1.436c1.308-.322 1.744-.344 3.191-.697 2.865-.737 5.95-3.346 5.95-7.334 0-2.767-1.272-3.336-1.272-5.828 0-.9.191-1.788.567-2.639l.812-1.843-1.914-.565c-.585-.172-1.014-.624-1.277-1.344L18.545 0l-1.887 1.563c-.5.414-1.006.623-1.506.623-.668 0-1.429-.326-1.937-.829L12 .157l-1.215 1.2c-.508.503-1.269.829-1.937.829-.5 0-1.006-.21-1.506-.623L5.455 0zm.14.523 1.546 1.28c.508.42 1.09.697 1.707.697.827 0 1.646-.414 2.158-.92L12 .596l.996.984c.512.506 1.33.92 2.156.92.617 0 1.199-.276 1.707-.697l1.545-1.28.694 1.899c.298.817.796 1.335 1.48 1.537l1.572.463-.668 1.517a6.856 6.856 0 0 0-.591 2.766c0 2.591 1.271 3.108 1.271 5.828 0 3.643-2.711 6.257-5.713 7.03-1.484.375-2.177.413-3.283.722C13.022 22.436 12 23.54 12 23.54s-1.022-1.103-1.166-1.254c-1.106-.31-1.797-.347-3.281-.723-3.003-.772-5.715-3.386-5.715-7.029 0-2.72 1.271-3.237 1.271-5.828a6.87 6.87 0 0 0-.591-2.766L1.85 4.422l1.572-.463c.685-.202 1.183-.72 1.482-1.537L5.596.523zM12 1.607s-1.25 1.616-3.152 1.616c-1.475 0-2.93-1.498-2.93-1.498-.658 2.949-3.084 3.16-3.084 3.16s.988 1.746.988 3.814c0 2.654-1.27 3.406-1.27 5.834 0 2.675 1.833 5.482 5.178 6.328 1.59.402 2.687.504 3.495.795.103.097.775.826.775.826s.672-.729.775-.826c.808-.291 1.905-.393 3.495-.795 3.344-.846 5.177-3.653 5.177-6.328 0-2.428-1.267-3.18-1.267-5.834 0-2.068.986-3.814.986-3.814s-2.426-.211-3.084-3.16c0 0-1.455 1.498-2.93 1.498C13.251 3.223 12 1.607 12 1.607zm0 1.01s1.258 1.33 3.152 1.33c1.512 0 2.608-1.021 2.608-1.021.769 2.09 2.42 2.422 2.42 2.422s-.715 1.459-.715 3.351c0 2.809 1.27 3.623 1.27 5.834 0 3.091-2.41 5.058-4.643 5.625-1.769.45-2.925.5-3.701.875 0 0-.284.258-.391.377-.107-.119-.389-.377-.389-.377-.776-.375-1.934-.426-3.703-.875-2.233-.567-4.642-2.534-4.642-5.625 0-2.211 1.27-3.025 1.27-5.834 0-1.892-.716-3.351-.716-3.351s1.651-.333 2.42-2.422c0 0 1.096 1.021 2.608 1.021 1.894 0 3.152-1.33 3.152-1.33zm0 1.06c-.632.465-1.737 1.08-3.152 1.08-.934 0-1.729-.315-2.29-.628A4.515 4.515 0 0 1 4.862 5.79c.224.67.485 1.708.485 2.908 0 2.313-.79 3.396-1.123 4.705l11.582-8.697c-.209.033-.427.05-.653.05-1.414 0-2.52-.615-3.152-1.08zm5.674.805L4.08 14.69c.065 2.008 1.362 3.472 2.844 4.233l11.828-8.883c-.061-.4-.098-.84-.098-1.34 0-1.2.26-2.237.485-2.908a4.438 4.438 0 0 1-1.465-1.309zm-1.666 2.153v3.398l1.8-1.351s-.06.433 0 1.164l-2.822 2.12V8.304c0-.518-.494-.532-.494-.532l1.516-1.136zm-1.871 1.404v4.565l-.975.73v-1.668l-1.121.842v1.67l-1.023.767v-3.662c0-.518-.495-.531-.495-.531l1.518-1.139V11.3l1.121-.842V8.77l.975-.73zm4.838 3.012L7.949 19.33c.053.014.105.029.158.042 1.401.357 3.116.54 3.633.836.117.085.26.236.26.236s.143-.15.26-.236c.517-.296 2.232-.48 3.633-.836 1.941-.493 4.03-2.216 4.03-4.84 0-1.307-.573-2.168-.948-3.482zm-8.852.002v4.564l-1.053.791-1.133-1.738v2.59l-.996.746v-3.662c0-.518-.494-.531-.494-.531l1.41-1.06L9.13 14.7v-2.898l.994-.748zm10.346 9.799a.818.818 0 1 0 0 1.637.818.818 0 0 0 0-1.637zm0 .175a.643.643 0 1 1 0 1.285.643.643 0 0 1 0-1.285zm-.336.176v.934h.176v-.38h.125l.177.38h.194l-.184-.395a.276.276 0 0 0 .184-.262.277.277 0 0 0-.278-.277h-.394zm.176.176h.218a.101.101 0 1 1 0 .203h-.218v-.203z", "www.nba.com": "M9.19 0a2.486 2.486 0 0 0-2.485 2.484v19.029A2.488 2.488 0 0 0 9.19 24h5.615a2.493 2.493 0 0 0 2.49-2.487V2.484A2.488 2.488 0 0 0 14.81 0zm0 .584h3.21c-.62.237-.707.508-.73 1.366-.105.01-.325-.087-.25.434 0 0 .043.346.18.286-.133.918.023.99-.93 1.031l-.047.067c-.95.093-1.25-.027-2.05 1.603 0 0-.207.505-.268.714-.197.415-.674 1.328-.819 1.919-.046.2-.14.264-.01.553.185.417-.124.527.95.496V9.3s-.286.247-.346.398c-.061.147-.226.89-.22 1.237.019.917.767 1.683.992 2.597l.492.07c.282.634 1.495 2.355 1.743 2.582.057.159.365.355.545.551.149.141 1.025 1.1 2.054 1.692-.007-.001.164.344.249.618-.342.275.32.777.52 1.609.012.107-.19.222.114.495-.022 1.256-.402 1.918.241 2.266H9.191a1.9 1.9 0 0 1-1.9-1.901V2.486a1.9 1.9 0 0 1 1.9-1.902zm3.804.002h1.815a1.9 1.9 0 0 1 1.897 1.898v9.193a1.653 1.653 0 0 0-.22-.397c0-.255-.272-.249-.346-.344-.07-.081.067-.128-.407-.235-.09-.05-.158-.747-.158-.747-.07-.447-.229-.754-.467-1.227-.12-.243-.177-1.001-.305-1.386.071-1.767-.493-2.28-.95-2.569-.174-.11-.262-.191-.433-.29l-.005-.082c-.133-.126-.402-.264-.623-.362-.068-.07-.037-.22.01-.276.15-.02.348-.356.513-.703.129.009.174-.118.214-.19.138-.222.288-.413.096-.542.435-.777.154-1.301-.08-1.321-.095-.195-.26-.316-.551-.42zm.551 6.338c.06.319.34 1.929.456 2.187.123.259.535 1.05.73 1.54a1.69 1.69 0 0 0-1.294 1.646 1.692 1.692 0 0 0 1.693 1.691 1.692 1.692 0 0 0 1.576-1.066v8.59a1.887 1.887 0 0 1-1.598 1.877h-.017c.833-.502.319-1.46.16-2.022-.012-.033.014-.074.026-.1.045-.08-.045-.257-.045-.257-.098-.09-.127-.561-.182-.772-.089-.358.157-.971.157-1.18 0-.206-.156-.491-.445-.858-.069-.078-.276-1.86-.462-2.313-.258-.623-.339-.526-.64-1.266-.24-.525-.055-1.295-.59-3.085.005.006.12-.113.12-.113s-.422-1.55-.561-1.975c-.14-.426-.385-.456-.385-.456s.002-.172.012-.216c.02-.07.516-1.367.558-1.407.001-.03.717-.514.731-.445Z", "www.mlb.com": "M22.003 5.53a1.988 1.988 0 011.99 1.827l.007.177v8.927a2.007 2.007 0 01-1.848 2.002l-.15.006H2.002a2.003 2.003 0 01-1.42-.586 1.979 1.979 0 01-.575-1.245L0 16.46V7.535a1.994 1.994 0 01.583-1.427 2.016 2.016 0 011.242-.57l.176-.007h20.002zm-7.5.703H2.001a1.312 1.312 0 00-.926.375 1.299 1.299 0 00-.374.926v8.927a1.282 1.282 0 00.374.922c.246.245.579.383.926.384h8.116a92.275 92.275 0 00-.495-.843H8.66c0-2.402.812-3.73 1.784-3.995.133-.024.07-.68-.1-.88h-.561c-.09 0-.038-.169-.038-.169l.456-.972-.062-.266H8.455l1.383-.967c.064-2.55 2.68-2.748 4.255-1.686.937.62 1.008 1.849.937 2.698-.012.054-.244.018-.244.018s-.16.937.257.937h1.838c.749-.03 1.472.478 1.472.478l.176-.643-4.026-5.244zm7.5 0h-5.59l3.207 5.36.296.038.187.245v.229l.202.041.188.255v.221l.21.037.211.23v.51c.252.228.536.418.843.563.283.108.315.562.486.803.213.352.505.493.444.69-.143.526-.682 1.414-1.184 1.456h-1.986v.85h2.488a1.3 1.3 0 001.294-1.311V7.534h-.002a1.285 1.285 0 00-1.294-1.3zM4.022 14.404a.888.888 0 01-.638 1.513.879.879 0 01-.88-.888.888.888 0 011.518-.625z", "www.premierleague.com": "M11.176 0s-.681 1.938-.867 2.527C9.844 2.202 8.386 1.194 7.78.775c.14.806.356 2.124.403 2.403-.124-.093-.821-.698-1.875-1.194.589.682 1.008 1.736 1.271 2.588a10.566 10.566 0 0 1 5.238-1.379c.977 0 1.94.14 2.854.403.093-.884.279-1.968.682-2.758-.915.728-1.474 1.503-1.551 1.596-.031-.186-.093-1.52-.17-2.434-.372.403-1.8 2.016-2.063 2.264C12.384 1.938 11.176 0 11.176 0zm1.674 3.86c-1.674 0-3.3.386-4.696 1.115.713.046 1.224.668 1.395 1.164-.558-.45-1.442-.667-1.985-.078-.511.589-.464 1.688.047 2.572-1.193-.605-1.194-2.185-.775-2.867A10.392 10.392 0 0 0 3.61 9.594l1.07.172c-1.24 1.426-2.107 3.953-2.107 5.146l1.75-.543c-.31 1.054-.401 4.602.653 6.385 0 0 1.38-.96 2.945-3.363.65 2.17.356 3.985 0 5.767 2.82 1.581 6.09.696 8.012-.683l.357 1.35c2.248-1.489 3.488-3.628 3.72-6.124l.837.93c1.286-3.829.28-6.883-1.565-9.502l-.078.637-.79-.87s.17-.077.31-.263c.03-.078-.046-.495-.371-.774-.31.078-.56.264-.684.45a3.222 3.222 0 0 0-.93-.543c.062.077.604.79.65 1.007.466.388 1.102.837 1.52 1.395-.34-.403-1.984-.497-2.728-.078 0 0-.744-.868-1.426-1.473-.14-.511.326-.96.326-.96s-.48-.03-.93.42c-.682-.512-1.55-.745-1.55-.745-.961.14-1.612.82-1.612.82.217.14.512.327.776.42.511.217 1.006.139 1.332.139.263 0 .636.078.636.078s.635.495 1.565 1.565c-1.426-.574-2.915.062-3.969-.45-1.24-.62-1.146-1.595-1.146-1.595s-.836-.11-.836-.141c0 0 .618-.82 1.548-1.1l-.464-.402c.558-.465 1.534-1.085 3.115-1.24 0 0 .683.262 2.11 1.285.232-.326.308-1.008.308-1.008.728.248 2.217 1.333 2.806 1.984-.325-.759-.559-1.223-.636-2.013-.357-.357-1.24-1.101-3.069-1.551.295.605.264 1.115.264 1.115-.34-.45-1.055-1.146-1.55-1.332-.295-.015-.605-.047-.93-.047zm3.271 7.068a4.323 4.323 0 0 0 1.256.697v1.348c-.465.403-1.985 1.675-3.008 1.566-.573-1.1-1.115-2.107-1.115-2.107s1.565-1.318 2.867-1.504zm2.975.031c.465 1.131.59 2.48.078 3.379-.28-.605-.636-.947-1.008-1.35v-1.347s.418-.264.93-.682zm-.977 3.395c.465.511.559 1.068.559 1.068-.202 1.131-.836 1.846-1.301 2.14.046-.821-.172-1.519-.172-1.519-.34.372-1.13.743-1.596.836l-.697-1.3c.822-.032 2.201-1.194 2.201-1.194l1.006-.031z", "www.apple.com": "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701", "support.apple.com": "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701", "www.samsung.com": "M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522", "www.mi.com": "M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z", "www.oppo.com": "M2.85 12.786h-.001C1.639 12.774.858 12.2.858 11.321s.781-1.452 1.99-1.465c1.21.013 1.992.588 1.992 1.465s-.782 1.453-1.99 1.465zm.034-3.638h-.073C1.156 9.175 0 10.068 0 11.32s1.156 2.147 2.811 2.174h.073c1.655-.027 2.811-.921 2.811-2.174S4.54 9.175 2.885 9.148zm18.27 3.638c-1.21-.012-1.992-.587-1.992-1.465s.782-1.452 1.991-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.035-3.638h-.073c-1.655.027-2.811.92-2.811 2.173s1.156 2.147 2.81 2.174h.074C22.844 13.468 24 12.574 24 11.32s-1.156-2.146-2.811-2.173zm-6.126 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.036-3.638h-.073c-.789.013-1.464.222-1.955.574v-.37h-.857v5.5h.857v-1.931c.49.351 1.166.56 1.954.574h.074c1.655-.027 2.81-.921 2.81-2.174s-1.155-2.146-2.81-2.173zm-6.144 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.037-3.638H8.92c-.789.013-1.464.222-1.955.574v-.37h-.856v5.5h.856v-1.931c.491.351 1.166.56 1.955.574a3.728 3.728 0 0 0 .073 0c1.655-.027 2.811-.921 2.811-2.174s-1.156-2.146-2.81-2.173z", "www.honor.com": "M2.601 9.753v1.823H.807V9.753H0v4.498h.807v-1.874h1.794v1.874h.807V9.753h-.807Zm18.671.801h.898c.369 0 .667.297.667.662a.665.665 0 0 1-.667.663h-.898v-1.325Zm-.806-.801v4.498h.806v-2.002l1.68 2.002H24l-1.376-1.64a1.462 1.462 0 0 0-.444-2.858h-1.716.002Zm-7.63-.014v2.807l-1.959-2.807h-.644v4.498h.807v-2.82l1.968 2.82h.633V9.739h-.805Zm-7.532 2.26c0-.832.68-1.506 1.517-1.506A1.51 1.51 0 0 1 8.337 12c0 .832-.679 1.506-1.516 1.506-.403 0-.789-.159-1.073-.441A1.504 1.504 0 0 1 5.304 12v-.001ZM4.497 12c0 .933.566 1.774 1.434 2.132.869.357 1.868.16 2.533-.5.664-.66.863-1.653.503-2.515a2.324 2.324 0 0 0-2.146-1.425 2.316 2.316 0 0 0-2.323 2.307L4.497 12Zm11.04-.001a1.513 1.513 0 0 1 1.518-1.506c.838 0 1.516.675 1.516 1.507a1.513 1.513 0 0 1-1.518 1.506c-.402 0-.788-.159-1.072-.441a1.5 1.5 0 0 1-.444-1.066ZM14.73 12c0 .933.566 1.774 1.434 2.132.868.357 1.868.16 2.532-.5.665-.66.864-1.653.504-2.515a2.325 2.325 0 0 0-2.147-1.425 2.316 2.316 0 0 0-2.323 2.307V12Z", "consumer.huawei.com": "M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z", "www.nokia.com": "M16.59 9.348v5.304h.796V9.348Zm-8.497-.09c-1.55 0-2.752 1.127-2.752 2.742 0 1.687 1.202 2.742 2.752 2.742 1.55 0 2.754-1.055 2.751-2.742a2.72 2.72 0 0 0-2.751-2.742ZM10.05 12c0 1.195-.876 1.987-1.957 1.987-1.082 0-1.958-.792-1.958-1.987 0-1.174.876-1.987 1.958-1.987 1.08 0 1.957.813 1.957 1.987zM0 9.176v5.476h.812v-3.619l4.218 3.79v-1.135zM11.442 12l2.952 2.652h1.184L12.622 12l2.956-2.652h-1.184ZM24 14.652h-.875l-.64-1.175h-2.898l-.64 1.175h-.875l1.06-1.958h2.937l-1.465-2.72.432-.798Z", "www.sony.com": "M8.5505 9.8881c.921 0 1.6574.2303 2.2209.7423.3848.3485.5999.8454.5939 1.3665a1.9081 1.9081 0 0 1-.5939 1.3726c-.5272.4848-1.3483.7423-2.221.7423-.8725 0-1.6785-.2575-2.2148-.7423-.3908-.3485-.609-.8484-.603-1.3726 0-.518.2182-1.015.603-1.3665.5-.4545 1.3847-.7423 2.2149-.7423zm.003 3.6692c.4606 0 .8878-.1606 1.1878-.4575.2999-.2999.4332-.6605.4332-1.1029 0-.4242-.1484-.821-.4333-1.1029-.2938-.2908-.7332-.4545-1.1877-.4545s-.8938.1637-1.1907.4545c-.2848.2818-.4333.6787-.4333 1.103-.006.409.1485.806.4333 1.1029.2969.2939.7332.4575 1.1907.4575zm-4.8418-1.9665c.1605.0424.315.094.4666.1636a1.352 1.352 0 0 1 .3787.2576c.197.206.309.4817.306.7665a.9643.9643 0 0 1-.3787.7788 2.0662 2.0662 0 0 1-.709.3485 3.7231 3.7231 0 0 1-1.1938.1697c-.352 0-.5467-.0406-.8138-.0962l-.077-.016c-.294-.0666-.5817-.1575-.8575-.2787a.0695.0695 0 0 0-.0424-.0121c-.0454 0-.0818.0394-.0818.0848v.203H.1212v-1.4786h.5242a.7559.7559 0 0 0 .1363.418c.2121.2607.4394.3607.6575.4395.3666.1212.7514.1848 1.1362.1969.5526 0 .8756-.134.9455-.163l.009-.0037.0062-.0023c.0616-.0226.3119-.1143.3119-.3916 0-.2743-.2338-.334-.387-.373l-.022-.0058c-.1708-.046-.562-.0872-.9897-.1323l-.1526-.016c-.4848-.0515-.9696-.1273-1.1968-.1758-.4977-.1097-.6942-.2917-.816-.4045l-.0082-.0076A1.0192 1.0192 0 0 1 0 11.1608c0-.497.3394-.797.7575-.9817.4454-.2.9756-.288 1.4392-.288.8211.0031 1.4877.2697 1.727.394.097.0515.1455-.0121.1455-.0606v-.1484h.5272v1.2876h-.4727a.9056.9056 0 0 0-.2939-.4909 1.289 1.289 0 0 0-.297-.1787c-.3968-.1667-.821-.2515-1.2513-.2455-.4423 0-.8665.085-1.0786.2153-.1333.0818-.2.1848-.2.306 0 .1727.1454.2424.2182.2636.1967.0597.6328.103.972.1369.0736.0073.1426.0142.2036.0206.3272.0334 1.012.1243 1.315.2zm18.1673-.9966v-.4787H24v.4696h-.4757c-.1727 0-.2424.0334-.3727.1788l-1.4271 1.63a.098.098 0 0 0-.0182.0698v.7423a1.106 1.106 0 0 0 .0121.103.1496.1496 0 0 0 .1.0909.9368.9368 0 0 0 .1303.009h.4848v.4698h-2.5724v-.4697h.4606a.9343.9343 0 0 0 .1302-.0091.1627.1627 0 0 0 .1031-.091.5626.5626 0 0 0 .009-.1v-.7422c0-.0242 0-.0242-.0333-.0636a606.7592 606.7592 0 0 0-1.4119-1.6028c-.0758-.0788-.2061-.2061-.406-.2061h-.4576v-.4696h2.5876v.4696h-.3121c-.0697 0-.1182.0697-.0576.1455 0 0 .8696 1.0392.8787 1.0513.0091.0122.0152.0122.0273.003.0121-.009.8938-1.0453.8999-1.0543a.0912.0912 0 0 0-.0182-.1273.1095.1095 0 0 0-.0606-.0182zm-6.284-.0031h.4848c.2212 0 .2606.0848.2636.2909l.0273 1.5664-2.5815-2.324H11.944v.4697h.412c.297 0 .3182.1636.3182.309v2.2138c.0004.1285.0009.295-.1818.295h-.506v.4667h2.1634v-.4697h-.5273c-.212 0-.2211-.097-.2242-.303v-1.8816l2.9724 2.6511h.7575l-.0394-2.9966c.003-.218.0182-.2908.2424-.2908h.4726v-.4697H15.595Z", "www.asus.com": "M23.904 10.788V9.522h-4.656c-.972 0-1.41.6-1.482 1.182v.018-1.2h-1.368v1.266h1.362zm-6.144.456l-1.368-.078v1.458c0 .456-.228.594-1.02.594H14.28c-.654 0-.93-.186-.93-.594v-1.596l-1.386-.102v1.812h-.03c-.078-.528-.276-1.14-1.596-1.23L6 11.22c0 .666.474 1.062 1.218 1.14l3.024.306c.24.018.414.09.414.288 0 .216-.18.24-.456.24H5.946V11.22l-1.386-.09v3.348h5.646c1.26 0 1.662-.654 1.722-1.2h.03c.156.864.912 1.2 2.19 1.2h1.41c1.494 0 2.202-.456 2.202-1.524zm4.398.258l-4.338-.258c0 .666.438 1.11 1.182 1.17l3.09.24c.24.018.384.078.384.276 0 .186-.168.258-.516.258h-4.212v1.29h4.302c1.356 0 1.95-.474 1.95-1.554 0-.972-.534-1.338-1.842-1.422zm-10.194-1.98h1.386v1.266h-1.386zM3.798 11.07l-1.506-.15L0 14.478h1.686zm7.914-1.548h-4.23c-.984 0-1.416.612-1.518 1.2v-1.2H3.618c-.33 0-.486.102-.642.33l-.648.936h9.384Z", "www.acer.com": "M23.943 9.364c-.085-.113-.17-.198-.595-.226-.113 0-.453-.029-1.048-.029-1.56 0-2.636.482-3.175 1.417.142-.935-.765-1.417-2.749-1.417-2.324 0-3.798.935-4.393 2.834-.226.709-.226 1.276-.056 1.73h-.567c-.425.027-.992.056-1.36.056-.85 0-1.39-.142-1.588-.425-.17-.255-.17-.737.057-1.446.368-1.162 1.247-1.672 2.664-1.672.737 0 1.445.085 1.445.085.085 0 .142-.113.142-.198l-.028-.085-.057-.397c-.028-.255-.227-.397-.567-.453-.311-.029-.567-.029-.907-.029h-.028c-1.842 0-3.146.624-3.854 1.814.255-1.219-.596-1.814-2.551-1.814-1.105 0-1.9.029-2.353.085-.368.057-.595.199-.68.454l-.17.51c-.028.085.029.142.142.142.085 0 .425-.057.992-.086a24.816 24.816 0 0 1 1.672-.085c1.077 0 1.559.284 1.389.822-.029.114-.114.199-.255.227-1.02.17-1.842.284-2.438.369-1.7.226-2.692.736-2.947 1.587-.369 1.162.538 1.728 2.72 1.728 1.078 0 2.013-.056 2.75-.198.425-.085.652-.17.737-.453l.396-1.304c-.028 1.304.85 1.955 2.721 1.955.794 0 1.559-.028 1.927-.085.369-.056.567-.141.652-.425l.085-.396c.397.623 1.276.935 2.608.935 1.417 0 2.239-.029 2.465-.114a.523.523 0 0 0 .369-.311l.028-.085.17-.539c.029-.085-.028-.142-.142-.142l-.906.057c-.596.029-1.077.057-1.418.057-.651 0-1.076-.057-1.332-.142-.368-.142-.538-.397-.51-.822l2.863-.368c1.275-.17 2.154-.567 2.579-1.19l-.992 3.315c-.028.057 0 .114.028.142.029.028.085.057.199.057h1.19c.198 0 .283-.114.312-.199l1.048-3.656c.142-.481.567-.708 1.36-.708.71 0 1.22 0 1.56.028h.028c.057 0 .17-.028.255-.17l.17-.51c0-.085 0-.17-.057-.227zM4.841 13.73c-.368.057-.907.085-1.587.085-1.219 0-1.729-.255-1.587-.737.113-.34.425-.567.935-.624l2.75-.368zm12.669-2.95c-.114.369-.652.624-1.616.766l-2.295.311.056-.198c.199-.624.454-1.02.794-1.247.34-.227.907-.34 1.7-.34 1.05.028 1.503.255 1.36.708Z", "www.lenovo.com": "M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z", "www.intel.com": "M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.39-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.193v-1.416h-1.193V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.273c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.248zm-16.297.118v6.256h1.651v-6.256zm16.278 1.286c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z", "www.amd.com": "M18.324 9.137l1.559 1.56h2.556v2.557L24 14.814V9.137zM2 9.52l-2 4.96h1.309l.37-.982H3.9l.408.982h1.338L3.432 9.52zm4.209 0v4.955h1.238v-3.092l1.338 1.562h.188l1.338-1.556v3.091h1.238V9.52H10.47l-1.592 1.845L7.287 9.52zm6.283 0v4.96h2.057c1.979 0 2.88-1.046 2.88-2.472 0-1.36-.937-2.488-2.747-2.488zm1.237.91h.792c1.17 0 1.63.711 1.63 1.57 0 .728-.372 1.572-1.616 1.572h-.806zm-10.985.273l.791 1.932H2.008zm17.137.307l-1.604 1.603v2.25h2.246l1.604-1.607h-2.246z", "www.nvidia.com": "M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z", "www.qualcomm.com": "M12 0C6.22933 0 1.5761 4.48645 1.5761 10.47394c0 6.00417 4.65323 10.47394 10.4239 10.47394.98402 0 1.93468-.13343 2.8353-.3836l1.13412 2.9187c.11675.31688.35025.51702.7672.51702h1.80125c.43364 0 .75052-.28353.55038-.83391l-1.46768-3.81932c2.88534-1.81793 4.80333-5.03683 4.80333-8.8895C22.4239 4.48644 17.77067 0 12 0m4.53648 16.5615l-1.31758-3.41904c-.11675-.28353-.35024-.55038-.85059-.55038h-1.71786c-.43363 0-.7672.28353-.56706.83391l1.73454 4.48645c-.56706.1501-1.18416.21682-1.81793.21682-4.2196 0-7.22168-3.31897-7.22168-7.65532C4.77832 6.1376 7.7804 2.81862 12 2.81862s7.22168 3.31898 7.22168 7.65532c0 2.5351-1.01737 4.70327-2.6852 6.08756", "www.mediatek.com": "M3.863 8.996c-.296 0-.664.21-.815.467L.064 14.537c-.15.257-.029.467.267.467h19.805c.297 0 .665-.21.816-.467l2.983-5.074c.15-.257.03-.467-.268-.467zm3.41 1.975h1.09l-.232.402h-.776c-.238 0-.312.093-.312.338v.807h1.37l-.233.402H6.502v-1.197c0-.589.307-.752.771-.752zm1.444 0h.937c.703 0 1.002.27 1.002.959 0 .73-.301.99-.976.99h-.963zm7.832 0h1.09l-.233.402h-.775c-.239 0-.313.093-.313.338-.004.264-.002.539-.002.807h1.372l-.233.402h-1.678v-1.197c0-.589.308-.752.772-.752zm-11.567.004v.986l.569-.984.65-.002v1.941h-.547v-1.191l-.672 1.191h-.546v-1.191l-.688 1.19h-.535l1.121-1.938zm5.98 0h.546v1.941h-.545zm1.798 0h.781v1.941h-.553v-1.383l-.797 1.383h-.552zm1.256 0h1.714l-.232.404h-.504v1.537h-.533v-1.537h-.68zm3.873 0h.547v1.941h-.547zm1.345 0h.545l-.558.968-.002.004h.002l.558.969h-.545l-.56-.97zm-9.994.398v1.145h.297c.432 0 .567-.104.567-.586 0-.483-.135-.559-.567-.559zm-1.847.416h.87l-.185.318h-.86zm9.255 0h.872l-.186.318h-.86Z", "www.steelseries.com": "M14.08008 0c-1.00234 0-1.8125.80893-1.8125 1.8086v2.57226c-4.01871.7444-7.19505 3.9119-7.93946 7.91992H1.8125c-1.001 0-1.8125.80698-1.8125 1.80664 0 .99833.8115 1.8086 1.8125 1.8086h2.51563C5.18077 20.5094 9.22875 24 14.08008 24 19.54884 24 24 19.56148 24 14.10742c0-4.83662-3.50067-8.87524-8.10742-9.72656V1.80859C15.89258.80893 15.08108 0 14.08008 0ZM4.69336 3.17578c-1.00368 0-1.8164.80955-1.8164 1.81055 0 .99966.81272 1.8125 1.8164 1.8125 1.001 0 1.8164-.81284 1.8164-1.8125 0-1.001-.8154-1.81055-1.8164-1.81055zm9.38672 4.65625c3.46809 0 6.29297 2.81398 6.29297 6.2754 0 3.46006-2.82488 6.27734-6.29297 6.27734-3.46943 0-6.29297-2.81728-6.29297-6.27735 0-3.4614 2.82354-6.27539 6.29297-6.27539zm-.01758 2.4043c-2.14634 0-3.89258 1.73986-3.89258 3.88086S11.91616 18 14.0625 18c2.14634 0 3.89258-1.74182 3.89258-3.88281 0-2.141-1.74624-3.88086-3.89258-3.88086zm0 2.7168c.6455 0 1.16797.51989 1.16797 1.16406 0 .64283-.52246 1.16797-1.16797 1.16797-.64417 0-1.16992-.52514-1.16992-1.16797 0-.64417.52575-1.16407 1.16992-1.16407z", "www.tp-link.com": "M15.185 0C10.218 0 6.25 3.984 6.25 8.903V10.8h4.99V8.903c0-2.135 1.736-3.863 3.946-3.863 2.187 0 3.708 1.536 3.708 3.815 0 2.257-1.64 3.912-3.827 3.912h-1.878v5.039h1.878c4.874 0 8.819-4.007 8.819-8.952C23.885 3.72 20.2 0 15.185 0zM.115 12.6v4.103c0 .624.523 1.248 1.236 1.248h4.753v4.801c0 .624.523 1.248 1.236 1.248h4.065V12.6Z", "www.netgear.com": "M11.496 12.459h.678c-.035.362-.296.545-.67.545-.566 0-.849-.496-.849-.982 0-.479.244-.991.811-.991.347 0 .598.2.716.499l.817-.324c-.285-.588-.813-.88-1.493-.88-1.068 0-1.746.672-1.746 1.691 0 .987.699 1.657 1.74 1.657.555 0 1.017-.186 1.341-.616.295-.391.329-.782.338-1.24h-1.683v.641ZM6.86 11.122h.833v2.449h.874v-2.449h.834v-.692H6.86v.692Zm-4.565 1.229h-.009L.861 10.43H0v3.141h.861v-1.924H.87l1.425 1.924h.861V10.43h-.861v1.921Zm15.414-1.921-1.157 3.141h.889l.19-.578h1.149l.189.578h.889l-1.156-3.141h-.993ZM4.174 13.571h2.098v-.691H5.036v-.543h1.185v-.69H5.036v-.525h1.236v-.692H4.174v3.141Zm9.761 0h2.099v-.691h-1.237v-.543h1.185v-.69h-1.185v-.525h1.237v-.692h-2.099v3.141Zm8.954-2.174c0-.67-.497-.967-1.15-.967h-1.34v3.141h.86v-1.208h.062l.785 1.208h1.046l-.987-1.287c.47-.079.724-.453.724-.887Zm-5.054.971.358-1.096h.024l.359 1.096h-.741Zm3.646-.53h-.222v-.782h.247c.282 0 .522.049.522.391s-.265.391-.547.391Zm2.133-1.408c-.202 0-.386.157-.386.378 0 .218.186.38.386.38.202 0 .386-.16.386-.38 0-.225-.18-.378-.386-.378Zm0 .688c-.164 0-.315-.13-.315-.31 0-.183.149-.311.316-.311.164 0 .316.132.316.311 0 .183-.15.31-.317.31Zm.184-.404c0-.104-.101-.122-.174-.122h-.161v.416h.11v-.164h.033l.075.164h.121l-.089-.182c.049-.016.085-.054.085-.112Zm-.185.061h-.04v-.111h.033c.037 0 .079.006.079.057 0 .045-.039.054-.072.054Z", "www.qnap.com": "M1.3164 9.955C.438 9.955 0 10.3094 0 11.0177v1.9512c0 .704.438 1.0566 1.3164 1.0566h2.5703c0-.0061.1487.0049.377-.0293-.2145-.3087-.6112-.6434-.9825-.9121l-.0683-.0488H1.6133v-2.1133H3.744v1.793c.6399.1993 1.0793.4554 1.379.6992.0507-.1283.0761-.2763.0761-.4454v-1.9511c0-.6699-.3928-1.0238-1.1758-1.0606v-.002zm4.9649.0528c-.1551 0-.274.044-.3575.1309-.1468.1535-.1164.3461-.1308.3535v3.5176h1.4453s-.0081-1.8582-.0117-2.4063c.0062-.036.0323-.088.1425-.0742 0 0 .0426.0012.0606.0332.2786.445 2.1035 2.4473 2.1035 2.4473h1.5v-4.002H9.5703v2.3281c-.022.0535-.095.044-.1308.006-.258-.399-1.2508-1.7643-1.5684-2.1993-.0202-.0243-.1248-.1348-.3555-.1348Zm6.584 0c-.3665 0-.6468.0763-.8438.2305-.202.1592-.3027.371-.3027.6387v3.1328h1.5273v-1.0664h2.1406v1.0664h1.5293V10.877c0-.2711-.0993-.4848-.2969-.6387-.197-.1542-.4793-.2305-.8457-.2305zm5.9179 0c-.366 0-.6481.0778-.8457.2324-.197.1533-.2976.361-.3027.6192v3.1504h1.5293v-1.045h2.4707c.6714 0 1.0078-.268 1.0078-.8085V10.873c0-.3081-.0845-.529-.248-.664-.2801-.2223-.743-.1877-.7032-.2012zm4.7246.0723c-.248.0126-.4473.2195-.4473.4707 0 .259.2116.4687.4707.4687A.4684.4684 0 0 0 24 10.5508c0-.2593-.2096-.4707-.4688-.4707-.008 0-.0154-.0004-.0234 0zm.002.0683c.0068-.0003.0146 0 .0215 0 .2213.0007.3998.1813.4004.4024a.3996.3996 0 0 1-.4004.3984c-.221-.0005-.4001-.1777-.4004-.3984.0003-.2142.1675-.391.379-.4024zm-.1894.1407v.5332h.0722v-.2364c.0404-.0023.081.0013.1211.002.0326.0073.0642.0456.0684.0508.0452.0579.0807.1224.121.1836h.088l-.0918-.1445a.3512.3512 0 0 0-.0586-.0703.1786.1786 0 0 0-.043-.0274c.0514-.007.0887-.023.1133-.0488.0434-.0465.05-.1157.0137-.1758-.0217-.036-.0561-.0664-.166-.0664zm.0722.0586h.168c.1513 0 .134.1407.0586.168-.0737.0188-.1513.0064-.2266.0097zm-10.1465.7011h2.1407v1.1582H13.246zm5.8965 0h1.9434v1.0371h-1.9434zm-16.3574 1.539c.4791.3043 1.3518.9071 1.6406 1.4571h1.0879c-.1858-.3314-.814-1.1293-2.7285-1.457Z"});
+const marksPlus={"9to5mac.com": 0, "www.academia.edu": 1, "adamas.ru": 2, "aif.ru": 3, "www.ana.co.jp": 4, "www.androidpolice.com": 5, "appleinsider.ru": 6, "www.askona.ru": 7, "www.audacityteam.org": 8, "www.avtovokzaly.ru": 9, "www.bahn.de": 10, "bookmarkos.com": 11, "www.calculatorsoup.com": 12, "www.cambridge.org": 13, "www.census.gov": 14, "www.championat.com": 15, "citydrive.ru": 16, "cloudinary.com": 17, "www.cnews.ru": 18, "www.connectedpapers.com": 19, "daily.afisha.ru": 20, "delimobil.ru": 21, "www.delta.com": 22, "www.disneyplus.com": 23, "www.divan.ru": 24, "dtf.ru": 25, "dubble.so": 26, "earth.nullschool.net": 27, "www.easyjet.com": 28, "easyretro.io": 29, "www.enchant.com": 30, "www.engadget.com": 31, "www.expedia.com": 32, "www.f1news.ru": 33, "ffmpeg.org": 34, "fibery.com": 35, "www.finnair.com": 36, "www.flexclip.com": 37, "www.flixbus.com": 38, "flysmartavia.com": 39, "fonts.bunny.net": 40, "www.frontiersin.org": 41, "www.geographyrealm.com": 42, "www.gumlet.com": 43, "handbrake.fr": 44, "home.cern": 45, "www.hostelworld.com": 46, "www.hotels.com": 47, "icedrive.net": 48, "www.iguides.ru": 49, "www.image-charts.com": 50, "imagekit.io": 51, "www.interfax.ru": 52, "internxt.com": 53, "www.iphones.ru": 54, "www.ixbt.com": 55, "www.jpl.nasa.gov": 56, "www.jstor.org": 57, "www.kapwing.com": 58, "kdenlive.org": 59, "kraken.io": 60, "www.latex-project.org": 61, "www.macrumors.com": 62, "www.maxidom.ru": 63, "mconverter.eu": 64, "mindmup.com": 65, "naked-science.ru": 66, "www.nhm.ac.uk": 67, "www.noaa.gov": 68, "obsproject.com": 69, "www.omio.com": 70, "www.openshot.org": 71, "www.paramountplus.com": 72, "polka.academy": 73, "www.popsci.com": 74, "proto.io": 75, "pulse.red": 76, "pumble.com": 77, "quant-ux.com": 78, "www.quantamagazine.org": 79, "quickchart.io": 80, "raindrop.io": 81, "rb.ru": 82, "www.regard.ru": 83, "www.renderforest.com": 84, "www.researchgate.net": 85, "rg.ru": 86, "ria.ru": 87, "www.ruttl.com": 88, "www.sciencealert.com": 89, "sirv.com": 90, "www.skoltech.ru": 91, "sokolov.ru": 92, "www.spacex.com": 93, "www.spbstu.ru": 94, "www.sports.ru": 95, "www.statista.com": 96, "taiga.io": 97, "teamplify.com": 98, "techcrunch.com": 99, "www.techinsider.ru": 100, "www.thetrainline.com": 101, "www.theverge.com": 102, "www.tomshardware.com": 103, "transloadit.com": 104, "trial-sport.ru": 105, "www.tripit.com": 106, "tweek.so": 107, "www.twicpics.com": 108, "twist.com": 109, "userforge.com": 110, "www.veed.io": 111, "www.videolan.org": 112, "www.wattpad.com": 113, "webvizio.com": 114, "whimsical.com": 115, "www.wikiversity.org": 116, "www.wired.com": 117, "wistia.com": 118, "www.xcom-shop.ru": 119, "zeplin.io": 120, "zube.io": 121};
 const tileCache=new WeakMap();
 function tile(a){
  if(tileCache.has(a))return tileCache.get(a);
@@ -1554,14 +2093,14 @@ function tile(a){
  const mono=!brandPaths[a.path]&&newMarks.has(a.path)&&/^[a-zа-яё0-9]{1,2}$/i.test(a.mark||'');
  const ink=lightTiles.has(a.path)?'#13151c':'white';
  const art=mono?'<text x="24" y="31" text-anchor="middle" fill="white" font-size="20" font-weight="700">'+a.mark+'</text>':symbols[a.path]||(brandPaths[a.path]?'<path transform="translate(9 9) scale(1.25)" fill="'+ink+'" d="'+brandPaths[a.path]+'"/>':lines(glyphs[a.category]||'M24 6L41 24L24 42L7 24ZM18 24H30'));
- const i=logos[a.path],j=official[a.path];
- const overlay=a.icon?'<img alt="" src="'+a.icon+'">':Number.isInteger(j)?`<span class="official" style="background-position:${j%9*12.5}% ${Math.floor(j/9)*12.5}%"></span>`:Number.isInteger(i)?`<span class="logo" style="background-size:${logoSide*100}% auto;background-position:${i%logoSide/(logoSide-1)*100}% ${Math.floor(i/logoSide)/(logoSide-1)*100}%"></span>`:'';
+ const i=logos[a.path],j=official[a.path],mp=marksPlus[a.path];
+ const overlay=a.icon?'<img alt="" src="'+a.icon+'">':Number.isInteger(mp)?'<span class="markPlus" style="background-position:'+mp%13/12*100+'% '+Math.floor(mp/13)/12*100+'%"></span>':Number.isInteger(j)?`<span class="official" style="background-position:${j%9*12.5}% ${Math.floor(j/9)*12.5}%"></span>`:Number.isInteger(i)?`<span class="logo" style="background-size:${logoSide*100}% auto;background-position:${i%logoSide/(logoSide-1)*100}% ${Math.floor(i/logoSide)/(logoSide-1)*100}%"></span>`:'';
  const markup=`<span aria-hidden="true" class="tile" style="background:${backgrounds[a.path]||'#'+a.color}">${art?`<svg viewBox="0 0 48 48">${art}</svg>`:a.mark}${overlay}</span>`;
  tileCache.set(a,markup);return markup;
 }
 
-const recentBase=[...services.slice(350),...services.slice(217,350),...services.slice(107,217)];
-const latestPaths=new Set(services.slice(350).map(a=>a.path));
+const recentBase=[...services.slice(500),...services.slice(350,500),...services.slice(217,350),...services.slice(107,217)];
+const latestPaths=new Set(services.slice(500).map(a=>a.path));
 const fresh=recentBase.slice();
 const originals=services.slice();
 const newMarks=new Set(originals.slice(217).map(a=>a.path));
@@ -1594,7 +2133,7 @@ function picks(){
   points.set(a.category,(points.get(a.category)||0)+(saved.has(path)?4:Math.max(1,4-index)));
  }
  return services.filter(a=>points.has(a.category)&&!paths.includes(a.path)&&!saved.has(a.path))
- .sort((a,b)=>points.get(b.category)-points.get(a.category)).slice(0,12);
+ .sort((a,b)=>points.get(b.category)-points.get(a.category)||Number(withoutVPN(b))-Number(withoutVPN(a))||Number(hasPreview(b))-Number(hasPreview(a))).slice(0,12);
 }
 function withoutVPN(a){
  const [yes,total]=stats?.rf?.[a.path]||[0,0];
@@ -1815,17 +2354,18 @@ async function pane(tab,skip=0,q='',filter='all'){
  document.querySelectorAll('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.pane)));
  $('studioModal').querySelector('.modal-box').scrollTop=0;
  try{
+  if(tab==='diagnostics')return await diagnostics(seq);
   if(['import','shelves','log','backup'].includes(tab))return await toolsPanel(tab,seq);
   if(tab==='catalog'){
    await loadFeed();
    if(seq!==panelSeq)return;
-   panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название, раздел или адрес"><select id="entryFilter" aria-label="Фильтр карточек"><option value="all">Все карточки</option><option value="live">Опубликованные</option><option value="hidden">Скрытые</option><option value="shot">Со скриншотом</option><option value="missing">Без скриншота</option><option value="ad">Активная реклама</option></select><small id="entryTotal" role="status"></small></div><div class="studioList"></div>';
+   panel.innerHTML='<div class="field"><input type="search" aria-label="Найти в каталоге" placeholder="Название, раздел или адрес"><select id="entryFilter" aria-label="Фильтр карточек"><option value="all">Все карточки</option><option value="live">Опубликованные</option><option value="hidden">Скрытые</option><option value="shot">Со скриншотом</option><option value="missing">Без скриншота</option><option value="banners">С баннером</option><option value="ad">Активная реклама</option></select><small id="entryTotal" role="status"></small></div><div class="studioList"></div>';
    const input=panel.querySelector('input'),container=panel.lastChild;
    input.value=q;
    const bulk=document.createElement('div');bulk.id='bulk';container.before(bulk);
    const mode=$('entryFilter');
    const total=services.length,withShot=services.filter(hasPreview).length;
-   const totals={all:database.size,live:total,hidden:database.size-total,ad:services.filter(a=>a.sponsor).length,shot:withShot,missing:total-withShot};
+   const totals={banners:services.filter(a=>a.banner).length,all:database.size,live:total,hidden:database.size-total,ad:services.filter(a=>a.sponsor).length,shot:withShot,missing:total-withShot};
    for(const option of mode.options)option.textContent+=' · '+totals[option.value];
    mode.value=filter;
    const update=()=>{
@@ -1835,6 +2375,7 @@ async function pane(tab,skip=0,q='',filter='all'){
      if(!(a.name+' '+a.category+' '+a.path).toLowerCase().includes(query))return false;
      if(mode.value==='live')return !a.hidden;
      if(mode.value==='hidden')return a.hidden;
+     if(mode.value==='banners')return !!a.banner&&!a.hidden;
      if(mode.value==='ad')return !!a.sponsor&&!a.hidden;
      if(mode.value==='missing')return !a.hidden&&!hasPreview(a);
      if(mode.value==='shot')return !a.hidden&&hasPreview(a);
@@ -2037,6 +2578,14 @@ async function editor(path,back){
 const kinds={suggest:'Предложить приложение',premium:'VEYLO Premium',partner:'Партнёрская программа',promote:'Продвижение сервиса',placement:'Платное размещение'};
 const states={new:'Отправлена',processing:'В работе',closed:'Закрыта',pending:'На проверке',published:'Опубликовано',rejected:'Отклонено'};
 const alternatives=[
+ ['www.aeroflot.ru','www.utair.ru','flyredwings.com','www.finnair.com','www.delta.com'],
+ ['www.hotels.com','www.expedia.com','ostrovok.ru','travel.yandex.ru'],
+ ['www.omio.com','www.thetrainline.com','www.tutu.ru'],
+ ['music.youtube.com','music.yandex.ru','zvuk.com'],
+ ['www.primevideo.com','tv.apple.com','www.ivi.ru','www.kinopoisk.ru'],
+ ['www.fedex.com','www.usps.com','www.cdek.ru','www.pochta.ru'],
+ ['skillfactory.ru','stepik.org','www.coursera.org','www.udemy.com'],
+ ['www.ixbt.com','www.tomshardware.com','www.techradar.com'],
  ['chatgpt.com','gemini.google.com','alice.yandex.ru','giga.chat','chat.deepseek.com','www.perplexity.ai','chat.qwen.ai'],
  ['www.youtube.com','rutube.ru','vkvideo.ru'],
  ['open.spotify.com','music.yandex.ru','zvuk.com','music.apple.com','soundcloud.com'],
@@ -2051,10 +2600,162 @@ const alternatives=[
  ['github.com','gitlab.com'],
  ['www.kinopoisk.ru','okko.tv','www.ivi.ru','wink.ru']
 ];
-const groupFor=a=>alternatives.find(g=>g.includes(a.path));
+function groupFor(a){
+ const entries=alternatives.filter(g=>g.includes(a.path)).flat().filter(p=>database.has(p)&&!database.get(p).hidden);
+ return new Set(entries).size>1?entries:null;
+}
 let stats=null, statsFailed=false;
 function local(key){try{return localStorage.getItem('veylo.'+key)}catch{return null}}
 function remember(key,value){try{localStorage.setItem('veylo.'+key,value)}catch{}}
+async function plus(op,body={}){
+ if(!supa?.rpc)throw Error();
+ const r=await supa.rpc('store_plus',{op,body});
+ if(r.error||r.data==null)throw Error();
+ return r.data;
+}
+let avatar='',preferencesVersion=0,problems=null;
+function paintAvatar(pic){
+ avatar=cleanMedia(pic);
+ const img=$('avatarPreview');img.hidden=!avatar;
+ if(avatar)img.src=avatar;else img.removeAttribute('src');
+ $('clearAvatar').hidden=!avatar;
+ $('avatarFile').value='';
+}
+async function accountPreferences(uid){
+ const version=++preferencesVersion;
+ paintAvatar('');$('prefsNote').textContent='';
+ $('syncPrefs').disabled=true;
+ if(!uid)return;
+ try{
+  const p=await plus('read');
+  if(version!==preferencesVersion||uid!==owner)return;
+  if(typeof p.dark==='boolean'){
+   paintAvatar(p.avatar);
+   theme(p.dark);remember('theme',p.dark?'dark':'light');
+   remember('updates',p.updates?'on':'off');news();
+  }
+  $('syncPrefs').disabled=false;
+ }catch{if(version===preferencesVersion)$('prefsNote').textContent='Настройки не загрузились. Повторите загрузку.'}
+}
+$('retryPrefs').onclick=()=>accountPreferences(owner);
+$('avatarFile').onchange=async e=>{
+ const f=e.target.files[0],ver=preferencesVersion;
+ if(!f)return;
+ try{
+  const pic=await compress(f,160);
+  if(pic.length>100000)throw Error();
+  if(ver===preferencesVersion){paintAvatar(pic);$('prefsNote').textContent='Нажмите «Сохранить настройки».'}
+ }catch{if(ver===preferencesVersion)$('prefsNote').textContent='Выберите другое изображение до 15 МБ.'}
+};
+$('clearAvatar').onclick=()=>{paintAvatar('');$('prefsNote').textContent='Сохраните изменения для удаления аватара.'};
+$('syncPrefs').onclick=async()=>{
+ const ver=preferencesVersion;
+ $('syncPrefs').disabled=true;
+ try{
+  await plus('save',{dark:document.documentElement.classList.contains('dark'),updates:$('updates').checked,avatar});
+  if(ver===preferencesVersion)$('prefsNote').textContent='Сохранено. Другие устройства получат настройки при входе или обновлении.';
+ }catch{if(ver===preferencesVersion)$('prefsNote').textContent='Не удалось сохранить. Повторите попытку.'}
+ finally{if(ver===preferencesVersion)$('syncPrefs').disabled=false}
+};
+function shareFolder(f){
+ const paths=[...new Set(f.paths)].filter(p=>saved.has(p)&&database.has(p)&&!database.get(p).hidden);
+ if(!paths.length)return alert('Сначала добавьте сервисы в папку.');
+ const url=new URL(location.pathname,location.origin);
+ url.searchParams.set('list',paths.join(','));
+ if(url.href.length>2000)return alert('Для короткой ссылки разделите подборку на несколько папок.');
+ if(!confirm('Сервисы будут видны всем, у кого есть ссылка. Название папки и аккаунт останутся личными.\n\n'+paths.map(p=>database.get(p).name).join(', ')+'\n\nСоздать ссылку?'))return;
+ if(navigator.share)navigator.share({title:'Подборка VEYLO',url:url.href}).catch(e=>{if(e.name!=='AbortError')prompt('Скопируйте ссылку',url.href)});
+ else prompt('Скопируйте ссылку',url.href);
+}
+function sharedList(raw){
+ const list=[...new Set(raw.split(','))].map(p=>database.get(p)).filter(a=>a&&!a.hidden);
+ const box=$('publicItems');box.replaceChildren();
+ if(!list.length)box.textContent='Сервисы из подборки недоступны.';
+ for(const a of list){
+  const b=document.createElement('button');b.className='related';b.dataset.app=a.path;
+  b.innerHTML=tile(a)+escapeHtml(a.name);box.append(b);
+ }
+ $('saveList').hidden=!list.length;
+ $('saveList').onclick=()=>{closeModal('publicModal');savePaths(list.map(a=>a.path).filter(p=>!saved.has(p)))};
+ showModal('publicModal');
+}
+async function issues(){
+ try{problems=await plus('issues')}catch{problems=null}
+ if(category==='Сбои сегодня')renderApps();
+}
+function reliable(a){
+ const [yes,n]=stats?.rf?.[a.path]||[0,0];
+ return !statsFailed&&n>=3?yes/n:-1;
+}
+const tasks=[
+ [/сжа.*(фото|картин|изображ)|уменьш.*(фото|картин|изображ)/,['squoosh.app','tinypng.com','www.iloveimg.com/ru']],
+ [/убра.*фон|удал.*фон/,['www.remove.bg/ru','www.photoroom.com']],
+ [/перев(ес|од).*текст/,['translate.yandex.ru','translate.google.com','www.deepl.com']],
+ [/купить.*билет|авиабилет/,['www.aviasales.ru','www.tutu.ru','travel.yandex.ru']],
+ [/объедин.*pdf|сжа.*pdf|редакт.*pdf/,['www.ilovepdf.com/ru','tools.pdf24.org/ru','smallpdf.com/ru']],
+ [/постро.*маршрут|найти.*адрес/,['yandex.ru/maps','2gis.ru','www.openstreetmap.org']],
+ [/созда.*презентац/,['www.canva.com','prezi.com','www.beautiful.ai']]
+];
+function suggestResults(items,q){
+ const bar=$('hints');bar.replaceChildren();
+ bar.hidden=!q||!items.length;
+ if(!bar.hidden)for(const a of items.slice(0,4)){
+  const b=document.createElement('button');b.className='chip';b.dataset.app=a.path;b.textContent=a.name;bar.append(b);
+ }
+}
+const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Voice){
+ $('mic').hidden=false;
+ $('mic').onclick=()=>{
+  const btn=$('mic'),note=$('voiceNote');
+  try{
+   const speech=new Voice();speech.lang='ru-RU';speech.continuous=false;
+   speech.onresult=e=>{$('search').value=e.results[0][0].transcript;note.textContent='';renderApps()};
+   speech.onerror=()=>{note.textContent='Не удалось распознать речь. Используйте клавиатуру.'};
+   speech.onend=()=>{btn.disabled=false;if(note.textContent==='Слушаю…')note.textContent=''};
+   speech.start();btn.disabled=true;note.textContent='Слушаю…';
+  }catch{note.textContent='Голосовой поиск недоступен.'}
+ };
+}
+const standaloneHint=new Set(["www.interfax.ru", "www.ixbt.com", "dtf.ru", "www.macrumors.com", "flysmartavia.com", "taxi.yandex.ru", "www.hotels.com", "www.expedia.com", "www.hostelworld.com", "www.strava.com", "garagemca.org", "www.frontiersin.org", "earth.nullschool.net", "easyretro.io", "freedcamp.com", "kanbanflow.com", "imgbb.com", "mconverter.eu", "www.twicpics.com", "www.capcut.com", "www.uefa.com"]);
+function safariGuide(a){
+ const tips={
+  'mkb.ru/mobile':'Найдите на странице МКБ ссылку на интернет-банк.',
+  'www.rshb.ru/natural/dbo/mbank':'На странице Россельхозбанка выберите веб-версию мобильного банка.',
+  'web.telegram.org':'В Telegram Web выберите нужный аккаунт и откройте список чатов.',
+  'squoosh.app':'Откройте редактор до загрузки фотографии.',
+  'yandex.ru/maps':'Выберите нужный город или место на карте.',
+  'www.tbank.ru':'На сайте Т-Банка перейдите в личный кабинет.',
+  'online.vtb.ru':'Откройте ВТБ Онлайн по ссылке банка и проверьте адрес online.vtb.ru.',
+  'online.sberbank.ru':'Убедитесь, что адрес страницы СберБанк Онлайн начинается с https://online.sberbank.ru/.',
+  'alfabank.ru/everyday/online/alfaonline/':'На странице Альфа-Банка выберите вход в Альфа-Онлайн.',
+  'ib.online.gpb.ru':'Откройте интернет-банк Газпромбанка в Safari и проверьте адрес ib.online.gpb.ru.',
+  'www.psbank.ru/personal/remote':'В разделе «Интернет-банк» ПСБ выберите «Подробнее».'
+ };
+ const guide={Транспорт:'Найдите свой маршрут или отправление.',Путешествия:'Откройте раздел поиска маршрутов или жилья.',Новости:'Перейдите в нужную рубрику.',Покупки:'Выберите свой регион и откройте каталог.',Словари:'Откройте страницу поиска слов.',Кулинария:'Выберите рецепт или раздел рецептов.',Книги:'Откройте каталог или страницу книги.',Техника:'Найдите страницу модели или раздел поддержки.',Образование:'Перейдите к курсу или разделу для поступающих.',Медиа:'Выберите каталог или страницу интересующей передачи.'};
+ if(guide[a.category])return 'Откройте '+a.url.hostname+' в Safari. '+guide[a.category];
+ return tips[a.path]||('В Safari откройте '+escapeHtml(a.name)+' на '+a.url.hostname+'. '+(a.category==='Банки'?'Проверьте адрес и перейдите на главную страницу интернет-банка.':'Выберите страницу, которую хотите открывать с экрана «Домой».'));
+}
+async function diagnostics(seq){
+ const clicks=await plus('clicks');
+ if(seq!==panelSeq)return;
+ panel.replaceChildren();
+ const rows=Object.entries(clicks).sort((a,b)=>b[1]-a[1]);
+ panel.append(card('Переходы за 7 дней · '+rows.reduce((s,[,n])=>s+n,0),'Нажатия «Открыть» с повторами. Успешная загрузка сайта не проверяется.'));
+ for(const [p,n] of rows.slice(0,15))panel.append(card(database.get(p)?.name||p,n+' переходов'));
+ panel.append(action('Карточки без снимков · '+services.filter(a=>!hasPreview(a)).length,()=>pane('catalog',0,'','missing')),
+ action('Баннеры',()=>pane('catalog',0,'','banners')));
+ const bad=services.filter(a=>problems?.[a.path]>=2||reliable(a)>=0&&reliable(a)<.5);
+ panel.append(card('Проверить вручную · '+bad.length,problems===null?'Нет данных за сегодня.':'Две жалобы сегодня или меньше половины успешных открытий за неделю.'));
+ for(const a of bad)panel.append(action(a.name,()=>editor(a.path,()=>pane('diagnostics'))));
+}
+
+$('setup').onclick=()=>{
+ if(promptInstall)return $('install').click();
+ const d=$('options').querySelector('details');d.open=true;
+ d.querySelector('h3').scrollIntoView({block:'center'});
+};
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('setup').hidden=true;
 function theme(dark){
  document.documentElement.classList.toggle('dark',dark);
  $('theme').setAttribute('aria-pressed',String(dark));
@@ -2133,7 +2834,7 @@ function drawFolders(){
  folders.forEach((f,i)=>select.add(new Option(f.name+' · '+f.paths.filter(p=>saved.has(p)&&!database.get(p)?.hidden).length,i)));
  select.value=folderIndex;select.onchange=()=>{folderIndex=Number(select.value);renderApps()};
  bar.append(select,action('+ Папка',()=>makeFolder()));
- if(folderIndex>=0)bar.append(action('Переименовать',()=>{const name=folderName(folderIndex);if(name)editFolders(items=>{items[folderIndex].name=name})}),action('Удалить папку',()=>{
+ if(folderIndex>=0)bar.append(action('Поделиться подборкой',()=>shareFolder(folders[folderIndex])),action('Переименовать',()=>{const name=folderName(folderIndex);if(name)editFolders(items=>{items[folderIndex].name=name})}),action('Удалить папку',()=>{
   if(confirm('Удалить папку? Закладки останутся в избранном.'))editFolders(items=>items.splice(folderIndex,1),-1);
  }));
  bar.append(Object.assign(document.createElement('small'),{textContent:owner?'Папки синхронизируются с аккаунтом.':'Папки гостя хранятся на этом устройстве.'}));
@@ -2191,6 +2892,8 @@ async function shareApp(a){
 }
 function openShared(){
  if(location.hash||location.search.includes('code=')||recoveryUser)return;
+ const raw=new URLSearchParams(location.search).get('list');
+ if(raw&&raw.length<=2000)return sharedList(raw);
  const path=new URLSearchParams(location.search).get('app');
  if(!path)return;
  const app=database.get(path);
@@ -2256,6 +2959,7 @@ async function rpc(op,item='',val='',msg=''){
  return data;
 }
 async function discovery(){
+ issues();
  try{
   if(!supa?.rpc)throw Error();
   const result=await supa.rpc('store_discovery');
@@ -2312,6 +3016,8 @@ function near(word,query){
  return word.slice(i+1)===query.slice(i+1)||(word[i]===query[i+1]&&word[i+1]===query[i]&&word.slice(i+2)===query.slice(i+2));
 }
 function matches(a){
+ if(category==='Сбои сегодня')return problems?.[a.path]>=2;
+ if(category==='Надёжность')return reliable(a)>=0;
  if(category==='Со скриншотами')return hasPreview(a);
  if(category==='Работает без VPN')return withoutVPN(a);
 
@@ -2484,16 +3190,23 @@ function renderApps(){
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
  note.textContent=category==='Выбор редакции'?'Инструменты для работы, творчества и учёбы, которые выбрала редакция VEYLO.':category==='Топ недели'?(weekState==='error'?'Не удалось получить статистику. Попробуйте ещё раз.':weekState==='loading'?'Загрузка…':week.length?'По открытиям карточек за последние 7 дней по Москве. Повторные просмотры учитываются.':'За неделю ещё нет просмотров.'):category==='Со скриншотами'?'Откройте карточку и нажмите на снимок, чтобы увеличить его.':category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Похожие сервисы на основе просмотров и избранного.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%. Первыми идут сервисы с наибольшим числом отметок.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ if(category==='Сбои сегодня')note.textContent=problems===null?'Данные за сегодня пока недоступны.':'Не менее двух участников сообщили о проблеме с начала дня по Москве. Это не подтверждает общий сбой.';
+ if(category==='Надёжность')note.textContent='Доля участников, открывших сервис без VPN в России за 7 дней. Минимум три ответа.';
  note.hidden=!note.textContent;
  const source=['Выбор редакции','Топ недели'].includes(category)?(category==='Топ недели'?week.map(x=>x.path):shelfItems('editor').map(a=>a.path)).map(p=>database.get(p)).filter(a=>a&&!a.hidden):category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
   category==='Новинки'?fresh:category==='Для вас'?picks():services.filter(matches);
+ const intent=q&&tasks.find(([pattern])=>pattern.test(q))?.[1];
+ const terms=q.split(/\s+/).slice(0,12);
  let items=source.filter(a=>
   folderFilter(a) &&
-  [a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(q));
+  (!q||intent?.includes(a.path)||terms.every(w=>[a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(w))));
  if(!items.length&&q.length>=4&&q.length<=48){
   items=source.filter(a=>folderFilter(a)&&[a.name,a.alias,a.path.split('/')[0].replace(/^www[.]/,'').split('.')[0]].some(t=>t&&[t,...t.split(' ')].some(w=>near(w.toLowerCase(),q))));
   if(items.length){note.hidden=false;note.textContent='Возможно, вы искали '+items.slice(0,3).map(a=>a.name).join(', ')+'?'}
  }
+ if(category==='Сбои сегодня')items.sort((a,b)=>problems[b.path]-problems[a.path]);
+ if(category==='Надёжность')items.sort((a,b)=>reliable(b)-reliable(a)||stats.rf[b.path][1]-stats.rf[a.path][1]);
+ suggestResults(items,q);
  if(category==='Работает без VPN')items.sort((a,b)=>{
   const x=stats.rf[a.path],y=stats.rf[b.path];
   return y[1]-x[1]||y[0]/y[1]-x[0]/x[1];
@@ -2511,10 +3224,10 @@ function renderApps(){
   <article class="row">
    <button class="info" data-app="${a.path}">
     ${tile(a)}
-    <span><b>${category==='Топ недели'?(i+1)+' · ':''}${a.name}</b><small>${a.summary}${score(a)}</small>${regionLine(a)}${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
+    <span><b>${category==='Топ недели'?(i+1)+' · ':''}${a.name}</b><small>${a.summary}${score(a)}</small>${regionLine(a)}${category==='Сбои сегодня'?'<small>Жалоб сегодня · '+problems[a.path]+'</small>':category==='Надёжность'?'<small>'+Math.round(reliable(a)*100)+'% · '+stats.rf[a.path][1]+' ответов</small>':''}${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
    </button>
    <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
-  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Топ недели'?'Рейтинг появится после загрузки данных о просмотрах.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
+  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Сбои сегодня'?'Нет записей по заданному порогу.':category==='Надёжность'?'Пока мало отметок для рейтинга.':category==='Топ недели'?'Рейтинг появится после загрузки данных о просмотрах.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
  $('allApps').hidden=!today;
  syncUI();
 }
@@ -2532,7 +3245,7 @@ function switchTab(tab){
  if(tab==='search')$('search').focus();
 }
 function createChips(){
-for(const label of new Set(['Все','Банки',removedLabel,'Топ недели','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
+for(const label of new Set(['Все','Банки',removedLabel,'Сбои сегодня','Надёжность','Топ недели','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
  chip.setAttribute('aria-pressed',label===category);
@@ -2542,7 +3255,7 @@ for(const label of new Set(['Все','Банки',removedLabel,'Топ неде�
   if(label==='Новинки')readAll();
   chip.scrollIntoView({inline:'nearest',block:'nearest'});
   if(label==='Топ недели')weekly();
-  if(label==='Популярные'||label==='Работает без VPN')discovery();
+  if(['Популярные','Работает без VPN','Сбои сегодня','Надёжность'].includes(label))discovery();
 
   renderApps();
  };
@@ -2632,10 +3345,12 @@ function showService(a){
  <p class="region" id="regionDetail" aria-live="polite">Россия за 7 дней · ${region(a)}</p>
  <div id="previewBox"></div>
  <details><summary>Как добавить на iPhone</summary>
- <ol><li>${bank?'Перейдите в интернет-банк в Safari. Убедитесь, что открыта страница входа.':'Откройте сайт сервиса в Safari.'}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
- <p class="muted">Возможности сайта зависят от региона и браузера. Для некоторых функций нужен вход или приложение.</p>
+ <p>${standaloneHint.has(a.path)?'На странице заявлен режим веб-приложения.':'Открытие без панели Safari зависит от iOS и настроек сайта.'} В режиме «Открыть как веб-приложение» значок запускается отдельно. Поддержка конкретной версии сайта на iPhone не проверена.</p>
+ <ol><li>${safariGuide(a)}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
+ <p class="muted">Для некоторых продуктов доступна только страница с описанием или загрузкой для компьютера. Возможности сайта зависят от региона и браузера. Для некоторых функций нужен вход или приложение.</p>
  <h3>${groupFor(a)?'Альтернативы':'В той же категории'}</h3>
  ${services.filter(b=>b!==a&&(groupFor(a)?groupFor(a).includes(b.path):b.category===a.category)).slice(0,4).map(b=>`<button class="related" data-app="${b.path}">${tile(b)}${b.name}</button>`).join('')}<div id="community"></div>`;
+ $('detailContent').querySelector('.launch').onclick=()=>{plus('click',{path:a.path}).catch(()=>{})};
  $('shareApp').onclick=()=>shareApp(a);
  $('addCompare').onclick=()=>{
   if(comparing.includes(a.path))comparing=comparing.filter(p=>p!==a.path);
@@ -2672,7 +3387,7 @@ function showService(a){
 }
 document.addEventListener('keydown',event=>{
  if(viewer.open)return;
- for(const id of ['compareModal','alertsModal'])if(event.key==='Escape'&&$(id).classList.contains('open')){closeModal(id);return}
+ for(const id of ['compareModal','alertsModal','publicModal'])if(event.key==='Escape'&&$(id).classList.contains('open')){closeModal(id);return}
  if(event.key==='Escape'&&$('studioModal').classList.contains('open'))closeModal('studioModal');
  if(event.key==='Escape'&&$('detailModal').classList.contains('open'))closeModal('detailModal');
 });

@@ -13,7 +13,7 @@ from pathlib import Path
 
 source = Path('index.html').read_text().split('const services = [',1)[1].split('].map',1)[0]
 paths = re.findall(r'''^\s*\[["'][^"'\n]+["'],\s*["']([^"']+)''',source,re.M)
-assert len(paths)==len(set(paths)) and len(paths)>=500
+assert len(paths)==len(set(paths)) and len(paths)>=1000
 
 def classify(status):
     if status.startswith('2'):

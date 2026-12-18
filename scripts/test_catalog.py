@@ -398,6 +398,8 @@ def cards(page):
     expect(page.locator('#moreCards')).to_be_hidden()
     expect(page.locator('.info')).to_have_count(1000)
     assert page.locator('.info').evaluate_all('(rows)=>new Set(rows.map(r=>r.dataset.app)).size')==1000
+    assert page.locator('.rowDescription').evaluate_all('(nodes)=>new Set(nodes.map(n=>n.textContent)).size')==1000
+    expect(page.locator('.info .photoTag')).to_have_count(SHOTS)
     # Exercise every card in the browser without repeated cross-process lookups.
     for offset in range(0,1000,25):
         page.evaluate("""offset=>{
@@ -405,6 +407,9 @@ def cards(page):
             button.click();
             const link=document.querySelector('.launch');
             if(link.href!==new URL('https://'+button.dataset.app).href)throw Error(button.dataset.app);
+            if(document.querySelector('.domainBar b').textContent!==new URL(link.href).hostname ||
+               !document.querySelector('.cardTip p')?.textContent || !document.querySelector('.cardTopic')?.textContent ||
+               document.querySelector('#relatedCards [data-app="'+button.dataset.app+'"]'))throw Error(button.dataset.app);
             const ref=document.querySelector('.evidence');
             if(ref&&!['www.interfax.ru','www.rbc.ru'].includes(new URL(ref.href).hostname))throw Error(ref.href);
             document.querySelector('[data-close=detailModal]').click();
@@ -453,7 +458,17 @@ def plus_features(page):
     expect(page.locator('#hints [data-app="squoosh.app"]')).to_be_visible()
     page.click('#hints [data-app="squoosh.app"]')
     expect(page.locator('.launch')).to_have_attribute('href','https://squoosh.app/')
+    page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.siteCopy=text},configurable:true})")
+    page.click('#copySite')
+    assert page.evaluate('siteCopy')=='https://squoosh.app/'
+    page.click('#relatedCards [data-app="tinypng.com"]')
+    expect(page.locator('#cardPrev')).to_be_visible()
+    page.click('#cardPrev')
+    expect(page.locator('.launch')).to_have_attribute('href','https://squoosh.app/')
     page.keyboard.press('Escape')
+    page.goto(URL+'?app=www.tvtime.com')
+    expect(page.locator('.cardTip')).to_contain_text('прощальное')
+    expect(page.locator('#detailContent details')).to_have_count(0)
     page.goto(URL+'?list=lucide.dev,not-a-site,vuejs.org,vuejs.org')
     expect(page.locator('#publicItems button')).to_have_count(2)
     page.click('#saveList')

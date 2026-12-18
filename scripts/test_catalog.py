@@ -60,7 +60,8 @@ window.supabase = {createClient: () => ({
       if(task==='batch')window.batch=payload;
       if(task==='feed')return {data:window.demo?[window.demo]:[]};
       if(task==='one')return {data:window.demo||{}};
-      if(task==='save')window.demo={...payload,added:true};
+      if(task==='shot')return {data:window.demo?.shot};
+      if(task==='save')window.demo={...payload,added:true,has_shot:!!payload.shot};
       if(task==='hide')window.demo.hidden=payload.hidden;
       if(task==='people')return {data:[{id:'sample',email:'tester@example.org',muted:false}]};
       if(task==='summary')return {data:{accounts:1}};
@@ -229,6 +230,17 @@ def studio(page):
     expect(page.locator('.preview')).to_be_visible()
     page.click('.preview')
     expect(page.locator('.preview.big')).to_be_visible()
+    page.click('#expandShot')
+    expect(page.locator('#viewer')).to_be_visible()
+    expect(page.locator('#viewerName')).to_contain_text('Lucide')
+    expect(page.locator('#viewerImage')).to_be_visible()
+    page.keyboard.press('ArrowRight')
+    expect(page.locator('#viewerName')).not_to_contain_text('Lucide')
+    page.click('#viewerPrev')
+    expect(page.locator('#viewerName')).to_contain_text('Lucide')
+    page.keyboard.press('Escape')
+    expect(page.locator('#viewer')).to_be_hidden()
+    expect(page.locator('#detailModal')).to_be_visible()
     page.keyboard.press('Escape')
     page.locator('#categories').get_by_text('История',exact=True).click()
     expect(page.locator('.info').first).to_contain_text('Lucide')
@@ -259,6 +271,11 @@ def studio(page):
     expect(page.locator('#entryTotal')).to_contain_text(f'из {SHOTS}')
     page.select_option('#entryFilter','missing')
     expect(page.locator('#entryTotal')).to_contain_text(str(350-SHOTS))
+    page.get_by_role('searchbox',name='Найти в каталоге').fill('Telegram')
+    page.locator('.studioList').get_by_text('Изменить',exact=True).first.click()
+    page.click('#entryBack')
+    expect(page.locator('#entryFilter')).to_have_value('missing')
+    expect(page.get_by_role('searchbox',name='Найти в каталоге')).to_have_value('Telegram')
     page.select_option('#entryFilter','all')
     page.click('[data-pane=new]')
     page.fill('#entryForm [name=path]','https://example.org')
@@ -267,6 +284,8 @@ def studio(page):
     page.fill('#entryForm [name=category]','Тест')
     page.locator('.uploads input').first.set_input_files('veylo-192.png')
     expect(page.locator('.uploads img').first).to_be_visible()
+    page.locator('.uploads input').last.set_input_files('veylo-192.png')
+    expect(page.locator('.uploads img').last).to_be_visible()
     page.click('#draft summary')
     expect(page.locator('#draft')).to_contain_text('Пример')
     page.fill('[name=sponsor]','Проверка')
@@ -291,6 +310,16 @@ def studio(page):
     expect(page.locator('#studioBody')).to_contain_text('Аккаунты')
     page.click('[data-pane=ads]')
     expect(page.locator('#studioBody select')).to_be_visible()
+    page.keyboard.press('Escape')
+    page.click('[data-tab=today]')
+    page.locator('#galleryRail [data-app="example.org"]').scroll_into_view_if_needed()
+    expect(page.locator('#galleryRail [data-app="example.org"] img')).to_have_attribute('src',re.compile('^data:image/'))
+    page.click('#galleryRail [data-app="example.org"]')
+    page.click('#expandShot')
+    expect(page.locator('#viewerPrev')).to_be_disabled()
+    page.click('#viewerNext')
+    page.click('#viewerCard')
+    expect(page.locator('#detailTitle')).to_contain_text('CSS Gradient')
     page.keyboard.press('Escape')
     page.click('#suggest')
     page.fill('#businessBody textarea','Сервис https://example.org')

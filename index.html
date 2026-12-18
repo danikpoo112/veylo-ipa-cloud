@@ -470,6 +470,27 @@ main{padding-top:16px}
  @media(hover:hover){#cards .row:hover{transform:translateY(-2px);box-shadow:0 8px 26px #10132210}}
 }
 @media(max-width:370px){#cards .row{padding:0 7px}.promo{min-height:205px}}
+#browseTools,#filterBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#browseTools button,#filterBar select,#filterBar button,#filterBar label,#auditGroup,#findSection{border-radius:14px;padding:12px 14px;background:var(--soft);font-size:14px;min-height:44px;color:var(--ink);font-weight:550;min-width:0;max-width:100%}
+#browseTools button{display:flex;align-items:center;justify-content:center;gap:8px;flex:auto}
+#browseTools button[aria-expanded=true],#resetTools,#allSections button[aria-pressed=true]{background:var(--ink);color:var(--soft)}
+#filterBar input{width:16px;height:16px;accent-color:var(--ink);vertical-align:middle}
+#filterBar select,#filterBar label{flex:auto}
+#findSection,#auditGroup{width:100%;margin:12px 0;font-size:16px}
+#allSections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#allSections h3{grid-column:1/-1;margin:10px 0}
+#allSections button{display:flex;gap:5px;border-radius:13px;font-size:14px;font-weight:600;justify-content:space-between;text-align:left;overflow-wrap:anywhere;align-items:center;background:var(--soft);padding:12px;min-height:48px}
+#allSections small{opacity:.7}
+#moreCards{margin:18px auto;width:100%}
+#auditLinks{margin:20px auto}
+#auditLinks a{display:inline-block;font-weight:600;padding:12px 12px 12px 0;color:inherit;text-decoration:underline}
+#auditLinks p{overflow-wrap:anywhere}
+#deviceMode{font-weight:600}
+#filterBar select,#auditGroup,#findSection{border:1px solid var(--line);font-size:16px}
+#filterBar label{align-content:center}
+#filterBar label:has(input:checked){box-shadow:inset 0 0 0 1px var(--ink)}
+#auditQuery{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font-size:16px;padding:12px;margin:6px 0}
+@media(max-width:380px){#allSections{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -484,7 +505,7 @@ main{padding-top:16px}
  </div>
 </header>
 <main>
-<section class="hero">
+<p class="notice" role="status" id="networkHint" hidden>Вы офлайн. Можно искать в сохранённом каталоге. Внешним сайтам и аккаунту требуется интернет.</p><section class="hero">
  <div><p id="caption"></p><h1 id="heading">Сегодня</h1></div>
  <div class="search">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -539,7 +560,15 @@ main{padding-top:16px}
  <div class="strip" id="quick"></div>
  <section id="gallery"><div class="railHead"><h2>Взгляд на приложения</h2><button data-list="Со скриншотами">Все →</button></div><div id="galleryRail"></div></section></div>
  <button class="chip" hidden id="clearHistory">Очистить историю</button>
- <div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
+ <div id="browseTools" hidden>
+<button id="sectionsOpen" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="2"/><rect x="11" y="1" width="6" height="6" rx="2"/><rect x="1" y="11" width="6" height="6" rx="2"/><rect x="11" y="11" width="6" height="6" rx="2"/></svg>Все разделы</button>
+<button id="filterButton" aria-controls="filterBar" aria-expanded="false">Фильтры</button></div>
+<div id="filterBar" hidden>
+<select id="sortBy" aria-label="Сортировка"><option value="default">По умолчанию</option><option value="name">По алфавиту</option><option value="rating">По оценке</option><option value="votes">По числу отзывов</option></select>
+<label><input id="shotsOnly" type="checkbox"> Со снимком</label>
+<label><input id="rfOnly" type="checkbox"> Без VPN</label>
+<button id="resetTools">Сбросить</button></div>
+<div class="categories" id="categories" hidden role="group" aria-label="Категории"></div>
  <p id="collectionNote" class="notice" hidden></p>
  <div id="syncBar" hidden><span role="status" id="syncText"></span> <button id="reloadSaved">Обновить</button></div>
  <div id="folders" hidden></div>
@@ -547,10 +576,10 @@ main{padding-top:16px}
  <p hidden id="shareMissing" class="notice">Карточка недоступна или была скрыта.</p>
  <p class="catalog-count" id="resultCount" role="status"></p>
  <div class="cards" id="cards"></div>
- <button class="btn secondary" id="allApps">Весь каталог →</button>
+ <button id="moreCards" class="btn secondary" hidden></button><button class="btn secondary" id="allApps">Весь каталог →</button>
 <div id="options"><details><summary>Настройки VEYLO</summary>
  <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок при открытии VEYLO</label>
- <h3>На экран «Домой»</h3><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой». Включите «Открыть как веб-приложение», если этот пункт доступен, и нажмите «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
+ <h3>На экран «Домой»</h3><p id="deviceMode"></p><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой». Включите «Открыть как веб-приложение», если этот пункт доступен, и нажмите «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
  <button id="install" class="btn secondary" hidden>Установить VEYLO</button></details>
  <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес ↗</button></div>
 </section></main>
@@ -574,6 +603,9 @@ main{padding-top:16px}
 <button data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17L6 21Z"/></svg>Избранное</button>
 <button data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7"/></svg>Профиль</button>
 </nav></div>
+<div class="modal" id="sectionModal" role="dialog" aria-modal="true" aria-label="Все разделы"><div class="modal-box">
+<div class="modal-head"><h3>Все разделы</h3><button data-close="sectionModal" class="close" aria-label="Закрыть разделы">×</button></div>
+<input type="search" id="findSection" placeholder="Найти раздел" aria-label="Найти раздел"><p id="noSection" hidden>Разделов не найдено</p><div id="allSections"></div></div></div>
 <div class="modal" id="publicModal" role="dialog" aria-modal="true" aria-label="Подборка"><div class="modal-box">
 <div class="modal-head"><h3>Подборка по ссылке</h3><button data-close="publicModal" class="close" aria-label="Закрыть">×</button></div>
 <button id="saveList" class="btn">Добавить в избранное</button><div id="publicItems"></div></div></div>
@@ -1989,13 +2021,14 @@ Object.assign(brandPaths,{
 "developer.apple.com":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
 });
 const lightTiles=new Set(["www.w3schools.com", "exercism.org", "www.sketch.com", "www.tldraw.com", "react.dev", "svelte.dev", "nuxt.com", "astro.build", "nodejs.org", "go.dev", "www.mongodb.com", "redis.io", "nginx.org", "tailwindcss.com", "mui.com", "storybook.js.org", "d3js.org", "www.chartjs.org", "www.postman.com", "swagger.io", "www.libreoffice.org", "languagetool.org", "www.tripadvisor.com", "www.airbnb.com", "www.komoot.com", "www.mapillary.com", "www.waze.com", "tilda.cc", "vuejs.org", "developer.android.com"]);
-const shotPacks={"hackmd.io": "set44", "huly.io": "set44", "pumble.com": "set44", "raindrop.io": "set44", "teamhood.com": "set44", "userforge.com": "set45", "webvizio.com": "set45", "www.cambridge.org": "set45", "www.flock.com": "set45", "www.frontiersin.org": "set46", "www.latex-project.org": "set46", "www.sciencealert.com": "set46", "www.teamcamp.app": "set46","skyeng.ru": "set31", "itmo.ru": "set31", "elementy.ru": "set31", "skillbox.ru": "set31", "selectel.ru": "set31", "www.mathplanet.com": "set32", "fullstackopen.com": "set32", "www.mindmeister.com": "set32", "www.trivago.com": "set32", "www.newscientist.com": "set32", "www.pluralsight.com": "set33", "www.pdfescape.com": "set33", "www.metric-conversions.org": "set33", "mathworld.wolfram.com": "set33", "www.codechef.com": "set33", "www.physicsclassroom.com": "set34", "www.vam.ac.uk": "set34", "postnauka.org": "set34", "www.onetwotrip.com": "set34", "www.hackerrank.com": "set34", "ghost.org": "set35", "www.sciencedaily.com": "set35", "www.omnicalculator.com": "set35", "www.theodinproject.com": "set35", "www.pdf2go.com": "set36", "www.calculator.net": "set36", "projecteuler.net": "set36", "www.atlassian.com": "set36", "www.meistertask.com": "set37", "wordpress.com": "set37", "mochajs.org": "set37", "esbuild.github.io": "set37", "eslint.org": "set37", "pkg.go.dev": "set38", "capacitorjs.com": "set38", "babeljs.io": "set38", "www.php.net": "set38", "vitest.dev": "set38", "alpinejs.dev": "set38", "gradio.app": "set39", "gohugo.io": "set39", "webpack.js.org": "set39", "www.radix-ui.com": "set39", "symfony.com": "set39", "preactjs.com": "set40", "learnxinyminutes.com": "set40", "reactnative.dev": "set40", "www.gatsbyjs.com": "set40", "streamlit.io": "set40", "daisyui.com": "set40", "www.solidjs.com": "set41", "testing-library.com": "set41", "tauri.app": "set41", "pnpm.io": "set41", "chakra-ui.com": "set41", "postcss.org": "set42", "rollupjs.org": "set42", "www.fastly.com": "set42", "dart.dev": "set42", "superuser.com": "set42", "www.diffchecker.com": "set42", "www.electronjs.org": "set43", "clojure.org": "set43", "www.erlang.org": "set43", "bulma.io": "set43","trello.com": "set28", "practicum.yandex.ru": "set28", "stackblitz.com": "set28", "hub.docker.com": "set28", "app.diagrams.net": "set29", "asana.com": "set29", "www.rome2rio.com": "set29", "www.babbel.com": "set29", "flutter.dev": "set29", "angular.dev": "set29", "www.mongodb.com": "set29", "tailwindcss.com": "set30", "swagger.io": "set30", "www.webex.com": "set30","www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20", "vuejs.org": "set21", "getbootstrap.com": "set21", "go.dev": "set21", "docs.docker.com": "set21", "git-scm.com": "set21", "javascript.info": "set22", "www.zotero.org": "set22", "www.nasa.gov": "set22", "kubernetes.io": "set22", "science.nasa.gov": "set23", "www.multitran.com": "set23", "www.svgrepo.com": "set23", "www.gapminder.org": "set23", "www.iloveimg.com/ru": "set24", "bitbucket.org": "set24", "vc.ru": "set24", "www.onlyoffice.com": "set24", "www.slido.com": "set25", "mui.com": "set25", "ui.shadcn.com": "set25", "www.memrise.com": "set25", "www.oxfordlearnersdictionaries.com": "set26", "www.semanticscholar.org": "set26", "www.vecteezy.com": "set26", "www.komoot.com": "set27"};
+const shotPacks={"aif.ru": "set47", "www.zr.ru": "set47", "naked-science.ru": "set47", "www.engadget.com": "set48", "www.androidpolice.com": "set48", "appleinsider.ru": "set48", "trial-sport.ru": "set48", "adamas.ru": "set49", "www.avtovokzaly.ru": "set49", "www.thetrainline.com": "set49", "tsu.ru": "set49", "education.yandex.ru": "set50", "garagemca.org": "set50", "polka.academy": "set50", "hexlet.io": "set50", "englex.ru": "set50", "www.bl.uk": "set51", "www.nhm.ac.uk": "set51", "www.wikiquote.org": "set51", "www.wikiversity.org": "set51", "www.wattpad.com": "set52", "www.pleco.com": "set52", "www.penguinrandomhouse.com": "set52", "poets.org": "set52", "cloudinary.com": "set52", "icedrive.net": "set53", "www.gumlet.com": "set53", "imagekit.io": "set53", "www.image-charts.com": "set53", "mconverter.eu": "set53", "quickchart.io": "set53", "internxt.com": "set54", "transloadit.com": "set54", "sirv.com": "set54", "www.twicpics.com": "set54", "marvelapp.com": "set54", "mindmup.com": "set54", "quant-ux.com": "set55", "whimsical.com": "set55", "www.videoscribe.co": "set55", "www.capcut.com": "set55", "www.flexclip.com": "set55", "www.animaker.com": "set55", "www.renderforest.com": "set56", "obsproject.com": "set56", "www.audacityteam.org": "set56", "handbrake.fr": "set56", "ffmpeg.org": "set56","hackmd.io": "set44", "huly.io": "set44", "pumble.com": "set44", "raindrop.io": "set44", "teamhood.com": "set44", "userforge.com": "set45", "webvizio.com": "set45", "www.cambridge.org": "set45", "www.flock.com": "set45", "www.frontiersin.org": "set46", "www.latex-project.org": "set46", "www.sciencealert.com": "set46", "www.teamcamp.app": "set46","skyeng.ru": "set31", "itmo.ru": "set31", "elementy.ru": "set31", "skillbox.ru": "set31", "selectel.ru": "set31", "www.mathplanet.com": "set32", "fullstackopen.com": "set32", "www.mindmeister.com": "set32", "www.trivago.com": "set32", "www.newscientist.com": "set32", "www.pluralsight.com": "set33", "www.pdfescape.com": "set33", "www.metric-conversions.org": "set33", "mathworld.wolfram.com": "set33", "www.codechef.com": "set33", "www.physicsclassroom.com": "set34", "www.vam.ac.uk": "set34", "postnauka.org": "set34", "www.onetwotrip.com": "set34", "www.hackerrank.com": "set34", "ghost.org": "set35", "www.sciencedaily.com": "set35", "www.omnicalculator.com": "set35", "www.theodinproject.com": "set35", "www.pdf2go.com": "set36", "www.calculator.net": "set36", "projecteuler.net": "set36", "www.atlassian.com": "set36", "www.meistertask.com": "set37", "wordpress.com": "set37", "mochajs.org": "set37", "esbuild.github.io": "set37", "eslint.org": "set37", "pkg.go.dev": "set38", "capacitorjs.com": "set38", "babeljs.io": "set38", "www.php.net": "set38", "vitest.dev": "set38", "alpinejs.dev": "set38", "gradio.app": "set39", "gohugo.io": "set39", "webpack.js.org": "set39", "www.radix-ui.com": "set39", "symfony.com": "set39", "preactjs.com": "set40", "learnxinyminutes.com": "set40", "reactnative.dev": "set40", "www.gatsbyjs.com": "set40", "streamlit.io": "set40", "daisyui.com": "set40", "www.solidjs.com": "set41", "testing-library.com": "set41", "tauri.app": "set41", "pnpm.io": "set41", "chakra-ui.com": "set41", "postcss.org": "set42", "rollupjs.org": "set42", "www.fastly.com": "set42", "dart.dev": "set42", "superuser.com": "set42", "www.diffchecker.com": "set42", "www.electronjs.org": "set43", "clojure.org": "set43", "www.erlang.org": "set43", "bulma.io": "set43","trello.com": "set28", "practicum.yandex.ru": "set28", "stackblitz.com": "set28", "hub.docker.com": "set28", "app.diagrams.net": "set29", "asana.com": "set29", "www.rome2rio.com": "set29", "www.babbel.com": "set29", "flutter.dev": "set29", "angular.dev": "set29", "www.mongodb.com": "set29", "tailwindcss.com": "set30", "swagger.io": "set30", "www.webex.com": "set30","www.wolframalpha.com": "set1", "www.ilovepdf.com/ru": "set1", "www.w3schools.com": "set1", "www.cbr.ru": "set1", "fincult.info": "set2", "www.codecademy.com": "set2", "roadmap.sh": "set2", "brilliant.org": "set2", "www.mathsisfun.com": "set2", "standardebooks.org": "set3", "archive.org": "set3", "www.adobe.com/express": "set3", "ourworldindata.org": "set3", "penpot.app": "set4", "tools.pdf24.org/ru": "set4", "www.sejda.com": "set4", "heroicons.com": "set4", "tabler.io": "set4", "smallpdf.com/ru": "set5", "123apps.com/ru": "set5", "remixicon.com": "set5", "iconify.design": "set5", "www.zamzar.com": "set5", "yandex.ru/internet": "set5", "commons.wikimedia.org": "set6", "www.framer.com": "set6", "www.edx.org": "set6", "www.coursera.org": "set6", "openstax.org": "set7", "color.adobe.com": "set7", "cssgradient.io": "set7", "arxiv.org": "set7", "ocw.mit.edu": "set8", "www.colorhexa.com": "set8", "htmlacademy.ru": "set8", "arzamas.academy": "set8", "mybook.ru": "set9", "www.awwwards.com": "set9", "mobbin.com": "set9", "pypi.org": "set10", "react.dev": "set10", "svelte.dev": "set10", "www.netlify.com": "set10", "www.cloudflare.com": "set11", "nextjs.org": "set11", "supabase.com": "set11", "nuxt.com": "set11", "astro.build": "set12", "vite.dev": "set12", "nodejs.org": "set12", "colab.research.google.com": "set12", "deno.com": "set12", "bun.sh": "set12", "www.typescriptlang.org": "set13", "rust-lang.org": "set13", "calendly.com": "set13", "www.bitrix24.ru": "set13", "developer.android.com": "set13", "www.postgresql.org": "set14", "www.sqlite.org": "set14", "redis.io": "set14", "vimeo.com": "set14", "ru.wikipedia.org": "set15", "nginx.org": "set15", "d3js.org": "set15", "threejs.org": "set15", "storybook.js.org": "set16", "www.postman.com": "set16", "www.jetbrains.com": "set16", "huggingface.co": "set16", "tally.so": "set16", "www.jotform.com": "set17", "sfr.gov.ru": "set17", "www.libreoffice.org": "set17", "www.notion.com": "set17", "hemingwayapp.com": "set18", "languagetool.org": "set18", "www.loom.com": "set18", "pixlr.com": "set18", "convertio.co/ru": "set18", "www.photoroom.com": "set18", "www.deepl.com/translator": "set19", "codesandbox.io": "set19", "developer.mozilla.org/ru": "set19", "vercel.com": "set19", "miro.com": "set19", "clickup.com": "set19", "openedu.ru": "set20", "python.org": "set20", "cloud.mail.ru": "set20", "www.esa.int": "set20", "slack.com": "set20", "www.tretyakovgallery.ru": "set20", "vuejs.org": "set21", "getbootstrap.com": "set21", "go.dev": "set21", "docs.docker.com": "set21", "git-scm.com": "set21", "javascript.info": "set22", "www.zotero.org": "set22", "www.nasa.gov": "set22", "kubernetes.io": "set22", "science.nasa.gov": "set23", "www.multitran.com": "set23", "www.svgrepo.com": "set23", "www.gapminder.org": "set23", "www.iloveimg.com/ru": "set24", "bitbucket.org": "set24", "vc.ru": "set24", "www.onlyoffice.com": "set24", "www.slido.com": "set25", "mui.com": "set25", "ui.shadcn.com": "set25", "www.memrise.com": "set25", "www.oxfordlearnersdictionaries.com": "set26", "www.semanticscholar.org": "set26", "www.vecteezy.com": "set26", "www.komoot.com": "set27"};
 const cacheShots=new Map();
 async function screenshotFor(path){
  const pack=shotPacks[path];
  if(!pack)return './previews/'+path.replaceAll('/','_')+'.webp';
  if(!cacheShots.has(pack))cacheShots.set(pack,fetch('./previews/'+pack+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{cacheShots.delete(pack);throw e}));
  const shots=await cacheShots.get(pack);
+ if(cacheShots.size>8)cacheShots.delete(cacheShots.keys().next().value);
  return cleanMedia(shots[path]);
 }
 Object.assign(brandPaths,{
@@ -2736,6 +2769,85 @@ function safariGuide(a){
  if(guide[a.category])return 'Откройте '+a.url.hostname+' в Safari. '+guide[a.category];
  return tips[a.path]||('В Safari откройте '+escapeHtml(a.name)+' на '+a.url.hostname+'. '+(a.category==='Банки'?'Проверьте адрес и перейдите на главную страницу интернет-банка.':'Выберите страницу, которую хотите открывать с экрана «Домой».'));
 }
+let latestAudit=null;
+const auditTab=['Страница не найдена','Сбой сервера','Нет ответа','Другие ошибки','Запрос ограничен','Переадресация'];
+function groupCode(code){
+ if(code==='404'||code==='410')return 0;
+ if(code.startsWith('5'))return 1;
+ if(code==='network error'||code==='skipped')return 2;
+ if(['401','403','418','429','451'].includes(code))return 4;
+ if(code.startsWith('3'))return 5;
+ return 3;
+}
+function parseAudit(text){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ if(!lines.shift().startsWith('service,HTTP HEAD,HTTP GET,final status,'))throw Error();
+ const unique=new Set(),issues=Object.create(null);
+ for(const l of lines){
+  const [path,,,status]=l.split(',');
+  if(!checkedPath(path)||unique.has(path)||!/^([1-5]\d\d|network error|skipped)$/.test(status))throw Error();
+  unique.add(path);
+  if(!status.startsWith('2')&&database.has(path))issues[path]=status;
+ }
+ if(!unique.size||![...unique].some(path=>database.has(path)))throw Error();
+ return {total:unique.size,issues};
+}
+async function auditView(seq){
+ const box=document.createElement('section');box.id='auditLinks';panel.append(box);
+ box.innerHTML='<h3>Проверка ссылок</h3><p>Ответы из GitHub Actions. Условия в России могут отличаться. Адреса не скрываются автоматически.</p><a target="_blank" rel="noopener noreferrer" href="https://github.com/danikpoo112/veylo-ipa-cloud/actions/workflows/store-links.yml">Отчёты GitHub ↗</a><label class="field">Загрузить links.csv с устройства<input id="auditFile" type="file" accept=".csv,text/csv"></label><p role="status" id="auditMsg"></p><div id="auditResult"></div>';
+ const result=$('auditResult'),msg=$('auditMsg');
+ function draw(){
+  const data=latestAudit,entries=Object.entries(data.issues).filter(([p])=>database.has(p)&&!database.get(p).hidden);
+  result.replaceChildren();
+  result.append(card(data.date?'Снимок от '+data.date:'Отчёт с устройства','Проверено адресов · '+data.total+'. В списке только опубликованные карточки без ответа 2xx.'));
+  const sel=document.createElement('select');sel.id='auditGroup';sel.setAttribute('aria-label','Причина проверки');
+  const input=document.createElement('input');input.type='search';input.id='auditQuery';
+  input.placeholder='Название или домен';input.setAttribute('aria-label','Поиск в отчёте');
+  const list=document.createElement('div');result.append(input,sel,list);
+  auditTab.forEach((name,i)=>{
+   const count=entries.filter(([,status])=>groupCode(status)===i).length;
+   if(count)sel.add(new Option(name+' · '+count,i));
+  });
+  if(!entries.length){sel.hidden=input.hidden=true;return}
+  sel.onchange=()=>{
+   list.replaceChildren();
+   const q=normSearch(input.value);
+   const filtered=entries.filter(([p,status])=>q?normSearch(database.get(p).name+' '+p).includes(q):groupCode(status)===Number(sel.value));
+   sel.hidden=!!q;
+   if(!filtered.length){list.textContent='В отчёте нет совпадений.';return}
+   let at=0;
+   const more=action('Ещё адреса',()=>{
+    more.remove();
+    for(const [p,code] of filtered.slice(at,at+10)){
+     const a=database.get(p);
+     const row=card(a.name,(code==='network error'?'Ошибка сети':code==='skipped'?'Пропущено':'HTTP '+code)+' · '+p);
+     const link=document.createElement('a');link.textContent='Открыть ↗';link.target='_blank';link.href=a.url.href;link.rel='noopener noreferrer';
+     row.append(link,action('Карточка',()=>editor(p,()=>pane('diagnostics'))));list.append(row);
+    }
+    at+=10;if(at<filtered.length)list.append(more);
+   });
+   more.click();
+  };
+  input.oninput=sel.onchange;sel.onchange();
+ }
+ $('auditFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   if(file.size>500000)throw Error();
+   const audit=parseAudit(await file.text());
+   if(seq!==panelSeq)return;
+   latestAudit=audit;draw();msg.textContent='Загружено только для этой вкладки.';
+  }catch{msg.textContent='Проверьте формат links.csv и размер до 500 КБ.'}
+ };
+ try{
+  if(!latestAudit){
+   const r=await fetch('./link-report.json');if(!r.ok)throw Error();
+   const audit=await r.json();latestAudit??=audit;
+  }
+  if(seq===panelSeq)draw();
+ }catch{msg.textContent='Загрузите файл links.csv из отчёта GitHub.'}
+}
+
 async function diagnostics(seq){
  const clicks=await plus('clicks');
  if(seq!==panelSeq)return;
@@ -2747,6 +2859,7 @@ async function diagnostics(seq){
  action('Баннеры',()=>pane('catalog',0,'','banners')));
  const bad=services.filter(a=>problems?.[a.path]>=2||reliable(a)>=0&&reliable(a)<.5);
  panel.append(card('Проверить вручную · '+bad.length,problems===null?'Нет данных за сегодня.':'Две жалобы сегодня или меньше половины успешных открытий за неделю.'));
+ auditView(seq);
  for(const a of bad)panel.append(action(a.name,()=>editor(a.path,()=>pane('diagnostics'))));
 }
 
@@ -2767,7 +2880,7 @@ $('theme').onclick=()=>{const dark=!document.documentElement.classList.contains(
 let promptInstall;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptInstall=event;$('install').hidden=false});
 $('install').onclick=async()=>{if(promptInstall){await promptInstall.prompt();promptInstall=null;$('install').hidden=true}};
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 function openCollection(label){
  switchTab('catalog');
  Array.from($('categories').children).find(c=>c.textContent===label)?.click();
@@ -3178,8 +3291,103 @@ $('suggest').onclick=()=>business(false,true);
 $('clearHistory').onclick=()=>{remember(historyKey(),'[]');renderApps()};
 $('tracking').checked=local('tracking')!=='off';
 $('tracking').onchange=()=>{remember('tracking',$('tracking').checked?'on':'off');if(!$('tracking').checked)remember(historyKey(),'[]');renderApps()};
+const searchCache=new WeakMap();
+const normSearch=value=>value.toLowerCase().replaceAll('ё','е').replace(/[\s–—-]+/g,' ').trim();
+function findWords(a,terms){
+ let value=searchCache.get(a);
+ if(!value){
+  value=normSearch([a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' '));
+  searchCache.set(a,value);
+ }
+ return terms.every(w=>value.includes(w));
+}
+const batchSize=48;
+let batchKey='',shown=batchSize,activeList=[];
+function rowHTML(a,i){
+ return `
+  <article class="row">
+   <button class="info" data-app="${a.path}">
+    ${tile(a)}
+    <span><b>${category==='Топ недели'&&$('sortBy').value==='default'?(i+1)+' · ':''}${a.name}</b><small>${a.summary}${score(a)}</small>${regionLine(a)}${category==='Сбои сегодня'?'<small>Жалоб сегодня · '+problems[a.path]+'</small>':category==='Надёжность'?'<small>'+Math.round(reliable(a)*100)+'% · '+stats.rf[a.path][1]+' ответов</small>':''}${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
+   </button>
+   <button ${busy||!ready?'disabled':''} data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
+  </article>`;
+}
+function drawMore(){
+ const start=shown;
+ shown=Math.min(shown+batchSize,activeList.length);
+ $('cards').insertAdjacentHTML('beforeend',activeList.slice(start,shown).map((a,i)=>rowHTML(a,i+start)).join(''));
+ updateMore();
+}
+function updateMore(){
+ const n=activeList.length-shown;
+ $('moreCards').hidden=n<=0;
+ if(n>0)$('moreCards').textContent='Показать ещё '+Math.min(batchSize,n)+' · осталось '+n;
+}
+$('moreCards').onclick=drawMore;
+if('IntersectionObserver' in window){
+ const next=new IntersectionObserver(events=>{
+  if(events.some(e=>e.isIntersecting)&&!$('moreCards').hidden)drawMore();
+ },{rootMargin:'0px 0px 550px'});
+ next.observe($('moreCards'));
+}
+function resetTools(){
+ $('sortBy').value='default';
+ for(const id of ['shotsOnly','rfOnly'])$(id).checked=false;
+}
+for(const id of ['sortBy','shotsOnly','rfOnly'])$(id).onchange=renderApps;
+$('resetTools').onclick=()=>{resetTools();renderApps()};
+$('filterButton').onclick=()=>{
+ $('filterBar').hidden=!$('filterBar').hidden;
+ $('filterButton').setAttribute('aria-expanded',String(!$('filterBar').hidden));
+};
+function categoryMenu(){
+ const panel=$('allSections');panel.replaceChildren();
+ const sizes=new Map();
+ for(const a of services)sizes.set(a.category,(sizes.get(a.category)||0)+1);
+ const cats=[...$('categories').children].map(el=>el.textContent);
+ const specials=cats.filter(c=>!sizes.has(c));
+ for(const [title,values] of [['Подборки',specials],['Разделы',[...sizes.keys()].sort((a,b)=>a.localeCompare(b,'ru'))]]){
+  const h=document.createElement('h3');h.textContent=title;panel.append(h);
+  for(const name of values){
+   const b=document.createElement('button');b.textContent=name;
+   b.setAttribute('aria-pressed',String(name===category));
+   const n=document.createElement('small');n.textContent=sizes.get(name)??(name==='Все'?services.length:'→');
+   b.append(n);b.onclick=()=>{
+    closeModal('sectionModal');$('findSection').value='';
+    const chip=[...$('categories').children].find(c=>c.textContent===name);
+    if(chip)chip.click();
+   };
+   panel.append(b);
+  }
+ }
+ $('noSection').hidden=true;$('findSection').value='';showModal('sectionModal');
+ $('sectionModal').querySelector('.modal-box').scrollTop=0;
+}
+$('sectionsOpen').onclick=categoryMenu;
+$('findSection').oninput=e=>{
+ const q=normSearch(e.target.value);
+ for(const b of $('allSections').querySelectorAll('button'))b.hidden=!normSearch(b.firstChild.nodeValue).includes(q);
+ for(const h of $('allSections').querySelectorAll('h3'))h.hidden=!!q;
+ $('noSection').hidden=!!$('allSections').querySelector('button:not([hidden])');
+};
+function connectionNotice(){
+ $('networkHint').hidden=navigator.onLine;
+ $('deviceMode').textContent=(navigator.standalone||matchMedia('(display-mode: standalone)').matches?'Открыто как веб-приложение':'Открыто в браузере')+' · '+(navigator.onLine?'есть подключение':'офлайн');
+}
+window.addEventListener('offline',connectionNotice);
+window.addEventListener('online',()=>{connectionNotice();discovery();loadFeed().catch(()=>{})});
+connectionNotice();
+
 function renderApps(){
- const q=$('search').value.toLowerCase().trim();
+ const q=normSearch($('search').value);
+ const browse=section==='catalog'||section==='search'||section==='saved'||!!q;
+ $('browseTools').hidden=!browse;
+ $('sectionsOpen').hidden=section!=='catalog';
+ if(!browse){$('filterButton').setAttribute('aria-expanded','false');$('filterBar').hidden=true;resetTools()}
+ const order=$('sortBy').value,withShot=$('shotsOnly').checked,rfOnly=$('rfOnly').checked;
+ const enabled=Number(withShot)+Number(rfOnly)+Number(order!=='default');
+ $('filterButton').textContent=enabled?'Фильтры · '+enabled:'Фильтры';
  for(const chip of $('categories').children){
   chip.classList.toggle('active',chip.textContent===category);
   chip.setAttribute('aria-pressed',chip.textContent===category);
@@ -3199,19 +3407,27 @@ function renderApps(){
  const terms=q.split(/\s+/).slice(0,12);
  let items=source.filter(a=>
   folderFilter(a) &&
-  (!q||intent?.includes(a.path)||terms.every(w=>[a.name,a.path,a.category,a.summary,a.alias,a.history?removedLabel:''].join(' ').toLowerCase().includes(w))));
+  (!q||intent?.includes(a.path)||findWords(a,terms)));
  if(!items.length&&q.length>=4&&q.length<=48){
   items=source.filter(a=>folderFilter(a)&&[a.name,a.alias,a.path.split('/')[0].replace(/^www[.]/,'').split('.')[0]].some(t=>t&&[t,...t.split(' ')].some(w=>near(w.toLowerCase(),q))));
   if(items.length){note.hidden=false;note.textContent='Возможно, вы искали '+items.slice(0,3).map(a=>a.name).join(', ')+'?'}
  }
  if(category==='Сбои сегодня')items.sort((a,b)=>problems[b.path]-problems[a.path]);
  if(category==='Надёжность')items.sort((a,b)=>reliable(b)-reliable(a)||stats.rf[b.path][1]-stats.rf[a.path][1]);
- suggestResults(items,q);
+ if(withShot)items=items.filter(hasPreview);
+ if(rfOnly)items=items.filter(withoutVPN);
+ if(!items.length&&enabled){note.hidden=false;note.textContent='Подходящих карточек нет. Попробуйте сбросить фильтры.'}
  if(category==='Работает без VPN')items.sort((a,b)=>{
   const x=stats.rf[a.path],y=stats.rf[b.path];
   return y[1]-x[1]||y[0]/y[1]-x[0]/x[1];
  });
  if(category==='Популярные')items.sort((a,b)=>stats.popular.indexOf(a.path)-stats.popular.indexOf(b.path));
+ if(order==='name')items.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ if(order==='rating'||order==='votes'){
+  const pos=order==='rating'?0:1;
+  items.sort((a,b)=>(stats?.scores?.[b.path]?.[pos]??-1)-(stats?.scores?.[a.path]?.[pos]??-1));
+ }
+ suggestResults(items,q);
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
  homePanels(today);
@@ -3220,19 +3436,17 @@ function renderApps(){
  $('resultCount').textContent=today?'Выбор VEYLO':'Найдено · '+items.length;
  const highlighted=new Set(Array.from($('showcase').children,b=>b.dataset.app));
  const list=today?items.filter(a=>!highlighted.has(a.path)).slice(0,6):items;
- $('cards').innerHTML=list.map((a,i)=>`
-  <article class="row">
-   <button class="info" data-app="${a.path}">
-    ${tile(a)}
-    <span><b>${category==='Топ недели'?(i+1)+' · ':''}${a.name}</b><small>${a.summary}${score(a)}</small>${regionLine(a)}${category==='Сбои сегодня'?'<small>Жалоб сегодня · '+problems[a.path]+'</small>':category==='Надёжность'?'<small>'+Math.round(reliable(a)*100)+'% · '+stats.rf[a.path][1]+' ответов</small>':''}${category==='Работает без VPN'?'<small>'+escapeHtml(rf(a))+'</small>':''}</span>
-   </button>
-   <button data-save="${a.path}" aria-label="Избранное · ${a.name}" aria-pressed="${saved.has(a.path)}">${bookmark}</button>
-  </article>`).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Сбои сегодня'?'Нет записей по заданному порогу.':category==='Надёжность'?'Пока мало отметок для рейтинга.':category==='Топ недели'?'Рейтинг появится после загрузки данных о просмотрах.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
+ const key=JSON.stringify([section,category,q,folderIndex,order,withShot,rfOnly]);
+ if(key!==batchKey){batchKey=key;shown=batchSize}
+ activeList=list;
+ updateMore();
+ $('cards').innerHTML=list.slice(0,shown).map(rowHTML).join('') || '<p class="notice">'+(q?'Ничего не найдено. Измените запрос.':category==='Сбои сегодня'?'Нет записей по заданному порогу.':category==='Надёжность'?'Пока мало отметок для рейтинга.':category==='Топ недели'?'Рейтинг появится после загрузки данных о просмотрах.':category==='История'?'История пуста.':category==='Для вас'?'Откройте карточку или добавьте сервис в избранное.':category==='Работает без VPN'?(statsFailed?'Отметки временно недоступны.':'Пока недостаточно подтверждений.'):category==='Популярные'?(statsFailed?'Статистика временно недоступна.':stats?'Пока недостаточно закладок.':'Загрузка…'):'Нажмите на закладку в каталоге, чтобы сохранить сервис в этом браузере.')+'</p>';
  $('allApps').hidden=!today;
  syncUI();
 }
 function switchTab(tab){
  if(tab==='profile')return $('accountOpen').click();
+ resetTools();$('filterBar').hidden=true;$('filterButton').setAttribute('aria-expanded','false');
  section=tab;
  $('heading').textContent={today:'Сегодня',catalog:'Каталог',saved:'Избранное',search:'Поиск'}[tab];
  $('search').value='';
@@ -3327,6 +3541,8 @@ function showService(a){
  const bank=a.category==='Банки';
  const [year,source]=a.history||[];
  const guidance={
+  'mkb.ru/mobile':'Откроется страница МКБ с инструкциями для мобильного банка.',
+  'www.rshb.ru/natural/dbo/mbank':'На странице Россельхозбанка выберите веб-версию.',
   'www.tbank.ru':'На сайте банка откройте личный кабинет.',
   'www.psbank.ru/personal/remote':'В разделе «Интернет-банк» выберите «Подробнее» и перейдите к входу.',
   'alfabank.ru/everyday/online/alfaonline/':'На странице банка нажмите «Войти в Альфа-Онлайн».'
@@ -3389,6 +3605,7 @@ document.addEventListener('keydown',event=>{
  if(viewer.open)return;
  for(const id of ['compareModal','alertsModal','publicModal'])if(event.key==='Escape'&&$(id).classList.contains('open')){closeModal(id);return}
  if(event.key==='Escape'&&$('studioModal').classList.contains('open'))closeModal('studioModal');
+ if(event.key==='Escape'&&$('sectionModal').classList.contains('open'))return closeModal('sectionModal');
  if(event.key==='Escape'&&$('detailModal').classList.contains('open'))closeModal('detailModal');
 });
 document.addEventListener('click',event=>{

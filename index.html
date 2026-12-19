@@ -5406,7 +5406,9 @@ function categoryMenu(){
 $('sectionsOpen').onclick=categoryMenu;
 $('findSection').oninput=e=>{
  const q=normSearch(e.target.value);
- for(const b of $('allSections').querySelectorAll('button'))b.hidden=!b.dataset.search.includes(q);
+ const buttons=[...$('allSections').querySelectorAll('button')];
+ const exact=buttons.find(b=>normSearch(b.firstChild.nodeValue)===q);
+ for(const b of buttons)b.hidden=exact?b!==exact:!b.dataset.search.includes(q);
  for(const h of $('allSections').querySelectorAll('h3'))h.hidden=!!q;
  $('noSection').hidden=!!$('allSections').querySelector('button:not([hidden])');
 };

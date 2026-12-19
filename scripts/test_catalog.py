@@ -341,6 +341,30 @@ def studio(page):
     page.click('#businessBody form button')
     expect(page.locator('[data-withdraw=suggest]')).to_be_visible()
 
+def motion_features(page):
+    page.set_default_timeout(6000)
+    page.set_viewport_size({'width':320,'height':750})
+    page.emulate_media(reduced_motion='no-preference')
+    load(page,False)
+    page.click('[data-close=authModal]')
+    plane=page.locator('#feature .plane')
+    expect(plane).to_have_css('animation-name','vFlight')
+    page.click('[data-tab=catalog]')
+    assert page.locator('nav').evaluate("n=>n.style.getPropertyValue('--tab-x')")== '100%'
+    page.click('#options summary')
+    page.check('#calm')
+    page.reload()
+    expect(page.locator('#calm')).to_be_checked()
+    expect(plane).to_have_css('animation-name','none')
+    page.click('#options summary')
+    page.uncheck('#calm')
+    expect(plane).to_have_css('animation-name','vFlight')
+    page.emulate_media(reduced_motion='reduce')
+    expect(plane).to_have_css('animation-name','none')
+    expect(page.locator('nav')).to_have_css('transition-duration','0s')
+    assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+
+
 def discovery_features(page):
     page.set_viewport_size({'width':320,'height':750})
     load(page,False)
@@ -657,6 +681,7 @@ with sync_playwright() as playwright:
     features.set_default_timeout(6500)
     plus_features(features)
     discovery_features(browser.new_page())
+    motion_features(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

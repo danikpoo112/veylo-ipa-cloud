@@ -968,6 +968,101 @@ nav::before{width:calc((100% - 8px)/6)}
  #alerts:is(:hover,:focus-visible) .tile:nth-child(2){transform:translateY(-4px)}
  #alerts:is(:hover,:focus-visible) .tile:last-child{transform:rotate(10deg) translateX(3px)}
 }
+/* Daily edition */
+#dailyLead{display:flex;align-items:center;gap:16px;text-align:left;width:100%;padding:20px;margin:0 0 10px;overflow:hidden;border-radius:25px;background:var(--soft);background:radial-gradient(circle at 8% 30%,color-mix(in srgb,var(--swatch) 20%,transparent),transparent 58%),var(--soft)}
+#dailyLead .tile{width:74px;height:74px;border-radius:20px;box-shadow:0 8px 18px #13182518,0 0 0 1px #ffffff38}
+#dailyLead>span:nth-child(2){min-width:0;display:grid;gap:5px;overflow-wrap:anywhere}
+#dailyLead small,#weekList>button>small,#guideCount{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:750;color:var(--muted)}
+#dailyLead strong{font-size:clamp(20px,4vw,27px);line-height:1.07;letter-spacing:-.7px}
+#dailyLead strong+span{font-size:14px;line-height:1.35;color:var(--muted)}
+#dailyLead i,#weekList i{font-style:normal;margin-left:auto}
+#dailyLead i{border-radius:50%;background:#ffffffa8;color:#161b21;display:grid;place-items:center;flex:none;width:36px;height:36px;font-size:20px}
+#edition{margin-bottom:20px}
+#flipMotto{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;letter-spacing:-.2px;font-weight:600;justify-content:center;text-align:left}
+#flipMotto svg{color:#197e65;flex:none}
+.dark #flipMotto svg{color:#8ce4c5}
+#weekList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#weekList button{display:flex;align-items:center;gap:12px;padding:13px;border-radius:18px;border:1px solid var(--line);text-align:left}
+#weekList button>span:not(.tile){display:grid;gap:3px;min-width:0;overflow-wrap:anywhere;font-size:15px}
+#weekList button small,#weekList i{color:var(--muted)}
+#weekList i{font-size:22px}
+#weekList .tile{width:42px;height:42px;border-radius:12px}
+#weekLine{margin-bottom:10px}
+#trends{margin-bottom:16px}
+#mixToday h2{font-size:20px;letter-spacing:-.55px;margin-bottom:8px}
+#dailyMix .tile{width:52px;height:52px;border-radius:15px}
+#dailyMix button>span:last-child{max-width:95px}
+#dailyMix button{width:auto;min-width:64px}
+@media(min-width:840px){#edition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}#dailyLead{grid-row:span 2}#mixToday{min-width:0}#dailyMix{padding-bottom:4px}#flipMotto{justify-content:start}}
+@media(max-width:839px){#weekList{grid-template-columns:1fr;gap:6px}#weekList button{padding:10px 14px}}
+@media(max-width:410px){#dailyLead{padding:16px;gap:12px}#dailyLead .tile{width:58px;height:58px;border-radius:16px}#dailyLead i{width:28px;height:28px}#dailyLead strong+span{font-size:13px}}
+@media(max-width:360px){#dailyLead i{display:none}}
+#phraseBar{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:6px 0}
+#phraseBar button{flex:none;padding:0 14px;border:1px solid var(--line);border-radius:24px;min-height:44px;font-size:14px}
+#saveHint{font-size:13px;color:var(--muted);margin:10px 2px}
+#newsFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#newsFilters button:nth-child(n){grid-column:auto;padding-inline:0;letter-spacing:-.22px;font-size:clamp(11px,3vw,14px)}
+
+.coverBy{background:var(--soft);background:radial-gradient(ellipse at 9% 15%,color-mix(in srgb,var(--tint) 24%,transparent),transparent 73%),var(--soft);padding:16px;border-radius:17px;position:relative;overflow:hidden;isolation:isolate;min-height:90px;flex-wrap:wrap}
+.coverBy:before,.coverBy:after{content:'';position:absolute;z-index:-1;width:108px;height:108px;right:-18px;top:-42px;border:14px solid var(--tint);border-radius:35%;opacity:.09;transform:rotate(28deg)}
+.coverBy:after{right:6px;top:-17px;transform:rotate(44deg)}
+.coverBy>span{font-size:16px;min-width:0;letter-spacing:-.3px}
+.coverBy .tile,.coverBy .vMark{width:48px;height:48px;border-radius:14px;box-shadow:0 4px 12px #11282315}
+.coverBy time{color:var(--ink);font-weight:550}
+.story:has(.coverBy){padding:10px 10px 4px}
+.story:has(.coverBy)>:is(h2,p,.newsFoot,.reader){margin-inline:8px}
+.reader{display:flex;justify-content:space-between;align-items:center;gap:4px;border-top:1px solid var(--line)}
+.reader button{min-height:44px;color:var(--muted);font-size:13px;text-align:left}
+.reader [aria-pressed=true].pinStory{color:#137755;font-weight:650}
+.dark .reader [aria-pressed=true].pinStory{color:#8ce4c5}
+.readToggle:before{content:'';display:inline-block;width:7px;height:7px;background:#22ae80;border-radius:50%;margin-right:6px}
+.readToggle[aria-pressed=true]:before{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+#cardLinks{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 0 13px}
+#cardLinks button{flex:none;background:var(--soft);padding-inline:13px;min-height:44px;border-radius:15px;font-size:14px;font-weight:600}
+#cardTimeline a{display:grid;gap:5px;font-size:15px;line-height:1.4;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+#cardTimeline small{color:var(--muted)}
+#detailContent :is(.cardTip,#previewBox,#relatedCards,#reviewHeading,#appNews,#serviceBenefits,#cardTimeline){scroll-margin-top:70px}
+#serviceBenefits{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#serviceBenefits span{background:var(--soft);font-size:13px;border-radius:12px;padding:8px 11px}
+#serviceBenefits span:before{content:'✓';margin-right:6px;color:#17916a}
+#iphoneGuide{max-width:520px;margin:10px auto 16px}
+#guideScene{height:174px;background:linear-gradient(140deg,#c7f5de,#a1ded6);display:flex;justify-content:center;align-items:end;overflow:hidden;border-radius:22px;margin-top:8px}
+#phoneMock{width:min(230px,94%);border:6px solid #191b21;border-bottom:0;border-radius:28px 28px 0 0;background:#f7faf9;color:#171820;padding:8px 11px 12px;box-shadow:0 6px 24px #123b3625}
+#phoneMock i{display:block;width:60px;height:11px;background:#191b21;margin:auto;border-radius:9px}
+#phoneMock div{display:flex;justify-content:center;align-items:center;gap:10px;padding:10px 0;letter-spacing:.03em}
+#phoneMock img{border-radius:13px}
+#phoneMock #mockAction{font-weight:650;font-size:14px;color:#09694d;background:#dcf4ea;border-radius:15px;letter-spacing:0}
+#guideScene[data-step="1"]{background:linear-gradient(125deg,#ede6ff,#cfbef9)}
+#guideScene[data-step="2"]{background:linear-gradient(125deg,#ffecd6,#ffc796)}
+#guideCopy{padding-top:15px}
+#guideButtons{display:flex;gap:8px}
+#guideButtons button{flex:1}
+#iphoneGuide a{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){
+ nav[aria-label]{background:#ffffffe0;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 -4px 24px #11223309}
+ .dark nav[aria-label]{background:#17171de0}
+}
+@media(prefers-reduced-transparency:reduce){nav[aria-label]{background:white}.dark nav[aria-label]{background:#17171d}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes brandRipple{from{transform:scale(.7);opacity:.7}to{transform:scale(1.7);opacity:0}}
+ #splash:before{content:'';position:absolute;left:calc(50% - 44px);top:calc(50% - 68px);width:88px;height:88px;border-radius:28px;border:2px solid #82ebc8;animation:brandRipple .48s both}
+ #dailyLead .tile,#dailyLead i,.reader button{transition:transform .24s,color .24s}
+ #dailyLead:is(:hover,:focus-visible) .tile{transform:rotate(-5deg) scale(1.05)}
+ #dailyLead:active i,.reader button:active{transform:scale(.92)}
+ #guideScene{transition:background .3s}
+}
+
+#showcase .promo{min-height:clamp(225px,58vw,264px)}
+.sampleRail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.sampleRail button{flex:none;width:124px;scroll-snap-align:start;text-align:left;overflow-wrap:anywhere;font-size:13px;font-weight:600;align-self:start}
+.sampleRail img{display:block;width:100%;height:166px;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);margin-bottom:8px}
+#dailyLead i{font-size:25px}
+#dailyMix .tile{box-shadow:0 2px 6px #0001}
+#cardLinks{mask-image:linear-gradient(to right,#000 94%,transparent);padding-right:17px}
+#newsFilters button:nth-child(n){min-width:0}
+@media(min-width:366px) and (max-width:510px){#newsFilters button:nth-child(n){font-size:12px}}
+@media(max-width:365px){#newsFilters{grid-template-columns:repeat(4,minmax(0,1fr))}#newsFilters button:nth-child(n){font-size:11px;letter-spacing:-.4px;white-space:normal;overflow-wrap:anywhere}}
+
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -1025,11 +1120,13 @@ nav::before{width:calc((100% - 8px)/6)}
  </div>
 </section>
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
-<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div></section>
+<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Как сделать презентацию?</button></div></section>
 <section id="newsPage" hidden aria-label="Новости VEYLO">
  <div id="newsFilters" role="group" aria-label="Фильтр новостей">
   <button data-feed="all">Все</button><button data-feed="apps">Сервисы</button><button data-feed="saved">Избранное</button><button data-feed="veylo">VEYLO</button><button data-feed="new">Каталог</button>
+  <button data-feed="personal">Для вас</button><button data-feed="unread">Новые</button><button data-feed="pins">Сохранено</button>
  </div>
+ <p id="saveHint"></p>
  <div id="newsToolbar"><span id="newsCount" role="status"></span><button id="refreshNews">Обновить</button></div>
  <button class="chip" id="removeScope" hidden></button>
  <p class="notice" id="newsStatus" role="status" hidden></p>
@@ -1082,8 +1179,15 @@ nav::before{width:calc((100% - 8px)/6)}
  </div>
  <div id="steps" role="group" aria-label="Баннеры"></div>
  <div id="curated">
+ <section id="edition" aria-label="Сегодня в VEYLO">
+  <button id="dailyLead" hidden></button>
+  <button id="flipMotto" title="Следующий слоган"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></svg><span id="motto" aria-live="polite"></span></button>
+  <div id="mixToday"><h2>Пять идей на сегодня</h2><div class="strip" id="dailyMix"></div></div>
+ </section>
+
  <button id="alerts" hidden></button>
  <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><p class="shelfLine">Стоит попробовать хотя бы раз.</p><div class="strip" id="editorStrip"></div></section>
+ <section id="trends"><div class="railHead"><h2>Тренды недели</h2><button id="trendsOpen">Все →</button></div><p id="weekLine" class="shelfLine"></p><div id="weekList"></div></section>
  <div id="promotions" hidden></div>
 <section id="mix" aria-label="Подборки по задачам">
  <div class="railHead"><h2>Планы на день</h2><button id="tune" aria-haspopup="dialog">Мои интересы</button></div>
@@ -1114,7 +1218,19 @@ nav::before{width:calc((100% - 8px)/6)}
 <div id="options"><details><summary>Настройки VEYLO</summary>
  <label><input id="calm" type="checkbox"> Уменьшить движение в VEYLO</label>
  <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок на главной</label>
- <h3>На экран «Домой»</h3><p id="deviceMode"></p><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой». Включите «Открыть как веб-приложение», если этот пункт доступен, и нажмите «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
+ <p id="deviceMode"></p><div id="iphoneGuide">
+ <div class="railHead"><h3>VEYLO на iPhone</h3><span id="guideCount"></span></div>
+ <div id="guideScene" aria-hidden="true">
+  <div id="phoneMock">
+   <i></i>
+   <div><svg width="46" height="46" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#17181d"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#fff"/></svg><b>VEYLO</b></div>
+   <div id="mockAction"></div>
+  </div>
+ </div>
+ <div id="guideCopy" aria-live="polite"></div>
+ <div id="guideButtons"><button id="guidePrev" class="btn secondary">Назад</button><button id="guideNext" class="btn">Далее</button></div>
+ <a href="https://support.apple.com/ru-ru/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Инструкция Apple ↗</a>
+</div>
  <button id="install" class="btn secondary" hidden>Установить VEYLO</button></details>
  <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес</button></div>
 </section></main>
@@ -1246,7 +1362,10 @@ nav::before{width:calc((100% - 8px)/6)}
  let session=null,adminRole=null,authMode='login',recoveryUser=null;
  function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
  function closeModal(id){
- if(id==='detailModal')cardTrail.length=0;
+ if(id==='detailModal'){
+  cardTrail.length=0;
+  for(const image of document.querySelectorAll('.sampleRail img'))galleryObserver?.unobserve(image);
+ }
  if(id==='studioModal'){panelSeq++;$('studioBody').replaceChildren()}
  if(id==='detailModal'&&section==='news')drawNews();
  if(id==='detailModal'&&(section==='today'||category==='История'||category==='Для вас'))renderApps();
@@ -3458,11 +3577,63 @@ const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(
   galleryObserver.unobserve(item.target);loadPicture(item.target);
  }
 },{rootMargin:'100px'}):null;
+const mottos=['Больше возможностей. Меньше ограничений.','Весь интернет в одном месте.','Открывай новое каждый день.','Твой iPhone способен на большее.','Тысяча сервисов. Один VEYLO.'];
+const localDay=()=>Math.floor((Date.now()+10800000)/86400000);
+let issueDay=-1,phrase=0;
+function dailyEdition(){
+ const day=localDay();
+ if(issueDay!==day){issueDay=day;phrase=day%mottos.length}
+ const pool=shelfItems('editor').filter(a=>!a.sponsor&&a.path!=='twist.com'&&cardProfile(a)[1]!=='Архив сервиса');
+ const lead=$('dailyLead');
+ lead.hidden=!pool.length;
+ if(pool.length){
+  const first=day%pool.length,a=pool[first];
+  lead.dataset.app=a.path;
+  lead.style.setProperty('--swatch',/^[a-f0-9]{6}$/i.test(a.color)?'#'+a.color:'#12ab8b');
+  lead.innerHTML=tile(a)+'<span><small>Сервис дня</small><strong></strong><span></span></span><i aria-hidden="true">›</i>';
+  lead.querySelector('strong').textContent=a.name;
+  lead.querySelector('span>strong+span').textContent=a.summary;
+  const rotation=pool.slice(first+1).concat(pool.slice(0,first));
+  strip($('dailyMix'),rotation.slice(0,5));
+  $('mixToday').hidden=!rotation.length;
+  $('mixToday').querySelector('h2').textContent=rotation.length>=5?'Пять идей на сегодня':'Ещё на сегодня';
+ }else $('mixToday').hidden=true;
+ $('motto').textContent=mottos[phrase];
+ paintTrends();
+}
+$('flipMotto').onclick=()=>{
+ phrase=(phrase+1)%mottos.length;
+ $('motto').textContent=mottos[phrase];
+ animateOnce($('motto'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}]);
+};
+function refreshDay(){
+ if(!document.hidden&&section==='today'&&localDay()!==issueDay){dailyEdition();weekly()}
+}
+document.addEventListener('visibilitychange',refreshDay);
+setInterval(refreshDay,60000);
+function paintTrends(){
+ const box=$('weekList');
+ box.replaceChildren();
+ const items=weekState==='ready'?week.map(row=>database.get(row.path)).filter(a=>a&&!a.hidden).slice(0,3):[];
+ for(const [i,a] of items.entries()){
+  const b=document.createElement('button');b.dataset.app=a.path;
+  b.innerHTML='<small>0'+(i+1)+'</small>'+tile(a)+'<span><b></b><small></small></span><i aria-hidden="true">›</i>';
+  b.querySelector('b').textContent=a.name;b.querySelector('span small').textContent=a.category;
+  box.append(b);
+ }
+ $('weekLine').textContent=items.length?'По открытиям карточек за 7 дней.':weekState==='error'?'Статистика временно недоступна.':weekState==='loading'?'Загружаем статистику…':'Пока нет просмотров за неделю.';
+}
 function homePanels(today){
  $('curated').hidden=!today;
  if(!today)return;
+ dailyEdition();
  drawJourneys();
- const chosen=picks().slice(0,7);
+ const choices=picks().filter(a=>!a.hidden);
+ const chosen=choices.slice(0,3),extra=choices.slice(3);
+ if(extra.length){
+  const shift=localDay()%extra.length;
+  chosen.push(...extra.slice(shift).concat(extra.slice(0,shift)).slice(0,4));
+ }
  $('forYou').hidden=!chosen.length;
  strip($('personal'),chosen);
  const gallery=galleryItems();
@@ -3999,7 +4170,22 @@ function reliable(a){
  const [yes,n]=stats?.rf?.[a.path]||[0,0];
  return !statsFailed&&n>=3?yes/n:-1;
 }
+$('phraseBar').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ $('search').value=b.textContent;renderApps();
+};
+const queryFillers=new Set('я хочу нужна нужны нужен нужно мне найти ищу какой какая где можно чтобы для помогите пожалуйста приложение сайт сервис подскажите покажите онлайн как'.split(' '));
 const tasks=[
+ [/(бесплат|без оплат).*(фотошоп|photoshop)|(фотошоп|photoshop).*бесплат/,['www.photopea.com']],
+ [/(обработ|редакт|ретуш|исправ|улучш).*(фото|сним|изображ|картин)|(аналог|замен|вместо).*(photoshop|фотошоп)|фоторедактор/,['www.photopea.com','pixlr.com','www.fotor.com']],
+ [/(сдела|подготов|собра|оформ).*презентац/,['www.canva.com','prezi.com','www.beautiful.ai']],
+ [/(нарис|созда|сдела).*(схем|диаграм)/,['excalidraw.com','app.diagrams.net']],
+ [/(хочу|нужно|как|где).*(учить|изучать|подтянуть).*английск/,['www.duolingo.com','lingualeo.com']],
+ [/(распозна|извле|достать).*текст.*(скан|фото|картин)/,['www.ilovepdf.com/ru','tools.pdf24.org/ru']],
+ [/(обрез|уменьш).*видео|видео.*gif/,['ezgif.com']],
+ [/(сдела|созда|напиш|состав).*резюме/,['hh.ru']],
+ [/(как|где|хочу).*перевести.*(слово|фраз|письмо|английск)/,['translate.yandex.ru','translate.google.com','www.deepl.com']],
  [/провер.*скорост|скорост.*интернет/,['fast.com','www.speedtest.net']],
  [/перев(е|о).*файл|конверт.*файл/,['convertio.co/ru','cloudconvert.com','www.zamzar.com']],
  [/сдела.*замет|записать.*иде/,['keep.google.com','www.notion.com']],
@@ -4151,7 +4337,9 @@ async function diagnostics(seq){
 $('setup').onclick=()=>{
  if(promptInstall)return $('install').click();
  const d=$('options').querySelector('details');d.open=true;
- d.querySelector('h3').scrollIntoView({block:'center'});
+ showGuide(0);
+ $('iphoneGuide').scrollIntoView({block:'center'});
+ $('guideNext').focus({preventScroll:true});
 };
 if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('setup').hidden=true;
 // The launch screen should never replay after a settings change.
@@ -4164,6 +4352,27 @@ $('calm').onchange=()=>{
  document.documentElement.classList.toggle('calm',$('calm').checked);
  remember('calm',$('calm').checked?'on':'off');
 };
+const guideSteps=[
+ ['Поделиться','Откройте VEYLO в Safari','Нажмите «Поделиться» на панели браузера. Если кнопки не видно, сначала откройте меню страницы.'],
+ ['＋ На экран «Домой»','Найдите «На экран Домой»','Прокрутите меню действий вниз. Если пункта нет, откройте «Редактировать действия» и добавьте его.'],
+ ['Добавить','Сохраните значок VEYLO','Включите режим веб-приложения, если он доступен. Нажмите «Добавить» в Safari. Значок появится на экране «Домой».']
+];
+let guideIndex=0;
+function showGuide(n){
+ guideIndex=n;
+ const [label,title,body]=guideSteps[n];
+ $('guideCount').textContent=(n+1)+' / 3';
+ $('mockAction').textContent=label;
+ if(n===0)$('mockAction').insertAdjacentHTML('afterbegin','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9H4V22H20V9H16M12 15V2M7 7L12 2L17 7"/></svg>');
+ $('guideScene').dataset.step=n;
+ $('guideCopy').replaceChildren(newsNode('strong','',title),newsNode('p','',body));
+ $('guidePrev').disabled=n===0;
+ $('guideNext').textContent=n===2?'Сначала':'Далее';
+ animateOnce($('mockAction'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]);
+}
+$('guidePrev').onclick=()=>showGuide(Math.max(0,guideIndex-1));
+$('guideNext').onclick=()=>showGuide((guideIndex+1)%3);
+showGuide(0);
 function animateOnce(el,frames,duration=280){
  if(!motionOK()||!el?.animate)return;
  el.animate(frames,{duration,easing:'cubic-bezier(.18,.75,.22,1)'});
@@ -4418,8 +4627,9 @@ async function weekly(){
  try{
   const result=await studio('week');
   if(!Array.isArray(result))throw Error();
-  week=result;weekState='ready';
+  week=result.filter(row=>row&&typeof row.path==='string'&&database.has(row.path)&&!database.get(row.path).hidden);weekState='ready';
  }catch{weekState='error'}
+ paintTrends();
  if(category==='Топ недели')renderApps();
 }
 function regionLine(a){
@@ -4495,7 +4705,7 @@ function community(a){
  <div class="inline"><button data-vote="true">Открылся</button><button data-vote="false">Не открылся</button><button data-clear="remove_report" hidden>Снять отметку</button></div>
  <button class="probe">Проверить соединение</button>
  <small data-check role="status">Браузер отправит запрос на ${a.url.hostname} без данных аккаунта.</small></div>
- <h3>Отзывы${score(a)}</h3><div data-comments class="muted">Загрузка…</div>
+ <h3 id="reviewHeading">Отзывы${score(a)}</h3><div data-comments class="muted">Загрузка…</div>
  ${session?`<form class="review field"><label>Ваша оценка<select required><option value="">Выберите</option>${[5,4,3,2,1].map(n=>'<option value="'+n+'">'+'★'.repeat(n)+'</option>').join('')}</select></label>
  <textarea maxlength="450" placeholder="Ваш опыт без личных данных" aria-label="Текст отзыва"></textarea>
  <small>Оценка и текст публикуются без имени после модерации. Повторная отправка заменит отзыв.</small>
@@ -4742,12 +4952,70 @@ async function fetchBulletin(){
   if(!Array.isArray(data)||!data.every(validArticle))throw Error();
   articles=data.sort((a,b)=>b.date.localeCompare(a.date));newsReady=true;newsFetched=Date.now();
  }catch{newsError=true}
- finally{newsLoading=false;drawNews()}
+ finally{
+  newsLoading=false;drawNews();
+  const current=database.get($('cardTimeline')?.dataset.path);
+  if(current)cardTimeline(current);
+ }
 }
 function newsNode(tag,cls,text){
  const node=document.createElement(tag);node.className=cls;
  if(text!==undefined)node.textContent=text;
  return node;
+}
+const articleID=item=>JSON.stringify([item.app,item.date,item.title]);
+const readingKey=kind=>'reader.'+(owner||'guest')+'.'+kind;
+function readingSet(kind){
+ try{
+  const data=JSON.parse(local(readingKey(kind))||'[]');
+  return new Set(Array.isArray(data)?data:[]);
+ }catch{return new Set()}
+}
+function changeReading(kind,id,on){
+ const set=readingSet(kind);
+ if(on)set.add(id);else set.delete(id);
+ remember(readingKey(kind),JSON.stringify([...set]));
+ if(readingSet(kind).has(id)!==on){$('newsStatus').hidden=false;$('newsStatus').textContent='Браузер не сохранил отметку. Проверьте настройки хранения данных.';return false}
+ return true;
+}
+function readerActions(entry,el,by){
+ const id=articleID(entry);
+ const bar=newsNode('div','reader');
+ const read=newsNode('button','readToggle'),pin=newsNode('button','pinStory');
+ const account=owner;
+ const paint=()=>{
+  const marked=readingSet('pins').has(id),seen=readingSet('seen').has(id);
+  pin.textContent=marked?'Сохранено':'Сохранить';
+  read.textContent=seen?'Прочитано':'Не прочитано';
+  read.setAttribute('aria-pressed',String(seen));pin.setAttribute('aria-pressed',String(marked));
+  read.title=seen?'Вернуть в непрочитанные':'Отметить прочитанным';
+  pin.title=marked?'Убрать из сохранённых':'Сохранить статью в браузере';
+ };
+ function toggle(kind,on){
+  if(owner!==account){drawNews();return}
+  if(!changeReading(kind,id,on))return;
+  if((kind==='pins'&&feedFilter==='pins')||(kind==='seen'&&feedFilter==='unread'))drawNews();
+  else paint();
+ }
+ read.onclick=()=>toggle('seen',!readingSet('seen').has(id));
+ pin.onclick=()=>toggle('pins',!readingSet('pins').has(id));
+ el.querySelector('a')?.addEventListener('click',()=>toggle('seen',true));
+ paint();bar.append(read,pin);el.append(bar);
+ by.classList.add('coverBy');
+}
+function cardTimeline(a){
+ const host=$('cardTimeline');
+ if(!host||host.dataset.path!==a.path)return;
+ const list=articles.filter(x=>x.app===a.path);
+ host.replaceChildren();
+ if(!list.length){host.hidden=true;return}
+ host.hidden=false;
+ host.append(newsNode('h3','','История обновлений'));
+ for(const item of list.slice(0,3)){
+  const link=newsNode('a','');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+  link.append(newsNode('small','',item.date.split('-').reverse().join('.')),newsNode('span','',item.title+' ↗'));
+  host.append(link);
+ }
 }
 function newsCard(entry){
  const app=entry.app==='veylo'?null:database.get(entry.app);
@@ -4771,19 +5039,36 @@ function newsCard(entry){
   link.setAttribute('aria-label','Первоисточник · '+new URL(entry.url).hostname);foot.append(link);
  }
  el.append(by,newsNode('h2','',entry.title),newsNode('p','',entry.body),foot);
+ if(entry.date){
+  by.style.setProperty('--tint',app&&/^[a-f0-9]{6}$/i.test(app.color)?'#'+app.color:'#1ab583');
+  readerActions(entry,el,by);
+ }
  return el;
 }
 function drawNews(){
  if(section!=='news')return;
  const query=normSearch($('search').value);
  const source=feedFilter==='new'?fresh.filter(latest).map(a=>({app:a.path,title:a.name,body:a.summary})):articles;
+ const pins=readingSet('pins'),seen=readingSet('seen');
+ const interests=new Set(selectedInterests()),viewed=new Set(recent());
+ for(const path of [...saved,...viewed]){
+  const a=database.get(path);if(a&&!a.hidden)interests.add(a.category);
+ }
  const selected=source.filter(item=>{
+  if(feedFilter==='pins'&&!pins.has(articleID(item))||feedFilter==='unread'&&seen.has(articleID(item)))return false;
   const a=database.get(item.app);
   if(item.app!=='veylo'&&(!a||a.hidden))return false;
   if(newsScope&&item.app!==newsScope)return false;
+  if(feedFilter==='personal'&&(!a||!interests.has(a.category)))return false;
   if(feedFilter==='apps'&&!a||feedFilter==='saved'&&!saved.has(item.app)||feedFilter==='veylo'&&a)return false;
   return !query||normSearch([a?.name||'VEYLO',a?.alias,a?.category,item.title,item.body,item.app].join(' ')).includes(query);
  });
+ if(feedFilter==='personal'){
+  const weight=item=>saved.has(item.app)?2:viewed.has(item.app)?1:0;
+  selected.sort((x,y)=>weight(y)-weight(x));
+ }
+ $('saveHint').textContent=feedFilter==='personal'?'По интересам, избранному и истории в этом браузере.':feedFilter==='new'?'':'Статьи и отметки о прочтении сохраняются в этом браузере.';
+ $('saveHint').hidden=feedFilter==='new';
  for(const b of $('newsFilters').children)b.setAttribute('aria-pressed',String(b.dataset.feed===feedFilter));
  $('refreshNews').disabled=newsLoading;
  $('refreshNews').textContent=newsLoading?'Загрузка…':'Обновить';
@@ -4795,7 +5080,7 @@ function drawNews(){
  note.textContent=newsError?(newsReady?'Не удалось обновить ленту. Показаны предыдущие записи.':'Лента не загрузилась. Нажмите «Обновить».'):!navigator.onLine?'Без сети. Показаны сохранённые записи.':feedFilter==='new'?'Недавние пополнения каталога. Даты выхода функций смотрите в разделе «Сервисы».':'';
  note.hidden=!note.textContent;
  const box=$('newsItems');box.replaceChildren(...selected.slice(0,newsLimit).map(newsCard));
- if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
+ if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',query?'Попробуйте другой запрос.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
  $('moreNews').hidden=selected.length<=newsLimit;
 }
 function openBulletin(path=''){
@@ -4848,8 +5133,14 @@ function renderApps(){
  if(journey){note.hidden=false;note.textContent=journey.title+' · '+journey.subtitle}
  const source=journey?journeyItems(journey):['Выбор редакции','Топ недели'].includes(category)?(category==='Топ недели'?week.map(x=>x.path):shelfItems('editor').map(a=>a.path)).map(p=>database.get(p)).filter(a=>a&&!a.hidden):category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
   category==='Новинки'?fresh:category==='Для вас'?picks():services.filter(matches);
- const intent=q&&tasks.find(([pattern])=>pattern.test(q))?.[1];
- const terms=q.split(/\s+/).slice(0,12);
+ const match=q&&tasks.find(([pattern])=>pattern.test(q.slice(0,200)));
+ const intent=match?.[1];
+ if(intent&&source.some(a=>intent.includes(a.path)&&folderFilter(a))&&!note.textContent){
+  note.hidden=false;note.textContent=match===tasks[0]?'Photopea поддерживает PSD и слои. Базовые инструменты доступны бесплатно.':'Сервисы для вашей задачи';
+ }
+ const rawTerms=q.split(/\s+/).slice(0,12);
+ const useful=rawTerms.map(word=>word.replace(/[?!.,]+$/g,'')).filter(word=>word&&!queryFillers.has(word));
+ const terms=useful.length?useful:rawTerms;
  let items=source.filter(a=>
   folderFilter(a) &&
   (!q||intent?.includes(a.path)||findWords(a,terms)));
@@ -4859,7 +5150,7 @@ function renderApps(){
   corrected=items.length>0;
  }
  if(q&&order==='default'){
-  const rank=a=>normSearch(a.name)===q?0:normSearch(a.name).startsWith(q)?1:intent?.includes(a.path)?2:3;
+  const rank=a=>normSearch(a.name)===q?0:normSearch(a.name).startsWith(q)?1:intent?.includes(a.path)?2+intent.indexOf(a.path)/100:3;
   items.sort((a,b)=>rank(a)-rank(b));
  }
  if(category==='Сбои сегодня')items.sort((a,b)=>problems[b.path]-problems[a.path]);
@@ -4867,6 +5158,7 @@ function renderApps(){
  if(withShot)items=items.filter(hasPreview);
  if(rfOnly)items=items.filter(withoutVPN);
  if(corrected&&items.length){note.hidden=false;note.textContent='Возможно, вы искали '+items.slice(0,3).map(a=>a.name).join(', ')+'?'}
+ if(!items.length&&intent){note.textContent='';note.hidden=true}
  if(!items.length&&enabled){note.hidden=false;note.textContent='Подходящих карточек нет. Попробуйте сбросить фильтры.'}
  if(category==='Работает без VPN')items.sort((a,b)=>{
   const x=stats.rf[a.path],y=stats.rf[b.path];
@@ -4949,7 +5241,7 @@ function switchTab(tab){
   const dest=tab==='news'?'#news':'';
   if(location.hash!==dest)history.replaceState(null,'',location.pathname+dest);
  }
- $('search').placeholder=tab==='news'?'Поиск в новостях':'Что найти?';
+ $('search').placeholder=tab==='news'?'Поиск в новостях':tab==='search'?'Опишите задачу':'Что найти?';
  resetTools();$('filterBar').hidden=true;$('filterButton').setAttribute('aria-expanded','false');
  const active=document.querySelector('nav [data-tab="'+tab+'"]');
  const menu=active.parentElement;
@@ -4973,6 +5265,7 @@ function switchTab(tab){
  $('categories').scrollLeft=0;
  for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',button.dataset.tab===tab);
  renderApps();
+ animateOnce(tab==='news'?$('newsPage'):$('catalog'),[{opacity:.64,transform:'translateY(8px)'},{opacity:1,transform:'none'}],230);
  scrollTo(0,0);
  if(tab==='news'){
   $('newsFilters').scrollLeft=0;
@@ -5591,6 +5884,56 @@ function wireProfile(a){
  }
 }
 
+function enhanceCard(a){
+ const host=$('cardLinks');
+ const links=[['Возможности','.cardTip'],['Обновления','#appNews'],['Отзывы','#reviewHeading'],['Похожие','#relatedCards']];
+ if(hasPreview(a))links.unshift(['Снимок','#previewBox']);
+ for(const [label,selector] of links){
+  const btn=newsNode('button','',label);
+  btn.onclick=()=>{
+   const dest=selector==='#appNews'&&!$('cardTimeline').hidden?$('cardTimeline'):selector==='.cardTip'&&!$('serviceBenefits').hidden?$('serviceBenefits'):$('detailContent').querySelector(selector);
+   if(!dest)return;
+   dest.tabIndex=-1;dest.focus({preventScroll:true});
+   dest.scrollIntoView({block:'start',behavior:motionOK()?'smooth':'instant'});
+  };
+  host.append(btn);
+ }
+ const pluses=$('serviceBenefits');
+ const specific={
+  'www.photopea.com':['Поддержка PSD','Работа со слоями'],
+  'squoosh.app':['Сжатие изображений','Сравнение до и после'],
+  'web.telegram.org':['Чаты','Каналы','Группы'],
+  'www.openstreetmap.org':['Карты','Поиск адресов'],
+  'excalidraw.com':['Схемы','Совместная работа'],
+  'pixlr.com':['Эффекты','Коллажи','Слои']
+ };
+ const benefits=[...(specific[a.path]||[])];
+ if(standaloneHint.has(a.path))benefits.push('Режим веб-приложения');
+ if(withoutVPN(a)&&!statsFailed)benefits.push('Открывается без VPN по отзывам');
+ if(!benefits.length&&a.path!=='twist.com'&&cardProfile(a)[1]!=='Архив сервиса'){
+  const use=!a.added&&topicNotes[a.topic]?.[0];
+  if(use)benefits.push(use);
+ }
+ for(const text of benefits)pluses.append(newsNode('span','',text));
+ const first=$('detailContent').querySelector('.cardTip dd');
+ if(first&&benefits.includes(first.textContent)&&first.previousElementSibling){
+  first.previousElementSibling.textContent='Основная задача';
+  first.textContent=a.summary;
+ }
+ pluses.hidden=!benefits.length;
+ if((!newsReady&&!newsError)||newsReady&&Date.now()-newsFetched>900000)fetchBulletin();
+ cardTimeline(a);
+}
+function revealFromTile(button){
+ const source=button.querySelector('.tile')||button;
+ const rect=source.getBoundingClientRect();
+ const panel=$('detailModal').querySelector('.modal-box');
+ if(!motionOK()||!rect.width||rect.bottom<0||rect.top>innerHeight)return;
+ const target=panel.getBoundingClientRect();
+ const x=rect.left+rect.width/2-target.left-target.width/2;
+ const y=rect.top+rect.height/2-target.top-target.height/2;
+ animateOnce(panel,[{opacity:.15,transform:'translate('+x+'px,'+y+'px) scale(.19)',borderRadius:'80px'},{opacity:1,transform:'translate(0,0) scale(1)'}],310);
+}
 function showService(a,back=false){
  if(!a||a.hidden)return;
  const previous=$('community')?.dataset.path;
@@ -5613,6 +5956,7 @@ function showService(a,back=false){
   'alfabank.ru/everyday/online/alfaonline/':'На странице банка нажмите «Войти в Альфа-Онлайн».'
  };
  $('detailTitle').textContent=a.name;
+ for(const image of document.querySelectorAll('.sampleRail img'))galleryObserver?.unobserve(image);
  $('detailContent').style.setProperty('--brand',/^([a-f0-9]{6})$/i.test(a.color)?'#'+a.color:'#189c7b');
  $('detailContent').innerHTML=`
  <div class="summary">${tile(a)}<div><span class="cardTopic">${topic}</span><h2>${a.name}</h2><p class="muted">${a.summary}</p></div></div>
@@ -5624,16 +5968,17 @@ function showService(a,back=false){
  <small id="shareNote" role="status"></small><div id="picker" data-path="${a.path}" hidden></div>
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
  ${year?`<p class="notice">В ${year} году приложение исчезло из App Store. Сейчас оно может быть доступно. <a class="evidence" href="https://${source}" target="_blank" rel="noopener noreferrer">Источник · ${source.startsWith('www.rbc.ru/')?'РБК':'Интерфакс'} ↗</a></p>`:''}
- <div class="facts" id="cardFacts">${cardFacts(a)}</div>
+ <div id="cardLinks"></div><div class="facts" id="cardFacts">${cardFacts(a)}</div>
  <p class="region" id="regionDetail" aria-live="polite">Россия за 7 дней · ${region(a)}</p>
- <div id="previewBox"></div>
+ <div id="previewBox"></div><div id="serviceBenefits"></div>
  <div class="cardTip"><strong>${kind==='Архив сервиса'||a.path==='twist.com'?'Статус сервиса':'С чего начать'}</strong><p>${tip}</p></div>
  <details><summary>Как добавить на iPhone</summary>
  <p>${standaloneHint.has(a.path)?'На странице заявлен режим веб-приложения.':'Открытие без панели Safari зависит от iOS и настроек сайта.'} В режиме «Открыть как веб-приложение» значок запускается отдельно. Поддержка конкретной версии сайта на iPhone не проверена.</p>
  <ol><li>${safariGuide(a)}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
+ <section id="cardTimeline" data-path="${a.path}" hidden></section>
  <button id="appNews">Новости сервиса <span aria-hidden="true">→</span></button>
  <div id="relatedCards"></div><div id="community"></div>`;
- wireProfile(a);
+ wireProfile(a);enhanceCard(a);
  $('appNews').onclick=()=>{closeModal('detailModal');openBulletin(a.path)};
  if(previous&&previous!==a.path&&$('detailModal').classList.contains('open')){
   animateOnce($('detailContent').querySelector('.summary'),[{opacity:.4,transform:'translateX('+(back?-20:20)+'px)'},{opacity:1,transform:'none'}]);
@@ -5655,11 +6000,23 @@ function showService(a,back=false){
    if(!box.isConnected)return;
    const img=new Image();img.alt='Снимок страницы '+a.name;img.src=src;
    await img.decode();
-   if(!box.isConnected)return;
+   if(!box.isConnected||!$('detailModal').classList.contains('open'))return;
    box.innerHTML='<div class="railHead"><h3>Снимок экрана</h3><button id="expandShot">На весь экран</button></div><button class="preview" aria-label="Изменить размер снимка" aria-pressed="false"></button>';
    const preview=box.querySelector('.preview');preview.append(img);
    preview.onclick=()=>preview.setAttribute('aria-pressed',String(preview.classList.toggle('big')));
    $('expandShot').onclick=()=>openViewer(a);
+   const other=[...$('relatedCards').querySelectorAll('[data-app]')].map(b=>database.get(b.dataset.app)).filter(b=>b&&!b.hidden&&hasPreview(b));
+   if(other.length){
+    const sample=newsNode('div','sampleRail');
+    box.append(newsNode('h3','','Снимки похожих сервисов'),sample);
+    for(const entry of other){
+     const b=newsNode('button',''),image=new Image();
+     image.alt='';image.loading='lazy';image.dataset.picture=entry.path;
+     b.append(image,entry.name);sample.append(b);
+     b.onclick=()=>openViewer(entry);
+     if(galleryObserver)galleryObserver.observe(image);else loadPicture(image);
+    }
+   }
   }catch{
    if(!box.isConnected)return;
    box.textContent='Не удалось загрузить снимок. ';
@@ -5689,7 +6046,10 @@ document.addEventListener('click',event=>{
  if(tab)return switchTab(tab);
  if(app){
   for(const id of ['compareModal','alertsModal','publicModal'])if($(id).classList.contains('open'))closeModal(id);
-  return showService(database.get(app));
+  const opening=!$('detailModal').classList.contains('open');
+  showService(database.get(app));
+  if(event.isTrusted&&opening&&$('detailModal').classList.contains('open'))revealFromTile(button);
+  return;
  }
  if(!save)return;
  savePaths([save],saved.has(save));
@@ -5699,6 +6059,8 @@ switchTab(location.hash==='#news'?'news':'today');
 window.addEventListener('hashchange',()=>{if(location.hash==='#news')openBulletin()});
 loadFeed().then(openShared).catch(()=>{});
 getShelves();
+$('trendsOpen').onclick=()=>openCollection('Топ недели');
+weekly();
 countView('/');
 discovery();
  async function callAdmin(action,payload={}){

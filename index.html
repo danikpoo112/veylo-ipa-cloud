@@ -6621,15 +6621,18 @@ document.addEventListener('click',event=>{
 $('allApps').onclick=()=>switchTab('catalog');
 function readRoute(){
  feedReturn=null;
- if(!newsRoute())return;
+ if(!location.search&&['#find','#saved'].includes(location.hash)){
+  const start=location.hash==='#find'?'search':'saved';
+  history.replaceState(null,'',location.pathname);
+  switchTab(start);
+  return true;
+ }
+ if(!newsRoute())return false;
  newsScope='';feedFilter='all';newsLimit=12;
  switchTab('news',location.hash==='#news'?'':location.hash);
+ return true;
 }
-if(newsRoute())readRoute();
-else if(!location.search&&['#find','#saved'].includes(location.hash)){
- const start=location.hash==='#find'?'search':'saved';
- history.replaceState(null,'',location.pathname);switchTab(start);
-}else switchTab('today');
+if(!readRoute())switchTab('today');
 window.addEventListener('hashchange',readRoute);
 if(!newsRoute())fetchBulletin();
 loadFeed().then(openShared).catch(()=>{});

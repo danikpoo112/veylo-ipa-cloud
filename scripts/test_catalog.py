@@ -377,6 +377,30 @@ def motion_features(page):
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
 
 
+def profile_design(page):
+    page.set_default_timeout(6000)
+    page.set_viewport_size({'width':320,'height':660})
+    load(page,True)
+    expect(page.locator('#loginArt')).to_be_visible()
+    page.click('[data-auth-mode=signup]')
+    expect(page.locator('#authPassword')).to_have_attribute('placeholder','Не менее 6 символов')
+    page.click('[data-auth-mode=login]')
+    page.fill('#authPassword','test-passphrase')
+    page.click('#authSubmit')
+    expect(page.locator('#avatarLetter')).to_be_visible()
+    assert page.locator('#authModal .modal-box').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    page.click('#profileCount')
+    expect(page.locator('[data-tab=saved]')).to_have_attribute('aria-pressed','true')
+    page.click('[data-tab=today]')
+    expect(page.locator('#alerts .newStack .tile')).to_have_count(3)
+    page.click('#options summary')
+    page.uncheck('#updates')
+    expect(page.locator('#alerts')).to_be_hidden()
+    page.check('#updates')
+    expect(page.locator('#alerts')).to_be_visible()
+    page.close()
+
+
 def bulletin_features(page):
     items = json.loads(Path("news.json").read_text())
     assert len({(i["app"],i["date"],i["title"]) for i in items}) == len(items)
@@ -744,6 +768,7 @@ with sync_playwright() as playwright:
     discovery_features(browser.new_page())
     motion_features(browser.new_page())
     bulletin_features(browser.new_page())
+    profile_design(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

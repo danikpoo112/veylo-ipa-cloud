@@ -365,6 +365,44 @@ def motion_features(page):
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
 
 
+def bulletin_features(page):
+    items = json.loads(Path("news.json").read_text())
+    assert len({(i["app"],i["date"],i["title"]) for i in items}) == len(items)
+    page.set_default_timeout(5500)
+    page.set_viewport_size({"width":320,"height":760})
+    load(page,False)
+    page.click('[data-close=authModal]')
+    page.click('[data-tab=news]')
+    assert page.url.endswith('#news')
+    stories = page.locator('#newsItems .story')
+    expect(stories.first).to_be_visible()
+    expect(page.locator('#catalog')).to_be_hidden()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#newsFilters button")].every(b=>b.scrollWidth<=b.clientWidth)')
+    page.click('[data-feed=apps]')
+    page.fill('#search','Notion')
+    expect(page.locator('#newsItems a').first).to_have_attribute('href',re.compile('^https://'))
+    page.locator('#newsItems [data-app="www.notion.com"]').first.click()
+    save = page.locator('#detailContent [data-save]').first
+    save.click()
+    expect(save).to_be_enabled()
+    page.click('#appNews')
+    expect(page.locator('#removeScope')).to_be_visible()
+    page.click('[data-feed=saved]')
+    expect(page.locator('#newsItems [data-app="www.notion.com"]').first).to_be_visible()
+    page.click('[data-feed=veylo]')
+    expect(stories.first).to_be_visible()
+    page.click('[data-feed=new]')
+    expect(stories).to_have_count(12)
+    page.click('#moreNews')
+    expect(stories).to_have_count(24)
+    page.reload()
+    expect(stories.first).to_be_visible()
+    page.click('[data-tab=catalog]')
+    expect(page.locator('#newsPage')).to_be_hidden()
+    assert '#news' not in page.url
+    page.close()
+
+
 def discovery_features(page):
     page.set_viewport_size({'width':320,'height':750})
     load(page,False)
@@ -693,6 +731,7 @@ with sync_playwright() as playwright:
     plus_features(features)
     discovery_features(browser.new_page())
     motion_features(browser.new_page())
+    bulletin_features(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

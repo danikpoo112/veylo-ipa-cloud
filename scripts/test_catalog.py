@@ -718,7 +718,7 @@ def cards(page):
             expect(page.locator('#steps')).to_be_hidden()
         expect(page.locator('.promo')).to_have_count(4)
         page.click('#feature')
-        page.click('#detailContent summary')
+        page.click('#detailContent details:has(ol) summary')
         expect(page.locator('#detailContent ol')).to_be_visible()
         expect(page.locator('.launch')).to_have_attribute('href','https://web.telegram.org/')
         page.click('[data-close=detailModal]')

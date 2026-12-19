@@ -516,7 +516,17 @@ def bulletin_features(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll("#newsFilters button")].every(b=>b.scrollWidth<=b.clientWidth)')
     page.click('[data-feed=apps]')
     page.fill('#search','Notion')
-    expect(page.locator('#newsItems a').first).to_have_attribute('href',re.compile('^https://'))
+    page.locator('.storyLink').first.click()
+    expect(page.locator('.readToggle')).to_have_attribute('aria-pressed','true')
+    first_url=page.url
+    page.locator('.nextStory').first.click()
+    assert page.url!=first_url
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('#backToFeed')
+    expect(page.locator('#search')).to_have_value('Notion')
+    expect(page.locator('[data-feed=apps]')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('#nextStories')).to_be_hidden()
+    expect(page.locator('#newsItems .newsFoot a').first).to_have_attribute('href',re.compile('^https://'))
     page.locator('#newsItems [data-app="www.notion.com"]').first.click()
     save = page.locator('#detailContent [data-save]').first
     save.click()

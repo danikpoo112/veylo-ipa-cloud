@@ -711,6 +711,104 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* A coordinated cover and four palettes */
+.welcome{--mist:#e1f6ed;--tone:#12694e;--accent:#69c9a2;--ring:#38a57a;position:relative;isolation:isolate;border-radius:28px;padding:20px 16px 15px;gap:21px;background:var(--mist)}
+.welcome[data-cover="1"]{--mist:#fff0eb;--tone:#9b3748;--accent:#ffab87;--ring:#df765b}
+.welcome[data-cover="2"]{--mist:#f0ecff;--tone:#64439f;--accent:#b09ce7;--ring:#8467cd}
+.welcome[data-cover="3"]{--mist:#fff3d8;--tone:#895010;--accent:#ffc065;--ring:#e38a2c}
+.dark .welcome{--mist:#14312b;--tone:#95edcf}
+.dark .welcome[data-cover="1"]{--mist:#3c2227;--tone:#ffb6b0}
+.dark .welcome[data-cover="2"]{--mist:#28233e;--tone:#d1bbff}
+.dark .welcome[data-cover="3"]{--mist:#352818;--tone:#ffcf80}
+.welcome #caption{font-size:10px;letter-spacing:.085em;color:var(--tone);font-weight:750;margin:0 0 10px}
+.welcome #caption::before{background:var(--ring)}
+.welcome #heading{font-size:clamp(21px,6.45vw,39px);line-height:1.09;letter-spacing:-.05em;padding-right:25%}
+.welcome #heading span,.dark .welcome #heading span{position:relative;color:var(--tone);width:fit-content}
+.welcome #heading span::after{content:'';position:absolute;inset:auto 2% -8px 41%;height:7px;border-radius:50%;border-top:3px solid var(--accent);transform:rotate(-3deg);transform-origin:left}
+.welcome #emblem{width:32%;max-width:145px;right:-3%;overflow:visible}
+#emblem .orbit{stroke:var(--ring);stroke-opacity:.55;stroke-width:1.15;fill:none}
+#emblem .sheetA{fill:var(--accent)}
+#emblem .twinkle{fill:var(--tone)}
+#emblem .planet{fill:var(--ring)}
+.welcome .search input{background:#ffffffed;border:1px solid #fff;box-shadow:0 3px 12px #16452d09;border-radius:17px}
+.dark .welcome .search input{background:#111317db;border-color:#ffffff12}
+.welcome .search input:focus{border-color:var(--ring);box-shadow:0 0 0 3px #989e9c24}
+@media(min-width:740px){
+ .welcome{padding:30px 32px;gap:44px;border-radius:32px}
+ .welcome #heading{font-size:clamp(23px,3.55vw,42px)}
+ .welcome .search{width:39%}
+ .welcome #caption{font-size:12px}
+}
+@media(max-width:739px){.hero.welcome{display:grid;grid-template-columns:minmax(0,1fr)}.welcome .search{width:100%}}
+@media(max-width:359px){.welcome{padding:16px 12px 12px;gap:16px}.welcome #caption{font-size:9px}.welcome #heading{font-size:6.25vw}}
+#shortcuts{margin:0 0 16px}
+#shortcuts button{min-height:42px}
+#shortcuts button:first-child::before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;clip-path:polygon(0 58%,30% 58%,30% 100%,0 100%,0 58%,38% 58%,38% 29%,66% 29%,66% 100%,38% 100%,38% 58%,73% 58%,73% 0,100% 0,100% 100%,73% 100%,73% 58%);margin-right:7px}
+#showcase .promo{border-radius:28px}
+#showcase .cap{display:inline-flex;align-items:center;gap:7px;letter-spacing:.12em}
+#showcase .cap::before{content:'';background:currentColor;border-radius:50%;width:6px;height:6px}
+#showcase .name{letter-spacing:-.045em;line-height:1.1}
+#showcase .name+span{font-size:15px;letter-spacing:-.18px;line-height:1.3;max-width:56%}
+#showcase .cta{font-size:14px;padding:11px 18px}
+#showcase .cta::before{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff20}
+#showcase .pink{background:linear-gradient(120deg,#ffede7,#ffdad2)}
+#showcase .plum{background:linear-gradient(125deg,#f1ecff,#dcd1ff)}
+#showcase .amber{background:linear-gradient(125deg,#fff1ce,#ffd898)}
+#showcase .promo:focus-visible{outline-offset:-4px}
+#steps{margin:1px 0 6px}
+@media(max-width:1020px){
+ #steps{align-items:center;justify-content:space-between}
+ #steps button{width:38px;min-height:44px}
+ #steps::before{content:attr(data-index);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.06em;margin-right:auto;padding-left:4px;color:var(--muted)}
+}
+#steps button::after{height:5px;width:9px}
+#steps button[aria-current=true]::after{width:28px}
+#alerts{border:1px solid var(--line);border-radius:16px;width:100%;padding:11px 14px;margin-bottom:22px;letter-spacing:-.15px}
+#alerts::after{content:'Открыть';margin-left:auto;font-size:12px;color:var(--muted)}
+#curated .railHead h2{line-height:1.14;letter-spacing:-.8px}
+.shelfLine{margin:1px 0 7px;font-size:14px;letter-spacing:-.15px;line-height:1.4;color:var(--muted)}
+#journeys button{position:relative;isolation:isolate}
+#journeys .scene{position:absolute;right:-10px;top:-11px;width:92px;height:92px;opacity:.16;z-index:-1;pointer-events:none}
+#journeys strong{margin-top:22px}
+#journeys i{font-size:23px}
+#journeys button>span{font-size:14px;max-width:96%}
+#journeys .tile{box-shadow:0 3px 8px #1113}
+#taskShelf{margin:21px 0 25px}
+#taskShelf h2{margin-bottom:13px;font-size:21px;letter-spacing:-.7px}
+#ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ideas button{display:flex;align-items:center;gap:11px;min-height:64px;border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;letter-spacing:-.25px;font-size:15px;font-weight:600;line-height:1.22}
+#ideas .sign{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#d9f5e9;color:#125541}
+#ideas button:nth-child(3n+2) .sign{background:#f0eaff;color:#6b498c}
+#ideas button:nth-child(3n) .sign{background:#ffeadc;color:#8f4616}
+#ideas button::after{content:'';margin-left:auto;display:block;width:8px;height:8px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);margin-right:4px;color:var(--muted)}
+#ideas svg{width:23px;height:23px}
+@media(max-width:830px){#ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#ideas button{display:grid;align-content:start;gap:10px;font-size:14px;position:relative;padding:13px}#ideas button::after{position:absolute;right:13px;top:17px}}
+@media(max-width:375px){#showcase .name+span{font-size:13px}#curated .railHead h2{font-size:20px}#ideas{gap:7px}#ideas button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes inkLine{from{transform:rotate(-3deg) scaleX(0)}}
+ @keyframes circuit{from{stroke-dashoffset:330}to{stroke-dashoffset:0}}
+ @keyframes orbitTurn{from{transform:rotate(-140deg)}to{transform:rotate(0)}}
+ @keyframes openCover{0%{opacity:.6;translate:0 7px}to{opacity:1;translate:0 0}}
+ @keyframes drawIcon{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+ @keyframes sceneIn{from{transform:rotate(22deg) scale(.6);opacity:0}}
+ .welcome,.welcome #heading span,.welcome #caption{transition:background-color .42s,color .38s}
+ .welcome #heading span::after{animation:inkLine .66s .5s both cubic-bezier(.15,.83,.3,1);transition:border-color .4s}
+ #emblem .orbit{stroke-dasharray:330;animation:circuit 1.35s .28s backwards;transition:stroke .38s}
+ #emblem .wheel{transform-origin:62px 56px;animation:orbitTurn 2s .35s cubic-bezier(.22,.74,.19,1) backwards}
+ #emblem .sheetA,#emblem .planet,#emblem .twinkle{transition:fill .34s}
+ #showcase .promo.featured .cap::before{animation:vPulse .85s .15s 2}
+ #showcase .featured .name,#showcase .featured .name+span{animation:openCover .32s ease-out backwards}
+ #showcase .featured .name+span{animation-delay:.06s}
+ #journeys.onceIn .scene{animation:sceneIn .74s cubic-bezier(.2,.8,.2,1.3)}
+ #ideas button{animation:openCover .32s var(--lag) ease-out backwards;transition:transform .19s,border-color .2s}
+ #ideas path{stroke-dasharray:100;animation:drawIcon .75s var(--lag) ease-out backwards}
+ #ideas button:active{transform:scale(.965)}
+ #ideas button:hover{border-color:#69b797}
+ #ideas .sign{transition:transform .29s}
+ #ideas button:is(:hover,:focus-visible) .sign{transform:rotate(-7deg) scale(1.05)}
+ .shelfLine{animation:openCover .32s ease-out}
+}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -732,6 +830,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <h1 id="heading">Сегодня</h1>
   <p id="tagline"></p>
   <svg id="emblem" viewBox="0 0 124 112" aria-hidden="true">
+   <ellipse class="orbit" cx="62" cy="56" rx="60" ry="43" transform="rotate(-32 62 56)" />
+   <g class="wheel"><circle class="planet" cx="6" cy="76" r="4"/><circle cx="119" cy="40" r="3" fill="#fdaf5d"/></g>
    <g transform="translate(62 56)">
     <rect class="sheetA" x="-35" y="-35" width="70" height="70" rx="20" fill="#ace7d3" transform="translate(-13 1) rotate(-17)"/>
     <rect class="sheetB" x="-35" y="-35" width="70" height="70" rx="20" fill="#ffcf88" transform="translate(10 5) rotate(19)"/>
@@ -746,11 +846,12 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
    <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5" stroke-linecap="round"/>
   </svg>
-  <input id="search" type="search" placeholder="Поиск приложений" autocomplete="off" aria-label="Поиск приложений">
+  <input id="search" type="search" placeholder="Что найти?" autocomplete="off" aria-label="Поиск приложений">
  <button id="mic" aria-label="Голосовой поиск" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg></button>
  </div>
 </section>
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
+<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div></section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
  <button data-list="Топ недели">Топ недели</button>
@@ -773,14 +874,14 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
  <path class="flightTrail" d="M5 172C16 149 35 159 32 174C29 190 6 169 66 137"/><g class="plane"><path fill="#237e70" d="M25 92 179 36 83 126Z"/><path fill="#0f594e" d="M83 126 80 165 179 36Z"/>
  <path fill="#fff" d="M14 88 179 36 68 111Z"/><path fill="#46b49c" d="M80 165 114 136 92 116Z"/><path fill="white" d="M92 116 179 36 150 156Z"/></g>
  </svg>
- <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Ваши чаты в Safari.</span><span class="cta">Подробнее →</span>
+ <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>На связи. Прямо в Safari.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo pink" data-app="squoosh.app">
  <svg viewBox="0 0 200 200" aria-hidden="true">
  <g transform="rotate(13 108 100)"><rect x="48" y="33" width="130" height="135" rx="20" fill="#d66b80"/><rect x="42" y="26" width="130" height="135" rx="20" fill="#fff"/><rect x="52" y="36" width="110" height="115" rx="12" fill="#ffb799"/><circle cx="126" cy="68" r="20" fill="#fff6c4"/><path fill="#de6372" d="M52 119 95 69 162 145H52Z"/><path fill="#933f62" d="M52 143 119 96 162 129V139Q162 151 150 151H64Q52 151 52 143Z"/></g>
  <circle cx="60" cy="139" r="28" fill="#5a253d"/><path stroke="white" fill="none" stroke-width="4" d="M44 123l12 12m-12 0h12v-12m20 32-12-12m0 12v-12h12"/>
  </svg>
- <span class="cap">ФОТО</span><span class="name">Squoosh</span><span>Меньше мегабайт. Больше места.</span><span class="cta">Подробнее →</span>
+ <span class="cap">ФОТО</span><span class="name">Squoosh</span><span>Лёгкие фото для больших идей.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo plum" data-app="chat.deepseek.com">
  <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -789,25 +890,25 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
  <path fill="#fff" d="M30 54Q30 28 56 28H135Q162 28 162 54V112Q162 137 137 137H87L45 169 51 137Q30 132 30 111Z"/>
  <path fill="#7051b2" d="M95 40Q98 78 137 82Q98 86 95 124Q92 86 53 82Q92 78 95 40M157 1Q158 24 181 25Q158 26 157 49Q156 26 133 25Q156 24 157 1"/>
  </svg>
- <span class="cap">НЕЙРОСЕТИ</span><span class="name">DeepSeek</span><span>От вопроса до идеи за пару сообщений.</span><span class="cta">Подробнее →</span>
+ <span class="cap">НЕЙРОСЕТИ</span><span class="name">DeepSeek</span><span>Один вопрос. Десятки идей.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo amber" data-list="Альтернативы">
  <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-14 100 100)"><rect x="30" y="58" width="103" height="103" rx="28" fill="#ef9347"/><rect x="67" y="26" width="103" height="103" rx="28" fill="#fff"/><path d="M92 65h52l-14-14m14 14-14 14m11 14H89l14-14M89 93l14 14" stroke="#873915" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
- <span class="cap">ПОДБОРКА</span><span class="name">Альтернативы</span><span>Новый выбор для привычных задач.</span><span class="cta">Смотреть →</span></button>
+ <span class="cap">ПОДБОРКА</span><span class="name">Альтернативы</span><span>Привычные задачи. Новые решения.</span><span class="cta">Смотреть →</span></button>
  </div>
  <div id="steps" role="group" aria-label="Баннеры"></div>
  <div id="curated">
  <button id="alerts" hidden></button>
- <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><div class="strip" id="editorStrip"></div></section>
+ <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><p class="shelfLine">Стоит попробовать хотя бы раз.</p><div class="strip" id="editorStrip"></div></section>
  <div id="promotions" hidden></div>
 <section id="mix" aria-label="Подборки по задачам">
  <div class="railHead"><h2>Планы на день</h2><button id="tune" aria-haspopup="dialog">Мои интересы</button></div>
  <div id="journeys"></div>
 </section>
- <section id="forYou" hidden><div class="railHead"><h2>Для вас</h2><button data-list="Для вас">Ещё →</button></div><div class="strip" id="personal"></div></section>
+ <section id="forYou" hidden><div class="railHead"><h2>Для вас</h2><button data-list="Для вас">Ещё →</button></div><p class="shelfLine">Ближе к вашим интересам.</p><div class="strip" id="personal"></div></section>
  <div class="railHead"><h2>Недавно добавили</h2><button data-list="Новинки">Все →</button></div>
  <div class="strip" id="quick"></div>
- <section id="gallery"><div class="railHead"><h2>Взгляд на приложения</h2><button data-list="Со скриншотами">Все →</button></div><div id="galleryRail"></div></section></div>
+ <section id="gallery"><div class="railHead"><h2>Взгляд на приложения</h2><button data-list="Со скриншотами">Все →</button></div><p class="shelfLine">Загляните внутрь до перехода на сайт.</p><div id="galleryRail"></div></section></div>
  <button class="chip" hidden id="clearHistory">Очистить историю</button>
  <div id="browseTools" hidden>
 <button id="sectionsOpen" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="2"/><rect x="11" y="1" width="6" height="6" rx="2"/><rect x="1" y="11" width="6" height="6" rx="2"/><rect x="11" y="11" width="6" height="6" rx="2"/></svg>Все разделы</button>
@@ -846,7 +947,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <div class="modal" id="businessModal" role="dialog" aria-modal="true" aria-labelledby="businessTitle"><div class="modal-box">
 <div class="modal-head"><h3 id="businessTitle">VEYLO Premium</h3><button class="close" data-close="businessModal" aria-label="Закрыть">×</button></div>
 <div id="businessBody"></div><p role="status" id="businessStatus"></p></div></div>
-<footer>© 2026 VEYLO Store</footer>
+<footer>© 2026 VEYLO Store <span>Находите своё.</span></footer>
 <nav aria-label="Разделы"><button data-tab="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-12 5h4"/></svg>Сегодня</button>
 <button data-tab="catalog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Каталог</button>
 <button data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Поиск</button>
@@ -3027,10 +3128,10 @@ function track(a){
  countView(a.path);
 }
 const journeys=[
- ['В дорогу','От билета до отеля','МАРШРУТ',["www.aviasales.ru", "www.tutu.ru", "ostrovok.ru", "yandex.ru/maps", "translate.yandex.ru", "yandex.ru/pogoda", "rasp.yandex.ru", "www.flightradar24.com"]],
- ['Студия в кармане','Снимок, правка, публикация','ТВОРЧЕСТВО',["www.photopea.com", "www.remove.bg/ru", "squoosh.app", "tinypng.com", "pixlr.com", "www.canva.com", "www.adobe.com/express", "unsplash.com"]],
- ['Рабочий стол','От заметки до презентации','РАБОТА',["keep.google.com", "docs.google.com", "sheets.google.com", "trello.com", "www.ilovepdf.com/ru", "zoom.us", "excalidraw.com", "prezi.com"]],
- ['Время учиться','От лекции до практики','УЧЁБА',["stepik.org", "www.duolingo.com", "www.khanacademy.org", "www.ted.com", "quizlet.com", "www.freecodecamp.org", "htmlacademy.ru", "arzamas.academy"]]
+ ['В дорогу','Билеты, жильё и путь до двери','МАРШРУТ',["www.aviasales.ru", "www.tutu.ru", "ostrovok.ru", "yandex.ru/maps", "translate.yandex.ru", "yandex.ru/pogoda", "rasp.yandex.ru", "www.flightradar24.com"]],
+ ['Студия в кармане','От снимка до обложки','ТВОРЧЕСТВО',["www.photopea.com", "www.remove.bg/ru", "squoosh.app", "tinypng.com", "pixlr.com", "www.canva.com", "www.adobe.com/express", "unsplash.com"]],
+ ['Рабочий стол','Начните с мысли. Соберите слайды.','РАБОТА',["keep.google.com", "docs.google.com", "sheets.google.com", "trello.com", "www.ilovepdf.com/ru", "zoom.us", "excalidraw.com", "prezi.com"]],
+ ['Время учиться','Новый навык в своём темпе','УЧЁБА',["stepik.org", "www.duolingo.com", "www.khanacademy.org", "www.ted.com", "quizlet.com", "www.freecodecamp.org", "htmlacademy.ru", "arzamas.academy"]]
 ].map(([title,subtitle,label,paths])=>({title,subtitle,label,paths}));
 const interests=['Фото','Поездки','Работа','Карты','Нейросети','Дизайн','Учёба','Разработка','Книги','Кино и ТВ','Досуг','Музыка','Покупки','Кулинария','Общение','Наука'].filter(t=>originals.some(a=>a.category===t));
 const interestKey=()=> 'interests.'+(owner||'guest');
@@ -3062,6 +3163,32 @@ function changeInterests(){
 $('tune').onclick=changeInterests;
 $('tuneResults').onclick=changeInterests;
 function journeyItems(j){return j.paths.map(p=>database.get(p)).filter(a=>a&&!a.hidden)}
+const ideas=[
+ ['Сжать фото','M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6m4-6 8 8m-8 0 8-8'],
+ ['Перевести текст','M3 5h12M9 2v3M5 8q2 5 7 7M13 5Q11 14 3 17m10 4 4-11 4 11m-6-4h5'],
+ ['Объединить PDF','M7 16H4V3h10v3M9 8h8l3 3v10H9Zm5 4v5m-2.5-2.5h5'],
+ ['Построить маршрут','M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm15 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9'],
+ ['Убрать фон','M5 3v5M2.5 5.5h5M18 13v7m-3.5-3.5h7M3 18 16 5l3 3L6 21Zm9-9 3 3'],
+ ['Отследить посылку','M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M8 4.5l9 5V13']
+];
+for(const [i,[text,path]] of ideas.entries()){
+ const b=document.createElement('button');b.style.setProperty('--lag',i*40+'ms');
+ b.innerHTML='<span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" d="'+path+'"/></svg></span>';
+ b.append(text);
+ b.onclick=()=>{
+  $('search').value=text;
+  renderApps();
+  $('search').blur();
+  $('hints').querySelector('button')?.focus({preventScroll:true});
+ };
+ $('ideas').append(b);
+}
+const scenes=[
+ 'M12 60Q36 73 42 56T24 48Q24 78 66 40M52 24l34-13-14 34-4-15Z',
+ 'M48 4v88M4 48h88M17 17l62 62M17 79l62-62M31 8l34 80M8 31l80 34M8 65l80-34M31 88 65 8',
+ 'M20 19h58v58H20ZM12 30h57v57H12ZM36 47h22M36 58h14',
+ 'M10 19q22-7 38 8 16-15 38-8v55q-22-7-38 8-16-15-38-8Zm38 8v55M21 37l15 4M21 48l15 4M60 41l15-4M60 52l15-4'
+];
 function drawJourneys(){
  const host=$('journeys');
  const key=journeys.map(j=>journeyItems(j).map(a=>a.path).join(',')).join('|')+feedVersion;
@@ -3073,6 +3200,7 @@ function drawJourneys(){
   if(!entries.length)continue;
   const b=document.createElement('button');
   b.innerHTML='<small>'+j.label+' · '+entries.length+'</small><strong>'+j.title+'</strong><span>'+j.subtitle+'</span><div aria-hidden="true">'+entries.slice(0,3).map(tile).join('')+'<i>→</i></div>';
+  b.insertAdjacentHTML('beforeend','<svg class="scene" aria-hidden="true" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+scenes[journeys.indexOf(j)]+'"/></svg>');
   b.onclick=()=>openCollection(j.title);
   host.append(b);
  }
@@ -4037,7 +4165,7 @@ function news(){
  const count=unread().length;
  $('newLabel').textContent=$('updates').checked&&count?'Новинки · '+count:'Новинки';
  $('alerts').hidden=!$('updates').checked||count===0;
- $('alerts').textContent='Новые сервисы · '+count+' →';
+ $('alerts').textContent='Новые сервисы · '+count;
 }
 news();
 $('updates').onchange=()=>{remember('updates',$('updates').checked?'on':'off');news()};
@@ -4389,6 +4517,7 @@ connectionNotice();
 
 function renderApps(){
  const q=normSearch($('search').value);
+ $('taskShelf').hidden=section!=='search'||!!q;
  const browse=section==='catalog'||section==='search'||section==='saved'||!!q;
  $('browseTools').hidden=!browse;
  $('sectionsOpen').hidden=section!=='catalog';
@@ -4468,7 +4597,20 @@ function updateSteps(){
  const origin=rail.getBoundingClientRect().left;
  const visible=promos.filter(b=>!b.hidden);
  const distance=b=>Math.abs(b.getBoundingClientRect().left-origin);
- const current=visible.sort((a,b)=>distance(a)-distance(b))[0];
+ const current=visible.slice().sort((a,b)=>distance(a)-distance(b))[0];
+ if(current&&rail.offsetWidth){
+  const n=promos.indexOf(current);
+  const hero=$('intro').parentElement;
+  const index=String(visible.indexOf(current)+1).padStart(2,'0')+' / '+String(visible.length).padStart(2,'0');
+  if(steps.dataset.index!==index)steps.dataset.index=index;
+  if(hero.dataset.cover!==String(n)){
+   hero.dataset.cover=n;
+   const stroke=$('emblem').querySelector('.orbit');
+   animateOnce(stroke,[{strokeDashoffset:330},{strokeDashoffset:0}],890);
+   animateOnce($('emblem').querySelector('.wheel'),[{transform:'rotate(-115deg)'},{transform:'rotate(0)'}],720);
+   animateOnce($('emblem').querySelector('.stamp'),[{transform:'scale(1)'},{transform:'scale(.89) rotate(-8deg)'},{transform:'scale(1)'}],480);
+  }
+ }
  promos.forEach((b,i)=>{
   const dot=steps.children[i];
   dot.hidden=b.hidden||visible.length<2;
@@ -4484,7 +4626,10 @@ for(const b of promos){
  dot.onclick=()=>rail.scrollTo({left:b.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft,behavior:motionOK()?'smooth':'instant'});
  steps.append(dot);
 }
-rail.addEventListener('scroll',updateSteps,{passive:true});
+let coverFrame=0;
+rail.addEventListener('scroll',()=>{
+ if(!coverFrame)coverFrame=requestAnimationFrame(()=>{coverFrame=0;updateSteps()});
+},{passive:true});
 if('ResizeObserver' in window)new ResizeObserver(updateSteps).observe(rail);
 else window.addEventListener('resize',updateSteps);
 new MutationObserver(updateSteps).observe(rail,{attributes:true,attributeFilter:['hidden'],subtree:true});
@@ -4502,7 +4647,7 @@ function switchTab(tab){
   accent.textContent='Больше открытий.';
   $('heading').append(' ',accent);
  }
- $('tagline').textContent={today:'',catalog:'От банков до творчества — в одном месте.',saved:'Всё, к чему хочется вернуться.',search:'Начните с задачи. Например, «сжать фото».'}[tab];
+ $('tagline').textContent={today:'',catalog:'От банков до творчества. Всё по полочкам.',saved:'Один раз нашли. Всегда под рукой.',search:'Ищите по названию или выберите задачу.'}[tab];
  $('intro').classList.remove('enter');
  void $('intro').offsetWidth;
  $('intro').classList.add('enter');
@@ -4513,7 +4658,7 @@ function switchTab(tab){
  renderApps();
  scrollTo(0,0);
  if(tab==='saved')refreshSaved();
- if(tab==='search')$('search').focus();
+ if(tab==='search'&&!matchMedia('(pointer:coarse)').matches)$('search').focus();
 }
 function createChips(){
 for(const label of new Set(['Все','Банки',removedLabel,'Сбои сегодня','Надёжность','Топ недели','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...journeys.map(j=>j.title),...services.map(a=>a.category)])){

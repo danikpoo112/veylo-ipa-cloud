@@ -764,7 +764,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 #steps button::after{height:5px;width:9px}
 #steps button[aria-current=true]::after{width:28px}
 #alerts{border:1px solid var(--line);border-radius:16px;width:100%;padding:11px 14px;margin-bottom:22px;letter-spacing:-.15px}
-#alerts span{margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}
+#alerts>span:last-child{margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}
 #curated .railHead h2{line-height:1.14;letter-spacing:-.8px}
 .shelfLine{margin:1px 0 7px;font-size:14px;letter-spacing:-.15px;line-height:1.4;color:var(--muted)}
 #journeys button{position:relative;isolation:isolate}
@@ -896,6 +896,77 @@ nav::before{width:calc((100% - 8px)/6)}
  #cards .row [data-save][aria-pressed=true] svg{animation:markPop .36s ease-out}
  #cards .row [data-save],#detailContent [data-save]{transition:background .22s,color .22s}
  .emptyShelf{animation:liftIn .35s ease-out}
+}
+/* Account and discovery */
+#authModal{--mint:#e1f7ee;--forest:#09674d}
+.dark #authModal{--mint:#17382e;--forest:#98f1cf}
+#authModal .modal-head{margin-bottom:13px}
+#authModal .modal-box{scroll-padding-top:72px}
+#loginArt,#identity{display:flex;align-items:center;gap:14px;padding:17px;border-radius:22px;background:var(--mint);margin-bottom:16px}
+#loginArt svg{width:26%;max-width:92px;flex:none;overflow:visible}
+#loginArt strong{font-size:21px;line-height:1.08;letter-spacing:-.7px;text-wrap:balance}
+#loginArt p,#identity p{font-size:14px;line-height:1.35;color:var(--forest);margin-top:5px}
+#authForm .tabs{position:relative;isolation:isolate;border-radius:17px}
+#authForm .tabs:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 6px);border-radius:13px;background:white;box-shadow:0 2px 6px #15292414;z-index:-1}
+.dark #authForm .tabs:before{background:#414147}
+#authForm .tabs:has([data-auth-mode=signup].active):before{transform:translateX(calc(100% + 4px))}
+#authForm .tabs button{background:transparent;box-shadow:none;padding-inline:0;min-height:44px}
+#authModal .field input{font-size:16px;border-radius:15px;min-height:50px}
+#authModal .field input:focus{outline:3px solid #23b88626;border-color:#1faa82}
+#authModal .btn{border-radius:16px}
+#authStatus:empty,#profileStatus:empty{display:none}
+#identity{gap:12px;flex-wrap:wrap}
+#avatarFrame{width:60px;height:60px;flex:none;display:grid;place-items:center;border-radius:50%;background:#13765f;color:white;font-size:26px;font-weight:650;box-shadow:0 0 0 3px #ffffff94,0 6px 12px #10664f19}
+#avatarPreview{height:60px;width:60px}
+#avatarPreview:not([hidden])+span{display:none}
+#identityText{min-width:0;flex:1}
+#identity #accountEmail{font-size:15px;font-weight:650;letter-spacing:-.25px;overflow-wrap:anywhere}
+#identity #portrait{margin:0;gap:8px;flex-basis:100%}
+#portrait label,#clearAvatar{font-size:13px;position:relative;display:grid;place-items:center;background:#ffffffb8;border:0;border-radius:15px;color:#0f5545;font-weight:600;cursor:pointer;min-height:44px;flex:1;padding:0 6px;overflow:hidden;text-align:center}
+#portrait label:focus-within{outline:2px solid currentColor}
+#avatarFile{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#accountShelf{background:var(--soft);border-radius:18px;padding:6px 15px 12px;margin:12px 0}
+#profileCount{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;font-weight:650}
+#profileCount::after{content:'›';font-size:24px;color:var(--muted);margin-left:auto}
+#accountShelf #profileNote{margin:0;line-height:1.35}
+#signedInPanel .muted,#signedInPanel .chip{line-height:1.35}
+#signedInPanel .toolRow{margin-top:12px}
+#signedInPanel .chip{font-size:13px;white-space:normal;padding:9px 7px}
+#signedInPanel #signOut{color:#b83039}
+.dark #signedInPanel #signOut{color:#ff979d}
+#options details{padding:5px 16px;background:var(--soft);border-radius:20px;flex:1 1 100%;max-width:100%}
+#options summary{display:flex;align-items:center;min-height:48px;gap:10px;list-style:none}
+#options summary::-webkit-details-marker{display:none}
+#options summary::after{content:'+';font-size:22px;margin-left:auto}
+#options details[open] summary::after{content:'−'}
+#options label{display:flex;align-items:center;justify-content:space-between;gap:15px;line-height:1.35;border-top:1px solid var(--line);margin:0;min-height:54px;padding:9px 0}
+#options label input{appearance:none;-webkit-appearance:none;order:2;flex:none;width:46px;height:28px;border-radius:24px;background:#888b9666;position:relative;margin:0;cursor:pointer}
+#options label input:checked{background:#15916a}
+#options label input::before{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 1px 5px #0002}
+#options label input:checked::before{transform:translateX(18px)}
+#options h3{margin-top:10px;font-size:17px}
+#options details p{line-height:1.42;color:var(--muted)}
+#options #suggest,#options #premiumOpen{flex:1;min-width:135px;font-size:14px;padding-inline:8px;min-height:48px;border-radius:16px}
+#options #suggest{border:1px solid var(--line)}
+#alerts{background:var(--soft);border:0;border-radius:20px;padding:13px;gap:10px}
+#alerts::before{display:none}
+#alerts .newStack{display:flex;flex:none;padding-left:9px}
+#alerts .newStack .tile{margin-left:-9px;width:34px;height:34px;border-radius:11px;box-shadow:0 0 0 2px var(--soft),0 3px 6px #102f2217}
+#alerts>span:last-child{font-size:17px}
+#editorStrip button,#quick button{width:auto;min-width:75px;max-width:108px}
+#editorStrip button>span:last-child,#quick button>span:last-child{max-width:108px;line-height:1.3}
+#editorStrip button>span.wrapTitle,#quick button>span.wrapTitle{display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media(max-width:365px){#alerts .newStack .tile:nth-child(3){display:none}#alerts{gap:7px;padding:12px 9px;font-size:13px}#loginArt strong{font-size:18px}#loginArt p{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes passSlide{from{transform:translateY(7px) rotate(-18deg);opacity:0}70%{transform:translateY(-3px) rotate(5deg)}}
+ #authModal.open #loginArt svg,#authModal.open #avatarFrame{animation:passSlide .48s ease-out;transform-origin:center}
+ #authForm .tabs:before,#options label input::before{transition:transform .24s cubic-bezier(.2,.8,.2,1.15)}
+ #options label input{transition:background .18s}
+ #options details[open] label{animation:liftIn .24s ease-out backwards}
+ #alerts .tile{transition:transform .24s}
+ #alerts:is(:hover,:focus-visible) .tile:first-child{transform:rotate(-10deg) translateX(-3px)}
+ #alerts:is(:hover,:focus-visible) .tile:nth-child(2){transform:translateY(-4px)}
+ #alerts:is(:hover,:focus-visible) .tile:last-child{transform:rotate(10deg) translateX(3px)}
 }
 </style>
 <link rel="stylesheet" href="./store-icons.css">
@@ -1042,10 +1113,10 @@ nav::before{width:calc((100% - 8px)/6)}
  <button id="moreCards" class="btn secondary" hidden></button><button class="btn secondary" id="allApps">Весь каталог →</button>
 <div id="options"><details><summary>Настройки VEYLO</summary>
  <label><input id="calm" type="checkbox"> Уменьшить движение в VEYLO</label>
- <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок при открытии VEYLO</label>
+ <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок на главной</label>
  <h3>На экран «Домой»</h3><p id="deviceMode"></p><p>На iPhone откройте VEYLO в Safari, нажмите «Поделиться» → «На экран Домой». Включите «Открыть как веб-приложение», если этот пункт доступен, и нажмите «Добавить». Если доступно, включите «Открыть как веб-приложение».</p>
  <button id="install" class="btn secondary" hidden>Установить VEYLO</button></details>
- <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес ↗</button></div>
+ <button id="suggest">Предложить приложение</button><button class="btn" id="premiumOpen">Premium и бизнес</button></div>
 </section></main>
 <div class="modal" id="alertsModal" role="dialog" aria-modal="true" aria-label="Обновления"><div class="modal-box">
 <div class="modal-head"><h3>Новое в каталоге</h3><button data-close="alertsModal" class="close" aria-label="Закрыть">×</button></div>
@@ -1084,9 +1155,22 @@ nav::before{width:calc((100% - 8px)/6)}
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-box">
  <div class="modal-head"><h3 id="authTitle">Аккаунт</h3><button class="close" data-close="authModal" aria-label="Закрыть">×</button></div>
  <div id="authForm">
-  <div class="tabs"><button class="active" data-auth-mode="login">Войти</button><button data-auth-mode="signup">Регистрация</button></div>
+  <div id="loginArt">
+   <div><strong>Ваши закладки всегда рядом</strong><p>Войдите, чтобы видеть избранное на всех устройствах.</p></div>
+   <svg viewBox="0 0 94 88" aria-hidden="true">
+    <rect x="14" y="12" rx="17" width="57" height="62" fill="#70d8b7" transform="rotate(-16 42 43)"/>
+    <g transform="rotate(10 51 46)">
+     <rect x="23" y="17" width="58" height="60" rx="17" fill="#0b443f"/>
+     <rect x="23" y="13" width="58" height="60" rx="17" fill="#157b62"/>
+     <circle cx="52" cy="35" r="9" fill="#fff"/>
+     <path d="M35 59C35 41 69 41 69 59Z" fill="#fff"/>
+    </g>
+    <path d="M76 4Q76 16 88 16Q76 16 76 28Q76 16 64 16Q76 16 76 4M14 58Q14 67 23 67Q14 67 14 76Q14 67 5 67Q14 67 14 58" fill="#f3a533"/>
+   </svg>
+  </div>
+  <div class="tabs"><button class="active" aria-pressed="true" data-auth-mode="login">Войти</button><button aria-pressed="false" data-auth-mode="signup">Регистрация</button></div>
   <div class="field"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
-  <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Не менее 8 символов"></div>
+  <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Введите пароль"></div>
   <button class="btn" id="authSubmit" style="width:100%">Войти</button>
   <button class="btn ghost" id="forgotPassword" style="width:100%;margin-top:6px">Забыли пароль?</button>
   <div class="form-status" id="authStatus" role="status"></div>
@@ -1097,8 +1181,12 @@ nav::before{width:calc((100% - 8px)/6)}
   <button type="button" class="btn ghost" id="cancelPassword">Отмена</button><button class="btn" id="savePassword" type="submit">Сохранить пароль</button>
  </form>
  <div id="recoveryStatus" class="form-status hidden" role="status"></div>
- <div id="signedInPanel" class="hidden"><div class="account-summary" id="accountEmail"></div>
-<div id="portrait"><img id="avatarPreview" alt="Аватар" hidden><label>Аватар<input type="file" id="avatarFile" accept="image/*"></label><button class="chip" type="button" id="clearAvatar" hidden>Удалить фото</button></div>
+ <div id="signedInPanel" class="hidden"><div id="identity">
+<div id="avatarFrame"><img id="avatarPreview" alt="Аватар" hidden><span id="avatarLetter" aria-hidden="true">V</span></div>
+<div id="identityText"><div id="accountEmail"></div><p>Аккаунт VEYLO</p></div>
+<div id="portrait"><label>Выбрать фото<input type="file" id="avatarFile" accept="image/*"></label><button class="chip" type="button" id="clearAvatar" hidden>Удалить фото</button></div></div>
+ <div id="accountShelf"><button id="profileCount" type="button"></button><p id="profileNote" class="muted"></p>
+ <button class="btn secondary" id="importSaved" hidden>Скопировать закладки гостя в аккаунт</button></div>
 <p class="muted">Сохраните аватар, текущую тему и настройку уведомлений для других устройств.</p>
 <div class="toolRow"><button class="chip" id="syncPrefs" type="button">Сохранить настройки</button><button class="chip" type="button" id="retryPrefs">Загрузить из аккаунта</button></div><p role="status" id="prefsNote"></p>
  <button id="studioOpen" hidden class="btn">Управление VEYLO</button><button id="inbox" class="btn secondary" hidden>Заявки и модерация</button>
@@ -1108,8 +1196,6 @@ nav::before{width:calc((100% - 8px)/6)}
   <button class="btn" id="profileSubmit">Сохранить имя</button>
   <div role="status" id="profileStatus"></div>
  </form>
- <div class="account-summary"><strong id="profileCount"></strong><p id="profileNote" class="muted"></p>
- <button class="btn secondary" id="importSaved" hidden>Скопировать закладки гостя в аккаунт</button></div>
  <button class="btn ghost" id="changePassword">Изменить пароль</button>
 <button class="btn secondary" id="signOut" style="width:100%">Выйти из аккаунта</button></div>
 </div></div>
@@ -1176,7 +1262,9 @@ nav::before{width:calc((100% - 8px)/6)}
   $('recoveryForm').classList.toggle('hidden',!recovering);
   $('authForm').classList.toggle('hidden',!!session||recovering);
   $('signedInPanel').classList.toggle('hidden',!session||recovering);
-  if(session)$('accountEmail').textContent=session.user.email||'Аккаунт VEYLO';
+  $('authTitle').textContent=recovering?'Новый пароль':session?'Профиль':'Аккаунт';
+  $('accountEmail').textContent=session?(session.user.email||'Аккаунт VEYLO'):'';
+  $('avatarLetter').textContent=Array.from($('accountEmail').textContent)[0]?.toUpperCase()||'V';
   $('studioOpen').hidden=true;$('inbox').hidden=true;adminRole=null;$('adminOpen').classList.add('hidden');
   if(session&&supa&&!recovering){const checkedUser=session.user.id;const {data}=await supa.from('catalog_admins').select('role').eq('user_id',session.user.id).maybeSingle();if(data?.role&&session?.user.id===checkedUser){adminRole=data.role;$('studioOpen').hidden=adminRole!=='owner';$('inbox').hidden=adminRole!=='owner';$('adminOpen').classList.remove('hidden')}}
  }
@@ -2816,7 +2904,7 @@ function syncUI(detailOnly=false){
  $('profileCount').textContent=owner&&ready?'В избранном · '+saved.size:note;
  $('importSaved').hidden=!owner||!services.some(a=>guest.has(a.path)&&!saved.has(a.path));
  $('importSaved').disabled=busy||!ready;
- $('profileNote').textContent=note;
+ $('profileNote').textContent=owner&&ready?note:'';
  if($('saveNote'))$('saveNote').textContent=note;
  for(const btn of document.querySelectorAll(detailOnly?'#detailContent [data-save]':'[data-save]')){
   btn.disabled=busy||!ready;
@@ -3347,7 +3435,7 @@ function withoutVPN(a){
  return !statsFailed&&yes>=3&&yes/total>=.8;
 }
 function strip(el,list){
- el.innerHTML=list.map(a=>`<button data-app="${a.path}">${tile(a)}<span>${a.name}</span></button>`).join('');
+ el.innerHTML=list.map(a=>`<button data-app="${a.path}">${tile(a)}<span class="${a.name.includes(' ')?'wrapTitle':''}">${a.name}</span></button>`).join('');
 }
 async function pictureOf(app){
  if(!app||app.hidden)throw Error('hidden');
@@ -4277,12 +4365,14 @@ function shelfItems(slot){
 
 function news(){
  $('updates').checked=local('updates')!=='off';
- const count=unread().length;
+ const pending=unread(),count=pending.length;
  $('newLabel').textContent=$('updates').checked&&count?'Новинки · '+count:'Новинки';
  $('alerts').hidden=!$('updates').checked||count===0;
  $('alerts').textContent='Новые сервисы · '+count+' ';
  const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
- $('alerts').append(arrow);
+ const stack=document.createElement('span');stack.className='newStack';stack.setAttribute('aria-hidden','true');
+ stack.innerHTML=pending.slice(0,3).map(a=>tile(a)).join('');
+ $('alerts').prepend(stack);$('alerts').append(arrow);
 }
 news();
 $('updates').onchange=()=>{remember('updates',$('updates').checked?'on':'off');news()};
@@ -5625,8 +5715,14 @@ discovery();
   $('adminList').querySelectorAll('[data-review]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Подтвердить документированные права на распространение?'))return;try{await callAdmin('review-rights',{rights_record_id:b.dataset.review,status:'approved'});await loadAdmin()}catch(e){alert(e.message)}}));
   $('adminList').querySelectorAll('[data-publish]').forEach(b=>b.addEventListener('click',async()=>{try{await callAdmin('publish-app',{app_id:b.dataset.publish});await loadAdmin()}catch(e){alert(e.message)}}));
  }
- function setAuthMode(mode){authMode=mode;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('forgotPassword').classList.toggle('hidden',mode!=='login')}
+ function setAuthMode(mode){
+  $('authStatus').textContent='';
+  $('authPassword').placeholder=mode==='signup'?'Не менее 6 символов':'Введите пароль';
+  $('loginArt').querySelector('p').textContent=mode==='signup'?'Создайте аккаунт, чтобы сохранять сервисы и настройки.':'Войдите, чтобы видеть избранное на всех устройствах.';
+  for(const b of document.querySelectorAll('[data-auth-mode]'))b.setAttribute('aria-pressed',String(b.dataset.authMode===mode));
+  authMode=mode;document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));$('authSubmit').textContent=mode==='login'?'Войти':'Создать аккаунт';$('authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('forgotPassword').classList.toggle('hidden',mode!=='login')}
  document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
+ $('profileCount').onclick=()=>{closeModal('authModal');switchTab('saved')};
  $('accountOpen').addEventListener('click',()=>{showModal('authModal')});
  for(const id of ['authEmail','authPassword'])$(id).addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();$('authSubmit').click()}

@@ -350,6 +350,8 @@ def motion_features(page):
     plane=page.locator('#feature .plane')
     expect(plane).to_have_css('animation-name','vFlight')
     page.click('[data-tab=catalog]')
+    expect(page.locator('#chapter .catalogArt')).to_be_visible()
+    expect(page.locator('#chapter .faceLeaf')).to_have_css('animation-name','floatPage')
     assert page.locator('nav').evaluate("n=>n.style.getPropertyValue('--tab-x')")== '100%'
     page.click('#options summary')
     page.check('#calm')
@@ -362,6 +364,16 @@ def motion_features(page):
     page.emulate_media(reduced_motion='reduce')
     expect(plane).to_have_css('animation-name','none')
     expect(page.locator('nav')).to_have_css('transition-duration','0s')
+    page.click('[data-tab=saved]')
+    expect(page.locator('#chapter .savedArt')).to_be_visible()
+    expect(page.locator('#chapter .faceLeaf')).to_have_css('animation-name','none')
+    page.click('#startShelf')
+    expect(page.locator('#chapter .catalogArt')).to_be_visible()
+    for width in (320,390,641,680,768,1280):
+        page.set_viewport_size({'width':width,'height':750})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if width<=680:
+            assert page.locator('.hero .search').bounding_box()['width']>width*.68
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
 
 

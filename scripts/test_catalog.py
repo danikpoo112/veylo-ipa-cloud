@@ -388,6 +388,14 @@ def discovery_features(page):
     for term,path in [('еудупкфь','web.telegram.org'),('googel kepe','keep.google.com'),('проверить скорость интернета','fast.com')]:
         page.fill('#search',term)
         expect(page.locator('#hints [data-app="'+path+'"]')).to_be_visible()
+    page.fill('#search','')
+    expect(page.locator('#ideas button')).to_have_count(6)
+    for position in range(6):
+        page.locator('#ideas button').nth(position).click()
+        expect(page.locator('#taskShelf')).to_be_hidden()
+        expect(page.locator('#hints button').first).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.fill('#search','')
     page.fill('#search','vuejs.org')
     page.click('.info[data-app="vuejs.org"]')
     expect(page.locator('.cardTip dd')).to_have_count(2)
@@ -410,6 +418,9 @@ def cards(page):
             page.click('#steps button:nth-child(3)')
             expect(page.locator('#steps button:nth-child(3)')).to_have_attribute('aria-current','true')
             expect(page.locator('.promo.plum')).to_be_in_viewport(ratio=0.9)
+            expect(page.locator('.welcome')).to_have_attribute('data-cover','2')
+            expect(page.locator('#steps')).to_have_attribute('data-index','03 / 04')
+            assert page.locator('.orbit').evaluate("e=>getComputedStyle(e).animationName")=='none'
             page.click('#steps button:first-child')
             expect(page.locator('#feature')).to_be_in_viewport(ratio=0.9)
             page.emulate_media(reduced_motion='no-preference')

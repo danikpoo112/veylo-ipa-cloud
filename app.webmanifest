@@ -1,1 +1,38 @@
-{"id":"./","name":"VEYLO Store","short_name":"VEYLO","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","icons":[{"src":"veylo-192.png","sizes":"192x192","type":"image/png"},{"src":"veylo-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "id": "./",
+  "name": "VEYLO Store",
+  "short_name": "VEYLO",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "veylo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "veylo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "Каталог веб-сервисов, новости и персональные подборки VEYLO.",
+  "shortcuts": [
+    {
+      "name": "Поиск по задаче",
+      "url": "./#find"
+    },
+    {
+      "name": "Избранное",
+      "url": "./#saved"
+    },
+    {
+      "name": "Новости",
+      "url": "./#news"
+    }
+  ]
+}

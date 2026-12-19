@@ -1,0 +1,22 @@
+name: Review mobile previews
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright==1.56.0 Pillow
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/capture_previews.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-previews
+          path: review/*.json
+          retention-days: 3

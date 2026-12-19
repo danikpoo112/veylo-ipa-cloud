@@ -1088,6 +1088,13 @@ nav [data-tab=news]{position:relative}
 nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:calc(50% + 6px);width:8px;height:8px;background:#1cb686;border-radius:50%;border:2px solid white}
 .dark nav [data-tab=news].hasUpdates::after{border-color:#17171d}
 .shareStory{min-width:44px;display:grid;place-items:center}
+.storyLink{display:block;color:inherit;text-decoration:none;min-height:44px;align-content:center}
+#nextStories{margin-top:24px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#nextStories h2{grid-column:1/-1;font-size:21px;letter-spacing:-.6px}
+#nextStories a{display:grid;align-content:start;gap:7px;background:var(--soft);border-radius:20px;padding:17px;color:var(--ink);font-size:16px;line-height:1.28;font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+#nextStories small{font-size:13px;color:var(--muted);font-weight:550}
+@media(hover:hover){.storyLink:hover,#nextStories a:hover{text-decoration:underline}}
+@media(prefers-reduced-motion:no-preference){#nextStories a{animation:openCover .28s ease-out backwards;transition:transform .18s}#nextStories a:active{transform:scale(.97)}}
 #backToFeed{font-size:15px;min-height:44px;font-weight:650}
 #newsPage.single #newsItems{grid-template-columns:1fr}
 #newsPage.single .story p{font-size:17px;line-height:1.55}
@@ -1182,7 +1189,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  <div id="newsToolbar"><span id="newsCount" role="status"></span><button id="refreshNews">Обновить</button></div>
  <button class="chip" id="removeScope" hidden></button>
  <p class="notice" id="newsStatus" role="status" hidden></p>
- <div id="newsItems"></div>
+ <div id="newsItems"></div><aside id="nextStories" aria-label="Читайте дальше" hidden></aside>
  <button class="btn secondary" id="moreNews" hidden>Показать ещё</button>
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
@@ -5108,15 +5115,53 @@ function highlights(){
  }
  rail.scrollLeft=previous;
 }
+let feedReturn=null;
+function storyLink(item,cls){
+ const link=newsNode('a',cls,item.title);
+ link.href=storyPath(item);
+ link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+  e.preventDefault();
+  if(!focusedStory)feedReturn={owner,feedFilter,newsScope,newsLimit,query:$('search').value,y:scrollY,path:storyPath(item)};
+  openStory(item);
+  $('backToFeed').focus({preventScroll:true});
+ };
+ return link;
+}
+function suggestStories(current){
+ const box=$('nextStories');
+ box.replaceChildren();box.hidden=true;
+ if(!current)return;
+ const seen=readingSet('seen');
+ const rank=x=>(seen.has(articleID(x))?0:4)+(x.app===current.app?2:database.get(x.app)?.category===database.get(current.app)?.category?1:0);
+ const others=articles.filter(x=>storyPath(x)!==focusedStory&&(x.app==='veylo'||(database.has(x.app)&&!database.get(x.app).hidden))).sort((a,b)=>rank(b)-rank(a));
+ if(!others.length)return;
+ box.hidden=false;box.append(newsNode('h2','','Читайте дальше'));
+ for(const item of others.slice(0,3)){
+  const link=storyLink(item,'nextStory');
+  link.prepend(newsNode('small','',(database.get(item.app)?.name||'VEYLO')+' · '+item.date.split('-').reverse().join('.')+' ↗'));
+  box.append(link);
+ }
+}
 function openStory(item){
  newsScope='';feedFilter='all';newsLimit=12;
  switchTab('news',storyPath(item));
 }
 function clearFocus(){
+ feedReturn=null;
  focusedStory='';
  if(location.hash.startsWith('#news/')&&!location.search)history.replaceState(null,'',location.pathname+'#news');
 }
-$('backToFeed').onclick=()=>openBulletin();
+$('backToFeed').onclick=()=>{
+ const state=feedReturn;
+ if(!state||state.owner!==owner)return openBulletin();
+ feedFilter=state.feedFilter;newsScope=state.newsScope;newsLimit=state.newsLimit;
+ switchTab('news');
+ $('search').value=state.query;renderApps();
+ const link=Array.from(document.querySelectorAll('.storyLink')).find(a=>a.hash===state.path);
+ (link||$('newsFilters').querySelector('[aria-pressed=true]')).focus({preventScroll:true});
+ scrollTo({top:state.y,behavior:'instant'});
+};
 $('frontCount').onclick=()=>openBulletin();
 async function shareArticle(item,button){
  const url=new URL(location.pathname,location.origin);
@@ -5194,7 +5239,9 @@ function newsCard(entry){
   const link=newsNode('a','','Источник ↗');link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label','Первоисточник · '+new URL(entry.url).hostname);foot.append(link);
  }
- el.append(by,newsNode('h2','',entry.title),newsNode('p','',entry.body),foot);
+ const title=newsNode('h2','');
+ title.append(entry.date&&!focusedStory?storyLink(entry,'storyLink'):entry.title);
+ el.append(by,title,newsNode('p','',entry.body),foot);
  if(entry.date){
   by.style.setProperty('--tint',app&&/^[a-f0-9]{6}$/i.test(app.color)?'#'+app.color:'#1ab583');
   readerActions(entry,el,by);
@@ -5206,6 +5253,7 @@ function drawNews(){
  const single=!!focusedStory;
  $('newsPage').classList.toggle('single',single);
  $('backToFeed').hidden=!single;
+ $('backToFeed').textContent=feedReturn?'‹ Вернуться в ленту':'‹ Все новости';
  $('newsFilters').hidden=single;
  $('newsToolbar').hidden=single&&!newsError;
  const query=normSearch($('search').value);
@@ -5248,6 +5296,7 @@ function drawNews(){
  note.hidden=!note.textContent;
  const box=$('newsItems');box.replaceChildren(...selected.slice(0,newsLimit).map(newsCard));
  if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',single?'Этой публикации нет в текущей ленте. Откройте все новости.':query?'Попробуйте другой запрос.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
+ suggestStories(single?selected[0]:null);
  $('moreNews').hidden=selected.length<=newsLimit;
 }
 function openBulletin(path=''){
@@ -5410,6 +5459,7 @@ new MutationObserver(updateSteps).observe(rail,{attributes:true,attributeFilter:
 function switchTab(tab,focusPath=''){
  if(tab==='profile')return $('accountOpen').click();
  if(tab!=='news'){newsScope='';feedFilter='all';newsLimit=12}
+ if(!focusPath)feedReturn=null;
  focusedStory=tab==='news'?focusPath:'';
  markFocused=!!focusedStory;
  if(!location.search&&(!location.hash||newsRoute())){
@@ -6251,6 +6301,7 @@ document.addEventListener('click',event=>{
 });
 $('allApps').onclick=()=>switchTab('catalog');
 function readRoute(){
+ feedReturn=null;
  if(!newsRoute())return;
  newsScope='';feedFilter='all';newsLimit=12;
  switchTab('news',location.hash==='#news'?'':location.hash);

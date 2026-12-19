@@ -59,7 +59,7 @@ window.supabase = {createClient: () => ({
   rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
     if(method==='store_pulse')return {data:{day:'2026-12-19',leaders:[{path:'www.notion.com',hits:8}],incidents:[]}};
     if(method==='store_plus'){
-      if(op==='issues')return {data:{'lucide.dev':2}};
+      if(op==='issues')return {data:{'www.wildberries.ru':2}};
       if(op==='clicks')return {data:{'lucide.dev':42}};
       if(op==='save')window.prefs=body;
       return {data:window.prefs||{}};
@@ -242,9 +242,9 @@ def studio(page):
     expect(page.locator('#resultCount')).to_contain_text(str(SHOTS))
     page.click('[data-tab=today]')
     page.click('[data-list="Работает без VPN"]')
-    expect(page.locator('.info')).to_have_count(1)
-    page.click('.info')
-    expect(page.locator('.info')).to_contain_text('4 из 5')
+    service=page.locator('.info[data-app="lucide.dev"]')
+    expect(service).to_contain_text('4 из 5')
+    service.click()
     expect(page.locator('.preview')).to_be_visible()
     page.click('.preview')
     expect(page.locator('.preview.big')).to_be_visible()
@@ -378,6 +378,41 @@ def motion_features(page):
         if width<=680:
             assert page.locator('.hero .search').bounding_box()['width']>width*.68
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+
+
+def category_access(page):
+    page.set_viewport_size({'width':320,'height':750})
+    page.set_default_timeout(6500)
+    page.add_init_script("Date.now=()=>Date.parse('2026-12-19T20:00:00+03:00')")
+    load(page,True)
+    page.click('[data-close=authModal]')
+    page.click('[data-tab=catalog]')
+    page.click('#sectionsOpen')
+    groups=page.locator('#allSections [data-group]')
+    expect(groups).to_have_count(33)
+    assert sum(map(int,groups.locator('small').all_text_contents()))==1000
+    page.fill('#findSection','Photopea')
+    page.locator('#allSections button:visible').click()
+    expect(page.locator('#topicLabel')).to_have_text('Фото')
+    page.select_option('#topicPick','Обработка фото')
+    expect(page.locator('.info[data-app="www.photopea.com"]')).to_be_visible()
+    expect(page.locator('.info[data-app="squoosh.app"]')).to_have_count(0)
+    page.click('[data-tab=today]')
+    page.click('[data-list="Работает без VPN"]')
+    expect(page.locator('.info[data-app="www.ozon.ru"]')).to_contain_text('открытые данные')
+    expect(page.locator('.info[data-app="lucide.dev"]')).to_contain_text('4 из 5')
+    expect(page.locator('.info[data-app="cloud.mail.ru"]')).to_have_count(0)
+    expect(page.locator('.info[data-app="www.wildberries.ru"]')).to_have_count(0)
+    expect(page.locator('.info[data-app="chatgpt.com"]')).to_have_count(0)
+    page.select_option('#topicPick','Покупки')
+    expect(page.locator('.info[data-app="www.ozon.ru"]')).to_be_visible()
+    expect(page.locator('.info[data-app="lucide.dev"]')).to_have_count(0)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.evaluate("Date.now=()=>Date.parse('2027-01-03T20:00:00+03:00')")
+    page.locator('#categories').get_by_text('Работает без VPN',exact=True).click()
+    expect(page.locator('.info')).to_have_count(1)
+    expect(page.locator('.info')).to_have_attribute('data-app','lucide.dev')
+    page.close()
 
 
 def pulse_features(page):
@@ -690,7 +725,7 @@ def cards(page):
         expect(page.locator('.info')).to_have_count(11)
         expect(page.locator('#collectionNote')).to_be_visible()
         page.get_by_role('button',name='Карты',exact=True).click()
-        expect(page.locator('.info')).to_have_count(3)
+        expect(page.locator('.info')).to_have_count(5)
     page.click('[data-tab=search]')
     page.fill('#search','телеграм')
     expect(page.locator('.info')).to_have_count(1)
@@ -753,6 +788,8 @@ def plus_features(page):
     page.click('#sectionsOpen')
     page.fill('#findSection','несуществующий')
     expect(page.locator('#noSection')).to_be_visible()
+    page.fill('#findSection','банки.ру')
+    expect(page.locator('#allSections button:visible')).to_contain_text('Финансы')
     page.fill('#findSection','банки')
     page.locator('#allSections button:visible').click()
     expect(page.locator('.info')).to_have_count(8)
@@ -767,7 +804,8 @@ def plus_features(page):
     page.check('#shotsOnly')
     expect(page.locator('#resultCount')).to_contain_text(str(SHOTS))
     page.check('#rfOnly')
-    expect(page.locator('.info')).to_have_count(1)
+    expect(page.locator('.info[data-app="lucide.dev"]')).to_be_visible()
+    expect(page.locator('.info[data-app="cloud.mail.ru"]')).to_have_count(0)
     page.click('[data-tab=today]')
     page.click('#setup')
     expect(page.locator('#options details')).to_have_attribute('open','')
@@ -927,6 +965,7 @@ with sync_playwright() as playwright:
     seven_features(browser.new_page())
     news_links_and_search(browser.new_page())
     pulse_features(browser.new_page())
+    category_access(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

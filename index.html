@@ -743,7 +743,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 @media(max-width:359px){.welcome{padding:16px 12px 12px;gap:16px}.welcome #caption{font-size:9px}.welcome #heading{font-size:6.25vw}}
 #shortcuts{margin:0 0 16px}
 #shortcuts button{min-height:42px}
-#shortcuts button:first-child::before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;clip-path:polygon(0 58%,30% 58%,30% 100%,0 100%,0 58%,38% 58%,38% 29%,66% 29%,66% 100%,38% 100%,38% 58%,73% 58%,73% 0,100% 0,100% 100%,73% 100%,73% 58%);margin-right:7px}
+#shortcuts button[data-list="Топ недели"]::before{content:'';display:inline-block;width:11px;height:11px;background:currentColor;clip-path:polygon(0 58%,30% 58%,30% 100%,0 100%,0 58%,38% 58%,38% 29%,66% 29%,66% 100%,38% 100%,38% 58%,73% 58%,73% 0,100% 0,100% 100%,73% 100%,73% 58%);margin-right:7px}
 #showcase .promo{border-radius:28px}
 #showcase .cap{display:inline-flex;align-items:center;gap:7px;letter-spacing:.12em}
 #showcase .cap::before{content:'';background:currentColor;border-radius:50%;width:6px;height:6px}
@@ -1125,7 +1125,51 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
 <link rel="stylesheet" href="./card-icons.css">
-</head>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VEYLO"><style>
+#goalForm,#personalNews{border:1px solid var(--line);border-radius:24px;padding:clamp(15px,3vw,24px);margin:18px 0;background:linear-gradient(130deg,#4bd7ad15,transparent 65%),var(--soft)}
+#goalForm label{font-size:21px;letter-spacing:-.7px;font-weight:720;display:block}
+#goalForm p,.checkPanel p,#checkHistory,#offlineState{font-size:14px;line-height:1.45;color:var(--muted);margin:7px 0}
+#goalText{resize:vertical;width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:15px;background:Canvas;color:CanvasText;padding:13px;min-height:76px;margin:6px 0}
+#goalForm>div:first-of-type,#watchList,.termChoice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#goalForm .btn{width:auto;margin:0;padding:0 18px}
+#goalDemo,#dismissNews{font-size:14px;min-height:44px;font-weight:650}
+#goalCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.matchCard,#personalItems button{display:flex;align-items:center;gap:12px;padding:14px;background:Canvas;color:CanvasText;border-radius:17px;text-align:left;overflow-wrap:anywhere;min-width:0}
+.matchCard .tile{height:44px;width:44px;flex:none;border-radius:13px}
+.matchCard small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:4px}
+.matchCard>span:last-child{margin-left:auto;font-size:22px}
+#rankTabs{display:flex;padding:4px;border-radius:17px;background:var(--soft);gap:4px;margin:10px 0;max-width:430px}
+#rankTabs button,.termChoice button{flex:1;min-height:44px;border-radius:14px;font-weight:630;font-size:14px}
+#rankTabs button[aria-pressed=true]{color:var(--soft);background:var(--ink)}
+.termChoice button{border:1px solid #ffffff50;color:#fff}
+.termChoice button[aria-pressed=true]{color:#10251c;background:#95f4ce}
+.premium h3{font-size:24px;letter-spacing:-.9px;color:white;margin:6px 0}
+.premium p{line-height:1.4;margin:12px 0;font-size:15px}
+#personalItems,#checkHistory{display:grid;gap:7px}
+#personalItems button{font-weight:550;font-size:15px;min-height:48px}
+#personalItems button:after{content:'›';margin-left:auto;font-size:21px}
+.checkPanel{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
+#autoCheck,#clearChecks,#watchList .chip{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#autoCheck[aria-pressed=true]{color:var(--soft);background:var(--ink)}
+#checkHistory b{color:var(--ink);margin-top:8px}
+#askNow{background:#163d34;color:#c4ffe4}
+.dark #askNow{background:#b4f4d8;color:#112d25}
+.dark #goalForm,.dark #personalNews{background:linear-gradient(115deg,#18352f,#1e2026)}
+.dark .matchCard,.dark #personalItems button,.dark #goalText{background:#141819;color:var(--ink)}
+#splash:after{content:'';height:3px;width:76px;border-radius:4px;background:linear-gradient(90deg,#6feabc,#e1faff,#6feabc);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes vSweep{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+ @keyframes vGlow{0%,100%{transform:translate(-20%,0) rotate(-8deg)}50%{transform:translate(15%,6%) rotate(9deg)}}
+ html:not(.calm) #splash:after{animation:vSweep .48s ease-out both}
+ html:not(.calm) :is(.matchCard,#weekList button,#personalItems button){animation:openCover .3s ease-out both}
+ html:not(.calm) :is(.matchCard,#weekList button,#showcase button,.info) .tile{transition:transform .28s ease}
+ html:not(.calm) :is(.matchCard,#weekList button,#showcase button,.info):is(:hover,:focus-visible,:active) .tile{transform:translateY(-3px) rotate(-5deg) scale(1.05)}
+ html:not(.calm) #dailyLead{isolation:isolate;position:relative;overflow:hidden}
+ html:not(.calm) #dailyLead:after{position:absolute;content:'';right:-4%;bottom:-70%;width:48%;aspect-ratio:1;border:18px solid #ffffff35;border-radius:42%;z-index:-1;animation:vGlow 4s ease-in-out 1}
+ html:not(.calm) :is(#rankTabs,.termChoice) button{transition:background .22s,color .22s}
+}
+@media(display-mode:standalone){header{padding-top:max(12px,env(safe-area-inset-top))}body{overscroll-behavior-x:none}}
+</style></head>
 <body><script>try{if(localStorage.getItem('veylo.calm')==='on')document.documentElement.classList.add('calm')}catch{}</script><div id="splash" aria-hidden="true"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="white"/><path d="M8 9h5l4 10 4-10h5l-7 16h-4z" fill="#121318"/></svg>VEYLO</div>
 <div class="wrap">
 <header>
@@ -1178,7 +1222,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  </div>
 </section>
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
-<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Чем заменить YouTube?</button><button>Как сделать презентацию?</button></div></section>
+<section id="taskShelf" hidden aria-labelledby="taskTitle"><form id="goalForm"><label for="goalText">VEYLO AI · Подбор по задаче</label><p>Локальный поиск по описаниям и примерам. Запрос остаётся на устройстве.</p><textarea id="goalText" required maxlength="200" rows="2" placeholder="Например, уменьшить размер фото для отправки"></textarea><div><button class="btn" type="submit">Подобрать</button><button type="button" id="goalDemo">Пример с фото</button></div><p id="goalStatus" role="status"></p><div id="goalCards"></div></form><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Чем заменить YouTube?</button><button>Как сделать презентацию?</button></div></section>
 <section id="newsPage" hidden aria-label="Новости VEYLO">
  <button id="backToFeed" hidden>‹ Все новости</button>
  <div id="newsFilters" role="group" aria-label="Фильтр новостей">
@@ -1194,7 +1238,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
- <button data-list="Топ недели">Топ недели</button>
+ <button id="askNow">✦ Подобрать</button><button data-list="Топ недели">Топ недели</button>
  <button data-list="Для вас">Для вас</button>
  <button data-list="Работает без VPN">Без VPN</button>
  <button id="setup">Установить VEYLO</button>
@@ -1244,9 +1288,10 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
   <div id="mixToday"><h2>Пять идей на сегодня</h2><div class="strip" id="dailyMix"></div></div>
  </section>
 
+ <section id="personalNews" hidden><div class="railHead"><h2 id="personalCount">Для вас</h2><button id="dismissNews">Прочитать всё</button></div><div id="personalItems"></div></section>
  <button id="alerts" hidden></button>
  <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><p class="shelfLine">Стоит попробовать хотя бы раз.</p><div class="strip" id="editorStrip"></div></section>
- <section id="trends"><div class="railHead"><h2>Тренды недели</h2><button id="trendsOpen">Все →</button></div><p id="weekLine" class="shelfLine"></p><div id="weekList"></div></section>
+ <section id="trends"><div class="railHead"><h2 id="trendsTitle">Топ недели</h2><button id="trendsOpen">Все →</button></div><div id="rankTabs" role="group" aria-label="Рейтинг"><button data-period="day">День</button><button data-period="week">Неделя</button><button data-period="stars">Оценки</button></div><p id="weekLine" class="shelfLine"></p><div id="weekList"></div></section>
  <section id="frontNews" hidden><div class="railHead"><h2>Что нового</h2><button id="frontCount">Все новости</button></div><div id="headlineRail"></div></section>
  <div id="promotions" hidden></div>
 <section id="mix" aria-label="Подборки по задачам">
@@ -1277,7 +1322,10 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  <button id="moreCards" class="btn secondary" hidden></button><button class="btn secondary" id="allApps">Весь каталог →</button>
 <div id="options"><details><summary>Настройки VEYLO</summary>
  <label><input id="calm" type="checkbox"> Уменьшить движение в VEYLO</label>
- <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок на главной</label>
+ <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать новинки и индикатор новостей</label>
+ <label><input id="personalToggle" type="checkbox" checked> Новости избранного и сигналы проверок на главной</label>
+ <div id="watchSettings" hidden><h3>Автопроверки</h3><div id="watchList"></div></div>
+ <p id="offlineState" role="status">Подготовка каталога для работы без сети…</p><button class="chip" id="appUpdate" hidden>Обновить VEYLO</button>
  <p id="deviceMode"></p><div id="iphoneGuide">
  <div class="railHead"><h3>VEYLO на iPhone</h3><span id="guideCount"></span></div>
  <div id="guideSteps" role="group" aria-label="Шаги установки"><button>1. Safari</button><button>2. Меню</button><button>3. Значок</button></div>
@@ -3075,6 +3123,7 @@ const bookmark='<svg width="21" height="22" viewBox="0 0 24 24" fill="none" stro
 const guest=saved;
 let owner=null, revision=0, busy=false, ready=true, feedback='';
 function syncUI(detailOnly=false){
+ paintInbox();
  drawPicker();
  const note=feedback || (busy?'Синхронизация…':owner?'Избранное синхронизируется с аккаунтом.':'Закладки хранятся в этом браузере.');
  $('syncText').textContent=note;
@@ -3108,7 +3157,7 @@ function selectOwner(){
  $('businessBody').replaceChildren();
  if($('community')){closeModal('detailModal');$('detailContent').replaceChildren()}
  revision++;
- owner=id;accountPreferences(id);
+ owner=id;accountPreferences(id);$('goalText').value='';$('goalText').oninput();
  folderTicket++;folderVersion=0;folderIndex=-1;folderOK=!id;folderBusy=false;
  folders=id?[]:guestFolders();
  comparing=[];
@@ -3645,7 +3694,7 @@ const galleryObserver='IntersectionObserver' in window?new IntersectionObserver(
   galleryObserver.unobserve(item.target);loadPicture(item.target);
  }
 },{rootMargin:'100px'}):null;
-const mottos=['Больше возможностей. Меньше ограничений.','Весь интернет в одном месте.','Открывай новое каждый день.','Твой iPhone способен на большее.','Тысяча сервисов. Один VEYLO.'];
+const mottos=['От идеи до сервиса — один запрос.','Ваши задачи. Ваш набор инструментов.','Откройте в браузере. Оставьте в избранном.','Больше возможностей. Меньше ограничений.','Весь интернет в одном месте.','Открывай новое каждый день.','Твой iPhone способен на большее.','Тысяча сервисов. Один VEYLO.'];
 const localDay=()=>Math.floor((Date.now()+10800000)/86400000);
 let issueDay=-1,phrase=0;
 function dailyEdition(){
@@ -3667,6 +3716,12 @@ function dailyEdition(){
   $('mixToday').querySelector('h2').textContent=rotation.length>=5?'Пять идей на сегодня':'Ещё на сегодня';
  }else $('mixToday').hidden=true;
  $('motto').textContent=mottos[phrase];
+ const personal=picks().filter(x=>!x.hidden&&x.path!==lead.dataset.app&&!x.sponsor);
+ if(personal.length>=5){
+  const first=day%personal.length;
+  strip($('dailyMix'),personal.slice(first).concat(personal.slice(0,first)).slice(0,5));
+  $('mixToday').hidden=false;$('mixToday').querySelector('h2').textContent='Сегодня для вас';
+ }
  paintTrends();
 }
 $('flipMotto').onclick=()=>{
@@ -3674,23 +3729,194 @@ $('flipMotto').onclick=()=>{
  $('motto').textContent=mottos[phrase];
  animateOnce($('motto'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}]);
 };
+setInterval(()=>{
+ if(!document.hidden&&motionOK()&&section==='today'&&!$('curated').hidden&&!$('flipMotto').matches(':focus,:hover')&&!document.querySelector('.modal.open'))$('flipMotto').click();
+},18000);
 function refreshDay(){
- if(!document.hidden&&section==='today'&&localDay()!==issueDay){dailyEdition();weekly()}
+ if(!document.hidden&&section==='today'&&localDay()!==issueDay){dailyEdition();weekly();refreshPulse()}
 }
 document.addEventListener('visibilitychange',refreshDay);
 setInterval(refreshDay,60000);
+// Aggregate rankings are anonymous. Personal state belongs to this browser and account.
+let pulse=null,board='week',pulseUpdated=0,pulseBusy=false;
+const boardNames={day:'Топ дня',week:'Топ недели',stars:'По оценкам'};
+function rankedApps(){
+ if(board==='stars'&&statsFailed)return [];
+ if(board==='stars')return services.filter(a=>!a.hidden&&stats?.scores?.[a.path]?.[1]>0).sort((a,b)=>{
+  const x=stats.scores[a.path],y=stats.scores[b.path];
+  return y[0]-x[0]||y[1]-x[1]||a.name.localeCompare(b.name,'ru');
+ });
+ return (board==='day'?pulse?.leaders||[]:week).map(x=>database.get(x.path)).filter(a=>a&&!a.hidden);
+}
 function paintTrends(){
- const box=$('weekList');
+ const box=$('weekList'),list=rankedApps(),items=list.slice(0,3);
  box.replaceChildren();
- const items=weekState==='ready'?week.map(row=>database.get(row.path)).filter(a=>a&&!a.hidden).slice(0,3):[];
+ $('trendsTitle').textContent=boardNames[board];
+ for(const b of $('rankTabs').children)b.setAttribute('aria-pressed',String(b.dataset.period===board));
  for(const [i,a] of items.entries()){
   const b=document.createElement('button');b.dataset.app=a.path;
   b.innerHTML='<small>0'+(i+1)+'</small>'+tile(a)+'<span><b></b><small></small></span><i aria-hidden="true">›</i>';
-  b.querySelector('b').textContent=a.name;b.querySelector('span small').textContent=a.category;
+  b.querySelector('b').textContent=a.name;
+  b.querySelector('span small').textContent=board==='stars'?score(a).slice(3):a.category+score(a);
   box.append(b);
  }
- $('weekLine').textContent=items.length?'По открытиям карточек за 7 дней.':weekState==='error'?'Статистика временно недоступна.':weekState==='loading'?'Загружаем статистику…':'Пока нет просмотров за неделю.';
+ const failed=board==='day'?!pulse:board==='stars'?statsFailed:weekState==='error';
+ $('weekLine').textContent=items.length?({day:'Открытия карточек с полуночи по Москве.',week:'Открытия карточек за последние 7 дней.',stars:'Средняя оценка и число опубликованных отзывов.'})[board]:failed?'Статистика временно недоступна.':board==='stars'?'Пока нет оценок. Оставить отзыв можно в карточке.':'Пока недостаточно данных.';
+ $('trendsOpen').hidden=!list.length;
 }
+for(const button of $('rankTabs').children)button.onclick=()=>{
+ board=button.dataset.period;paintTrends();
+ if(board==='day'&&Date.now()-pulseUpdated>60000)refreshPulse();
+};
+async function refreshPulse(){
+ if(pulseBusy||!supa?.rpc)return;
+ pulseBusy=true;
+ try{
+  const {data,error}=await supa.rpc('store_pulse');
+  if(error||!Array.isArray(data?.leaders)||!Array.isArray(data.incidents))throw Error();
+  pulse=data;pulseUpdated=Date.now();
+ }catch{if(pulse?.day!==new Date(localDay()*86400000).toISOString().slice(0,10))pulse=null}
+ finally{pulseBusy=false}
+ paintTrends();paintInbox();paintChecks();
+ if(category==='Топ дня')renderApps();
+}
+function watchState(){
+ try{
+  const value=JSON.parse(local(readingKey('watch'))||'{}');
+  if(!value||typeof value!=='object'||Array.isArray(value))return {};
+  return Object.fromEntries(Object.entries(value).filter(([p,v])=>v&&typeof v.enabled==='boolean'&&Array.isArray(v.log)&&v.log.every(i=>Number.isFinite(i?.t)&&typeof i.ok==='boolean')));
+ }catch{return {}}
+}
+function saveWatch(data){
+ const key=readingKey('watch'),raw=JSON.stringify(data);
+ remember(key,raw);return local(key)===raw;
+}
+function paintChecks(){
+ const box=$('checkHistory');
+ if(!box)return;
+ const path=box.dataset.path,watch=watchState()[path],log=watch?.log||[];
+ const btn=$('autoCheck');
+ btn.textContent=watch?.enabled?'Остановить автопроверку':'Включить автопроверку';
+ btn.setAttribute('aria-pressed',String(!!watch?.enabled));
+ box.replaceChildren();
+ const days=pulse?.incidents.filter(i=>i.path===path)||[];
+ if(days.length){
+  box.append(newsNode('b','','Сообщения о сбоях за неделю'));
+  for(const d of days)box.append(newsNode('span','',d.day.split('-').reverse().join('.')+' · сообщений: '+d.reports));
+ }
+ if(log.length){
+  box.append(newsNode('b','','Проверки на этом устройстве'));
+  for(const entry of log.slice(0,5))box.append(newsNode('span','',new Date(entry.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(entry.ok?'Есть ответ':'Нет ответа')));
+ }
+ $('clearChecks').hidden=!log.length;
+}
+const checksRunning=new Set();
+async function probeSite(a,manual=false){
+ const key=readingKey('watch'),path=a.path;
+ if(!navigator.onLine)return 'Нет сети. Проверка пропущена.';
+ if(checksRunning.has(path))return 'Проверка уже идёт.';
+ checksRunning.add(path);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ let ok=false;
+ try{
+  await fetch(a.url.href,{method:'HEAD',mode:'no-cors',credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:controller.signal});
+  ok=true;
+ }catch{}finally{clearTimeout(timer);checksRunning.delete(path)}
+ const state=watchState(),prior=state[path];
+ if(key===readingKey('watch')&&(manual||prior?.enabled)){
+  state[path]={enabled:!!prior?.enabled,log:[{t:Date.now(),ok},...(prior?.log||[])].slice(0,12)};
+  if(!saveWatch(state))return 'Браузер не сохранил результат.';
+  paintChecks();paintInbox();
+ }
+ return ok?'Сайт ответил. Содержимое страницы не проверялось.':'Нет ответа. Возможна ошибка сети или ограничение браузера.';
+}
+function mountChecks(a,find){
+ const box=find('[data-check]').parentNode;
+ const actions=newsNode('div','checkPanel');
+ actions.innerHTML='<p>Автопроверка раз в 30 минут, пока VEYLO на экране. Сайт видит ваш IP. История остаётся в этом браузере.</p><button id="autoCheck" class="chip"></button><div id="checkHistory"></div><button id="clearChecks" class="chip">Очистить историю проверок</button>';
+ box.append(actions);$('checkHistory').dataset.path=a.path;
+ const result=find('[data-check]'),btn=find('.probe');
+ const run=async manual=>{
+  btn.disabled=true;result.textContent='Проверяем…';
+  result.textContent=await probeSite(a,manual);btn.disabled=false;
+ };
+ btn.onclick=()=>run(true);
+ $('autoCheck').onclick=()=>{
+  const state=watchState(),entry=state[a.path]||{log:[]};
+  if(!entry.enabled&&Object.values(state).filter(v=>v.enabled).length>=10){result.textContent='Уже включены 10 сайтов. Остановите одну из проверок.';return}
+  entry.enabled=!entry.enabled;state[a.path]=entry;
+  if(!saveWatch(state)){result.textContent='Не удалось сохранить настройку.';return}
+  paintChecks();paintInbox();
+  if(entry.enabled)run(false);else result.textContent='Автопроверка остановлена.';
+ };
+ $('clearChecks').onclick=()=>{
+  const state=watchState();if(!state[a.path])return;
+  if(state[a.path].enabled)state[a.path].log=[];else delete state[a.path];
+  saveWatch(state);paintChecks();paintInbox();
+ };
+ paintChecks();
+}
+function paintInbox(){
+ const target=$('personalNews'),list=$('personalItems'),state=watchState();
+ const enabled=local(readingKey('notices'))!=='off';
+ $('personalToggle').checked=local(readingKey('notices'))!=='off';
+ const seen=readingSet('seen'),dismissed=readingSet('dismissed'),cards=[];
+ if(enabled){
+  for(const item of articles){
+   if(!saved.has(item.app)||!database.has(item.app)||database.get(item.app).hidden||seen.has(articleID(item)))continue;
+   const b=newsNode('button','',database.get(item.app).name+' · '+item.title);
+   b.onclick=()=>openStory(item);cards.push(b);
+  }
+  for(const d of pulse?.incidents||[]){
+   if(!saved.has(d.path)||!database.has(d.path)||database.get(d.path).hidden||d.day!==pulse.day||dismissed.has(d.day+d.path))continue;
+   const b=newsNode('button','',database.get(d.path).name+' · сообщений о сбоях сегодня: '+d.reports);
+   b.dataset.app=d.path;cards.push(b);
+  }
+ }
+ const active=Object.entries(state).filter(([p,v])=>v.enabled&&database.has(p)&&!database.get(p).hidden);
+ for(const [path,v] of active){
+  const latest=v.log[0];
+  if(!enabled||!latest)continue;
+  const changed=v.log.findIndex(i=>i.ok!==latest.ok);
+  if(changed<0&&latest.ok)continue;
+  const start=v.log[changed<0?v.log.length-1:changed-1];
+  if(dismissed.has(path+start.t))continue;
+  const b=newsNode('button','',database.get(path).name+(latest.ok?' · связь восстановлена':' · устройство не получило ответ'));
+  b.dataset.app=path;cards.push(b);
+ }
+ list.replaceChildren(...cards);target.hidden=!cards.length;
+ $('personalCount').textContent='Для вас · '+cards.length;
+ const devices=$('watchList');devices.replaceChildren();
+ for(const [path,v] of active){
+  const b=newsNode('button','chip',database.get(path).name+' · '+(!v.log.length?'ожидание':v.log[0].ok?'есть ответ':'нет ответа'));
+  b.onclick=()=>{showService(database.get(path));$('autoCheck')?.scrollIntoView({block:'center'})};
+  devices.append(b);
+ }
+ $('watchSettings').hidden=!active.length;
+}
+$('dismissNews').onclick=()=>{
+ const seen=readingSet('seen'),dismissed=readingSet('dismissed');
+ for(const item of articles)if(saved.has(item.app))seen.add(articleID(item));
+ for(const d of pulse?.incidents||[])if(saved.has(d.path))dismissed.add(d.day+d.path);
+ for(const [path,v] of Object.entries(watchState()))for(const i of v.log)dismissed.add(path+i.t);
+ remember(readingKey('seen'),JSON.stringify([...seen]));
+ remember(readingKey('dismissed'),JSON.stringify([...dismissed].slice(-150)));
+ highlights();paintInbox();
+};
+$('personalToggle').onchange=e=>{remember(readingKey('notices'),e.target.checked?'on':'off');paintInbox()};
+function pulseTick(){
+ if(document.hidden||!navigator.onLine)return;
+ if(Date.now()-pulseUpdated>=900000)refreshPulse();
+ if(Date.now()-newsFetched>=900000)fetchBulletin();
+ for(const [path,v] of Object.entries(watchState()).slice(0,1000)){
+  const a=database.get(path);
+  if(a&&!a.hidden&&v.enabled&&Date.now()-(v.log[0]?.t||0)>=1800000)probeSite(a);
+ }
+}
+setInterval(pulseTick,60000);
+document.addEventListener('visibilitychange',pulseTick);
+window.addEventListener('online',pulseTick);
+
 function homePanels(today){
  $('curated').hidden=!today;
  if(!today)return;
@@ -4283,6 +4509,74 @@ const tasks=[
  [/постро.*маршрут|найти.*адрес/,['yandex.ru/maps','2gis.ru','www.openstreetmap.org']],
  [/созда.*презентац/,['www.canva.com','prezi.com','www.beautiful.ai']]
 ];
+// Nearest-neighbour retrieval over the live catalogue. No remote inference or query logs.
+const skillsIndex=[
+ ['сжать уменьшить вес размер фото картинка изображение jpg jpeg png webp конвертация качество',['squoosh.app','tinypng.com','www.iloveimg.com/ru']],
+ ['фоторедактор ретушь редактировать обработать фото картинка слои фотошоп psd',['www.photopea.com','pixlr.com','www.fotor.com']],
+ ['убрать фон фотографии удалить задний план вырезать объект',['www.remove.bg/ru','www.photoroom.com']],
+ ['рисовать схему блок диаграмму доску mindmap',['excalidraw.com','app.diagrams.net']],
+ ['объединить склеить разделить подписать сжать пдф pdf документы',['tools.pdf24.org/ru','www.ilovepdf.com/ru']],
+ ['презентация слайды доклад шаблон оформить',['www.canva.com','prezi.com','www.beautiful.ai']],
+ ['перевести текст переводчик иностранный язык',['translate.yandex.ru','translate.google.com','www.deepl.com']],
+ ['маршрут пробки адрес карта проехать',['yandex.ru/maps','2gis.ru','www.openstreetmap.org']],
+ ['проверить скорость соединения интернет вайфай',['fast.com','www.speedtest.net']],
+ ['искусственный интеллект нейросеть чат составить письмо придумать текст код',['chatgpt.com','chat.deepseek.com','alice.yandex.ru']],
+ ['график уравнение математика функция калькулятор',['www.desmos.com/calculator','www.geogebra.org/calculator']],
+ ['заметки списки записать идею планировщик задач',['keep.google.com','www.notion.com']],
+ ['анимация гиф gif обрезать видео',['ezgif.com']],
+ ['файлы облако поделиться хранение диск',['disk.yandex.ru','cloud.mail.ru']]
+];
+const finderWords=s=>[...new Set((normSearch(s).match(/[а-яa-z0-9]+/g)||[]).filter(w=>w.length>2&&!/^(хочу|как|мне|для|нужен|нужно|нужна|надо|сделать|помоги|подбери|без|или|сервис|сайт|найти|айфон.*|iphone.*|бесплат.*|регистрац.*|аккаунт.*|входа|скачиван.*|установк.*|телефон.*)$/.test(w)).map(w=>w.slice(0,5)))];
+let finderCache;
+function finderIndex(){
+ if(finderCache?.version===feedVersion)return finderCache;
+ const docs=[],df=new Map();
+ function add(paths,text,boost){
+  const words=finderWords(text);
+  docs.push({paths,words,boost});
+  for(const w of words)df.set(w,(df.get(w)||0)+1);
+ }
+ for(const [text,paths] of skillsIndex)add(paths,text,1.9);
+ for(const a of services)if(!a.hidden)add([a.path],[a.name,a.category,a.alias,a.summary].join(' '),1);
+ const idf=w=>1+Math.log((1+docs.length)/(1+(df.get(w)||0)));
+ for(const d of docs)d.norm=Math.sqrt(d.words.reduce((s,w)=>s+idf(w)**2,0))||1;
+ return finderCache={docs,idf,version:feedVersion};
+}
+function runFinder(){
+ const query=normSearch($('goalText').value.trim()),words=finderWords(query);
+ const out=$('goalCards');out.replaceChildren();
+ const {docs,idf}=finderIndex(),scores=new Map();
+ function add(path,n){
+  if(!database.has(path)||database.get(path).hidden)return;
+  scores.set(path,Math.max(scores.get(path)||0,n));
+ }
+ for(const d of docs){
+  const sim=d.words.reduce((sum,w)=>sum+(words.includes(w)?idf(w)**2:0),0)/d.norm*d.boost;
+  if(sim>0)d.paths.forEach((path,i)=>add(path,sim/(1+i*.12)));
+ }
+ const alternatives=analogQuery(query)?.paths;
+ if(alternatives)scores.clear();
+ const direct=alternatives||tasks.find(([pattern])=>pattern.test(query))?.[1];
+ if(direct)direct.forEach((path,i)=>add(path,100-i));
+ const top=[...scores].sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const caveats=[];
+ if(/бесплат|без оплат/.test(query))caveats.push('бесплатный доступ');
+ if(/без (?:регистрац|вход|аккаунт)/.test(query))caveats.push('вход без регистрации');
+ if(/айфон|iphone|ios/.test(query))caveats.push('совместимость с iPhone');
+ $('goalStatus').textContent=!top.length?'Уточните действие и тип файла. Например, «склеить два PDF».':caveats.length?'Проверьте на сайте дополнительные условия — '+caveats.join(', ')+'.':'Подбор по вашей задаче. Откройте карточку для сравнения и отзывов.';
+ for(const [path] of top){
+  const a=database.get(path),b=newsNode('button','matchCard');
+  b.type='button';b.dataset.app=a.path;b.innerHTML=tile(a);
+  const copy=newsNode('span','');copy.append(newsNode('b','',a.name+score(a)),newsNode('small','',a.summary));
+  if(withoutVPN(a))copy.append(newsNode('small','','Работает без VPN по отзывам участников'));
+  b.append(copy,newsNode('span','','›'));out.append(b);
+ }
+}
+$('goalForm').onsubmit=e=>{e.preventDefault();runFinder()};
+$('goalText').oninput=()=>{$('goalCards').replaceChildren();$('goalStatus').textContent=''};
+$('goalDemo').onclick=()=>{$('goalText').value='Хочу бесплатно обработать фото на айфоне без регистрации';runFinder()};
+$('askNow').onclick=()=>{switchTab('search');$('goalText').focus()};
+
 function suggestResults(items,q){
  const bar=$('hints');bar.replaceChildren();
  bar.hidden=!q||!items.length;
@@ -4491,7 +4785,28 @@ $('theme').onclick=()=>{const dark=!document.documentElement.classList.contains(
 let promptInstall;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptInstall=event;$('install').hidden=false});
 $('install').onclick=async()=>{if(promptInstall){await promptInstall.prompt();promptInstall=null;$('install').hidden=true}};
-if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+async function installShell(){
+ const state=$('offlineState'),button=$('appUpdate');
+ try{
+  if(!navigator.serviceWorker||!window.isSecureContext)throw Error();
+  const reg=await navigator.serviceWorker.register('./sw.js');
+  const ready=()=>{
+   if(reg.active)state.textContent='Каталог готов к работе без сети. Ссылки на сайты требуют подключения.';
+   button.hidden=!reg.waiting||!navigator.serviceWorker.controller;
+  };
+  ready();
+  reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',ready));
+  button.onclick=()=>{
+   if(!reg.waiting)return;
+   button.disabled=true;
+   navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+   reg.waiting.postMessage('activate-update');
+  };
+  navigator.serviceWorker.ready.then(ready);
+ }catch{state.textContent='Сохранить каталог для работы без сети не удалось.'}
+}
+installShell();
+window.addEventListener('appinstalled',()=>{$('setup').hidden=true;$('install').hidden=true;connectionNotice()});
 function openCollection(label){
  switchTab('catalog');
  Array.from($('categories').children).find(c=>c.textContent===label)?.click();
@@ -4781,6 +5096,8 @@ function near(word,query){
  return word.slice(i+1)===query.slice(i+1)||(word[i]===query[i+1]&&word[i+1]===query[i]&&word.slice(i+2)===query.slice(i+2));
 }
 function matches(a){
+ if(category==='Топ дня')return !!pulse?.leaders.some(x=>x.path===a.path);
+ if(category==='По оценкам')return !statsFailed&&stats?.scores?.[a.path]?.[1]>0;
  if(category==='Сбои сегодня')return problems?.[a.path]>=2;
  if(category==='Надёжность')return reliable(a)>=0;
  if(category==='Со скриншотами')return hasPreview(a);
@@ -4814,16 +5131,7 @@ function community(a){
  const find=sel=>box.querySelector(sel);
  const feedback=msg=>find('[data-feedback]').textContent=msg;
  find('[data-rf]').textContent=rf(a);
- find('.probe').onclick=async e=>{
-  const btn=e.currentTarget, result=find('[data-check]'),controller=new AbortController();
-  btn.disabled=true;result.textContent='Проверяем…';
-  const timer=setTimeout(()=>controller.abort(),8000);
-  try{
-   await fetch(a.url.href,{mode:'no-cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-   result.textContent='Получен ответ на этом устройстве. Статус страницы и вход не проверены.';
-  }catch{result.textContent='Ответ не получен. Причиной может быть сеть или ограничение браузера.'}
-  finally{clearTimeout(timer);btn.disabled=false}
- };
+ mountChecks(a,find);
  const fail='Не удалось связаться с сервером. Проверьте сеть и подтверждение почты.';
  rpc('comments',a.path).then(list=>{
   if(connected())find('[data-comments]').innerHTML=list.map(c=>'<p class="comment">'+'★'.repeat(c.stars)+' · '+new Date(c.submitted).toLocaleDateString('ru')+'<br>'+escapeHtml(c.note)+'</p>').join('')||'Пока нет опубликованных отзывов.';
@@ -4871,15 +5179,18 @@ function business(inbox=false,suggest=false){
  const current=()=>token===pageToken&&uid===session?.user.id;
  $('businessTitle').textContent=inbox?'Заявки и модерация':suggest?'Предложить приложение':'VEYLO Premium';
  showModal('businessModal');
- box.innerHTML=inbox?'Загрузка…':suggest?'<p>Укажите название и официальную ссылку. Предложение попадёт владельцу на проверку.</p><div data-requests></div>':`<div class="premium"><b>Ранний доступ</b><p>Планируем личные подборки и расширенные фильтры. Оставьте заявку, чтобы узнать о запуске.</p></div>
+ box.innerHTML=inbox?'Загрузка…':suggest?'<p>Укажите название и официальную ссылку. Предложение попадёт владельцу на проверку.</p><div data-requests></div>':`<div class="premium"><b>VEYLO PREMIUM</b><h3>Настройте свой план</h3><p>В планах — расширенная история проверок, личные подборки по расписанию и дополнительные фильтры.</p><div class="termChoice" role="group" aria-label="Желаемый период"><button type="button" aria-pressed="true">Месяц</button><button type="button" aria-pressed="false">Год</button></div><p>Цена пока не объявлена. Желаемый период передаётся только с заявкой Premium.</p></div>
  <h3>Для бизнеса</h3><p class="muted">Предложите партнёрство, продвижение в подборке или платное размещение. Условия обсуждаются отдельно.</p>
  <p class="notice">Оплаты нет. Отправка заявки не активирует подписку и не публикует рекламу.</p>
  <div data-requests></div>`;
+ for(const b of box.querySelectorAll('.termChoice button'))b.onclick=()=>{
+  for(const other of b.parentNode.children)other.setAttribute('aria-pressed',String(b===other));
+ };
  const error=()=>{if(current())$('businessStatus').textContent='Не удалось выполнить запрос. Проверьте подключение и подтверждение почты.'};
  $('businessStatus').textContent='';
  if(!uid){
   box.insertAdjacentHTML('beforeend','<button class="btn">Войти для подачи заявки</button>');
-  box.querySelector('button').onclick=()=>signInFrom('businessModal');return;
+  box.querySelector('button.btn').onclick=()=>signInFrom('businessModal');return;
  }
  async function act(b,op,item,val='',msg=''){
   if(!current())return;
@@ -4922,6 +5233,8 @@ function business(inbox=false,suggest=false){
   if(!form)return;
   const select=form.querySelector('select'),note=form.querySelector('textarea');
   select.onchange=()=>{
+   if(!suggest)box.querySelector('.premium').hidden=select.value!=='premium';
+   note.maxLength=select.value==='premium'?420:450;
    note.required=select.value!=='premium';note.minLength=note.required?5:0;
    note.placeholder=suggest?'Название и https://…':note.required?'Сервис, ссылка и цель заявки':'Комментарий по желанию';
    note.value='';
@@ -4931,7 +5244,8 @@ function business(inbox=false,suggest=false){
    e.preventDefault();
    if(suggest&&!/https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(note.value)){$('businessStatus').textContent='Добавьте официальную ссылку с https://';return}
    if(note.required&&note.value.trim().length<5){$('businessStatus').textContent='Опишите ваш сервис.';return}
-   act(form.querySelector('button'),'request',select.value,'',note.value);
+   const period=select.value==='premium'?'Период — '+box.querySelector('.termChoice [aria-pressed=true]').textContent+'. ':'';
+   act(form.querySelector('button'),'request',select.value,'',period+note.value);
   };
  }).catch(error);
 }
@@ -5087,6 +5401,7 @@ function storyPath(item){
 const newsRoute=()=>location.hash==='#news'||location.hash.startsWith('#news/');
 let focusedStory='',markFocused=false;
 function highlights(){
+ paintInbox();
  const seen=readingSet('seen');
  const live=articles.filter(item=>item.app==='veylo'||(database.has(item.app)&&!database.get(item.app).hidden));
  const total=live.filter(item=>!seen.has(articleID(item))).length;
@@ -5341,6 +5656,8 @@ function renderApps(){
  $('shortcuts').hidden=section!=='today'||!!q;
  const note=$('collectionNote');
  note.textContent=category==='Выбор редакции'?'Инструменты для работы, творчества и учёбы, которые выбрала редакция VEYLO.':category==='Топ недели'?(weekState==='error'?'Не удалось получить статистику. Попробуйте ещё раз.':weekState==='loading'?'Загрузка…':week.length?'По открытиям карточек за последние 7 дней по Москве. Повторные просмотры учитываются.':'За неделю ещё нет просмотров.'):category==='Со скриншотами'?'Откройте карточку и нажмите на снимок, чтобы увеличить его.':category==='История'?(local('tracking')==='off'?'История отключена в настройках VEYLO.':'Последние 30 карточек в этом браузере.'):category==='Для вас'?'Учитываем выбранные темы, избранное и доступную историю. Просмотренные и сохранённые сервисы исключены.':category==='Работает без VPN'?'По данным пользователей из России за 7 дней. Минимум 3 положительных ответа и доля от 80%. Первыми идут сервисы с наибольшим числом отметок.':category==='Популярные'?'По числу закладок в аккаунтах. В список входят сервисы, которые сохранили хотя бы три пользователя.':category==='Альтернативы'?'Откройте карточку, чтобы увидеть сервисы с похожими функциями.':category==='Зарубежные'?'Доступность зависит от страны и аккаунта.':category==='Новинки'?'Последние пополнения каталога VEYLO.':historyView?'Эти приложения удаляли из App Store. Некоторые могли вернуться. В карточках есть веб-версии и источники.':category==='Банки'?'Переход на сайты банков. VEYLO не запрашивает данные карт и коды из СМС.':'';
+ if(category==='Топ дня')note.textContent=pulse?'Открытия с полуночи по Москве.':'Статистика временно недоступна.';
+ if(category==='По оценкам')note.textContent='Средняя оценка по опубликованным отзывам.';
  if(category==='Сбои сегодня')note.textContent=problems===null?'Данные за сегодня пока недоступны.':'Не менее двух участников сообщили о проблеме с начала дня по Москве. Это не подтверждает общий сбой.';
  if(category==='Надёжность')note.textContent='Доля участников, открывших сервис без VPN в России за 7 дней. Минимум три ответа.';
  note.hidden=!note.textContent;
@@ -5370,6 +5687,8 @@ function renderApps(){
   const rank=a=>normSearch(a.name)===q?0:normSearch(a.name).startsWith(q)?1:intent?.includes(a.path)?2+intent.indexOf(a.path)/100:3;
   items.sort((a,b)=>rank(a)-rank(b));
  }
+ if(category==='Топ дня')items.sort((a,b)=>pulse.leaders.findIndex(x=>x.path===a.path)-pulse.leaders.findIndex(x=>x.path===b.path));
+ if(category==='По оценкам')items.sort((a,b)=>stats.scores[b.path][0]-stats.scores[a.path][0]||stats.scores[b.path][1]-stats.scores[a.path][1]||a.name.localeCompare(b.name,'ru'));
  if(category==='Сбои сегодня')items.sort((a,b)=>problems[b.path]-problems[a.path]);
  if(category==='Надёжность')items.sort((a,b)=>reliable(b)-reliable(a)||stats.rf[b.path][1]-stats.rf[a.path][1]);
  if(withShot)items=items.filter(hasPreview);
@@ -5466,7 +5785,7 @@ function switchTab(tab,focusPath=''){
   const dest=tab==='news'?(focusedStory||'#news'):'';
   if(location.hash!==dest)history.replaceState(null,'',location.pathname+dest);
  }
- $('search').placeholder=tab==='news'?'Поиск в новостях':tab==='search'?'Опишите задачу':'Что найти?';
+ $('search').placeholder=tab==='news'?'Поиск в новостях':tab==='search'?'Название или категория':'Что найти?';
  resetTools();$('filterBar').hidden=true;$('filterButton').setAttribute('aria-expanded','false');
  const active=document.querySelector('nav [data-tab="'+tab+'"]');
  const menu=active.parentElement;
@@ -5500,7 +5819,7 @@ function switchTab(tab,focusPath=''){
  if(tab==='search'&&!matchMedia('(pointer:coarse)').matches)$('search').focus();
 }
 function createChips(){
-for(const label of new Set(['Все','Банки',removedLabel,'Сбои сегодня','Надёжность','Топ недели','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...journeys.map(j=>j.title),...services.map(a=>a.category)])){
+for(const label of new Set(['Все','Банки',removedLabel,'Сбои сегодня','Надёжность','Топ дня','Топ недели','По оценкам','Выбор редакции','Работает без VPN','История','Для вас','Со скриншотами','Новинки','Популярные','Альтернативы','Зарубежные',...journeys.map(j=>j.title),...services.map(a=>a.category)])){
  const chip=document.createElement('button');
  chip.className='chip';
  chip.setAttribute('aria-pressed',label===category);
@@ -6306,13 +6625,17 @@ function readRoute(){
  newsScope='';feedFilter='all';newsLimit=12;
  switchTab('news',location.hash==='#news'?'':location.hash);
 }
-if(newsRoute())readRoute();else switchTab('today');
+if(newsRoute())readRoute();
+else if(!location.search&&['#find','#saved'].includes(location.hash)){
+ const start=location.hash==='#find'?'search':'saved';
+ history.replaceState(null,'',location.pathname);switchTab(start);
+}else switchTab('today');
 window.addEventListener('hashchange',readRoute);
 if(!newsRoute())fetchBulletin();
 loadFeed().then(openShared).catch(()=>{});
 getShelves();
-$('trendsOpen').onclick=()=>openCollection('Топ недели');
-weekly();
+$('trendsOpen').onclick=()=>openCollection(boardNames[board]);
+weekly();refreshPulse();
 countView('/');
 discovery();
  async function callAdmin(action,payload={}){

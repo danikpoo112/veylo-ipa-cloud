@@ -57,7 +57,7 @@ window.supabase = {createClient: () => ({
     }
   },
   rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
-    if(method==='store_pulse')return {data:{day:'2026-12-19',leaders:[{path:'www.notion.com',hits:8}],incidents:[]}};
+    if(method==='store_pulse')return {data:{day:'2026-12-19',leaders:[{path:'www.notion.com',hits:8}],month:[{path:'www.notion.com',hits:20}],rising:[{path:'squoosh.app',gain:4}],since:'2026-12-17',incidents:[]}};
     if(method==='store_plus'){
       if(op==='issues')return {data:{'www.wildberries.ru':2}};
       if(op==='clicks')return {data:{'lucide.dev':42}};
@@ -506,6 +506,32 @@ def news_links_and_search(page):
     page.close()
 
 
+def v3_features(page):
+    page.set_default_timeout(7000)
+    page.set_viewport_size({'width':375,'height':812})
+    load(page, True)
+    page.click('[data-close=authModal]')
+    page.click('#nextCover')
+    page.click('#layoutOpen')
+    page.locator('#blockChoices input').first.uncheck()
+    expect(page.locator('#editorShelf')).to_be_hidden()
+    page.click('#resetLayout')
+    expect(page.locator('#blockChoices input').first).to_be_checked()
+    page.click('[data-period=month]')
+    expect(page.locator('#weekList button').first).to_contain_text('20')
+    page.click('[data-period=rising]')
+    expect(page.locator('#weekList button').first).to_contain_text('+4')
+    page.click('#askNow')
+    page.fill('#goalText','погода на следующую неделю')
+    page.click('#goalForm button[type=submit]')
+    expect(page.locator('#modelTag')).to_contain_text('Нейросеть')
+    expect(page.locator("#modelTag")).to_contain_text("огода")
+    expect(page.locator(".matchCard").first).to_be_visible()
+    page.locator('.matchCard').first.click()
+    page.click('#conditionBox summary')
+    expect(page.locator('#conditions')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
 def seven_features(page):
     page.set_default_timeout(6500)
     page.set_viewport_size({'width':390,'height':844})
@@ -831,7 +857,7 @@ def plus_features(page):
     page.keyboard.press('Escape')
     page.goto(URL+'?app=www.tvtime.com')
     expect(page.locator('.cardTip')).to_contain_text('прощальное')
-    expect(page.locator('#detailContent details')).to_have_count(0)
+    expect(page.locator('#detailContent details:not(#conditionBox)')).to_have_count(0)
     page.goto(URL+'?list=lucide.dev,not-a-site,vuejs.org,vuejs.org')
     expect(page.locator('#publicItems button')).to_have_count(2)
     page.click('#saveList')
@@ -962,6 +988,7 @@ with sync_playwright() as playwright:
     motion_features(browser.new_page())
     bulletin_features(browser.new_page())
     profile_design(browser.new_page())
+    v3_features(browser.new_page())
     seven_features(browser.new_page())
     news_links_and_search(browser.new_page())
     pulse_features(browser.new_page())

@@ -1,7 +1,7 @@
 // Only same-origin static resources. No account data, external requests or query URLs.
-const version='veylo-shell-16',media='veylo-previews-1';
+const version='veylo-shell-17',media='veylo-previews-1';
 const base=self.registration.scope;
-const shell=['./','./index.html','./news.json','./logos.webp','./store-icons.css','./store-marks.css','./card-icons.css','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,base).href);
+const shell=['./','./index.html','./news.json','./veylo-model.json','./logos.webp','./store-icons.css','./store-marks.css','./card-icons.css','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,base).href);
 const allowedMedia=new RegExp('^previews/(set[0-9]{1,4}\\.json|[a-z0-9._-]+\\.webp)$');
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -42,3 +42,17 @@ self.addEventListener('fetch',e=>{
 });
 
 self.addEventListener('message',e=>{if(e.data==='activate-update')e.waitUntil(self.skipWaiting())});
+self.addEventListener('push',event=>{
+ let msg={};
+ try{msg=event.data.json()}catch{}
+ const route=msg.route==='#saved'?'#saved':'#news';
+ event.waitUntil(self.registration.showNotification('VEYLO',{
+  body:typeof msg.body==='string'?msg.body.slice(0,160):'Есть обновления в VEYLO.',
+  icon:base+'veylo-192.png',tag:'veylo-'+route,data:{route}
+ }));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ const route=event.notification.data?.route==='#saved'?'#saved':'#news';
+ event.waitUntil(self.clients.openWindow(base+route));
+});

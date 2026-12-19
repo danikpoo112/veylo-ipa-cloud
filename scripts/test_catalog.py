@@ -341,6 +341,38 @@ def studio(page):
     page.click('#businessBody form button')
     expect(page.locator('[data-withdraw=suggest]')).to_be_visible()
 
+def discovery_features(page):
+    page.set_viewport_size({'width':320,'height':750})
+    load(page,False)
+    page.click('[data-close=authModal]')
+    expect(page.locator('#journeys button')).to_have_count(4)
+    expect(page.locator('#galleryRail [data-app]')).to_have_count(18)
+    page.click('#galleryRail .nextScreens')
+    expect(page.locator('#galleryRail [data-app]')).to_have_count(36)
+    page.click('#tune')
+    page.locator('#interestForm').get_by_text('Фото',exact=True).click()
+    page.click('#applyTopics')
+    expect(page.locator('#personal button').first).to_be_visible()
+    page.reload()
+    page.click('#tune')
+    expect(page.locator('#interestForm').get_by_text('Фото',exact=True)).to_have_attribute('aria-pressed','true')
+    page.click('#clearTopics')
+    page.click('#applyTopics')
+    page.click('#journeys button:first-child')
+    expect(page.locator('.info')).to_have_count(8)
+    page.click('[data-tab=search]')
+    for term,path in [('еудупкфь','web.telegram.org'),('googel kepe','keep.google.com'),('проверить скорость интернета','fast.com')]:
+        page.fill('#search',term)
+        expect(page.locator('#hints [data-app="'+path+'"]')).to_be_visible()
+    page.fill('#search','vuejs.org')
+    page.click('.info[data-app="vuejs.org"]')
+    expect(page.locator('.cardTip dd')).to_have_count(2)
+    assert page.locator('.summary [data-vector] svg').evaluate("""async el=>{
+        const url=getComputedStyle(el).backgroundImage.slice(5,-2);
+        const image=new Image();image.src=url;await image.decode();return image.naturalWidth>0
+    }""")
+    page.keyboard.press('Escape')
+
 def cards(page):
     for width in [320,390,430,768,1280]:
         page.set_viewport_size({"width":width,"height":844})
@@ -624,6 +656,7 @@ with sync_playwright() as playwright:
     features.on("pageerror", lambda error: errors.append(str(error)))
     features.set_default_timeout(6500)
     plus_features(features)
+    discovery_features(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

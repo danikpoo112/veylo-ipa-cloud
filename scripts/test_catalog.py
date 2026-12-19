@@ -414,6 +414,19 @@ def cards(page):
     assert page.locator('.info').evaluate_all('(rows)=>new Set(rows.map(r=>r.dataset.app)).size')==1000
     assert page.locator('.rowDescription').evaluate_all('(nodes)=>new Set(nodes.map(n=>n.textContent)).size')==1000
     expect(page.locator('.info .photoTag')).to_have_count(SHOTS)
+    expect(page.locator('.info .tile[data-art=fallback]')).to_have_count(0)
+    expect(page.locator('.info .tile:is([data-art=image],[data-art=vector])')).to_have_count(1000)
+    sources=json.loads(Path('icon-sources.json').read_text())
+    marks=json.loads(re.search(r'const siteMarks=(.+?);', HTML)[1])
+    assert len(marks)==281 and sorted(marks.values())==list(range(281))
+    assert set(marks)==set(sources) and all(v.startswith("https://") for v in sources.values())
+    expect(page.locator('.info .siteMark')).to_have_count(len(marks))
+    assert page.locator('.info .siteMark').first.evaluate("""async el=>{
+        const url=getComputedStyle(el).backgroundImage.slice(5,-2);
+        const image=new Image();image.src=url;await image.decode();
+        return image.naturalWidth===1632&&image.naturalHeight===1632;
+    }""")
+    assert page.locator('.rowDescription').evaluate_all("""nodes=>nodes.every(n=>n.textContent.trim().length>=25 && !/https?:|undefined|^Описание пока/.test(n.textContent))""")
     # Exercise every card in the browser without repeated cross-process lookups.
     for offset in range(0,1000,25):
         page.evaluate("""offset=>{
@@ -424,6 +437,8 @@ def cards(page):
             if(document.querySelector('.domainBar b').textContent!==new URL(link.href).hostname ||
                !document.querySelector('.cardTip p')?.textContent || !document.querySelector('.cardTopic')?.textContent ||
                document.querySelector('#relatedCards [data-app="'+button.dataset.app+'"]'))throw Error(button.dataset.app);
+            if(document.querySelector('#detailContent .summary p').textContent!==button.querySelector('.rowDescription').textContent ||
+               document.querySelector('#detailContent .summary .tile').outerHTML!==button.querySelector('.tile').outerHTML)throw Error(button.dataset.app);
             const ref=document.querySelector('.evidence');
             if(ref&&!['www.interfax.ru','www.rbc.ru'].includes(new URL(ref.href).hostname))throw Error(ref.href);
             document.querySelector('[data-close=detailModal]').click();

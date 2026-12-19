@@ -524,6 +524,59 @@ main{padding-top:16px}
  #detailContent .toolRow button{font-size:13px;padding-inline:8px;white-space:normal}
  #cards .info{gap:9px}
 }
+/* VEYLO editorial header and motion */
+#intro{position:relative;min-width:0}
+#intro #tagline{font-size:14px;letter-spacing:-.16px;margin:6px 0 0;text-wrap:balance}
+#emblem,.welcome #tagline{display:none}
+.welcome #emblem{display:block;width:27%;max-width:128px;position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.welcome #heading{font-size:clamp(22px,6.9vw,40px);line-height:1.07;letter-spacing:-.053em;padding-right:26%;text-wrap:balance}
+.welcome #heading span{display:block;color:#147359}
+.dark .welcome #heading span{color:#8ce4c5}
+.welcome #caption{font-size:11px;letter-spacing:.07em;margin:0 0 8px;padding-right:26%}
+.welcome #caption::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#32b789;margin:0 7px 1px 0}
+@media(min-width:641px){
+ .hero #intro{flex:1}
+ .welcome .search{width:42%}
+ .welcome #heading{font-size:clamp(24px,3.55vw,42px)}
+}
+.search input{box-shadow:0 0 0 1px transparent}
+.search input:focus{box-shadow:0 0 0 3px #29b78c26;border-color:#339879}
+.promo .name+span{font-size:14px;line-height:1.28;margin-top:6px;max-width:59%;text-wrap:balance}
+.promo .cta{margin-top:16px}
+.promo .cap{letter-spacing:.12em}
+#steps{display:none}
+@media(max-width:1020px){
+ #showcase{margin-bottom:0}
+ #showcase .promo{flex:0 0 100%}
+ #steps{display:flex;justify-content:center;align-items:center;margin:0 0 9px}
+ #steps button{display:grid;place-items:center;min-height:44px;width:44px}
+ #steps button::after{content:'';width:7px;height:7px;background:var(--muted);opacity:.45;border-radius:6px}
+ #steps [aria-current=true]::after{background:var(--ink);opacity:1;width:25px}
+}
+@media(max-width:360px){#showcase .name{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes liftIn{from{opacity:0;transform:translateY(7px)}}
+ @keyframes fan{from{transform:rotate(0deg) scale(.8)}}
+ @keyframes glint{0%{opacity:0;transform:scale(.45)}65%{transform:scale(1.13)}}
+ @keyframes settle{from{opacity:.3;translate:9px 5px}60%{translate:-2px -2px}}
+ @keyframes bounceTab{50%{transform:translateY(-3px) scale(1.12)}}
+ @keyframes sheetUp{from{opacity:.2;transform:translateY(22px)}}
+ #intro.enter #heading,#intro.enter #tagline{animation:liftIn .3s ease-out}
+ #intro.enter .sheetA,#intro.enter .sheetB{animation:fan .62s .36s cubic-bezier(.2,.8,.2,1.3) backwards}
+ #intro.enter .twinkle{transform-origin:center;animation:glint .5s .55s backwards}
+ #showcase .featured svg{animation:settle .55s ease-out}
+ #steps button::after{transition:width .24s ease,opacity .24s ease}
+ .search input{transition:box-shadow .22s,border-color .22s}
+ nav button[aria-pressed=true] svg{animation:bounceTab .32s ease-out}
+ #quick button:nth-child(-n+8){animation:liftIn .3s ease-out}
+ #quick button:nth-child(2){animation-delay:.04s}
+ #quick button:nth-child(3){animation-delay:.08s}
+ #quick button:nth-child(4){animation-delay:.12s}
+ .strip .tile,.promo .cta,#theme svg{transition:transform .23s ease}
+ .strip button:active .tile{transform:scale(.92)}
+ @media(hover:hover){.strip button:hover .tile{transform:translateY(-3px)}.promo:hover .cta{transform:translateX(4px)}}
+ @media(max-width:640px){.modal.open .modal-box{animation:sheetUp .24s cubic-bezier(.18,.75,.22,1)}}
+}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -540,7 +593,21 @@ main{padding-top:16px}
 </header>
 <main>
 <p class="notice" role="status" id="networkHint" hidden>Вы офлайн. Можно искать в сохранённом каталоге. Внешним сайтам и аккаунту требуется интернет.</p><section class="hero">
- <div><p id="caption"></p><h1 id="heading">Сегодня</h1></div>
+ <div id="intro">
+  <p id="caption"></p>
+  <h1 id="heading">Сегодня</h1>
+  <p id="tagline"></p>
+  <svg id="emblem" viewBox="0 0 124 112" aria-hidden="true">
+   <g transform="translate(62 56)">
+    <rect class="sheetA" x="-35" y="-35" width="70" height="70" rx="20" fill="#ace7d3" transform="translate(-13 1) rotate(-17)"/>
+    <rect class="sheetB" x="-35" y="-35" width="70" height="70" rx="20" fill="#ffcf88" transform="translate(10 5) rotate(19)"/>
+    <g class="stamp"><rect x="-34" y="-34" width="68" height="68" rx="20" fill="#191a20" stroke="#ffffff52"/>
+     <path transform="translate(-34 -34) scale(2)" fill="white" d="M8 9h5l4 10 4-10h5l-7 16h-4z"/></g>
+   </g>
+   <path class="twinkle" fill="currentColor" d="M105 1Q106 13 118 14Q106 15 105 27Q104 15 92 14Q104 13 105 1M14 78Q15 86 23 87Q15 88 14 96Q13 88 5 87Q13 86 14 78"/>
+  </svg>
+ </div>
+
  <div class="search">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
    <circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5" stroke-linecap="round"/>
@@ -552,9 +619,18 @@ main{padding-top:16px}
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="shortcuts">
- <button data-list="Сбои сегодня">Сбои сегодня</button><button data-list="Надёжность">Надёжность</button><button id="setup">Установить VEYLO</button>
- <button data-list="Работает без VPN">Без VPN</button><button data-list="Для вас">Для вас</button><button data-list="Топ недели">Топ недели</button><button data-list="Выбор редакции">Выбор редакции</button><button data-list="История">История</button>
- <button data-list="Новинки" id="newLabel">Новинки</button><button data-list="Популярные">Популярные</button><button data-list="Альтернативы">Альтернативы</button><button data-list="Зарубежные">Зарубежные</button>
+ <button data-list="Топ недели">Топ недели</button>
+ <button data-list="Для вас">Для вас</button>
+ <button data-list="Работает без VPN">Без VPN</button>
+ <button id="setup">Установить VEYLO</button>
+ <button data-list="Новинки" id="newLabel">Новинки</button>
+ <button data-list="Популярные">Популярные</button>
+ <button data-list="Сбои сегодня">Сбои сегодня</button>
+ <button data-list="Надёжность">Надёжность</button>
+ <button data-list="Выбор редакции">Выбор редакции</button>
+ <button data-list="История">История</button>
+ <button data-list="Альтернативы">Альтернативы</button>
+ <button data-list="Зарубежные">Зарубежные</button>
  </div>
  <div id="showcase" role="group" aria-label="Рекомендуем">
  <button class="promo" id="feature" data-app="web.telegram.org">
@@ -563,14 +639,14 @@ main{padding-top:16px}
  <path fill="#237e70" d="M25 92 179 36 83 126Z"/><path fill="#0f594e" d="M83 126 80 165 179 36Z"/>
  <path fill="#fff" d="M14 88 179 36 68 111Z"/><path fill="#46b49c" d="M80 165 114 136 92 116Z"/><path fill="white" d="M92 116 179 36 150 156Z"/>
  </svg>
- <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Чаты в Safari</span><span class="cta">Подробнее ↗</span>
+ <span class="cap">РЕКОМЕНДУЕМ</span><span class="name">Telegram Web</span><span>Ваши чаты в Safari.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo pink" data-app="squoosh.app">
  <svg viewBox="0 0 200 200" aria-hidden="true">
  <g transform="rotate(13 108 100)"><rect x="48" y="33" width="130" height="135" rx="20" fill="#d66b80"/><rect x="42" y="26" width="130" height="135" rx="20" fill="#fff"/><rect x="52" y="36" width="110" height="115" rx="12" fill="#ffb799"/><circle cx="126" cy="68" r="20" fill="#fff6c4"/><path fill="#de6372" d="M52 119 95 69 162 145H52Z"/><path fill="#933f62" d="M52 143 119 96 162 129V139Q162 151 150 151H64Q52 151 52 143Z"/></g>
  <circle cx="60" cy="139" r="28" fill="#5a253d"/><path stroke="white" fill="none" stroke-width="4" d="M44 123l12 12m-12 0h12v-12m20 32-12-12m0 12v-12h12"/>
  </svg>
- <span class="cap">ФОТО</span><span class="name">Squoosh</span><span>Сжатие фото</span><span class="cta">Подробнее ↗</span>
+ <span class="cap">ФОТО</span><span class="name">Squoosh</span><span>Меньше мегабайт. Больше места.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo plum" data-app="chat.deepseek.com">
  <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -579,12 +655,13 @@ main{padding-top:16px}
  <path fill="#fff" d="M30 54Q30 28 56 28H135Q162 28 162 54V112Q162 137 137 137H87L45 169 51 137Q30 132 30 111Z"/>
  <path fill="#7051b2" d="M95 40Q98 78 137 82Q98 86 95 124Q92 86 53 82Q92 78 95 40M157 1Q158 24 181 25Q158 26 157 49Q156 26 133 25Q156 24 157 1"/>
  </svg>
- <span class="cap">НЕЙРОСЕТИ</span><span class="name">DeepSeek</span><span>Чат с ИИ</span><span class="cta">Подробнее ↗</span>
+ <span class="cap">НЕЙРОСЕТИ</span><span class="name">DeepSeek</span><span>От вопроса до идеи за пару сообщений.</span><span class="cta">Подробнее →</span>
  </button>
  <button class="promo amber" data-list="Альтернативы">
  <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-14 100 100)"><rect x="30" y="58" width="103" height="103" rx="28" fill="#ef9347"/><rect x="67" y="26" width="103" height="103" rx="28" fill="#fff"/><path d="M92 65h52l-14-14m14 14-14 14m11 14H89l14-14M89 93l14 14" stroke="#873915" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg>
- <span class="cap">ПОДБОРКА</span><span class="name">Альтернативы</span><span>Чаты, видео и музыка</span><span class="cta">Смотреть ↗</span></button>
+ <span class="cap">ПОДБОРКА</span><span class="name">Альтернативы</span><span>Новый выбор для привычных задач.</span><span class="cta">Смотреть →</span></button>
  </div>
+ <div id="steps" role="group" aria-label="Баннеры"></div>
  <div id="curated">
  <button id="alerts" hidden></button>
  <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><div class="strip" id="editorStrip"></div></section>
@@ -3976,6 +4053,7 @@ function renderApps(){
  suggestResults(items,q);
  const today=section==='today'&&!q;
  $('showcase').hidden=!today;
+ $('steps').hidden=!today;
  homePanels(today);
  $('caption').textContent=section==='today'?new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}):'VEYLO STORE';
  $('categories').hidden=section!=='catalog';
@@ -3990,11 +4068,47 @@ function renderApps(){
  $('allApps').hidden=!today;
  syncUI();
 }
+const rail=$('showcase'),steps=$('steps');
+const promos=Array.from(rail.children);
+function updateSteps(){
+ const origin=rail.getBoundingClientRect().left;
+ const visible=promos.filter(b=>!b.hidden);
+ const distance=b=>Math.abs(b.getBoundingClientRect().left-origin);
+ const current=visible.sort((a,b)=>distance(a)-distance(b))[0];
+ promos.forEach((b,i)=>{
+  const dot=steps.children[i];
+  dot.hidden=b.hidden||visible.length<2;
+  const label='Показать баннер «'+b.querySelector('.name').textContent+'»';
+  if(dot.getAttribute('aria-label')!==label)dot.setAttribute('aria-label',label);
+  dot.setAttribute('aria-current',String(current===b));
+  b.classList.toggle('featured',current===b);
+ });
+}
+for(const b of promos){
+ const dot=document.createElement('button');
+ dot.setAttribute('aria-label','Показать баннер «'+b.querySelector('.name').textContent+'»');
+ dot.onclick=()=>rail.scrollTo({left:b.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ steps.append(dot);
+}
+rail.addEventListener('scroll',updateSteps,{passive:true});
+if('ResizeObserver' in window)new ResizeObserver(updateSteps).observe(rail);
+else window.addEventListener('resize',updateSteps);
+new MutationObserver(updateSteps).observe(rail,{attributes:true,attributeFilter:['hidden'],subtree:true});
 function switchTab(tab){
  if(tab==='profile')return $('accountOpen').click();
  resetTools();$('filterBar').hidden=true;$('filterButton').setAttribute('aria-expanded','false');
  section=tab;
- $('heading').textContent={today:'Сегодня',catalog:'Каталог',saved:'Избранное',search:'Поиск'}[tab];
+ $('intro').parentElement.classList.toggle('welcome',tab==='today');
+ $('heading').textContent={today:'Меньше поисков.',catalog:'Каталог',saved:'Избранное',search:'Поиск'}[tab];
+ if(tab==='today'){
+  const accent=document.createElement('span');
+  accent.textContent='Больше открытий.';
+  $('heading').append(' ',accent);
+ }
+ $('tagline').textContent={today:'',catalog:'От банков до творчества — в одном месте.',saved:'Всё, к чему хочется вернуться.',search:'Начните с задачи. Например, «сжать фото».'}[tab];
+ $('intro').classList.remove('enter');
+ void $('intro').offsetWidth;
+ $('intro').classList.add('enter');
  $('search').value='';
  category='Все';
  $('categories').scrollLeft=0;

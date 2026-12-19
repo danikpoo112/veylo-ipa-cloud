@@ -377,6 +377,55 @@ def motion_features(page):
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
 
 
+def news_links_and_search(page):
+    page.set_default_timeout(6500)
+    page.set_viewport_size({'width':320,'height':750})
+    load(page,True)
+    page.click('[data-close=authModal]')
+    page.evaluate("Object.defineProperty(navigator,'share',{value:async d=>window.testShare=d.url})")
+    title=page.locator('.headline strong').first.inner_text()
+    page.locator('.headline').first.click()
+    expect(page.locator('.story h2')).to_have_text(title)
+    expect(page.locator('.readToggle')).to_have_attribute('aria-pressed','true')
+    page.click('.shareStory')
+    assert page.evaluate('testShare')==page.url and '#news/' in page.url
+    page.reload()
+    expect(page.locator('.story h2')).to_have_text(title)
+    page.click('#backToFeed')
+    assert page.url.endswith('#news')
+    page.click('[data-tab=search]')
+    page.fill('#search','Чем заменить YouTube?')
+    expect(page.locator('.info[data-app="rutube.ru"]')).to_be_visible()
+    expect(page.locator('.info[data-app="www.youtube.com"]')).to_have_count(0)
+    page.click('.info[data-app="rutube.ru"]')
+    page.locator('#detailModal .modal-box').evaluate('el=>el.scrollTop=500')
+    expect(page.locator('#cardDock')).to_be_visible()
+    page.click('#dockSave')
+    expect(page.locator('#dockSave')).to_have_attribute('aria-pressed','true')
+    page.evaluate("Object.defineProperty(navigator,'share',{value:async d=>window.testShare=d.url})")
+    page.click('#dockShare')
+    assert page.evaluate('testShare')==URL+'?app=rutube.ru'
+    page.click('#findSimilar')
+    expect(page.locator('.info[data-app="www.youtube.com"]')).to_be_visible()
+    expect(page.locator('.info[data-app="rutube.ru"]')).to_have_count(0)
+    page.click('.info[data-app="www.youtube.com"]')
+    assert page.locator('#detailModal .modal-box').evaluate('el=>el.scrollTop')==0
+    page.locator('#detailModal .modal-box').evaluate('el=>el.scrollTop=500')
+    expect(page.locator('#cardDock')).to_be_visible()
+    page.click('[data-close=detailModal]')
+    page.click('[data-tab=today]')
+    page.click('#setup')
+    page.click('#guideSteps button:last-child')
+    expect(page.locator('#guideCount')).to_have_text('3 / 3')
+    page.locator('#guideScene').evaluate("""el=>{
+      const touch=x=>new Touch({identifier:1,target:el,clientX:x,clientY:20});
+      el.dispatchEvent(new TouchEvent('touchstart',{touches:[touch(20)]}));
+      el.dispatchEvent(new TouchEvent('touchend',{changedTouches:[touch(112)]}));
+    }""")
+    expect(page.locator('#guideCount')).to_have_text('2 / 3')
+    page.close()
+
+
 def seven_features(page):
     page.set_default_timeout(6500)
     page.set_viewport_size({'width':390,'height':844})
@@ -821,6 +870,7 @@ with sync_playwright() as playwright:
     bulletin_features(browser.new_page())
     profile_design(browser.new_page())
     seven_features(browser.new_page())
+    news_links_and_search(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

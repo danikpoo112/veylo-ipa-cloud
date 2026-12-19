@@ -36,6 +36,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Local) as server,sync_playwright() as p
     expect(page.locator('#publicItems button')).to_have_count(2)
     page.goto(root+'#news')
     expect(page.locator('#newsItems .story').first).to_be_visible()
+    page.goto(root+'#news/alternatives')
+    page.reload()
+    expect(page.locator('#newsItems .story')).to_have_count(1)
+    expect(page.locator('#newsItems .story h2')).to_contain_text('Чем заменить')
     urls=page.evaluate("""async()=>{const out=[];for(const key of await caches.keys()){
       const c=await caches.open(key);for(const r of await c.keys())out.push(r.url)
     }return out}""")

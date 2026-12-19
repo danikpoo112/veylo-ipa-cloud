@@ -1063,6 +1063,57 @@ nav::before{width:calc((100% - 8px)/6)}
 @media(min-width:366px) and (max-width:510px){#newsFilters button:nth-child(n){font-size:12px}}
 @media(max-width:365px){#newsFilters{grid-template-columns:repeat(4,minmax(0,1fr))}#newsFilters button:nth-child(n){font-size:11px;letter-spacing:-.4px;white-space:normal;overflow-wrap:anywhere}}
 
+/* Headlines and quick actions */
+#frontNews{margin-bottom:20px;min-width:0}
+#headlineRail{display:flex;gap:12px;scroll-snap-type:x mandatory;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.headline{position:relative;isolation:isolate;overflow:hidden;flex:none;width:min(83%,310px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:178px;padding:17px;border-radius:22px;text-align:left;scroll-snap-align:start;background:#e6f7ee;color:#113e33}
+.headline[data-paint="1"]{background:#f0eafe;color:#3b255c}
+.headline[data-paint="2"]{background:#ffeadf;color:#642d27}
+.headline[data-paint="3"]{background:#fff2cf;color:#513714}
+.dark .headline{background:#18352e;color:#cdf8e8}
+.dark .headline[data-paint="1"]{background:#2e2345;color:#f1e7ff}
+.dark .headline[data-paint="2"]{background:#3a2521;color:#ffe0cc}
+.dark .headline[data-paint="3"]{background:#332c19;color:#fff4d0}
+.headline::after{content:'';position:absolute;z-index:-1;right:-30px;bottom:-38px;width:98px;height:98px;border-radius:34px;border:16px solid currentColor;box-shadow:0 0 0 14px transparent,0 0 0 19px currentColor;opacity:.065;transform:rotate(28deg)}
+.headlineBy{display:flex;width:100%;gap:9px;align-items:center;font-size:14px;overflow-wrap:anywhere}
+.headlineBy .tile,.headlineBy .vMark{width:36px;height:36px;border-radius:11px}
+.headlineBy small{margin-left:auto;background:#ffffff75;color:#222;border-radius:20px;font-size:11px;font-weight:650;padding:5px 9px}
+.dark .headlineBy small{background:#ffffff20;color:inherit}
+.headline strong{font-size:19px;letter-spacing:-.6px;line-height:1.13;text-wrap:pretty;overflow-wrap:anywhere}
+.headline time{margin-top:auto;font-size:13px;font-weight:550}
+#frontCount{font-size:13px;text-align:right}
+#frontNews .railHead{gap:10px}
+#frontNews .railHead h2{flex:none}
+nav [data-tab=news]{position:relative}
+nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:calc(50% + 6px);width:8px;height:8px;background:#1cb686;border-radius:50%;border:2px solid white}
+.dark nav [data-tab=news].hasUpdates::after{border-color:#17171d}
+.shareStory{min-width:44px;display:grid;place-items:center}
+#backToFeed{font-size:15px;min-height:44px;font-weight:650}
+#newsPage.single #newsItems{grid-template-columns:1fr}
+#newsPage.single .story p{font-size:17px;line-height:1.55}
+#newsPage.single .story h2{font-size:clamp(23px,5.6vw,32px)}
+#newsPage.single .coverBy{min-height:116px}
+#guideSteps{display:flex;gap:6px;padding-block:4px}
+#guideSteps button{min-width:0;flex:1;font-size:13px;letter-spacing:-.2px;font-weight:600;min-height:44px;border-radius:15px;background:transparent;color:var(--muted)}
+#guideSteps [aria-current=step]{background:var(--ink);color:var(--soft)}
+#guideScene{touch-action:pan-y pinch-zoom}
+#cardDock{display:flex;flex:1;align-items:center;gap:6px;min-width:0}
+#cardDock b{font-size:14px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cardDock button{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--soft);border-radius:50%}
+#dockSave[aria-pressed=true]{color:#118562}
+#dockSave[aria-pressed=true] svg{fill:currentColor}
+.dark #dockSave[aria-pressed=true]{color:#8ce4c5}
+#findSimilar{font-size:14px;display:flex;justify-content:center;width:100%;align-items:center;min-height:46px;background:var(--soft);font-weight:600;border-radius:15px;margin-top:8px}
+@media(max-width:365px){#guideSteps button{font-size:12px}#guideSteps{gap:3px}#frontNews .railHead h2{font-size:19px}#frontCount{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .headline,.headline::after,#guideSteps button{transition:transform .23s ease,background-color .24s,color .24s}
+ .headline:active{transform:scale(.975)}
+ .headline:is(:hover,:focus-visible)::after{transform:rotate(48deg) scale(1.18)}
+ #cardDock:not([hidden]),#newsPage.single .story{animation:liftIn .24s ease-out}
+ #guideScene[data-step] #phoneMock{transition:transform .28s ease}
+ #guideScene[data-step="1"] #phoneMock{transform:translateY(-5px)}
+}
+
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -1120,8 +1171,9 @@ nav::before{width:calc((100% - 8px)/6)}
  </div>
 </section>
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
-<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Как сделать презентацию?</button></div></section>
+<section id="taskShelf" hidden aria-labelledby="taskTitle"><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Чем заменить YouTube?</button><button>Как сделать презентацию?</button></div></section>
 <section id="newsPage" hidden aria-label="Новости VEYLO">
+ <button id="backToFeed" hidden>‹ Все новости</button>
  <div id="newsFilters" role="group" aria-label="Фильтр новостей">
   <button data-feed="all">Все</button><button data-feed="apps">Сервисы</button><button data-feed="saved">Избранное</button><button data-feed="veylo">VEYLO</button><button data-feed="new">Каталог</button>
   <button data-feed="personal">Для вас</button><button data-feed="unread">Новые</button><button data-feed="pins">Сохранено</button>
@@ -1188,6 +1240,7 @@ nav::before{width:calc((100% - 8px)/6)}
  <button id="alerts" hidden></button>
  <section id="editorShelf" hidden><div class="railHead"><h2>Выбор редакции</h2><button data-list="Выбор редакции">Все →</button></div><p class="shelfLine">Стоит попробовать хотя бы раз.</p><div class="strip" id="editorStrip"></div></section>
  <section id="trends"><div class="railHead"><h2>Тренды недели</h2><button id="trendsOpen">Все →</button></div><p id="weekLine" class="shelfLine"></p><div id="weekList"></div></section>
+ <section id="frontNews" hidden><div class="railHead"><h2>Что нового</h2><button id="frontCount">Все новости</button></div><div id="headlineRail"></div></section>
  <div id="promotions" hidden></div>
 <section id="mix" aria-label="Подборки по задачам">
  <div class="railHead"><h2>Планы на день</h2><button id="tune" aria-haspopup="dialog">Мои интересы</button></div>
@@ -1220,6 +1273,7 @@ nav::before{width:calc((100% - 8px)/6)}
  <label><input id="tracking" type="checkbox"> Сохранять историю на этом устройстве</label><label><input id="updates" type="checkbox"> Показывать число новинок на главной</label>
  <p id="deviceMode"></p><div id="iphoneGuide">
  <div class="railHead"><h3>VEYLO на iPhone</h3><span id="guideCount"></span></div>
+ <div id="guideSteps" role="group" aria-label="Шаги установки"><button>1. Safari</button><button>2. Меню</button><button>3. Значок</button></div>
  <div id="guideScene" aria-hidden="true">
   <div id="phoneMock">
    <i></i>
@@ -1322,7 +1376,7 @@ nav::before{width:calc((100% - 8px)/6)}
  <footer><button id="viewerPrev" aria-label="Предыдущий снимок">←</button><button id="viewerCard">К карточке</button><button id="viewerNext" aria-label="Следующий снимок">→</button></footer>
 </dialog>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="modal-box">
- <div class="modal-head"><button id="cardPrev" hidden>‹ Назад</button><button id="cardCategory"></button><span id="detailTitle" hidden></span><button class="close" data-close="detailModal" aria-label="Закрыть">×</button></div>
+ <div class="modal-head"><button id="cardPrev" hidden>‹ Назад</button><button id="cardCategory"></button><div id="cardDock" hidden><b></b><button id="dockSave" aria-label="В избранное"></button><button id="dockShare" aria-label="Поделиться сервисом"></button></div><span id="detailTitle" hidden></span><button class="close" data-close="detailModal" aria-label="Закрыть">×</button></div>
  <div id="detailContent"></div>
 </div></div>
 
@@ -3025,6 +3079,12 @@ function syncUI(detailOnly=false){
  $('importSaved').disabled=busy||!ready;
  $('profileNote').textContent=owner&&ready?note:'';
  if($('saveNote'))$('saveNote').textContent=note;
+ const key=$('dockSave').dataset.key;
+ if(key){
+  $('dockSave').disabled=busy||!ready;
+  $('dockSave').setAttribute('aria-pressed',String(saved.has(key)));
+  $('dockSave').setAttribute('aria-label',saved.has(key)?'Убрать из избранного':'В избранное');
+ }
  for(const btn of document.querySelectorAll(detailOnly?'#detailContent [data-save]':'[data-save]')){
   btn.disabled=busy||!ready;
   const marked=saved.has(btn.dataset.save);
@@ -3052,6 +3112,7 @@ function selectOwner(){
  $('profileName').value=String(session?.user.user_metadata?.nickname||'').slice(0,32);
  $('profileStatus').textContent='';
  $('authPassword').value='';
+ if(newsReady)highlights();
  renderApps();
  if(id)refreshSaved();
 }
@@ -3627,6 +3688,7 @@ function homePanels(today){
  $('curated').hidden=!today;
  if(!today)return;
  dailyEdition();
+ if(newsReady)highlights();
  drawJourneys();
  const choices=picks().filter(a=>!a.hidden);
  const chosen=choices.slice(0,3),extra=choices.slice(3);
@@ -4115,7 +4177,7 @@ async function accountPreferences(uid){
   if(typeof p.dark==='boolean'){
    paintAvatar(p.avatar);
    theme(p.dark);remember('theme',p.dark?'dark':'light');
-   remember('updates',p.updates?'on':'off');news();
+   remember('updates',p.updates?'on':'off');news();if(newsReady)highlights();
   }
   $('syncPrefs').disabled=false;
  }catch{if(version===preferencesVersion)$('prefsNote').textContent='Настройки не загрузились. Повторите загрузку.'}
@@ -4175,6 +4237,20 @@ $('phraseBar').onclick=e=>{
  if(!b)return;
  $('search').value=b.textContent;renderApps();
 };
+const requestsForAlternatives=/^(?:(?:подскажи(?:те)?|покажи(?:те)?|найди|нужен|ищу|хочу)\s+)?(?:чем\s+заменить|что\s+вместо|вместо|аналог(?:и)?|альтернатив[ауы]|замена|похоже на)\s+(.+?)\s*[?!.]*$/;
+function analogQuery(text){
+ if(!text||text.length>130)return;
+ const request=requestsForAlternatives.exec(text);
+ if(!request)return;
+ const word=request[1].trim().replace(/^(для|на|сайта|сервис[ау])\s+/,'');
+ const aliases={'ютуб':'youtube','ютуба':'youtube','телеграм':'telegram web','телеграма':'telegram web','telegram':'telegram web','ватсап':'whatsapp web','ватсапа':'whatsapp web','гугл диск':'google drive','яндекс диск':'яндекс диск','спотифай':'spotify','чатгпт':'chatgpt','чат гпт':'chatgpt'};
+ const key=aliases[word]||word;
+ const a=services.find(x=>!x.hidden&&[x.name,x.path,x.path.replace(/^www\./,''),x.alias].some(v=>v&&normSearch(v)===key));
+ if(!a)return;
+ const paths=groupFor(a)?.filter(path=>path!==a.path);
+ const pool=paths?.length?paths:relatedTo(a).items.map(x=>x.path);
+ return {name:a.name,paths:pool,exact:!!paths?.length};
+}
 const queryFillers=new Set('я хочу нужна нужны нужен нужно мне найти ищу какой какая где можно чтобы для помогите пожалуйста приложение сайт сервис подскажите покажите онлайн как'.split(' '));
 const tasks=[
  [/(бесплат|без оплат).*(фотошоп|photoshop)|(фотошоп|photoshop).*бесплат/,['www.photopea.com']],
@@ -4214,7 +4290,7 @@ if(Voice){
   const btn=$('mic'),note=$('voiceNote');
   try{
    const speech=new Voice();speech.lang='ru-RU';speech.continuous=false;
-   speech.onresult=e=>{newsLimit=12;$('search').value=e.results[0][0].transcript;note.textContent='';renderApps()};
+   speech.onresult=e=>{if(focusedStory)clearFocus();newsLimit=12;$('search').value=e.results[0][0].transcript;note.textContent='';renderApps()};
    speech.onerror=()=>{note.textContent='Не удалось распознать речь. Используйте клавиатуру.'};
    speech.onend=()=>{btn.disabled=false;if(note.textContent==='Слушаю…')note.textContent=''};
    speech.start();btn.disabled=true;note.textContent='Слушаю…';
@@ -4360,6 +4436,7 @@ const guideSteps=[
 let guideIndex=0;
 function showGuide(n){
  guideIndex=n;
+ [...$('guideSteps').children].forEach((b,i)=>b.setAttribute('aria-current',i===n?'step':'false'));
  const [label,title,body]=guideSteps[n];
  $('guideCount').textContent=(n+1)+' / 3';
  $('mockAction').textContent=label;
@@ -4370,6 +4447,16 @@ function showGuide(n){
  $('guideNext').textContent=n===2?'Сначала':'Далее';
  animateOnce($('mockAction'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]);
 }
+[...$('guideSteps').children].forEach((b,i)=>b.onclick=()=>showGuide(i));
+let guideTouch=null;
+$('guideScene').addEventListener('touchstart',e=>{guideTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('guideScene').addEventListener('touchcancel',()=>{guideTouch=null});
+$('guideScene').addEventListener('touchend',e=>{
+ const start=guideTouch;guideTouch=null;
+ if(!start||e.touches.length)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5)showGuide(Math.max(0,Math.min(2,guideIndex-Math.sign(dx))));
+},{passive:true});
 $('guidePrev').onclick=()=>showGuide(Math.max(0,guideIndex-1));
 $('guideNext').onclick=()=>showGuide((guideIndex+1)%3);
 showGuide(0);
@@ -4518,6 +4605,10 @@ async function shareApp(a){
   if(navigator.share){await navigator.share({title:a.name+' · VEYLO',url:url.href});return}
   await navigator.clipboard.writeText(url.href);
   if($('shareNote'))$('shareNote').textContent='Ссылка скопирована';
+  if(!$('cardDock').hidden){
+   $('dockShare').textContent='✓';
+   setTimeout(()=>{$('dockShare').innerHTML=shareSymbol},1500);
+  }
  }catch(e){if(e.name!=='AbortError')prompt('Скопируйте ссылку',url.href)}
 }
 function openShared(){
@@ -4582,9 +4673,10 @@ function news(){
  const stack=document.createElement('span');stack.className='newStack';stack.setAttribute('aria-hidden','true');
  stack.innerHTML=pending.slice(0,3).map(a=>tile(a)).join('');
  $('alerts').prepend(stack);$('alerts').append(arrow);
+
 }
 news();
-$('updates').onchange=()=>{remember('updates',$('updates').checked?'on':'off');news()};
+$('updates').onchange=()=>{remember('updates',$('updates').checked?'on':'off');news();highlights()};
 document.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>openCollection(b.dataset.list));
 async function rpc(op,item='',val='',msg=''){
  if(!supa?.rpc)throw Error('offline');
@@ -4949,11 +5041,11 @@ async function fetchBulletin(){
   const response=await fetch('./news.json',{cache:'no-cache'});
   if(!response.ok)throw Error();
   const data=await response.json();
-  if(!Array.isArray(data)||!data.every(validArticle))throw Error();
+  if(!Array.isArray(data)||!data.every(validArticle)||new Set(data.map(storyPath)).size!==data.length)throw Error();
   articles=data.sort((a,b)=>b.date.localeCompare(a.date));newsReady=true;newsFetched=Date.now();
  }catch{newsError=true}
  finally{
-  newsLoading=false;drawNews();
+  newsLoading=false;drawNews();highlights();
   const current=database.get($('cardTimeline')?.dataset.path);
   if(current)cardTimeline(current);
  }
@@ -4978,6 +5070,66 @@ function changeReading(kind,id,on){
  if(readingSet(kind).has(id)!==on){$('newsStatus').hidden=false;$('newsStatus').textContent='Браузер не сохранил отметку. Проверьте настройки хранения данных.';return false}
  return true;
 }
+function storyPath(item){
+ if(typeof item.slug==='string'&&/^[a-z0-9-]{1,60}$/.test(item.slug))return '#news/'+item.slug;
+ // Stable fallback for articles published without a slug.
+ let code=0;
+ for(const c of articleID(item))code=(Math.imul(31,code)+c.codePointAt(0))>>>0;
+ return '#news/'+item.date+'-'+code.toString(36);
+}
+const newsRoute=()=>location.hash==='#news'||location.hash.startsWith('#news/');
+let focusedStory='',markFocused=false;
+function highlights(){
+ const seen=readingSet('seen');
+ const live=articles.filter(item=>item.app==='veylo'||(database.has(item.app)&&!database.get(item.app).hidden));
+ const total=live.filter(item=>!seen.has(articleID(item))).length;
+ const navButton=document.querySelector('nav [data-tab="news"]');
+ navButton.classList.toggle('hasUpdates',total>0&&$('updates').checked);
+ $('frontNews').hidden=!live.length;
+ $('frontCount').textContent='Все новости →';
+ const rail=$('headlineRail');
+ const signature=JSON.stringify(live.slice(0,6).map(item=>[articleID(item),seen.has(articleID(item)),feedVersion]));
+ if(rail.dataset.signature===signature)return;
+ rail.dataset.signature=signature;
+ const previous=rail.scrollLeft;
+ rail.replaceChildren();
+ for(const [i,item] of live.slice(0,6).entries()){
+  const b=newsNode('button','headline');
+  const app=database.get(item.app),name=newsNode('span','headlineBy');
+  b.dataset.paint=i%4;
+  if(app)name.innerHTML=tile(app);else name.append(newsNode('i','vMark','V'));
+  name.append(newsNode('b','',app?.name||'VEYLO'));
+  if(!seen.has(articleID(item)))name.append(newsNode('small','','Новое'));
+  const t=newsNode('time','',new Date(item.date+'T12:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'}));
+  t.dateTime=item.date;
+  b.append(name,newsNode('strong','',item.title),t);
+  b.onclick=()=>openStory(item);
+  rail.append(b);
+ }
+ rail.scrollLeft=previous;
+}
+function openStory(item){
+ newsScope='';feedFilter='all';newsLimit=12;
+ switchTab('news',storyPath(item));
+}
+function clearFocus(){
+ focusedStory='';
+ if(location.hash.startsWith('#news/')&&!location.search)history.replaceState(null,'',location.pathname+'#news');
+}
+$('backToFeed').onclick=()=>openBulletin();
+$('frontCount').onclick=()=>openBulletin();
+async function shareArticle(item,button){
+ const url=new URL(location.pathname,location.origin);
+ url.hash=storyPath(item);
+ try{
+  if(navigator.share){await navigator.share({title:item.title,url:url.href});return}
+  await navigator.clipboard.writeText(url.href);
+  button.setAttribute('aria-label','Ссылка скопирована');
+  button.textContent='✓';
+  setTimeout(()=>{if(button.isConnected){button.innerHTML=shareSymbol;button.setAttribute('aria-label','Поделиться статьёй')}},1700);
+ }catch(e){if(e.name!=='AbortError')prompt('Скопируйте ссылку',url.href)}
+}
+const shareSymbol='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H4V22H20V9H16M12 15V2M7 7L12 2L17 7"/></svg>';
 function readerActions(entry,el,by){
  const id=articleID(entry);
  const bar=newsNode('div','reader');
@@ -4996,11 +5148,15 @@ function readerActions(entry,el,by){
   if(!changeReading(kind,id,on))return;
   if((kind==='pins'&&feedFilter==='pins')||(kind==='seen'&&feedFilter==='unread'))drawNews();
   else paint();
+  highlights();
  }
  read.onclick=()=>toggle('seen',!readingSet('seen').has(id));
  pin.onclick=()=>toggle('pins',!readingSet('pins').has(id));
  el.querySelector('a')?.addEventListener('click',()=>toggle('seen',true));
- paint();bar.append(read,pin);el.append(bar);
+ const share=newsNode('button','shareStory');
+ share.innerHTML=shareSymbol;share.setAttribute('aria-label','Поделиться статьёй');
+ share.onclick=()=>shareArticle(entry,share);
+ paint();bar.append(read,pin,share);el.append(bar);
  by.classList.add('coverBy');
 }
 function cardTimeline(a){
@@ -5047,6 +5203,11 @@ function newsCard(entry){
 }
 function drawNews(){
  if(section!=='news')return;
+ const single=!!focusedStory;
+ $('newsPage').classList.toggle('single',single);
+ $('backToFeed').hidden=!single;
+ $('newsFilters').hidden=single;
+ $('newsToolbar').hidden=single&&!newsError;
  const query=normSearch($('search').value);
  const source=feedFilter==='new'?fresh.filter(latest).map(a=>({app:a.path,title:a.name,body:a.summary})):articles;
  const pins=readingSet('pins'),seen=readingSet('seen');
@@ -5055,6 +5216,7 @@ function drawNews(){
   const a=database.get(path);if(a&&!a.hidden)interests.add(a.category);
  }
  const selected=source.filter(item=>{
+  if(single&&storyPath(item)!==focusedStory)return false;
   if(feedFilter==='pins'&&!pins.has(articleID(item))||feedFilter==='unread'&&seen.has(articleID(item)))return false;
   const a=database.get(item.app);
   if(item.app!=='veylo'&&(!a||a.hidden))return false;
@@ -5068,7 +5230,12 @@ function drawNews(){
   selected.sort((x,y)=>weight(y)-weight(x));
  }
  $('saveHint').textContent=feedFilter==='personal'?'По интересам, избранному и истории в этом браузере.':feedFilter==='new'?'':'Статьи и отметки о прочтении сохраняются в этом браузере.';
- $('saveHint').hidden=feedFilter==='new';
+ $('saveHint').hidden=single||feedFilter==='new';
+ if(single&&selected.length&&markFocused){
+  markFocused=false;
+  changeReading('seen',articleID(selected[0]),true);
+  highlights();
+ }
  for(const b of $('newsFilters').children)b.setAttribute('aria-pressed',String(b.dataset.feed===feedFilter));
  $('refreshNews').disabled=newsLoading;
  $('refreshNews').textContent=newsLoading?'Загрузка…':'Обновить';
@@ -5080,7 +5247,7 @@ function drawNews(){
  note.textContent=newsError?(newsReady?'Не удалось обновить ленту. Показаны предыдущие записи.':'Лента не загрузилась. Нажмите «Обновить».'):!navigator.onLine?'Без сети. Показаны сохранённые записи.':feedFilter==='new'?'Недавние пополнения каталога. Даты выхода функций смотрите в разделе «Сервисы».':'';
  note.hidden=!note.textContent;
  const box=$('newsItems');box.replaceChildren(...selected.slice(0,newsLimit).map(newsCard));
- if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',query?'Попробуйте другой запрос.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
+ if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',single?'Этой публикации нет в текущей ленте. Откройте все новости.':query?'Попробуйте другой запрос.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
  $('moreNews').hidden=selected.length<=newsLimit;
 }
 function openBulletin(path=''){
@@ -5134,18 +5301,19 @@ function renderApps(){
  const source=journey?journeyItems(journey):['Выбор редакции','Топ недели'].includes(category)?(category==='Топ недели'?week.map(x=>x.path):shelfItems('editor').map(a=>a.path)).map(p=>database.get(p)).filter(a=>a&&!a.hidden):category==='История'?recent().map(path=>database.get(path)).filter(a=>a&&!a.hidden):
   category==='Новинки'?fresh:category==='Для вас'?picks():services.filter(matches);
  const match=q&&tasks.find(([pattern])=>pattern.test(q.slice(0,200)));
- const intent=match?.[1];
+ const alternative=analogQuery(q);
+ const intent=alternative?.paths||match?.[1];
  if(intent&&source.some(a=>intent.includes(a.path)&&folderFilter(a))&&!note.textContent){
-  note.hidden=false;note.textContent=match===tasks[0]?'Photopea поддерживает PSD и слои. Базовые инструменты доступны бесплатно.':'Сервисы для вашей задачи';
+  note.hidden=false;note.textContent=alternative?(alternative.exact?'Альтернативы для ':'Похожие сервисы для ')+alternative.name:match===tasks[0]?'Photopea поддерживает PSD и слои. Базовые инструменты доступны бесплатно.':'Сервисы для вашей задачи';
  }
  const rawTerms=q.split(/\s+/).slice(0,12);
  const useful=rawTerms.map(word=>word.replace(/[?!.,]+$/g,'')).filter(word=>word&&!queryFillers.has(word));
  const terms=useful.length?useful:rawTerms;
  let items=source.filter(a=>
   folderFilter(a) &&
-  (!q||intent?.includes(a.path)||findWords(a,terms)));
+  (!q||intent?.includes(a.path)||(!alternative&&findWords(a,terms))));
  let corrected=false;
- if(!items.length&&q.length>=4&&q.length<=48&&terms.length<=4){
+ if(!alternative&&!items.length&&q.length>=4&&q.length<=48&&terms.length<=4){
   items=smartMatches(source,q);
   corrected=items.length>0;
  }
@@ -5239,11 +5407,13 @@ rail.addEventListener('scroll',()=>{
 if('ResizeObserver' in window)new ResizeObserver(updateSteps).observe(rail);
 else window.addEventListener('resize',updateSteps);
 new MutationObserver(updateSteps).observe(rail,{attributes:true,attributeFilter:['hidden'],subtree:true});
-function switchTab(tab){
+function switchTab(tab,focusPath=''){
  if(tab==='profile')return $('accountOpen').click();
  if(tab!=='news'){newsScope='';feedFilter='all';newsLimit=12}
- if(!location.search&&(!location.hash||location.hash==='#news')){
-  const dest=tab==='news'?'#news':'';
+ focusedStory=tab==='news'?focusPath:'';
+ markFocused=!!focusedStory;
+ if(!location.search&&(!location.hash||newsRoute())){
+  const dest=tab==='news'?(focusedStory||'#news'):'';
   if(location.hash!==dest)history.replaceState(null,'',location.pathname+dest);
  }
  $('search').placeholder=tab==='news'?'Поиск в новостях':tab==='search'?'Опишите задачу':'Что найти?';
@@ -5889,7 +6059,27 @@ function wireProfile(a){
  }
 }
 
+const sheet=$('detailModal').querySelector('.modal-box');
+function dockState(on){
+ $('cardDock').hidden=!on;
+ $('cardCategory').hidden=on;
+}
+sheet.addEventListener('scroll',()=>dockState(sheet.scrollTop>310),{passive:true});
 function enhanceCard(a){
+ dockState(false);
+ $('cardDock').querySelector('b').textContent=a.name;
+ $('dockSave').dataset.key=a.path;
+ $('dockSave').innerHTML=bookmark;
+ $('dockSave').onclick=()=>savePaths([a.path],saved.has(a.path));
+ $('dockShare').innerHTML=shareSymbol;
+ $('dockShare').onclick=()=>shareApp(a);
+ if(groupFor(a)){
+  const b=newsNode('button','','Все аналоги →');b.id='findSimilar';
+  b.onclick=()=>{
+   closeModal('detailModal');switchTab('search');$('search').value='Аналоги '+a.name;renderApps();$('search').blur()
+  };
+  $('relatedCards').append(b);
+ }
  const host=$('cardLinks');
  const links=[['Возможности','.cardTip'],['Обновления','#appNews'],['Отзывы','#reviewHeading'],['Похожие','#relatedCards']];
  if(hasPreview(a))links.unshift(['Снимок','#previewBox']);
@@ -6030,9 +6220,9 @@ function showService(a,back=false){
  }
  if(hasPreview(a))display();
  community(a);
- $('detailContent').parentElement.scrollTop=0;
  syncUI(true);
  showModal('detailModal');
+ sheet.scrollTop=0;
  document.querySelector('[data-close=detailModal]').focus();
 }
 document.addEventListener('keydown',event=>{
@@ -6060,8 +6250,14 @@ document.addEventListener('click',event=>{
  savePaths([save],saved.has(save));
 });
 $('allApps').onclick=()=>switchTab('catalog');
-switchTab(location.hash==='#news'?'news':'today');
-window.addEventListener('hashchange',()=>{if(location.hash==='#news')openBulletin()});
+function readRoute(){
+ if(!newsRoute())return;
+ newsScope='';feedFilter='all';newsLimit=12;
+ switchTab('news',location.hash==='#news'?'':location.hash);
+}
+if(newsRoute())readRoute();else switchTab('today');
+window.addEventListener('hashchange',readRoute);
+if(!newsRoute())fetchBulletin();
 loadFeed().then(openShared).catch(()=>{});
 getShelves();
 $('trendsOpen').onclick=()=>openCollection('Топ недели');
@@ -6167,7 +6363,7 @@ discovery();
  $('newCategoryForm').elements.title.addEventListener('input',e=>{if(!$('newCategoryForm').elements.slug.dataset.edited)$('newCategoryForm').elements.slug.value=slugify(e.target.value)});
  $('newCategoryForm').elements.slug.addEventListener('input',e=>e.target.dataset.edited='1');
  $('newCategoryForm').addEventListener('submit',async e=>{e.preventDefault();const payload=Object.fromEntries(new FormData(e.target).entries());payload.slug=slugify(payload.slug);try{await callAdmin('create-category',payload);status($('categoryStatus'),'Категория создана.','success');e.target.reset();await loadCategories()}catch(err){status($('categoryStatus'),err.message,'error')}});
- $('search').addEventListener('input',()=>{newsLimit=12;renderApps()});
+ $('search').addEventListener('input',()=>{if(focusedStory)clearFocus();newsLimit=12;renderApps()});
  async function init(){
   if(!supa){
    status($('authStatus'),authUnavailable,'error');

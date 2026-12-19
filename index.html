@@ -1208,6 +1208,8 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 #conditions a,footer a{color:inherit;display:inline-block;padding:12px 12px 4px 0;font-weight:600;font-size:14px}
 #modelTag{display:block;font-size:13px;color:var(--muted);margin:7px 0}
 #bannerBar{display:flex;align-items:center;gap:6px}
+@media(min-width:1021px){#bannerBar{display:none}}
+#bannerBar:not(:has(#steps button:not([hidden]))){display:none}
 #bannerBar #steps{flex:1;min-width:0;margin:0}
 #prevCover,#nextCover{width:44px;border-radius:50%;font-size:23px;background:var(--soft);line-height:1}
 .hero.welcome{background:radial-gradient(ellipse at 87% 2%,#fff5b4aa,transparent 51%),linear-gradient(112deg,#e1f6ef,#c7f1e4);border:1px solid #14876912}
@@ -1296,7 +1298,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="personalBar"><span>МОЯ ГЛАВНАЯ</span><button id="layoutOpen">Настроить ＋</button></div>
-<details id="layoutPrefs"><summary>Настроить главную</summary><p>Выберите разделы и закрепите коллекцию из избранного. Настройки сохранятся на этом устройстве.</p><div id="blockChoices"></div><label for="pinCollection">Коллекция под поиском</label><select id="pinCollection"></select><button id="resetLayout">Вернуть стандартный вид</button></details>
+<details id="layoutPrefs"><summary>Закрыть настройки</summary><p>Выберите разделы и закрепите коллекцию из избранного. Настройки сохранятся на этом устройстве.</p><div id="blockChoices"></div><label for="pinCollection">Коллекция под поиском</label><select id="pinCollection"></select><button id="resetLayout">Вернуть стандартный вид</button></details>
 <section id="pinnedGroup" hidden><div class="railHead"><h2 id="pinnedTitle"></h2><button id="pinnedOpen">Открыть →</button></div><div class="strip" id="pinnedStrip"></div></section>
 <div id="shortcuts">
  <button id="askNow">✦ Подобрать</button><button data-list="Топ недели">Топ недели</button>

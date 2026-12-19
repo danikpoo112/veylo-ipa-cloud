@@ -715,6 +715,7 @@ def cards(page):
             expect(page.locator('#feature')).to_be_in_viewport(ratio=0.9)
             page.emulate_media(reduced_motion='no-preference')
         if width==1280:
+            expect(page.locator('#bannerBar')).to_be_hidden()
             expect(page.locator('#steps')).to_be_hidden()
         expect(page.locator('.promo')).to_have_count(4)
         page.click('#feature')

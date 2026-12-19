@@ -788,6 +788,8 @@ def plus_features(page):
     page.click('#sectionsOpen')
     page.fill('#findSection','несуществующий')
     expect(page.locator('#noSection')).to_be_visible()
+    page.fill('#findSection','банки.ру')
+    expect(page.locator('#allSections button:visible')).to_contain_text('Финансы')
     page.fill('#findSection','банки')
     page.locator('#allSections button:visible').click()
     expect(page.locator('.info')).to_have_count(8)

@@ -764,7 +764,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 #steps button::after{height:5px;width:9px}
 #steps button[aria-current=true]::after{width:28px}
 #alerts{border:1px solid var(--line);border-radius:16px;width:100%;padding:11px 14px;margin-bottom:22px;letter-spacing:-.15px}
-#alerts::after{content:'Открыть';margin-left:auto;font-size:12px;color:var(--muted)}
+#alerts span{margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}
 #curated .railHead h2{line-height:1.14;letter-spacing:-.8px}
 .shelfLine{margin:1px 0 7px;font-size:14px;letter-spacing:-.15px;line-height:1.4;color:var(--muted)}
 #journeys button{position:relative;isolation:isolate}
@@ -4165,7 +4165,9 @@ function news(){
  const count=unread().length;
  $('newLabel').textContent=$('updates').checked&&count?'Новинки · '+count:'Новинки';
  $('alerts').hidden=!$('updates').checked||count===0;
- $('alerts').textContent='Новые сервисы · '+count;
+ $('alerts').textContent='Новые сервисы · '+count+' ';
+ const arrow=document.createElement('span');arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+ $('alerts').append(arrow);
 }
 news();
 $('updates').onchange=()=>{remember('updates',$('updates').checked?'on':'off');news()};

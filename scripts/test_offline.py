@@ -40,6 +40,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),Local) as server,sync_playwright() as p
     page.reload()
     expect(page.locator('#newsItems .story')).to_have_count(1)
     expect(page.locator('#newsItems .story h2')).to_contain_text('Чем заменить')
+    for route,selector in [('#saved','[data-tab=saved][aria-pressed=true]'), ('#find','#goalForm')]:
+        page.goto(root+route)
+        expect(page.locator(selector)).to_be_visible()
     urls=page.evaluate("""async()=>{const out=[];for(const key of await caches.keys()){
       const c=await caches.open(key);for(const r of await c.keys())out.push(r.url)
     }return out}""")

@@ -1,5 +1,5 @@
 // Only same-origin static resources. No account data, external requests or query URLs.
-const version='veylo-shell-14',media='veylo-previews-1';
+const version='veylo-shell-15',media='veylo-previews-1';
 const base=self.registration.scope;
 const shell=['./','./index.html','./news.json','./logos.webp','./store-icons.css','./store-marks.css','./card-icons.css','./app.webmanifest','./veylo-192.png','./veylo-512.png'].map(p=>new URL(p,base).href);
 const allowedMedia=new RegExp('^previews/(set[0-9]{1,4}\\.json|[a-z0-9._-]+\\.webp)$');
@@ -31,7 +31,7 @@ self.addEventListener('fetch',e=>{
  const r=e.request;
  if(r.method!=='GET'||!r.url.startsWith(base)||r.headers.has('authorization'))return;
  const url=new URL(r.url);
- if((url.hash==='#news'||url.hash.startsWith('#news/'))&&r.mode==='navigate')url.hash='';
+ if((['#find','#saved','#news'].includes(url.hash)||url.hash.startsWith('#news/'))&&r.mode==='navigate')url.hash='';
  if(url.search){
   if(r.mode!=='navigate'||[...url.searchParams.keys()].some(k=>!['app','list'].includes(k)))return;
   url.search='';
@@ -40,3 +40,5 @@ self.addEventListener('fetch',e=>{
  if(!preview&&!shell.includes(url.href))return;
  e.respondWith(cached(r,url.href,preview));
 });
+
+self.addEventListener('message',e=>{if(e.data==='activate-update')e.waitUntil(self.skipWaiting())});

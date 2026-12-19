@@ -57,6 +57,7 @@ window.supabase = {createClient: () => ({
     }
   },
   rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
+    if(method==='store_pulse')return {data:{day:'2026-12-19',leaders:[{path:'www.notion.com',hits:8}],incidents:[]}};
     if(method==='store_plus'){
       if(op==='issues')return {data:{'lucide.dev':2}};
       if(op==='clicks')return {data:{'lucide.dev':42}};
@@ -81,10 +82,10 @@ window.supabase = {createClient: () => ({
       if(task==='summary')return {data:{accounts:1}};
       return {data:true};
     }
-    if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{},rf:{'lucide.dev':[4,5],'cloud.mail.ru':[2,2]}}};
+    if(method==='store_discovery')return {data:{popular:['chatgpt.com'],scores:{'lucide.dev':[4.5,2]},rf:{'lucide.dev':[4,5],'cloud.mail.ru':[2,2]}}};
     if(op==='inbox')return {data:{requests:[{kind:'suggest',state:'new',note:'Service',email:'one@example.org',id:'a'},{kind:'partner',state:'processing',note:'Partner',email:'two@example.org',id:'b'}]}};
     if(op==='requests')return {data:{...window.leads}};
-    if(op==='request')window.leads[item]='new';
+    if(op==='request'){window.leads[item]='new';window.requestNote=msg}
     if(op==='withdraw')delete window.leads[item];
     if(op==='comments')return {data:[{stars:4,note:'<img src=x>',submitted:'2026-12-15'}]};
     if(op==='mine')return {data:{report:window.vote??null,review:null}};
@@ -206,9 +207,11 @@ def community(page):
     page.click('#premiumOpen')
     for kind in ['premium','partner','promote','placement']:
         page.select_option('#businessBody select',kind)
+        if kind=='premium':page.click('.termChoice button:last-child')
         page.fill('#businessBody textarea','Описание')
         page.click('#businessBody form button')
         expect(page.locator('[data-withdraw='+kind+']')).to_be_visible()
+        if kind=='premium':assert page.evaluate('requestNote')=='Период — Год. Описание'
     for kind in ['premium','partner','promote','placement']:
         page.click('[data-withdraw='+kind+']')
     expect(page.locator('[data-withdraw]')).to_have_count(0)
@@ -375,6 +378,48 @@ def motion_features(page):
         if width<=680:
             assert page.locator('.hero .search').bounding_box()['width']>width*.68
     assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
+
+
+def pulse_features(page):
+    page.set_default_timeout(6500)
+    page.set_viewport_size({'width':320,'height':750})
+    load(page, True)
+    page.click('[data-close=authModal]')
+    page.click('[data-period=day]')
+    expect(page.locator('#weekList button').first).to_contain_text('Notion')
+    page.click('#trendsOpen')
+    expect(page.locator('.info').first).to_have_attribute('data-app','www.notion.com')
+    page.click('[data-tab=today]')
+    page.click('[data-period=stars]')
+    expect(page.locator('#weekList button').first).to_contain_text('Lucide')
+    page.click('#askNow')
+    page.click('#goalDemo')
+    expect(page.locator('.matchCard').first).to_have_attribute('data-app','www.photopea.com')
+    expect(page.locator('#goalStatus')).to_contain_text('регистрации')
+    page.fill('#goalText','склеить два PDF')
+    page.click('#goalForm button[type=submit]')
+    expect(page.locator('.matchCard').first).to_have_attribute('data-app','tools.pdf24.org/ru')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('[data-tab=today]')
+    page.click('[data-period=day]')
+    page.locator('#weekList button').first.click()
+    page.click('#detailContent [data-save]')
+    page.route('https://www.notion.com/**',lambda r:r.fulfill(status=200,body=''))
+    page.click('#autoCheck')
+    expect(page.locator('#checkHistory')).to_contain_text('Есть ответ')
+    page.click('#autoCheck')
+    page.click('#clearChecks')
+    expect(page.locator('#clearChecks')).to_be_hidden()
+    page.click('[data-close=detailModal]')
+    expect(page.locator('#personalNews')).to_contain_text('Notion')
+    page.click('#dismissNews')
+    expect(page.locator('#personalNews')).to_be_hidden()
+    page.click('#premiumOpen')
+    page.click('.termChoice button:last-child')
+    expect(page.locator('.termChoice button:last-child')).to_have_attribute('aria-pressed','true')
+    page.click('#businessBody button.btn')
+    expect(page.locator('#authModal')).to_be_visible()
+    page.close()
 
 
 def news_links_and_search(page):
@@ -881,6 +926,7 @@ with sync_playwright() as playwright:
     profile_design(browser.new_page())
     seven_features(browser.new_page())
     news_links_and_search(browser.new_page())
+    pulse_features(browser.new_page())
     assert not errors, errors
     browser.close()
     print("PASS: missing SDK, recovery, catalog, bookmarks, mobile layouts and links")

@@ -5224,7 +5224,12 @@ function updateSteps(){
 for(const b of promos){
  const dot=document.createElement('button');
  dot.setAttribute('aria-label','Показать баннер «'+b.querySelector('.name').textContent+'»');
- dot.onclick=()=>rail.scrollTo({left:b.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft,behavior:motionOK()?'smooth':'instant'});
+ dot.onclick=()=>{
+  const rect=rail.getBoundingClientRect();
+  if(rect.top<0||rect.bottom>innerHeight)rail.scrollIntoView({block:'center',behavior:'instant'});
+  b.scrollIntoView({inline:'start',block:'nearest',behavior:motionOK()?'smooth':'instant'});
+  requestAnimationFrame(updateSteps);
+ };
  steps.append(dot);
 }
 let coverFrame=0;
@@ -5265,7 +5270,7 @@ function switchTab(tab){
  $('categories').scrollLeft=0;
  for(const button of document.querySelectorAll('[data-tab]'))button.setAttribute('aria-pressed',button.dataset.tab===tab);
  renderApps();
- animateOnce(tab==='news'?$('newsPage'):$('catalog'),[{opacity:.64,transform:'translateY(8px)'},{opacity:1,transform:'none'}],230);
+ animateOnce(tab==='news'?$('newsFilters'):tab==='today'?$('shortcuts'):$('browseTools'),[{opacity:.64,transform:'translateY(8px)'},{opacity:1,transform:'none'}],230);
  scrollTo(0,0);
  if(tab==='news'){
   $('newsFilters').scrollLeft=0;

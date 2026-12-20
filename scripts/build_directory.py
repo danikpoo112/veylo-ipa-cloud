@@ -13,7 +13,7 @@ esc=html.escape
 def slug(p):
  assert re.fullmatch(r'[a-z0-9./-]+',p) and '..' not in p
  return p.replace('/','_')+'.html'
-assert len(rows)==len(set(slug(r[1]) for r in rows))==1000
+assert len(rows)==len(set(slug(r[1]) for r in rows))==1001
 def page(file,title,desc,body):
  u=base+'directory/'+file
  schema=json.dumps({"@context":"https://schema.org","@type":"CollectionPage" if file=="index.html" else "WebPage","name":title,"url":u,"description":desc,"inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"VEYLO","url":base}},ensure_ascii=False).replace("<",r"\u003c")

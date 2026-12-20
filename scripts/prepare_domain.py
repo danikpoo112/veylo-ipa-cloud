@@ -9,7 +9,7 @@ NEW = 'https://veylo.ru/'
 def prepare(destination=None):
     overlay = {}
     pages = [Path('index.html'), *sorted(Path('directory').glob('*.html'))]
-    if len(pages) != 1002:
+    if len(pages) != 1003:
         raise ValueError('Incomplete directory')
     for page in pages:
         doc = page.read_text().replace(OLD, NEW)
@@ -19,7 +19,7 @@ def prepare(destination=None):
         overlay[page] = doc
     sitemap = Path('sitemap.xml').read_text().replace(OLD, NEW)
     urls = [n.text for n in ET.fromstring(sitemap).iterfind('.//{*}loc')]
-    if len(urls) != 1002 or set(urls) != {NEW} | {NEW + str(p) for p in pages[1:]}:
+    if len(urls) != 1003 or set(urls) != {NEW} | {NEW + str(p) for p in pages[1:]}:
         raise ValueError('Invalid sitemap')
     overlay[Path('sitemap.xml')] = sitemap
     overlay[Path('CNAME')] = 'veylo.ru\n'
@@ -29,7 +29,7 @@ def prepare(destination=None):
         (destination / 'directory').mkdir()
         for path, content in overlay.items():
             (destination / path).write_text(content)
-    print('PASS: 1002 canonical URLs and sitemap for veylo.ru', destination or '(dry run)')
+    print('PASS: 1003 canonical URLs and sitemap for veylo.ru', destination or '(dry run)')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -194,7 +194,7 @@ def community(page):
     page.click('#theme')
     expect(page.locator('html')).to_have_class('dark')
     page.click('#newLabel')
-    expect(page.locator('#resultCount')).to_contain_text('893')
+    expect(page.locator('#resultCount')).to_contain_text('894')
     expect(page.locator('.info')).to_have_count(48)
     expect(page.locator('.info').first).to_contain_text('Россельхозбанк')
     page.locator('#categories').get_by_text('Популярные').click()
@@ -295,7 +295,7 @@ def studio(page):
     expect(page.locator('.studioList article')).to_have_count(20)
     expect(page.locator('#entryTotal')).to_contain_text(f'из {SHOTS}')
     page.select_option('#entryFilter','missing')
-    expect(page.locator('#entryTotal')).to_contain_text(str(1000-SHOTS))
+    expect(page.locator('#entryTotal')).to_contain_text(str(1001-SHOTS))
     page.get_by_role('searchbox',name='Найти в каталоге').fill('Telegram')
     page.locator('.studioList').get_by_text('Изменить',exact=True).first.click()
     page.click('#entryBack')
@@ -397,7 +397,7 @@ def category_access(page):
     page.click('#sectionsOpen')
     groups=page.locator('#allSections [data-group]')
     expect(groups).to_have_count(33)
-    assert sum(map(int,groups.locator('small').all_text_contents()))==1000
+    assert sum(map(int,groups.locator('small').all_text_contents()))==1001
     page.fill('#findSection','Photopea')
     page.locator('#allSections button:visible').click()
     expect(page.locator('#topicLabel')).to_have_text('Фото')
@@ -806,7 +806,7 @@ def cards(page):
         expect(page.locator('#showcase')).to_be_hidden()
         expect(page.locator('#steps')).to_be_hidden()
         expect(page.locator('#tagline')).to_contain_text('От банков')
-        expect(page.locator('#resultCount')).to_contain_text('1000')
+        expect(page.locator('#resultCount')).to_contain_text('1001')
         expect(page.locator('.info .tile svg')).to_have_count(48)
         expect(page.locator('[data-app].info')).to_have_count(48)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -820,11 +820,18 @@ def cards(page):
         page.keyboard.press('Escape')
         page.fill('#search','')
         page.get_by_role('button',name='Удалённые из App Store').click()
-        expect(page.locator('.info')).to_have_count(11)
+        expect(page.locator('.info')).to_have_count(12)
+        page.click('.info[data-app="apteka-april.ru"]')
+        expect(page.locator('.launch')).to_have_attribute('href','https://apteka-april.ru/')
+        expect(page.locator('#detailContent')).to_contain_text('Удаление из App Store не подтверждено')
+        expect(page.locator('#detailContent .evidence')).to_have_count(0)
+        page.keyboard.press('Escape')
         expect(page.locator('#collectionNote')).to_be_visible()
         page.get_by_role('button',name='Карты',exact=True).click()
         expect(page.locator('.info')).to_have_count(5)
     page.click('[data-tab=search]')
+    page.fill('#search','апрель аптека')
+    expect(page.locator('.info')).to_have_attribute('data-app','apteka-april.ru')
     page.fill('#search','телеграм')
     expect(page.locator('.info')).to_have_count(1)
     page.click('.info')
@@ -839,12 +846,12 @@ def cards(page):
     page.click('#allApps')
     page.evaluate('''()=>{for(let i=0;i<25&&!document.querySelector("#moreCards").hidden;i++)document.querySelector('#moreCards').click()}''')
     expect(page.locator('#moreCards')).to_be_hidden()
-    expect(page.locator('.info')).to_have_count(1000)
-    assert page.locator('.info').evaluate_all('(rows)=>new Set(rows.map(r=>r.dataset.app)).size')==1000
-    assert page.locator('.rowDescription').evaluate_all('(nodes)=>new Set(nodes.map(n=>n.textContent)).size')==1000
+    expect(page.locator('.info')).to_have_count(1001)
+    assert page.locator('.info').evaluate_all('(rows)=>new Set(rows.map(r=>r.dataset.app)).size')==1001
+    assert page.locator('.rowDescription').evaluate_all('(nodes)=>new Set(nodes.map(n=>n.textContent)).size')==1001
     expect(page.locator('.info .photoTag')).to_have_count(SHOTS)
     expect(page.locator('.info .tile[data-art=fallback]')).to_have_count(0)
-    expect(page.locator('.info .tile:is([data-art=image],[data-art=vector])')).to_have_count(1000)
+    expect(page.locator('.info .tile:is([data-art=image],[data-art=vector])')).to_have_count(1001)
     sources=json.loads(Path('icon-sources.json').read_text())
     marks=json.loads(re.search(r'const siteMarks=(.+?);', HTML)[1])
     assert len(marks)==281 and sorted(marks.values())==list(range(281))
@@ -857,7 +864,7 @@ def cards(page):
     }""")
     assert page.locator('.rowDescription').evaluate_all("""nodes=>nodes.every(n=>n.textContent.trim().length>=25 && !/https?:|undefined|^Описание пока/.test(n.textContent))""")
     # Exercise every card in the browser without repeated cross-process lookups.
-    for offset in range(0,1000,25):
+    for offset in range(0,1001,25):
         page.evaluate("""offset=>{
           for(const button of [...document.querySelectorAll('.info')].slice(offset,offset+25)){
             button.click();
@@ -947,7 +954,7 @@ def plus_features(page):
     page.click('#studioOpen')
     page.click('[data-pane=diagnostics]')
     expect(page.locator('#studioBody')).to_contain_text('42 переходов')
-    expect(page.locator('#auditResult')).to_contain_text('1000')
+    expect(page.locator('#auditResult')).to_contain_text(str(json.loads(Path('link-report.json').read_text())['total']))
     page.fill('#auditQuery','mkb.ru')
     expect(page.locator('#auditResult')).to_contain_text('МКБ Онлайн')
     page.fill('#auditQuery','')
@@ -974,12 +981,12 @@ def extensions(page):
     page.click('#authSubmit')
     expect(page.locator('#profileName')).to_be_visible()
     page.click('[data-close=authModal]')
-    expect(page.locator('#alerts')).to_contain_text('· 500 →')
+    expect(page.locator('#alerts')).to_contain_text('· 501 →')
     page.click('#alerts')
-    expect(page.locator('#alertsList button')).to_have_count(500)
+    expect(page.locator('#alertsList button')).to_have_count(501)
     page.click('#alertsList [data-app="mkb.ru/mobile"]')
     page.keyboard.press('Escape')
-    expect(page.locator('#newLabel')).to_have_text('Новинки · 499')
+    expect(page.locator('#newLabel')).to_have_text('Новинки · 500')
     page.click('#alerts')
     expect(page.locator('#alertsList [data-app="mkb.ru/mobile"]')).to_have_count(0)
     page.click('#readAll')
@@ -1031,7 +1038,7 @@ def extensions(page):
     page.click('[data-pane=backup]')
     with page.expect_download() as download:
         page.get_by_text('Скачать JSON',exact=True).click()
-    assert len(json.loads(download.value.path().read_text())['base'])==1000
+    assert len(json.loads(download.value.path().read_text())['base'])==1001
     page.click('[data-close=studioModal]')
     page.click('[data-tab=today]')
     expect(page.locator('#editorStrip button')).to_have_count(1)

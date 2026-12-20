@@ -16,7 +16,8 @@ def slug(p):
 assert len(rows)==len(set(slug(r[1]) for r in rows))==1000
 def page(file,title,desc,body):
  u=base+'directory/'+file
- doc=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · VEYLO</title><link rel="canonical" href="{u}"><meta name="description" content="{esc(desc)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><link rel="stylesheet" href="page.css"><main><a href="../">◈ VEYLO</a>{body}</main></html>'''
+ schema=json.dumps({"@context":"https://schema.org","@type":"CollectionPage" if file=="index.html" else "WebPage","name":title,"url":u,"description":desc,"inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"VEYLO","url":base}},ensure_ascii=False).replace("<",r"\u003c")
+ doc=f'''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · VEYLO</title><link rel="canonical" href="{u}"><meta name="description" content="{esc(desc)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{u}"><meta property="og:site_name" content="VEYLO"><meta property="og:type" content="website"><meta property="og:image" content="{base}veylo-512.png"><meta name="twitter:card" content="summary"><script type="application/ld+json">{schema}</script><link rel="stylesheet" href="page.css"><main><a href="../">◈ VEYLO</a>{body}</main></html>'''
  (out/file).write_text(doc)
 def link(r):return f'<a href="{slug(r[1])}">{esc(r[0])}</a>'
 alllinks=[]

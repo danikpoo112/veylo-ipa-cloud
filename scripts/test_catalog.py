@@ -57,6 +57,12 @@ window.supabase = {createClient: () => ({
     }
   },
   rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
+    if(method==='store_sets4')return {data:[{paths:['vuejs.org','react.dev'],mine:false,cover:1}]};
+    if(method==='store_settings4'){
+      if(payload)window.personal4={rev:(window.personal4?.rev||0)+1,prefs:payload};
+      return {data:window.personal4||{rev:0,prefs:null}};
+    }
+    if(method==='store_digest4')return {data:{days:[],releases:[{path:'vuejs.org',released:'2026-10-01T10:00:00Z',url:'https://github.com/vuejs/core/releases/tag/v3.0',version:'v3.0'}]}};
     if(method==='store_pulse')return {data:{day:'2026-12-19',leaders:[{path:'www.notion.com',hits:8}],month:[{path:'www.notion.com',hits:20}],rising:[{path:'squoosh.app',gain:4}],since:'2026-12-17',incidents:[]}};
     if(method==='store_plus'){
       if(op==='issues')return {data:{'www.wildberries.ru':2}};
@@ -506,6 +512,44 @@ def news_links_and_search(page):
     page.close()
 
 
+def v4_features(page):
+    page.set_default_timeout(7000)
+    page.set_viewport_size({'width':320,'height':750})
+    load(page, True)
+    page.click('[data-close=authModal]')
+    page.click('#openSets')
+    expect(page.locator('#list4 button[data-app]')).to_have_count(2)
+    page.click('#list4 button[data-app="vuejs.org"]')
+    page.click('#follow4')
+    expect(page.locator('#follow4')).to_have_attribute('aria-pressed','true')
+    page.evaluate("Object.defineProperty(navigator,'share',{value:async d=>window.testShare=d.url})")
+    page.click('#previewShare4')
+    assert page.evaluate('testShare')==URL+'directory/vuejs.org.html'
+    page.keyboard.press('Escape')
+    page.click('[data-tab=news]')
+    page.click('[data-feed=following]')
+    expect(page.locator('#newsItems')).to_contain_text('Vue · v3.0')
+    page.click('[data-tab=today]')
+    page.click('#openMap')
+    page.select_option('#mapMode','issues')
+    page.click('#map4 [data-app="www.wildberries.ru"]')
+    page.click('.weekPanel summary')
+    expect(page.locator('#week4 span')).to_have_count(7)
+    page.keyboard.press('Escape')
+    page.click('#askNow')
+    page.click('#goalDemo')
+    page.check('#free4')
+    expect(page.locator('.matchCard').first).to_have_attribute('data-app','www.photopea.com')
+    page.uncheck('#free4')
+    page.check('#ru4')
+    page.fill('#goalText','Сравни Vue и React')
+    page.click('#goalForm button[type=submit]')
+    expect(page.locator('.matchCard')).to_have_count(2)
+    page.click('#compare4')
+    expect(page.locator('#comparison')).to_contain_text('Стоимость')
+    page.keyboard.press('Escape')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
 def v3_features(page):
     page.set_default_timeout(7000)
     page.set_viewport_size({'width':375,'height':812})
@@ -858,7 +902,7 @@ def plus_features(page):
     page.keyboard.press('Escape')
     page.goto(URL+'?app=www.tvtime.com')
     expect(page.locator('.cardTip')).to_contain_text('прощальное')
-    expect(page.locator('#detailContent details:not(#conditionBox)')).to_have_count(0)
+    expect(page.locator('#detailContent details:has(ol)')).to_have_count(0)
     page.goto(URL+'?list=lucide.dev,not-a-site,vuejs.org,vuejs.org')
     expect(page.locator('#publicItems button')).to_have_count(2)
     page.click('#saveList')
@@ -936,6 +980,10 @@ def extensions(page):
     page.once('dialog',lambda d:d.accept())
     page.get_by_text('Поделиться подборкой',exact=True).click()
     assert page.evaluate('testShare')==URL+'?list=vuejs.org'
+    page.select_option('#folderCover4 select','2')
+    page.once('dialog',lambda d:d.accept())
+    page.get_by_text('Поделиться подборкой',exact=True).click()
+    assert page.evaluate('testShare')==URL+'?list=vuejs.org&cover=2'
     page.evaluate("window.isOwner=true;emitAuth('SIGNED_IN',userSession)")
     page.click('#accountOpen')
     page.click('#studioOpen')
@@ -989,6 +1037,7 @@ with sync_playwright() as playwright:
     motion_features(browser.new_page())
     bulletin_features(browser.new_page())
     profile_design(browser.new_page())
+    v4_features(browser.new_page())
     v3_features(browser.new_page())
     seven_features(browser.new_page())
     news_links_and_search(browser.new_page())

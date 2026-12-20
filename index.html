@@ -1183,6 +1183,13 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  html:not(.calm) :is(.mapRow,.matchCard,.row,.related):active{transform:scale(.982)}
 }
 @media(hover:hover){.mapRow:hover,.row:hover,.matchCard:hover{background:var(--wash4)}}
+.mapRow .mapTrack{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px;max-width:145px}
+.mapTrack i{height:6px;border-radius:4px;background:var(--flag)}
+.mapTrack i[data-flag=gray]{opacity:.35}
+#signalModal #status4{line-height:1.55}
+#mapQuery{font-size:16px}
+#list4 .strip{display:flex;gap:12px;overflow-x:auto}
+#list4 .strip button{display:grid;justify-items:center;gap:8px;min-width:80px;font-size:13px;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -1506,8 +1513,8 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <p class="muted">Последние 50 публикаций. Ваши списки идут первыми. Изменения в личных папках остаются приватными.</p>
 <div id="list4" role="status"></div></div></div><div class="modal" id="signalModal" role="dialog" aria-modal="true" aria-label="Карта сбоев"><div class="modal-box">
 <div class="modal-head"><h3>Карта сбоев</h3><button data-close="signalModal" class="close" aria-label="Закрыть">×</button></div>
-<p id="status4" role="status"></p><p class="muted">Сводка по сервисам за 7 дней. Красным отмечены проблемы сегодня, зелёным — доступ без VPN по данным VEYLO, серым — остальные сигналы. Откройте карточку, чтобы посмотреть историю и оставить оценку.</p>
-<div class="toolRow"><input type="search" id="mapQuery" aria-label="Найти на карте" placeholder="Название или категория"><select id="mapMode" aria-label="Фильтр карты"><option value="all">Все сигналы</option><option value="issues">Проблемы</option><option value="saved">Избранное</option></select></div>
+<p id="status4" role="status"></p><p class="muted">Сводка по сервисам за 7 дней. Красным отмечены проблемы сегодня, зелёным — доступ без VPN по данным VEYLO, серым — остальные сигналы. Полоски показывают историю от прошлых дней к сегодняшнему. Зелёная полоска — ответ узла, красная — сбой, серая — нет данных.</p>
+<div class="toolRow"><input type="search" id="mapQuery" aria-label="Найти на карте" placeholder="Поиск"><select id="mapMode" aria-label="Фильтр карты"><option value="all">Все сигналы</option><option value="issues">Проблемы</option><option value="saved">Избранное</option></select></div>
 <div id="map4"></div></div></div>
 <div class="modal" id="publicModal" role="dialog" aria-modal="true" aria-label="Подборка"><div class="modal-box">
 <div class="modal-head"><h3>Подборка по ссылке</h3><button data-close="publicModal" class="close" aria-label="Закрыть">×</button></div>
@@ -1621,7 +1628,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
  async function refreshSession(){if(!supa)return;const {data}=await supa.auth.getSession();session=data.session;await updateAccountUI()}
  async function updateAccountUI(){
-  selectOwner();
+  selectOwner();profile4();
   $('accountOpen').textContent=session?'Аккаунт':'Войти';
   const recovering=!!recoveryUser;
   $('recoveryForm').classList.toggle('hidden',!recovering);
@@ -3782,6 +3789,7 @@ async function releases4(){
   const {data,error}=await Promise.race([supa.rpc('store_digest4'),new Promise(resolve=>setTimeout(()=>resolve({error:true}),3500))]);
   if(error||!Array.isArray(data?.days)||!Array.isArray(data.releases))return [];
   digest4=data;
+  if($('signalModal').classList.contains('open'))report4();
   const posts=[];
   for(const r of data.releases){
    const app=database.get(r.path);
@@ -3798,8 +3806,9 @@ function report4(){
  const rows=services.filter(a=>!a.hidden);
  const issues4=rows.filter(a=>problems?.[a.path]>=2||ruCheck(a)===false);
  const days=pulse?.incidents||[],votes=stats?.rf||{};
- const list=rows.filter(a=>issues4.includes(a)||votes[a.path]?.[1]||ruCheck(a)!==null||days.some(d=>d.path===a.path));
- $('status4').textContent=(problems==null?'Сводка сбоев недоступна':'Сигналы о проблемах сегодня · '+issues4.length)+'   /   Проверки узла · '+rows.filter(a=>ruCheck(a)!==null).length;
+ const historical=new Set([...days.map(d=>d.path),...digest4.days.map(d=>d[0])]);
+ const list=rows.filter(a=>issues4.includes(a)||votes[a.path]?.[1]||ruCheck(a)!==null||historical.has(a.path));
+ $('status4').textContent=(problems==null?'Сводка сбоев недоступна':'Сигналы о проблемах сегодня · '+issues4.length)+' · '+(rows.some(a=>ruCheck(a)!==null)?'Сайтов с замером из РФ — '+rows.filter(a=>ruCheck(a)!==null).length:'Нет свежих замеров из РФ');
  const q=normSearch($('mapQuery').value);
  const mode=$('mapMode').value;
  const filtered=list.filter(a=>(mode==='all'||(mode==='issues'?issues4.includes(a):saved.has(a.path)))&&normSearch(a.name+' '+a.path+' '+a.category).includes(q));
@@ -3810,6 +3819,18 @@ function report4(){
   b.dataset.flag=hit?'red':withoutVPN(a)?'green':'gray';
   const details=newsNode('span','');
   details.append(newsNode('b','',a.name),newsNode('small','',hit?'Есть сообщения о проблемах':region(a)));
+  const track=newsNode('span','mapTrack');
+  for(let i=6;i>=0;i--){
+   const day=new Date((localDay()-i)*86400000).toISOString().slice(0,10);
+   const sample=digest4.days.find(d=>d[0]===a.path&&d[1]===day);
+   const incident=days.some(d=>d.path===a.path&&d.day===day);
+   const cell=newsNode('i','');
+   const flag=incident||sample?.[3]||(i===0&&hit)?'red':sample?.[2]?'green':'gray';
+   cell.dataset.flag=flag;cell.title=day+' · '+({red:'Сбой',green:'Узел получил ответ',gray:'Нет данных'})[flag];
+   track.append(cell);
+  }
+  track.setAttribute('aria-label',[...track.children].map(c=>c.title).join(', '));
+  details.append(track);
   b.append(details,newsNode('small','',hit?(ruCheck(a)===false?'Нет ответа с узла':('Сообщений · '+problems[a.path]))+' ›':rf(a)+' ›'));box.append(b);
  }
  if(!filtered.length)box.append(newsNode('p','muted','Нет данных по этому фильтру. Это не гарантирует доступность сайтов.'));
@@ -5335,7 +5356,7 @@ async function fetchFolders(){
   const data=id?await studio('folders'):{items:guestFolders(),version:0};
   if(ticket!==folderTicket||owner!==id)return;
   if(!Array.isArray(data.items))throw Error();
-  folders=data.items;folderVersion=data.version;folderOK=true;
+  folders=data.items;folderVersion=data.version;folderOK=true;profile4();
   if(folderIndex>=folders.length)folderIndex=-1;
  }catch{if(ticket===folderTicket){folderOK=false;folderIndex=-1}}
  if(ticket===folderTicket){updateLayout();renderApps();drawPicker()}

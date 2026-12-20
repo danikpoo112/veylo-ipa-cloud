@@ -1,28 +1,51 @@
-"""Generate candidates only. Inspect the screenshots before adding a pack."""
-import json,io,base64,re
+"""Public catalog smoke test. Never add candidates without visual review."""
+import asyncio, json, io, re, sys, hashlib
 from pathlib import Path
 from PIL import Image
-from playwright.sync_api import sync_playwright
-s=Path("index.html").read_text()
-apps={a[1] for a in json.JSONDecoder().raw_decode(s.split("const services = ")[1])[0]}
-existing=set(json.loads(re.search(r'const previews=new Set\((\[.*?\])\);',s)[1]))|set(json.loads(re.search(r'const shotPacks=(\{.*?\});',s)[1]))
-choices='www.openstreetmap.org github.com www.geogebra.org/calculator www.remove.bg/ru www.culture.ru vkvideo.ru www.icloud.com gitlab.com www.ivi.ru www.perplexity.ai www.figma.com www.notion.com www.canva.com www.dropbox.com www.desmos.com/calculator www.windy.com www.khanacademy.org www.arduino.cc www.rust-lang.org www.wikipedia.org www.booking.com soundcloud.com www.reddit.com www.python.org www.duolingo.com ru.wikipedia.org gramota.ru stepik.org www.wolframalpha.com www.ozon.ru www.pexels.com www.britannica.com www.deepl.com www.photopea.com'.split()
+from playwright.async_api import async_playwright
+
+source=Path('index.html').read_text()
+apps=json.JSONDecoder().raw_decode(source.split('const services = ')[1])[0]
+existing=set(json.loads(re.search(r'const previews=new Set\((\[.*?\])\);',source)[1]))|set(json.loads(re.search(r'const shotPacks=(\{.*?\});',source)[1]))
 out=Path('review');out.mkdir(exist_ok=True)
-with sync_playwright() as pw:
- b=pw.chromium.launch()
- for path in choices:
-  if path not in apps or path in existing:continue
-  page=b.new_page(viewport={'width':390,'height':750},locale='ru-RU',is_mobile=True,has_touch=True,accept_downloads=False)
+part=int(sys.argv[1]) if len(sys.argv)>1 else 0
+count=int(sys.argv[2]) if len(sys.argv)>2 else 1
+rows={}
+block=re.compile(r'captcha|verification required|access denied|проверка браузера|не робот|just a moment|403 forbidden|checking your browser|enable cookies|подтвердите, что вы|verify you are|blocked request|доступ ограничен|страница не найдена',re.I)
+
+async def check(browser,path,gate):
+ async with gate:
+  assert re.fullmatch(r'[a-z0-9.-]+\.[a-z]+(?:/[a-z0-9./-]*)?',path)
+  page=await browser.new_page(viewport={'width':390,'height':750},locale='ru-RU',is_mobile=True,has_touch=True,accept_downloads=False,service_workers='block')
+  row=rows[path]={'http':None,'state':'unknown'}
   try:
-   response=page.goto('https://'+path,wait_until='domcontentloaded',timeout=11500)
-   if not response or not response.ok:continue
-   page.wait_for_timeout(1800)
-   if re.search('captcha|verify you|access denied|проверка браузера|не робот|just a moment',page.title(),re.I):continue
-   pic=Image.open(io.BytesIO(page.screenshot(timeout=3500)))
-   buf=io.BytesIO();pic.save(buf,format='WEBP',quality=78)
-   if len(buf.getvalue())<2600:continue
-   (out/(path.replace('/','_')+'.json')).write_text(json.dumps({path:'data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode()}))
-   print('Preview',path,flush=True)
-  except Exception as exc:print(path,type(exc).__name__)
-  finally:page.context.close()
- b.close()
+   resp=await page.goto('https://'+path,wait_until='domcontentloaded',timeout=13000)
+   if not resp:return
+   row['http']=resp.status
+   if not resp.ok:
+    row['state']='review' if resp.status in (404,410) else 'inconclusive'
+    return
+   await page.wait_for_timeout(1450)
+   txt=await page.locator('body').inner_text(timeout=2500)
+   if block.search((await page.title())+' '+txt[:450]):row['state']='challenge';return
+   if len(txt.strip())<28:row['state']='sparse';return
+   row['state']='response'
+   if path in existing:return
+   im=Image.open(io.BytesIO(await page.screenshot(timeout=3500)))
+   buf=io.BytesIO();im.save(buf,format='WEBP',quality=74)
+   if not 3300<len(buf.getvalue())<152000:return
+   file=hashlib.sha256(path.encode()).hexdigest()[:16]+'.webp'
+   (out/file).write_bytes(buf.getvalue());row['candidate']=file
+  except Exception as e:row['state']=type(e).__name__
+  finally:await page.context.close()
+
+async def main():
+ async with async_playwright() as pw:
+  b=await pw.chromium.launch()
+  gate=asyncio.Semaphore(4)
+  try:
+   await asyncio.gather(*(check(b,r[1],gate) for r in apps[part::count]))
+  finally:
+   (out/f'part{part}.json').write_text(json.dumps(rows,sort_keys=True))
+   await b.close()
+asyncio.run(main())

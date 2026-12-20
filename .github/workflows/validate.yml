@@ -21,3 +21,4 @@ jobs:
           python3 scripts/test_catalog.py
           python3 scripts/test_offline.py
           python3 scripts/audit_store.py
+          python3 scripts/prepare_domain.py

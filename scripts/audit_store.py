@@ -29,3 +29,9 @@ for filename in files:
 for entry in json.loads(Path('news.json').read_text()):
     assert entry['app'] == 'veylo' or entry['app'] in paths and urlparse(entry['url']).scheme == 'https'
 print('PASS: 1000 unique services, descriptions, metadata, local links, news and sitemap')
+
+audit = json.loads(Path('audit5.json').read_text())
+assert set(audit['results']) == paths
+accepted = [p for p,(code,state) in audit['results'].items() if state == 'response']
+assert all(200 <= audit['results'][p][0] < 300 for p in accepted)
+print(f"HTTP snapshot {audit['date']} · content {len(accepted)}, uncertain {len(paths)-len(accepted)}")

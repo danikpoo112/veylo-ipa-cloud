@@ -50,6 +50,7 @@ assert.ok(quotaMigration.includes('drop column if exists quota_bytes'), 'Quota-r
 assert.ok(!/quota_exceeded|quota\s*:\s*number/i.test(core), 'Cloud.ru API still exposes quota errors');
 new Function(upload);
 for (const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+  if (match[0].startsWith('<script type="application/ld+json">')) { JSON.parse(match[1]); continue; }
   if (match[1].trim()) new Function(match[1]);
 }
 console.log('VEYLO validation passed: catalog UI, account flows, secure admin schema and legacy Cloud.ru snapshot are covered.');

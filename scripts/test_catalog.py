@@ -954,7 +954,7 @@ def plus_features(page):
     page.click('#studioOpen')
     page.click('[data-pane=diagnostics]')
     expect(page.locator('#studioBody')).to_contain_text('42 переходов')
-    expect(page.locator('#auditResult')).to_contain_text('1001')
+    expect(page.locator('#auditResult')).to_contain_text(str(json.loads(Path('link-report.json').read_text())['total']))
     page.fill('#auditQuery','mkb.ru')
     expect(page.locator('#auditResult')).to_contain_text('МКБ Онлайн')
     page.fill('#auditQuery','')

@@ -56,7 +56,8 @@ window.supabase = {createClient: () => ({
       return {};
     }
   },
-  rpc:async (method,{op,item,val,msg,task,payload,body}={})=>{
+  rpc:async (method,{op,item,val,msg,task,payload,body,device,kind,slot,source}={})=>{
+    if(method==='store_metric5'){(window.stats5calls??=[]).push({device,kind,slot,source});return {data:true}}
     if(method==='store_sets4')return {data:[{paths:['vuejs.org','react.dev'],mine:false,cover:1}]};
     if(method==='store_settings4'){
       if(payload)window.personal4={rev:(window.personal4?.rev||0)+1,prefs:payload};
@@ -435,11 +436,11 @@ def pulse_features(page):
     expect(page.locator('#weekList button').first).to_contain_text('Lucide')
     page.click('#askNow')
     page.click('#goalDemo')
-    expect(page.locator('.matchCard').first).to_have_attribute('data-app','www.photopea.com')
+    expect(page.locator('#goalCards .matchCard').first).to_have_attribute('data-app','www.photopea.com')
     expect(page.locator('#goalStatus')).to_contain_text('регистрации')
     page.fill('#goalText','склеить два PDF')
     page.click('#goalForm button[type=submit]')
-    expect(page.locator('.matchCard').first).to_have_attribute('data-app','tools.pdf24.org/ru')
+    expect(page.locator('#goalCards .matchCard').first).to_have_attribute('data-app','tools.pdf24.org/ru')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.click('[data-tab=today]')
     page.click('[data-period=day]')
@@ -512,6 +513,32 @@ def news_links_and_search(page):
     page.close()
 
 
+def v5_features(page):
+    page.set_default_timeout(8000)
+    page.set_viewport_size({'width':390,'height':844})
+    load(page, True)
+    page.click('[data-close=authModal]')
+    page.click('#askNow')
+    page.click('#goalDemo')
+    page.locator('#context5 button').first.click()
+    expect(page.locator('#free4')).to_be_checked()
+    expect(page.locator('#dialog5 .asked5')).to_have_count(2)
+    page.click('#new5')
+    expect(page.locator('#free4')).not_to_be_checked()
+    page.fill('#goalText','Сравни Vue и React')
+    page.click('#goalForm button[type=submit]')
+    page.locator('#context5 button').last.click()
+    expect(page.locator('#comparison')).to_contain_text('Стоимость')
+    page.keyboard.press('Escape')
+    assert not page.evaluate('window.stats5calls')
+    page.click('[data-tab=saved]')
+    page.click('#options summary')
+    page.check('#stats5')
+    page.wait_for_function("window.stats5calls?.[0].kind==='visit'")
+    page.uncheck('#stats5')
+    page.wait_for_function("window.stats5calls?.[1].kind==='erase'")
+    assert page.evaluate('stats5calls[0].device===stats5calls[1].device')
+
 def v4_features(page):
     page.set_default_timeout(7000)
     page.set_viewport_size({'width':320,'height':750})
@@ -539,12 +566,12 @@ def v4_features(page):
     page.click('#askNow')
     page.click('#goalDemo')
     page.check('#free4')
-    expect(page.locator('.matchCard').first).to_have_attribute('data-app','www.photopea.com')
+    expect(page.locator('#goalCards .matchCard').first).to_have_attribute('data-app','www.photopea.com')
     page.uncheck('#free4')
     page.check('#ru4')
     page.fill('#goalText','Сравни Vue и React')
     page.click('#goalForm button[type=submit]')
-    expect(page.locator('.matchCard')).to_have_count(2)
+    expect(page.locator('#goalCards .matchCard')).to_have_count(2)
     page.click('#compare4')
     expect(page.locator('#comparison')).to_contain_text('Стоимость')
     page.keyboard.press('Escape')
@@ -570,8 +597,8 @@ def v3_features(page):
     page.click('#goalForm button[type=submit]')
     expect(page.locator('#modelTag')).to_contain_text('Нейросеть')
     expect(page.locator("#modelTag")).to_contain_text("огода")
-    expect(page.locator(".matchCard").first).to_be_visible()
-    page.locator('.matchCard').first.click()
+    expect(page.locator("#goalCards .matchCard").first).to_be_visible()
+    page.locator('#goalCards .matchCard').first.click()
     page.click('#conditionBox summary')
     expect(page.locator('#conditions')).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -1037,6 +1064,7 @@ with sync_playwright() as playwright:
     motion_features(browser.new_page())
     bulletin_features(browser.new_page())
     profile_design(browser.new_page())
+    v5_features(browser.new_page())
     v4_features(browser.new_page())
     v3_features(browser.new_page())
     seven_features(browser.new_page())

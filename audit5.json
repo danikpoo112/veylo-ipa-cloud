@@ -1,0 +1,4007 @@
+{
+ "date": "2026-12-20",
+ "run": 50614376977,
+ "network": "GitHub Actions",
+ "results": {
+  "123apps.com/ru": [
+   200,
+   "response"
+  ],
+  "2gis.ru": [
+   200,
+   "challenge"
+  ],
+  "500px.com": [
+   200,
+   "response"
+  ],
+  "5ka.ru": [
+   200,
+   "sparse"
+  ],
+  "9to5mac.com": [
+   200,
+   "response"
+  ],
+  "academic.oup.com": [
+   403,
+   "inconclusive"
+  ],
+  "adamas.ru": [
+   200,
+   "response"
+  ],
+  "afisha.yandex.ru": [
+   200,
+   "response"
+  ],
+  "aif.ru": [
+   200,
+   "response"
+  ],
+  "alfabank.ru/everyday/online/alfaonline/": [
+   null,
+   "Error"
+  ],
+  "alice.yandex.ru": [
+   200,
+   "response"
+  ],
+  "alpinejs.dev": [
+   200,
+   "response"
+  ],
+  "alternativeto.net": [
+   403,
+   "inconclusive"
+  ],
+  "angular.dev": [
+   200,
+   "response"
+  ],
+  "ankiweb.net": [
+   200,
+   "response"
+  ],
+  "app.diagrams.net": [
+   200,
+   "sparse"
+  ],
+  "appleinsider.ru": [
+   200,
+   "response"
+  ],
+  "archive.org": [
+   200,
+   "sparse"
+  ],
+  "artsandculture.google.com": [
+   200,
+   "response"
+  ],
+  "arxiv.org": [
+   200,
+   "response"
+  ],
+  "arzamas.academy": [
+   200,
+   "response"
+  ],
+  "asana.com": [
+   200,
+   "TimeoutError"
+  ],
+  "astro.build": [
+   200,
+   "response"
+  ],
+  "auto.ru": [
+   200,
+   "challenge"
+  ],
+  "babeljs.io": [
+   200,
+   "response"
+  ],
+  "bandcamp.com": [
+   200,
+   "response"
+  ],
+  "basecamp.com": [
+   200,
+   "response"
+  ],
+  "bitbucket.org": [
+   200,
+   "response"
+  ],
+  "bookmarkos.com": [
+   200,
+   "response"
+  ],
+  "books.google.com": [
+   200,
+   "response"
+  ],
+  "brilliant.org": [
+   200,
+   "response"
+  ],
+  "bulma.io": [
+   200,
+   "response"
+  ],
+  "bun.sh": [
+   200,
+   "response"
+  ],
+  "calendar.google.com": [
+   200,
+   "response"
+  ],
+  "calendar.yandex.ru": [
+   200,
+   "response"
+  ],
+  "calendly.com": [
+   200,
+   "response"
+  ],
+  "caniuse.com": [
+   200,
+   "response"
+  ],
+  "capacitorjs.com": [
+   200,
+   "response"
+  ],
+  "career.habr.com": [
+   200,
+   "response"
+  ],
+  "carrd.co": [
+   200,
+   "response"
+  ],
+  "cdnjs.com": [
+   200,
+   "response"
+  ],
+  "chakra-ui.com": [
+   200,
+   "response"
+  ],
+  "chat.deepseek.com": [
+   403,
+   "inconclusive"
+  ],
+  "chat.qwen.ai": [
+   200,
+   "response"
+  ],
+  "chatgpt.com": [
+   403,
+   "inconclusive"
+  ],
+  "chess-results.com": [
+   200,
+   "TimeoutError"
+  ],
+  "chess.ru": [
+   200,
+   "response"
+  ],
+  "citydrive.ru": [
+   200,
+   "response"
+  ],
+  "clickup.com": [
+   200,
+   "response"
+  ],
+  "clockify.me": [
+   200,
+   "response"
+  ],
+  "clojure.org": [
+   200,
+   "response"
+  ],
+  "cloud.mail.ru": [
+   200,
+   "response"
+  ],
+  "cloud.ru": [
+   200,
+   "response"
+  ],
+  "cloudconvert.com": [
+   200,
+   "response"
+  ],
+  "cloudinary.com": [
+   200,
+   "response"
+  ],
+  "code.visualstudio.com": [
+   200,
+   "response"
+  ],
+  "codepen.io": [
+   403,
+   "inconclusive"
+  ],
+  "codesandbox.io": [
+   200,
+   "response"
+  ],
+  "colab.research.google.com": [
+   200,
+   "sparse"
+  ],
+  "color.adobe.com": [
+   200,
+   "response"
+  ],
+  "colorhunt.co": [
+   403,
+   "inconclusive"
+  ],
+  "commons.wikimedia.org": [
+   200,
+   "response"
+  ],
+  "consumer.huawei.com": [
+   200,
+   "response"
+  ],
+  "context.reverso.net": [
+   403,
+   "inconclusive"
+  ],
+  "convertio.co/ru": [
+   200,
+   "response"
+  ],
+  "coolors.co": [
+   403,
+   "inconclusive"
+  ],
+  "cs50.harvard.edu": [
+   200,
+   "response"
+  ],
+  "cssgradient.io": [
+   200,
+   "response"
+  ],
+  "cyberleninka.ru": [
+   403,
+   "inconclusive"
+  ],
+  "d3js.org": [
+   200,
+   "response"
+  ],
+  "daily.afisha.ru": [
+   200,
+   "response"
+  ],
+  "daisyui.com": [
+   200,
+   "response"
+  ],
+  "dart.dev": [
+   200,
+   "response"
+  ],
+  "delimobil.ru": [
+   200,
+   "response"
+  ],
+  "deno.com": [
+   200,
+   "response"
+  ],
+  "dev.to": [
+   200,
+   "response"
+  ],
+  "devdocs.io": [
+   200,
+   "response"
+  ],
+  "developer.android.com": [
+   200,
+   "response"
+  ],
+  "developer.apple.com": [
+   200,
+   "response"
+  ],
+  "developer.mozilla.org/ru": [
+   200,
+   "response"
+  ],
+  "developers.google.com": [
+   200,
+   "response"
+  ],
+  "dictionary.cambridge.org": [
+   200,
+   "response"
+  ],
+  "discord.com": [
+   200,
+   "response"
+  ],
+  "disk.yandex.ru": [
+   200,
+   "response"
+  ],
+  "docs.docker.com": [
+   200,
+   "response"
+  ],
+  "docs.google.com": [
+   200,
+   "response"
+  ],
+  "docs.python.org": [
+   200,
+   "response"
+  ],
+  "docs.yandex.ru": [
+   200,
+   "response"
+  ],
+  "dodopizza.ru": [
+   403,
+   "inconclusive"
+  ],
+  "doodle.com": [
+   200,
+   "response"
+  ],
+  "dribbble.com": [
+   202,
+   "response"
+  ],
+  "drive.google.com": [
+   200,
+   "response"
+  ],
+  "drive.proton.me": [
+   200,
+   "response"
+  ],
+  "droider.ru": [
+   200,
+   "response"
+  ],
+  "dtf.ru": [
+   200,
+   "response"
+  ],
+  "dubble.so": [
+   200,
+   "response"
+  ],
+  "dzen.ru": [
+   200,
+   "response"
+  ],
+  "earth.nullschool.net": [
+   200,
+   "sparse"
+  ],
+  "easyretro.io": [
+   200,
+   "response"
+  ],
+  "eda.ru": [
+   200,
+   "response"
+  ],
+  "education.yandex.ru": [
+   200,
+   "response"
+  ],
+  "elementy.ru": [
+   200,
+   "response"
+  ],
+  "elixir-lang.org": [
+   200,
+   "response"
+  ],
+  "en.wiktionary.org": [
+   200,
+   "response"
+  ],
+  "englex.ru": [
+   200,
+   "response"
+  ],
+  "esbuild.github.io": [
+   200,
+   "response"
+  ],
+  "eslint.org": [
+   200,
+   "response"
+  ],
+  "everhour.com": [
+   200,
+   "response"
+  ],
+  "excalidraw.com": [
+   200,
+   "response"
+  ],
+  "exercism.org": [
+   200,
+   "response"
+  ],
+  "expo.dev": [
+   200,
+   "response"
+  ],
+  "ezgif.com": [
+   200,
+   "response"
+  ],
+  "fantlab.ru": [
+   200,
+   "response"
+  ],
+  "fast.com": [
+   200,
+   "response"
+  ],
+  "feathericons.com": [
+   200,
+   "response"
+  ],
+  "ffmpeg.org": [
+   200,
+   "response"
+  ],
+  "fibery.com": [
+   200,
+   "response"
+  ],
+  "fincult.info": [
+   200,
+   "response"
+  ],
+  "fipi.ru": [
+   200,
+   "response"
+  ],
+  "firebase.google.com": [
+   200,
+   "response"
+  ],
+  "flask.palletsprojects.com": [
+   429,
+   "inconclusive"
+  ],
+  "flutter.dev": [
+   200,
+   "response"
+  ],
+  "flyredwings.com": [
+   200,
+   "response"
+  ],
+  "flysmartavia.com": [
+   200,
+   "response"
+  ],
+  "fontawesome.com": [
+   200,
+   "response"
+  ],
+  "fontello.com": [
+   200,
+   "response"
+  ],
+  "fonts.adobe.com": [
+   200,
+   "response"
+  ],
+  "fonts.bunny.net": [
+   200,
+   "response"
+  ],
+  "fonts.google.com": [
+   200,
+   "response"
+  ],
+  "food.ru": [
+   200,
+   "response"
+  ],
+  "forvo.com": [
+   403,
+   "inconclusive"
+  ],
+  "foxford.ru": [
+   401,
+   "inconclusive"
+  ],
+  "freedcamp.com": [
+   200,
+   "response"
+  ],
+  "fullstackopen.com": [
+   200,
+   "response"
+  ],
+  "garagemca.org": [
+   200,
+   "response"
+  ],
+  "gemini.google.com": [
+   200,
+   "response"
+  ],
+  "getbootstrap.com": [
+   200,
+   "response"
+  ],
+  "ghost.org": [
+   200,
+   "response"
+  ],
+  "giga.chat": [
+   200,
+   "response"
+  ],
+  "git-scm.com": [
+   200,
+   "response"
+  ],
+  "github.com": [
+   200,
+   "response"
+  ],
+  "gitlab.com": [
+   200,
+   "response"
+  ],
+  "gleek.io": [
+   200,
+   "response"
+  ],
+  "go.dev": [
+   200,
+   "response"
+  ],
+  "gohugo.io": [
+   200,
+   "response"
+  ],
+  "gradio.app": [
+   200,
+   "response"
+  ],
+  "gramota.ru": [
+   429,
+   "inconclusive"
+  ],
+  "habr.com/ru": [
+   200,
+   "response"
+  ],
+  "hackmd.io": [
+   200,
+   "response"
+  ],
+  "haikei.app": [
+   200,
+   "response"
+  ],
+  "handbrake.fr": [
+   200,
+   "response"
+  ],
+  "heavens-above.com": [
+   200,
+   "response"
+  ],
+  "hemingwayapp.com": [
+   200,
+   "response"
+  ],
+  "heroicons.com": [
+   200,
+   "response"
+  ],
+  "hexlet.io": [
+   200,
+   "response"
+  ],
+  "hh.ru": [
+   200,
+   "response"
+  ],
+  "hi-tech.mail.ru": [
+   200,
+   "response"
+  ],
+  "home.cern": [
+   200,
+   "response"
+  ],
+  "htmlacademy.ru": [
+   200,
+   "response"
+  ],
+  "htmx.org": [
+   200,
+   "response"
+  ],
+  "hub.docker.com": [
+   200,
+   "response"
+  ],
+  "huggingface.co": [
+   200,
+   "response"
+  ],
+  "huly.io": [
+   200,
+   "response"
+  ],
+  "ib.online.gpb.ru": [
+   403,
+   "inconclusive"
+  ],
+  "icedrive.net": [
+   200,
+   "response"
+  ],
+  "icomoon.io": [
+   200,
+   "response"
+  ],
+  "iconify.design": [
+   200,
+   "response"
+  ],
+  "icons.getbootstrap.com": [
+   200,
+   "response"
+  ],
+  "icons8.com": [
+   403,
+   "inconclusive"
+  ],
+  "imagekit.io": [
+   200,
+   "response"
+  ],
+  "imgbb.com": [
+   200,
+   "response"
+  ],
+  "indicator.ru": [
+   200,
+   "response"
+  ],
+  "inkscape.org": [
+   200,
+   "response"
+  ],
+  "internxt.com": [
+   200,
+   "response"
+  ],
+  "itmo.ru": [
+   200,
+   "response"
+  ],
+  "iz.ru": [
+   200,
+   "response"
+  ],
+  "javascript.info": [
+   200,
+   "response"
+  ],
+  "jestjs.io": [
+   200,
+   "response"
+  ],
+  "jisho.org": [
+   200,
+   "response"
+  ],
+  "jsfiddle.net": [
+   403,
+   "inconclusive"
+  ],
+  "kaiten.ru": [
+   200,
+   "response"
+  ],
+  "kanbanflow.com": [
+   200,
+   "response"
+  ],
+  "kassir.ru": [
+   200,
+   "response"
+  ],
+  "kdenlive.org": [
+   200,
+   "response"
+  ],
+  "keep.google.com": [
+   200,
+   "response"
+  ],
+  "keras.io": [
+   200,
+   "response"
+  ],
+  "kraken.io": [
+   200,
+   "response"
+  ],
+  "krita.org": [
+   200,
+   "response"
+  ],
+  "kubernetes.io": [
+   200,
+   "response"
+  ],
+  "kuper.ru": [
+   403,
+   "inconclusive"
+  ],
+  "languagetool.org": [
+   200,
+   "response"
+  ],
+  "lavka.yandex.ru": [
+   403,
+   "inconclusive"
+  ],
+  "learn.microsoft.com": [
+   200,
+   "response"
+  ],
+  "learnxinyminutes.com": [
+   200,
+   "response"
+  ],
+  "lenta.com": [
+   401,
+   "inconclusive"
+  ],
+  "lenta.ru": [
+   200,
+   "response"
+  ],
+  "letterboxd.com": [
+   403,
+   "inconclusive"
+  ],
+  "librivox.org": [
+   200,
+   "response"
+  ],
+  "lichess.org": [
+   403,
+   "inconclusive"
+  ],
+  "linear.app": [
+   200,
+   "response"
+  ],
+  "lingualeo.com": [
+   200,
+   "response"
+  ],
+  "link.springer.com": [
+   200,
+   "response"
+  ],
+  "lucide.dev": [
+   200,
+   "response"
+  ],
+  "magnit.ru": [
+   200,
+   "response"
+  ],
+  "mail.google.com": [
+   200,
+   "response"
+  ],
+  "mail.proton.me": [
+   200,
+   "response"
+  ],
+  "mail.ru": [
+   200,
+   "response"
+  ],
+  "mail.yandex.ru": [
+   200,
+   "response"
+  ],
+  "market.yandex.ru": [
+   403,
+   "inconclusive"
+  ],
+  "marvelapp.com": [
+   200,
+   "response"
+  ],
+  "mathworld.wolfram.com": [
+   200,
+   "response"
+  ],
+  "mconverter.eu": [
+   200,
+   "response"
+  ],
+  "meet.google.com": [
+   200,
+   "response"
+  ],
+  "meet.jit.si": [
+   200,
+   "response"
+  ],
+  "meloman.ru": [
+   200,
+   "response"
+  ],
+  "mermaid.live": [
+   200,
+   "response"
+  ],
+  "meteoinfo.ru": [
+   200,
+   "response"
+  ],
+  "mindmup.com": [
+   200,
+   "response"
+  ],
+  "miro.com": [
+   200,
+   "response"
+  ],
+  "mixkit.co": [
+   200,
+   "response"
+  ],
+  "mkb.ru/mobile": [
+   null,
+   "Error"
+  ],
+  "mobbin.com": [
+   200,
+   "response"
+  ],
+  "mochajs.org": [
+   200,
+   "response"
+  ],
+  "monday.com": [
+   200,
+   "response"
+  ],
+  "mosgortrans.ru": [
+   200,
+   "response"
+  ],
+  "motor.ru": [
+   200,
+   "response"
+  ],
+  "mui.com": [
+   200,
+   "response"
+  ],
+  "music.apple.com": [
+   200,
+   "TimeoutError"
+  ],
+  "music.yandex.ru": [
+   200,
+   "response"
+  ],
+  "music.youtube.com": [
+   200,
+   "response"
+  ],
+  "musicbrainz.org": [
+   200,
+   "response"
+  ],
+  "mybook.ru": [
+   200,
+   "response"
+  ],
+  "naked-science.ru": [
+   200,
+   "response"
+  ],
+  "netology.ru": [
+   200,
+   "response"
+  ],
+  "nextjs.org": [
+   200,
+   "response"
+  ],
+  "nginx.org": [
+   200,
+   "response"
+  ],
+  "nodejs.org": [
+   200,
+   "response"
+  ],
+  "nplus1.ru": [
+   403,
+   "inconclusive"
+  ],
+  "numpy.org": [
+   200,
+   "response"
+  ],
+  "nuxt.com": [
+   200,
+   "response"
+  ],
+  "obsproject.com": [
+   200,
+   "response"
+  ],
+  "ocw.mit.edu": [
+   200,
+   "response"
+  ],
+  "ok.ru": [
+   200,
+   "response"
+  ],
+  "okko.tv": [
+   403,
+   "inconclusive"
+  ],
+  "olimpiada.ru": [
+   200,
+   "response"
+  ],
+  "onedrive.live.com": [
+   200,
+   "response"
+  ],
+  "online.sberbank.ru": [
+   null,
+   "Error"
+  ],
+  "online.vtb.ru": [
+   null,
+   "Error"
+  ],
+  "onlinelibrary.wiley.com": [
+   403,
+   "inconclusive"
+  ],
+  "open.spotify.com": [
+   200,
+   "response"
+  ],
+  "openalex.org": [
+   403,
+   "inconclusive"
+  ],
+  "openedu.ru": [
+   200,
+   "response"
+  ],
+  "openlibrary.org": [
+   200,
+   "response"
+  ],
+  "openstax.org": [
+   200,
+   "response"
+  ],
+  "orcid.org": [
+   403,
+   "inconclusive"
+  ],
+  "ostrovok.ru": [
+   200,
+   "response"
+  ],
+  "ourworldindata.org": [
+   200,
+   "response"
+  ],
+  "pages.cloudflare.com": [
+   200,
+   "response"
+  ],
+  "pairdrop.net": [
+   200,
+   "response"
+  ],
+  "parceljs.org": [
+   200,
+   "response"
+  ],
+  "penpot.app": [
+   200,
+   "response"
+  ],
+  "petrovich.ru": [
+   401,
+   "inconclusive"
+  ],
+  "phet.colorado.edu": [
+   200,
+   "response"
+  ],
+  "phosphoricons.com": [
+   200,
+   "response"
+  ],
+  "pixabay.com": [
+   403,
+   "inconclusive"
+  ],
+  "pixlr.com": [
+   200,
+   "response"
+  ],
+  "pkg.go.dev": [
+   200,
+   "response"
+  ],
+  "pnpm.io": [
+   200,
+   "response"
+  ],
+  "podcasts.apple.com": [
+   200,
+   "response"
+  ],
+  "poets.org": [
+   200,
+   "response"
+  ],
+  "polka.academy": [
+   200,
+   "response"
+  ],
+  "pomofocus.io": [
+   200,
+   "response"
+  ],
+  "postcss.org": [
+   200,
+   "response"
+  ],
+  "postnauka.org": [
+   200,
+   "response"
+  ],
+  "practicum.yandex.ru": [
+   200,
+   "response"
+  ],
+  "preactjs.com": [
+   200,
+   "response"
+  ],
+  "prezi.com": [
+   200,
+   "response"
+  ],
+  "projecteuler.net": [
+   401,
+   "inconclusive"
+  ],
+  "proto.io": [
+   200,
+   "response"
+  ],
+  "pubmed.ncbi.nlm.nih.gov": [
+   403,
+   "inconclusive"
+  ],
+  "pulse.red": [
+   200,
+   "response"
+  ],
+  "pumble.com": [
+   200,
+   "response"
+  ],
+  "pypi.org": [
+   200,
+   "response"
+  ],
+  "python.org": [
+   200,
+   "response"
+  ],
+  "quant-ux.com": [
+   200,
+   "response"
+  ],
+  "quickchart.io": [
+   200,
+   "response"
+  ],
+  "quizlet.com": [
+   403,
+   "inconclusive"
+  ],
+  "radio.garden": [
+   200,
+   "response"
+  ],
+  "railway.com": [
+   200,
+   "response"
+  ],
+  "raindrop.io": [
+   200,
+   "response"
+  ],
+  "rasp.yandex.ru": [
+   200,
+   "challenge"
+  ],
+  "ratings.fide.com": [
+   200,
+   "response"
+  ],
+  "rb.ru": [
+   200,
+   "response"
+  ],
+  "react.dev": [
+   200,
+   "response"
+  ],
+  "reactnative.dev": [
+   200,
+   "response"
+  ],
+  "readthedocs.org": [
+   429,
+   "inconclusive"
+  ],
+  "redis.io": [
+   200,
+   "response"
+  ],
+  "regex101.com": [
+   200,
+   "response"
+  ],
+  "remixicon.com": [
+   200,
+   "response"
+  ],
+  "remoteok.com": [
+   200,
+   "response"
+  ],
+  "render.com": [
+   200,
+   "response"
+  ],
+  "replit.com": [
+   403,
+   "inconclusive"
+  ],
+  "rg.ru": [
+   200,
+   "response"
+  ],
+  "ria.ru": [
+   200,
+   "response"
+  ],
+  "roadmap.sh": [
+   200,
+   "response"
+  ],
+  "rollupjs.org": [
+   200,
+   "response"
+  ],
+  "rp5.ru": [
+   200,
+   "response"
+  ],
+  "ru.wikibooks.org": [
+   200,
+   "response"
+  ],
+  "ru.wikipedia.org": [
+   200,
+   "response"
+  ],
+  "ru.wikisource.org": [
+   200,
+   "response"
+  ],
+  "ru.wikivoyage.org": [
+   200,
+   "response"
+  ],
+  "ru.wiktionary.org": [
+   200,
+   "response"
+  ],
+  "rusmuseum.ru": [
+   200,
+   "response"
+  ],
+  "rusneb.ru": [
+   403,
+   "inconclusive"
+  ],
+  "rust-lang.org": [
+   200,
+   "response"
+  ],
+  "rutube.ru": [
+   200,
+   "response"
+  ],
+  "samokat.ru": [
+   403,
+   "inconclusive"
+  ],
+  "sass-lang.com": [
+   200,
+   "response"
+  ],
+  "scholar.google.com": [
+   403,
+   "inconclusive"
+  ],
+  "science.nasa.gov": [
+   200,
+   "response"
+  ],
+  "scipy.org": [
+   200,
+   "response"
+  ],
+  "scratch.mit.edu": [
+   200,
+   "response"
+  ],
+  "selectel.ru": [
+   200,
+   "response"
+  ],
+  "sfr.gov.ru": [
+   200,
+   "response"
+  ],
+  "sheets.google.com": [
+   200,
+   "response"
+  ],
+  "simpleicons.org": [
+   403,
+   "inconclusive"
+  ],
+  "sirv.com": [
+   200,
+   "response"
+  ],
+  "skillbox.ru": [
+   200,
+   "response"
+  ],
+  "skillfactory.ru": [
+   200,
+   "response"
+  ],
+  "sky.pro": [
+   200,
+   "response"
+  ],
+  "skyeng.ru": [
+   200,
+   "response"
+  ],
+  "slack.com": [
+   200,
+   "TimeoutError"
+  ],
+  "smallpdf.com/ru": [
+   200,
+   "response"
+  ],
+  "sokolov.ru": [
+   401,
+   "inconclusive"
+  ],
+  "soundcloud.com": [
+   200,
+   "response"
+  ],
+  "sourceforge.net": [
+   403,
+   "inconclusive"
+  ],
+  "species.wikimedia.org": [
+   200,
+   "response"
+  ],
+  "squoosh.app": [
+   200,
+   "response"
+  ],
+  "stackblitz.com": [
+   200,
+   "response"
+  ],
+  "stackoverflow.com": [
+   403,
+   "inconclusive"
+  ],
+  "standardebooks.org": [
+   200,
+   "response"
+  ],
+  "stellarium-web.org": [
+   200,
+   "response"
+  ],
+  "stepik.org": [
+   200,
+   "response"
+  ],
+  "storybook.js.org": [
+   200,
+   "response"
+  ],
+  "streamlit.io": [
+   200,
+   "response"
+  ],
+  "sunlight.net": [
+   200,
+   "response"
+  ],
+  "supabase.com": [
+   200,
+   "response"
+  ],
+  "superuser.com": [
+   403,
+   "inconclusive"
+  ],
+  "support.apple.com": [
+   200,
+   "response"
+  ],
+  "sutochno.ru": [
+   200,
+   "response"
+  ],
+  "svelte.dev": [
+   200,
+   "response"
+  ],
+  "swagger.io": [
+   200,
+   "response"
+  ],
+  "symfony.com": [
+   200,
+   "response"
+  ],
+  "tabler.io": [
+   200,
+   "response"
+  ],
+  "taiga.io": [
+   200,
+   "response"
+  ],
+  "tailwindcss.com": [
+   200,
+   "response"
+  ],
+  "tally.so": [
+   200,
+   "response"
+  ],
+  "tass.ru": [
+   200,
+   "sparse"
+  ],
+  "tauri.app": [
+   200,
+   "response"
+  ],
+  "taxi.yandex.ru": [
+   200,
+   "response"
+  ],
+  "teamhood.com": [
+   200,
+   "response"
+  ],
+  "teamplify.com": [
+   200,
+   "response"
+  ],
+  "teams.microsoft.com": [
+   200,
+   "sparse"
+  ],
+  "techcrunch.com": [
+   200,
+   "response"
+  ],
+  "telemost.yandex.ru": [
+   200,
+   "sparse"
+  ],
+  "testing-library.com": [
+   200,
+   "response"
+  ],
+  "threejs.org": [
+   200,
+   "response"
+  ],
+  "tilda.cc": [
+   200,
+   "response"
+  ],
+  "tinypng.com": [
+   200,
+   "response"
+  ],
+  "todoist.com": [
+   200,
+   "response"
+  ],
+  "tools.pdf24.org/ru": [
+   200,
+   "response"
+  ],
+  "translate.google.com": [
+   200,
+   "response"
+  ],
+  "translate.yandex.ru": [
+   200,
+   "TimeoutError"
+  ],
+  "transloadit.com": [
+   200,
+   "response"
+  ],
+  "travel.yandex.ru": [
+   200,
+   "challenge"
+  ],
+  "trello.com": [
+   200,
+   "response"
+  ],
+  "trial-sport.ru": [
+   200,
+   "response"
+  ],
+  "trudvsem.ru": [
+   460,
+   "inconclusive"
+  ],
+  "tsu.ru": [
+   200,
+   "response"
+  ],
+  "tunein.com": [
+   200,
+   "response"
+  ],
+  "tv.apple.com": [
+   200,
+   "response"
+  ],
+  "tweek.so": [
+   200,
+   "response"
+  ],
+  "twist.com": [
+   200,
+   "response"
+  ],
+  "uchi.ru": [
+   200,
+   "response"
+  ],
+  "ui.shadcn.com": [
+   200,
+   "response"
+  ],
+  "undraw.co": [
+   403,
+   "inconclusive"
+  ],
+  "unsplash.com": [
+   403,
+   "inconclusive"
+  ],
+  "userforge.com": [
+   200,
+   "response"
+  ],
+  "vc.ru": [
+   200,
+   "response"
+  ],
+  "vercel.com": [
+   200,
+   "response"
+  ],
+  "vimeo.com": [
+   200,
+   "response"
+  ],
+  "vite.dev": [
+   200,
+   "response"
+  ],
+  "vitest.dev": [
+   200,
+   "response"
+  ],
+  "vk.com": [
+   200,
+   "response"
+  ],
+  "vkusvill.ru": [
+   401,
+   "inconclusive"
+  ],
+  "vkvideo.ru": [
+   200,
+   "response"
+  ],
+  "vscode.dev": [
+   200,
+   "response"
+  ],
+  "vuejs.org": [
+   200,
+   "response"
+  ],
+  "weather.com": [
+   200,
+   "response"
+  ],
+  "web.dev": [
+   200,
+   "response"
+  ],
+  "web.max.ru": [
+   200,
+   "sparse"
+  ],
+  "web.telegram.org": [
+   200,
+   "response"
+  ],
+  "web.whatsapp.com": [
+   200,
+   "response"
+  ],
+  "webflow.com": [
+   200,
+   "response"
+  ],
+  "webpack.js.org": [
+   200,
+   "response"
+  ],
+  "webvizio.com": [
+   200,
+   "response"
+  ],
+  "wellfound.com": [
+   200,
+   "response"
+  ],
+  "whereby.com": [
+   200,
+   "response"
+  ],
+  "whimsical.com": [
+   200,
+   "response"
+  ],
+  "wink.ru": [
+   200,
+   "response"
+  ],
+  "wistia.com": [
+   200,
+   "response"
+  ],
+  "wordpress.com": [
+   200,
+   "response"
+  ],
+  "www.1001fonts.com": [
+   200,
+   "response"
+  ],
+  "www.academia.edu": [
+   403,
+   "inconclusive"
+  ],
+  "www.accuweather.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.acer.com": [
+   null,
+   "Error"
+  ],
+  "www.adobe.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.adobe.com/acrobat": [
+   403,
+   "inconclusive"
+  ],
+  "www.adobe.com/express": [
+   403,
+   "inconclusive"
+  ],
+  "www.aeroflot.ru": [
+   200,
+   "response"
+  ],
+  "www.affinity.studio": [
+   200,
+   "response"
+  ],
+  "www.afisha.ru": [
+   200,
+   "sparse"
+  ],
+  "www.agoda.com": [
+   200,
+   "response"
+  ],
+  "www.airarabia.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.airbnb.com": [
+   200,
+   "response"
+  ],
+  "www.airtable.com": [
+   200,
+   "response"
+  ],
+  "www.alamy.com": [
+   200,
+   "response"
+  ],
+  "www.alltrails.com": [
+   200,
+   "response"
+  ],
+  "www.amd.com": [
+   null,
+   "Error"
+  ],
+  "www.ana.co.jp": [
+   200,
+   "response"
+  ],
+  "www.androidauthority.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.androidpolice.com": [
+   200,
+   "response"
+  ],
+  "www.animaker.com": [
+   200,
+   "response"
+  ],
+  "www.any.do": [
+   200,
+   "response"
+  ],
+  "www.apple.com": [
+   200,
+   "response"
+  ],
+  "www.artstation.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.artsy.net": [
+   403,
+   "inconclusive"
+  ],
+  "www.askona.ru": [
+   200,
+   "response"
+  ],
+  "www.asus.com": [
+   406,
+   "inconclusive"
+  ],
+  "www.atlasobscura.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.atlassian.com": [
+   200,
+   "response"
+  ],
+  "www.audacityteam.org": [
+   200,
+   "response"
+  ],
+  "www.audible.com": [
+   200,
+   "response"
+  ],
+  "www.audiotool.com": [
+   200,
+   "response"
+  ],
+  "www.autodoc.ru": [
+   200,
+   "response"
+  ],
+  "www.autodraw.com": [
+   200,
+   "response"
+  ],
+  "www.autonews.ru": [
+   null,
+   "TimeoutError"
+  ],
+  "www.aviasales.ru": [
+   200,
+   "TimeoutError"
+  ],
+  "www.avtovokzaly.ru": [
+   200,
+   "response"
+  ],
+  "www.awwwards.com": [
+   200,
+   "response"
+  ],
+  "www.babbel.com": [
+   200,
+   "response"
+  ],
+  "www.bahn.de": [
+   200,
+   "response"
+  ],
+  "www.bakingmad.com": [
+   200,
+   "response"
+  ],
+  "www.bandlab.com": [
+   200,
+   "response"
+  ],
+  "www.bandsintown.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.banki.ru": [
+   200,
+   "response"
+  ],
+  "www.barnesandnoble.com": [
+   200,
+   "response"
+  ],
+  "www.beautiful.ai": [
+   200,
+   "TimeoutError"
+  ],
+  "www.behance.net": [
+   400,
+   "inconclusive"
+  ],
+  "www.bitrix24.ru": [
+   200,
+   "response"
+  ],
+  "www.bl.uk": [
+   200,
+   "response"
+  ],
+  "www.blackmagicdesign.com": [
+   200,
+   "response"
+  ],
+  "www.blinkist.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.blogger.com": [
+   200,
+   "response"
+  ],
+  "www.blueorigin.com": [
+   429,
+   "inconclusive"
+  ],
+  "www.blush.design": [
+   200,
+   "response"
+  ],
+  "www.bonappetit.com": [
+   200,
+   "response"
+  ],
+  "www.bookbub.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.booking.com": [
+   202,
+   "response"
+  ],
+  "www.britannica.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.britishairways.com": [
+   200,
+   "response"
+  ],
+  "www.bundesliga.com": [
+   200,
+   "response"
+  ],
+  "www.busuu.com": [
+   200,
+   "response"
+  ],
+  "www.calculator.net": [
+   200,
+   "response"
+  ],
+  "www.calculatorsoup.com": [
+   200,
+   "response"
+  ],
+  "www.cambridge.org": [
+   403,
+   "inconclusive"
+  ],
+  "www.canva.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.capcut.com": [
+   200,
+   "response"
+  ],
+  "www.cbr.ru": [
+   200,
+   "response"
+  ],
+  "www.cdek.ru": [
+   200,
+   "response"
+  ],
+  "www.census.gov": [
+   200,
+   "response"
+  ],
+  "www.championat.com": [
+   200,
+   "response"
+  ],
+  "www.chanty.com": [
+   200,
+   "response"
+  ],
+  "www.chartjs.org": [
+   200,
+   "response"
+  ],
+  "www.chess.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.chitai-gorod.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.citilink.ru": [
+   429,
+   "inconclusive"
+  ],
+  "www.cloudcraft.co": [
+   200,
+   "response"
+  ],
+  "www.cloudflare.com": [
+   200,
+   "response"
+  ],
+  "www.cnews.ru": [
+   200,
+   "response"
+  ],
+  "www.code.org": [
+   200,
+   "response"
+  ],
+  "www.codecademy.com": [
+   200,
+   "response"
+  ],
+  "www.codechef.com": [
+   200,
+   "response"
+  ],
+  "www.codewars.com": [
+   200,
+   "response"
+  ],
+  "www.collinsdictionary.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.colorhexa.com": [
+   200,
+   "response"
+  ],
+  "www.connectedpapers.com": [
+   200,
+   "response"
+  ],
+  "www.coreldraw.com": [
+   200,
+   "response"
+  ],
+  "www.coursera.org": [
+   200,
+   "response"
+  ],
+  "www.criterion.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.crossref.org": [
+   200,
+   "response"
+  ],
+  "www.crucial.com": [
+   200,
+   "response"
+  ],
+  "www.crunchbase.com": [
+   200,
+   "response"
+  ],
+  "www.crunchyroll.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.culture.ru": [
+   null,
+   "TimeoutError"
+  ],
+  "www.dafont.com": [
+   200,
+   "response"
+  ],
+  "www.dailymotion.com": [
+   200,
+   "response"
+  ],
+  "www.datacamp.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.deepl.com/translator": [
+   200,
+   "response"
+  ],
+  "www.deezer.com": [
+   200,
+   "response"
+  ],
+  "www.delish.com": [
+   200,
+   "response"
+  ],
+  "www.dellin.ru": [
+   401,
+   "inconclusive"
+  ],
+  "www.delta.com": [
+   444,
+   "inconclusive"
+  ],
+  "www.depositphotos.com": [
+   200,
+   "response"
+  ],
+  "www.descript.com": [
+   200,
+   "response"
+  ],
+  "www.desmos.com/calculator": [
+   200,
+   "response"
+  ],
+  "www.detmir.ru": [
+   200,
+   "response"
+  ],
+  "www.deviantart.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.dhl.com": [
+   null,
+   "Error"
+  ],
+  "www.dice.com": [
+   200,
+   "response"
+  ],
+  "www.dict.cc": [
+   200,
+   "response"
+  ],
+  "www.dictionary.com": [
+   200,
+   "response"
+  ],
+  "www.diffchecker.com": [
+   200,
+   "response"
+  ],
+  "www.disneyplus.com": [
+   200,
+   "response"
+  ],
+  "www.divan.ru": [
+   200,
+   "response"
+  ],
+  "www.djangoproject.com": [
+   200,
+   "response"
+  ],
+  "www.dns-shop.ru": [
+   401,
+   "inconclusive"
+  ],
+  "www.dpd.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.dreamstime.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.dropbox.com": [
+   200,
+   "response"
+  ],
+  "www.dropbox.com/sign": [
+   200,
+   "response"
+  ],
+  "www.duden.de": [
+   200,
+   "response"
+  ],
+  "www.duolingo.com": [
+   200,
+   "response"
+  ],
+  "www.easyjet.com": [
+   200,
+   "response"
+  ],
+  "www.eatingwell.com": [
+   402,
+   "inconclusive"
+  ],
+  "www.edimdoma.ru": [
+   200,
+   "response"
+  ],
+  "www.edx.org": [
+   200,
+   "response"
+  ],
+  "www.eldorado.ru": [
+   200,
+   "response"
+  ],
+  "www.electronjs.org": [
+   200,
+   "response"
+  ],
+  "www.enchant.com": [
+   200,
+   "response"
+  ],
+  "www.engadget.com": [
+   200,
+   "response"
+  ],
+  "www.epicurious.com": [
+   200,
+   "response"
+  ],
+  "www.erlang.org": [
+   200,
+   "response"
+  ],
+  "www.esa.int": [
+   200,
+   "response"
+  ],
+  "www.espn.com": [
+   202,
+   "response"
+  ],
+  "www.etymonline.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.europeana.eu": [
+   403,
+   "inconclusive"
+  ],
+  "www.eurosport.com": [
+   200,
+   "response"
+  ],
+  "www.exist.ru": [
+   200,
+   "response"
+  ],
+  "www.expedia.com": [
+   429,
+   "inconclusive"
+  ],
+  "www.f1news.ru": [
+   200,
+   "response"
+  ],
+  "www.farpost.ru": [
+   200,
+   "response"
+  ],
+  "www.fastly.com": [
+   200,
+   "response"
+  ],
+  "www.ferra.ru": [
+   200,
+   "response"
+  ],
+  "www.fide.com": [
+   200,
+   "response"
+  ],
+  "www.figma.com": [
+   200,
+   "TimeoutError"
+  ],
+  "www.figma.com/figjam": [
+   200,
+   "response"
+  ],
+  "www.finnair.com": [
+   200,
+   "response"
+  ],
+  "www.fiverr.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.fizzy.do": [
+   200,
+   "response"
+  ],
+  "www.flashscore.com": [
+   200,
+   "response"
+  ],
+  "www.flaticon.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.flexclip.com": [
+   200,
+   "response"
+  ],
+  "www.flickr.com": [
+   200,
+   "response"
+  ],
+  "www.flightaware.com": [
+   200,
+   "response"
+  ],
+  "www.flightradar24.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.flixbus.com": [
+   200,
+   "response"
+  ],
+  "www.flock.com": [
+   200,
+   "response"
+  ],
+  "www.flydubai.com": [
+   null,
+   "Error"
+  ],
+  "www.fontanka.ru": [
+   200,
+   "response"
+  ],
+  "www.fontpair.co": [
+   200,
+   "response"
+  ],
+  "www.fontshare.com": [
+   200,
+   "response"
+  ],
+  "www.food.com": [
+   200,
+   "response"
+  ],
+  "www.foodandwine.com": [
+   402,
+   "inconclusive"
+  ],
+  "www.foodnetwork.com": [
+   200,
+   "response"
+  ],
+  "www.forksoverknives.com": [
+   200,
+   "response"
+  ],
+  "www.formula1.com": [
+   200,
+   "response"
+  ],
+  "www.fotor.com": [
+   200,
+   "response"
+  ],
+  "www.framer.com": [
+   200,
+   "response"
+  ],
+  "www.freecodecamp.org": [
+   200,
+   "response"
+  ],
+  "www.freelancer.com": [
+   200,
+   "response"
+  ],
+  "www.freshworks.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.frontiersin.org": [
+   200,
+   "response"
+  ],
+  "www.g2.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.gapminder.org": [
+   200,
+   "response"
+  ],
+  "www.gastronom.ru": [
+   200,
+   "response"
+  ],
+  "www.gatsbyjs.com": [
+   200,
+   "response"
+  ],
+  "www.gazeta.ru": [
+   200,
+   "response"
+  ],
+  "www.geogebra.org/calculator": [
+   200,
+   "response"
+  ],
+  "www.geographyrealm.com": [
+   200,
+   "response"
+  ],
+  "www.getabstract.com": [
+   200,
+   "response"
+  ],
+  "www.gettyimages.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.getyourguide.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.gigabyte.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.gimp.org": [
+   200,
+   "response"
+  ],
+  "www.gitbook.com": [
+   200,
+   "response"
+  ],
+  "www.gitkraken.com": [
+   200,
+   "response"
+  ],
+  "www.glassdoor.com": [
+   401,
+   "inconclusive"
+  ],
+  "www.goal.com": [
+   200,
+   "response"
+  ],
+  "www.goodreads.com": [
+   202,
+   "sparse"
+  ],
+  "www.gosuslugi.ru": [
+   null,
+   "TimeoutError"
+  ],
+  "www.gotomeeting.com": [
+   200,
+   "response"
+  ],
+  "www.grammarly.com": [
+   200,
+   "response"
+  ],
+  "www.gumlet.com": [
+   200,
+   "response"
+  ],
+  "www.gutenberg.org": [
+   200,
+   "response"
+  ],
+  "www.hackerearth.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.hackerrank.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.happyhues.co": [
+   200,
+   "response"
+  ],
+  "www.harpercollins.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.haskell.org": [
+   200,
+   "response"
+  ],
+  "www.hathitrust.org": [
+   403,
+   "inconclusive"
+  ],
+  "www.hoff.ru": [
+   401,
+   "inconclusive"
+  ],
+  "www.honor.com": [
+   200,
+   "response"
+  ],
+  "www.hostelworld.com": [
+   200,
+   "response"
+  ],
+  "www.hotels.com": [
+   null,
+   "Error"
+  ],
+  "www.howtopronounce.com": [
+   200,
+   "response"
+  ],
+  "www.hse.ru": [
+   200,
+   "response"
+  ],
+  "www.hubspot.com": [
+   200,
+   "response"
+  ],
+  "www.hulu.com": [
+   200,
+   "response"
+  ],
+  "www.iamcook.ru": [
+   200,
+   "response"
+  ],
+  "www.icloud.com": [
+   200,
+   "response"
+  ],
+  "www.iconarchive.com": [
+   200,
+   "response"
+  ],
+  "www.iconfinder.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.iguides.ru": [
+   200,
+   "response"
+  ],
+  "www.iheart.com": [
+   200,
+   "response"
+  ],
+  "www.iloveimg.com/ru": [
+   200,
+   "response"
+  ],
+  "www.ilovepdf.com/ru": [
+   200,
+   "response"
+  ],
+  "www.image-charts.com": [
+   200,
+   "response"
+  ],
+  "www.imgix.com": [
+   200,
+   "response"
+  ],
+  "www.indeed.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.intel.com": [
+   200,
+   "response"
+  ],
+  "www.intercom.com": [
+   200,
+   "response"
+  ],
+  "www.interfax.ru": [
+   200,
+   "response"
+  ],
+  "www.iphones.ru": [
+   200,
+   "response"
+  ],
+  "www.ivi.ru": [
+   200,
+   "response"
+  ],
+  "www.ixbt.com": [
+   200,
+   "response"
+  ],
+  "www.jal.co.jp": [
+   403,
+   "inconclusive"
+  ],
+  "www.jamieoliver.com": [
+   200,
+   "response"
+  ],
+  "www.jetbrains.com": [
+   200,
+   "response"
+  ],
+  "www.jotform.com": [
+   200,
+   "response"
+  ],
+  "www.jpl.nasa.gov": [
+   403,
+   "inconclusive"
+  ],
+  "www.jstor.org": [
+   200,
+   "challenge"
+  ],
+  "www.justonecookbook.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.justwatch.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.kaggle.com": [
+   200,
+   "response"
+  ],
+  "www.kant.ru": [
+   200,
+   "sparse"
+  ],
+  "www.kapwing.com": [
+   200,
+   "response"
+  ],
+  "www.kayak.com": [
+   200,
+   "response"
+  ],
+  "www.khanacademy.org": [
+   200,
+   "response"
+  ],
+  "www.khl.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.kingarthurbaking.com": [
+   200,
+   "response"
+  ],
+  "www.kingston.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.kinopoisk.ru": [
+   200,
+   "response"
+  ],
+  "www.klook.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.kobo.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.kolesa.ru": [
+   200,
+   "response"
+  ],
+  "www.kommersant.ru": [
+   200,
+   "response"
+  ],
+  "www.komoot.com": [
+   200,
+   "response"
+  ],
+  "www.koolinar.ru": [
+   503,
+   "inconclusive"
+  ],
+  "www.kpfu.ru": [
+   200,
+   "response"
+  ],
+  "www.kreml.ru": [
+   200,
+   "response"
+  ],
+  "www.labirint.ru": [
+   200,
+   "response"
+  ],
+  "www.laliga.com": [
+   200,
+   "response"
+  ],
+  "www.lamoda.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.larousse.fr": [
+   200,
+   "response"
+  ],
+  "www.latex-project.org": [
+   200,
+   "response"
+  ],
+  "www.lektorium.tv": [
+   200,
+   "response"
+  ],
+  "www.lenovo.com": [
+   200,
+   "response"
+  ],
+  "www.letu.ru": [
+   200,
+   "response"
+  ],
+  "www.lexilogos.com": [
+   200,
+   "response"
+  ],
+  "www.lg.com": [
+   200,
+   "response"
+  ],
+  "www.librarything.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.libreoffice.org": [
+   200,
+   "response"
+  ],
+  "www.lingq.com": [
+   200,
+   "response"
+  ],
+  "www.linkedin.com": [
+   200,
+   "response"
+  ],
+  "www.litres.ru": [
+   200,
+   "response"
+  ],
+  "www.livelib.ru": [
+   200,
+   "response"
+  ],
+  "www.livescience.com": [
+   200,
+   "response"
+  ],
+  "www.loc.gov": [
+   200,
+   "response"
+  ],
+  "www.logitech.com": [
+   200,
+   "response"
+  ],
+  "www.loom.com": [
+   200,
+   "response"
+  ],
+  "www.louvre.fr": [
+   200,
+   "response"
+  ],
+  "www.loveandlemons.com": [
+   200,
+   "response"
+  ],
+  "www.lua.org": [
+   200,
+   "response"
+  ],
+  "www.lufthansa.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.maangchi.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.macrumors.com": [
+   200,
+   "response"
+  ],
+  "www.mapillary.com": [
+   200,
+   "response"
+  ],
+  "www.maplesoft.com": [
+   200,
+   "response"
+  ],
+  "www.mariinsky.ru": [
+   200,
+   "response"
+  ],
+  "www.marthastewart.com": [
+   402,
+   "inconclusive"
+  ],
+  "www.mathplanet.com": [
+   200,
+   "response"
+  ],
+  "www.mathsisfun.com": [
+   200,
+   "response"
+  ],
+  "www.mathway.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.mathworks.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.maxidom.ru": [
+   200,
+   "response"
+  ],
+  "www.mdpi.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.mediatek.com": [
+   200,
+   "response"
+  ],
+  "www.meistertask.com": [
+   200,
+   "response"
+  ],
+  "www.memrise.com": [
+   200,
+   "response"
+  ],
+  "www.mendeley.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.mentimeter.com": [
+   200,
+   "response"
+  ],
+  "www.merriam-webster.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.meteoblue.com": [
+   200,
+   "response"
+  ],
+  "www.metmuseum.org": [
+   429,
+   "inconclusive"
+  ],
+  "www.metric-conversions.org": [
+   200,
+   "response"
+  ],
+  "www.mgimo.ru": [
+   200,
+   "TimeoutError"
+  ],
+  "www.mi.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.mindmeister.com": [
+   200,
+   "response"
+  ],
+  "www.mindomo.com": [
+   200,
+   "response"
+  ],
+  "www.mixcloud.com": [
+   200,
+   "response"
+  ],
+  "www.mlb.com": [
+   200,
+   "response"
+  ],
+  "www.moex.com": [
+   null,
+   "Error"
+  ],
+  "www.moma.org": [
+   403,
+   "inconclusive"
+  ],
+  "www.momondo.com": [
+   200,
+   "challenge"
+  ],
+  "www.mongodb.com": [
+   200,
+   "response"
+  ],
+  "www.mosmuseum.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.msi.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.msu.ru": [
+   200,
+   "sparse"
+  ],
+  "www.multitran.com": [
+   200,
+   "response"
+  ],
+  "www.musee-orsay.fr": [
+   403,
+   "inconclusive"
+  ],
+  "www.museum.ru": [
+   200,
+   "response"
+  ],
+  "www.mvideo.ru": [
+   200,
+   "response"
+  ],
+  "www.myfonts.com": [
+   200,
+   "response"
+  ],
+  "www.mysql.com": [
+   200,
+   "response"
+  ],
+  "www.nalog.gov.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.nasa.gov": [
+   200,
+   "response"
+  ],
+  "www.nationalgallery.org.uk": [
+   200,
+   "response"
+  ],
+  "www.nationalgeographic.com": [
+   200,
+   "response"
+  ],
+  "www.nba.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.netflix.com": [
+   200,
+   "response"
+  ],
+  "www.netgear.com": [
+   200,
+   "response"
+  ],
+  "www.netlify.com": [
+   200,
+   "response"
+  ],
+  "www.newscientist.com": [
+   200,
+   "response"
+  ],
+  "www.newyorker.com": [
+   200,
+   "response"
+  ],
+  "www.nfl.com": [
+   200,
+   "response"
+  ],
+  "www.nga.gov": [
+   403,
+   "inconclusive"
+  ],
+  "www.nhl.com": [
+   200,
+   "response"
+  ],
+  "www.nhm.ac.uk": [
+   403,
+   "inconclusive"
+  ],
+  "www.nix.ru": [
+   200,
+   "response"
+  ],
+  "www.nkj.ru": [
+   200,
+   "response"
+  ],
+  "www.noaa.gov": [
+   200,
+   "response"
+  ],
+  "www.nokia.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.notion.com": [
+   200,
+   "response"
+  ],
+  "www.npmjs.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.npr.org": [
+   200,
+   "response"
+  ],
+  "www.nvidia.com": [
+   200,
+   "response"
+  ],
+  "www.omio.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.omnicalculator.com": [
+   200,
+   "response"
+  ],
+  "www.onetwotrip.com": [
+   200,
+   "response"
+  ],
+  "www.onlyoffice.com": [
+   200,
+   "response"
+  ],
+  "www.openshot.org": [
+   200,
+   "response"
+  ],
+  "www.openstreetmap.org": [
+   200,
+   "response"
+  ],
+  "www.oppo.com": [
+   200,
+   "response"
+  ],
+  "www.overleaf.com": [
+   200,
+   "response"
+  ],
+  "www.ovhcloud.com": [
+   200,
+   "response"
+  ],
+  "www.oxfordlearnersdictionaries.com": [
+   200,
+   "response"
+  ],
+  "www.ozon.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.panasonic.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.papajohns.ru": [
+   200,
+   "response"
+  ],
+  "www.paramountplus.com": [
+   200,
+   "response"
+  ],
+  "www.paymoapp.com": [
+   200,
+   "response"
+  ],
+  "www.pdf2go.com": [
+   200,
+   "response"
+  ],
+  "www.pdfescape.com": [
+   200,
+   "response"
+  ],
+  "www.pdffiller.com": [
+   200,
+   "response"
+  ],
+  "www.peacocktv.com": [
+   200,
+   "response"
+  ],
+  "www.penguinrandomhouse.com": [
+   200,
+   "response"
+  ],
+  "www.peopleperhour.com": [
+   200,
+   "response"
+  ],
+  "www.perekrestok.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.perplexity.ai": [
+   403,
+   "inconclusive"
+  ],
+  "www.pexels.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.photopea.com": [
+   200,
+   "response"
+  ],
+  "www.photoroom.com": [
+   200,
+   "response"
+  ],
+  "www.php.net": [
+   200,
+   "response"
+  ],
+  "www.physicsclassroom.com": [
+   200,
+   "response"
+  ],
+  "www.picsart.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.pinterest.com": [
+   200,
+   "response"
+  ],
+  "www.pipedrive.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.pitch.com": [
+   200,
+   "response"
+  ],
+  "www.pixelcut.ai": [
+   200,
+   "response"
+  ],
+  "www.pleco.com": [
+   200,
+   "response"
+  ],
+  "www.pluralsight.com": [
+   200,
+   "response"
+  ],
+  "www.pobeda.aero": [
+   200,
+   "response"
+  ],
+  "www.podbean.com": [
+   200,
+   "response"
+  ],
+  "www.podrygka.ru": [
+   200,
+   "response"
+  ],
+  "www.poemhunter.com": [
+   200,
+   "response"
+  ],
+  "www.polarr.com": [
+   200,
+   "response"
+  ],
+  "www.pond5.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.pons.com": [
+   200,
+   "response"
+  ],
+  "www.popsci.com": [
+   200,
+   "response"
+  ],
+  "www.postgresql.org": [
+   200,
+   "response"
+  ],
+  "www.postman.com": [
+   200,
+   "response"
+  ],
+  "www.powerthesaurus.org": [
+   403,
+   "inconclusive"
+  ],
+  "www.powtoon.com": [
+   200,
+   "response"
+  ],
+  "www.premierleague.com": [
+   200,
+   "response"
+  ],
+  "www.primevideo.com": [
+   200,
+   "response"
+  ],
+  "www.producthunt.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.psbank.ru/personal/remote": [
+   null,
+   "Error"
+  ],
+  "www.pushkinmuseum.art": [
+   200,
+   "response"
+  ],
+  "www.pythonanywhere.com": [
+   200,
+   "response"
+  ],
+  "www.qantas.com": [
+   200,
+   "response"
+  ],
+  "www.qnap.com": [
+   200,
+   "response"
+  ],
+  "www.qualcomm.com": [
+   200,
+   "response"
+  ],
+  "www.quantamagazine.org": [
+   200,
+   "response"
+  ],
+  "www.radarbox.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.radio-browser.info": [
+   200,
+   "response"
+  ],
+  "www.radio.net": [
+   403,
+   "inconclusive"
+  ],
+  "www.radiorecord.ru": [
+   200,
+   "response"
+  ],
+  "www.radix-ui.com": [
+   200,
+   "response"
+  ],
+  "www.rae.es": [
+   403,
+   "inconclusive"
+  ],
+  "www.railway.ge": [
+   200,
+   "response"
+  ],
+  "www.rawpixel.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.razer.com": [
+   200,
+   "response"
+  ],
+  "www.rbc.ru": [
+   200,
+   "response"
+  ],
+  "www.realme.com": [
+   200,
+   "response"
+  ],
+  "www.recipetineats.com": [
+   200,
+   "response"
+  ],
+  "www.recraft.ai": [
+   200,
+   "response"
+  ],
+  "www.reddit.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.regard.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.rememberthemilk.com": [
+   200,
+   "response"
+  ],
+  "www.remove.bg/ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.renderforest.com": [
+   200,
+   "response"
+  ],
+  "www.rescuetime.com": [
+   200,
+   "response"
+  ],
+  "www.researchgate.net": [
+   403,
+   "inconclusive"
+  ],
+  "www.rhymezone.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.rijksmuseum.nl": [
+   200,
+   "response"
+  ],
+  "www.rome2rio.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.rottentomatoes.com": [
+   200,
+   "response"
+  ],
+  "www.royalroad.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.rshb.ru/natural/dbo/mbank": [
+   null,
+   "Error"
+  ],
+  "www.rsl.ru": [
+   200,
+   "response"
+  ],
+  "www.ruby-lang.org": [
+   200,
+   "response"
+  ],
+  "www.rudn.ru": [
+   200,
+   "response"
+  ],
+  "www.russianfood.com": [
+   200,
+   "response"
+  ],
+  "www.ruttl.com": [
+   200,
+   "response"
+  ],
+  "www.ryanair.com": [
+   200,
+   "response"
+  ],
+  "www.s7.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.sagemath.org": [
+   200,
+   "response"
+  ],
+  "www.salesforce.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.samsung.com": [
+   200,
+   "response"
+  ],
+  "www.say7.info": [
+   200,
+   "response"
+  ],
+  "www.sciencealert.com": [
+   200,
+   "response"
+  ],
+  "www.sciencedaily.com": [
+   200,
+   "response"
+  ],
+  "www.sciencedirect.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.scientificamerican.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.scribd.com": [
+   200,
+   "challenge"
+  ],
+  "www.seat61.com": [
+   200,
+   "response"
+  ],
+  "www.sejda.com": [
+   200,
+   "response"
+  ],
+  "www.semanticscholar.org": [
+   200,
+   "response"
+  ],
+  "www.seriouseats.com": [
+   402,
+   "inconclusive"
+  ],
+  "www.shazam.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.shortcut.com": [
+   200,
+   "response"
+  ],
+  "www.shortform.com": [
+   200,
+   "response"
+  ],
+  "www.shutterstock.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.sima-land.ru": [
+   200,
+   "response"
+  ],
+  "www.simonandschuster.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.simplyrecipes.com": [
+   402,
+   "inconclusive"
+  ],
+  "www.sketch.com": [
+   200,
+   "response"
+  ],
+  "www.sketchup.com": [
+   200,
+   "response"
+  ],
+  "www.skillshare.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.skoltech.ru": [
+   200,
+   "response"
+  ],
+  "www.skyscanner.net": [
+   200,
+   "response"
+  ],
+  "www.skysports.com": [
+   200,
+   "response"
+  ],
+  "www.slideshare.net": [
+   200,
+   "challenge"
+  ],
+  "www.slido.com": [
+   200,
+   "response"
+  ],
+  "www.smartsheet.com": [
+   200,
+   "response"
+  ],
+  "www.smashingmagazine.com": [
+   200,
+   "response"
+  ],
+  "www.sofascore.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.solidjs.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.sololearn.com": [
+   200,
+   "response"
+  ],
+  "www.sony.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.soundtrap.com": [
+   200,
+   "response"
+  ],
+  "www.space.com": [
+   200,
+   "response"
+  ],
+  "www.spacex.com": [
+   200,
+   "response"
+  ],
+  "www.spanishdict.com": [
+   200,
+   "response"
+  ],
+  "www.spbstu.ru": [
+   200,
+   "response"
+  ],
+  "www.spbu.ru": [
+   null,
+   "TimeoutError"
+  ],
+  "www.speedtest.net": [
+   200,
+   "response"
+  ],
+  "www.sport-express.ru": [
+   200,
+   "response"
+  ],
+  "www.sportmaster.ru": [
+   401,
+   "inconclusive"
+  ],
+  "www.sports.ru": [
+   200,
+   "response"
+  ],
+  "www.spreaker.com": [
+   200,
+   "response"
+  ],
+  "www.sqlite.org": [
+   200,
+   "response"
+  ],
+  "www.squarespace.com": [
+   200,
+   "response"
+  ],
+  "www.statista.com": [
+   200,
+   "response"
+  ],
+  "www.steelseries.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.stocksy.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.storyblocks.com": [
+   200,
+   "response"
+  ],
+  "www.strava.com": [
+   200,
+   "response"
+  ],
+  "www.surveymonkey.com": [
+   200,
+   "response"
+  ],
+  "www.svgrepo.com": [
+   200,
+   "response"
+  ],
+  "www.symbolab.com": [
+   200,
+   "response"
+  ],
+  "www.synology.com": [
+   200,
+   "response"
+  ],
+  "www.taskade.com": [
+   200,
+   "response"
+  ],
+  "www.tate.org.uk": [
+   200,
+   "response"
+  ],
+  "www.tbank.ru": [
+   null,
+   "Error"
+  ],
+  "www.teamcamp.app": [
+   200,
+   "response"
+  ],
+  "www.teamwork.com": [
+   200,
+   "response"
+  ],
+  "www.techinsider.ru": [
+   200,
+   "response"
+  ],
+  "www.ted.com": [
+   200,
+   "response"
+  ],
+  "www.tennis.com": [
+   200,
+   "response"
+  ],
+  "www.tensorflow.org": [
+   200,
+   "response"
+  ],
+  "www.theguardian.com": [
+   200,
+   "response"
+  ],
+  "www.thekitchn.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.theodinproject.com": [
+   200,
+   "response"
+  ],
+  "www.theparisreview.org": [
+   403,
+   "inconclusive"
+  ],
+  "www.thepioneerwoman.com": [
+   200,
+   "response"
+  ],
+  "www.thesaurus.com": [
+   200,
+   "response"
+  ],
+  "www.thetrainline.com": [
+   200,
+   "response"
+  ],
+  "www.thetvdb.com": [
+   200,
+   "response"
+  ],
+  "www.theverge.com": [
+   200,
+   "response"
+  ],
+  "www.ticketland.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.tidal.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.timeanddate.com": [
+   200,
+   "response"
+  ],
+  "www.tinkercad.com": [
+   200,
+   "response"
+  ],
+  "www.tldraw.com": [
+   200,
+   "response"
+  ],
+  "www.toggl.com": [
+   200,
+   "response"
+  ],
+  "www.tomshardware.com": [
+   200,
+   "response"
+  ],
+  "www.toptal.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.tp-link.com": [
+   200,
+   "response"
+  ],
+  "www.transfermarkt.com": [
+   202,
+   "response"
+  ],
+  "www.tretyakovgallery.ru": [
+   200,
+   "response"
+  ],
+  "www.tripadvisor.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.tripit.com": [
+   200,
+   "response"
+  ],
+  "www.trivago.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.trustpilot.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.turkishairlines.com": [
+   null,
+   "Error"
+  ],
+  "www.tutu.ru": [
+   200,
+   "response"
+  ],
+  "www.tvtime.com": [
+   200,
+   "response"
+  ],
+  "www.twicpics.com": [
+   200,
+   "response"
+  ],
+  "www.typeform.com": [
+   200,
+   "response"
+  ],
+  "www.typescriptlang.org": [
+   200,
+   "response"
+  ],
+  "www.typewolf.com": [
+   200,
+   "response"
+  ],
+  "www.udacity.com": [
+   200,
+   "response"
+  ],
+  "www.udemy.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.uefa.com": [
+   200,
+   "response"
+  ],
+  "www.unitconverters.net": [
+   200,
+   "response"
+  ],
+  "www.ups.com": [
+   null,
+   "Error"
+  ],
+  "www.uralairlines.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.usgs.gov": [
+   403,
+   "inconclusive"
+  ],
+  "www.usps.com": [
+   200,
+   "response"
+  ],
+  "www.utair.ru": [
+   200,
+   "response"
+  ],
+  "www.vam.ac.uk": [
+   200,
+   "response"
+  ],
+  "www.vangoghmuseum.nl": [
+   200,
+   "response"
+  ],
+  "www.vecteezy.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.vedomosti.ru": [
+   200,
+   "response"
+  ],
+  "www.veed.io": [
+   200,
+   "response"
+  ],
+  "www.vesselfinder.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.viator.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.videolan.org": [
+   200,
+   "response"
+  ],
+  "www.videoscribe.co": [
+   200,
+   "response"
+  ],
+  "www.videvo.net": [
+   403,
+   "inconclusive"
+  ],
+  "www.vnukovo.ru": [
+   200,
+   "TimeoutError"
+  ],
+  "www.vseinstrumenti.ru": [
+   403,
+   "inconclusive"
+  ],
+  "www.w3schools.com": [
+   200,
+   "response"
+  ],
+  "www.wattpad.com": [
+   200,
+   "response"
+  ],
+  "www.waze.com": [
+   200,
+   "response"
+  ],
+  "www.webex.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.weblio.jp": [
+   200,
+   "response"
+  ],
+  "www.weebly.com": [
+   200,
+   "response"
+  ],
+  "www.westerndigital.com": [
+   200,
+   "response"
+  ],
+  "www.when2meet.com": [
+   200,
+   "response"
+  ],
+  "www.wikiloc.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.wikiquote.org": [
+   200,
+   "response"
+  ],
+  "www.wikiversity.org": [
+   200,
+   "response"
+  ],
+  "www.wildberries.ru": [
+   498,
+   "inconclusive"
+  ],
+  "www.windmill.dev": [
+   200,
+   "response"
+  ],
+  "www.windy.com": [
+   200,
+   "response"
+  ],
+  "www.wired.com": [
+   200,
+   "response"
+  ],
+  "www.wix.com": [
+   200,
+   "response"
+  ],
+  "www.wolfram.com": [
+   200,
+   "response"
+  ],
+  "www.wolframalpha.com": [
+   200,
+   "response"
+  ],
+  "www.wolframcloud.com": [
+   200,
+   "response"
+  ],
+  "www.wordreference.com": [
+   403,
+   "inconclusive"
+  ],
+  "www.worldcat.org": [
+   200,
+   "response"
+  ],
+  "www.worldometers.info": [
+   200,
+   "response"
+  ],
+  "www.worldtimebuddy.com": [
+   200,
+   "response"
+  ],
+  "www.wrike.com": [
+   200,
+   "response"
+  ],
+  "www.wtatennis.com": [
+   200,
+   "response"
+  ],
+  "www.wunderground.com": [
+   200,
+   "response"
+  ],
+  "www.xcom-shop.ru": [
+   200,
+   "response"
+  ],
+  "www.xodo.com": [
+   200,
+   "response"
+  ],
+  "www.ycombinator.com": [
+   200,
+   "response"
+  ],
+  "www.youtube.com": [
+   200,
+   "response"
+  ],
+  "www.yr.no": [
+   200,
+   "response"
+  ],
+  "www.zamzar.com": [
+   200,
+   "response"
+  ],
+  "www.zendesk.com": [
+   200,
+   "response"
+  ],
+  "www.zoho.com": [
+   200,
+   "response"
+  ],
+  "www.zotero.org": [
+   200,
+   "response"
+  ],
+  "www.zr.ru": [
+   200,
+   "response"
+  ],
+  "yandex.ru/internet": [
+   200,
+   "response"
+  ],
+  "yandex.ru/maps": [
+   429,
+   "inconclusive"
+  ],
+  "yandex.ru/pogoda": [
+   200,
+   "response"
+  ],
+  "youglish.com": [
+   200,
+   "response"
+  ],
+  "youla.ru": [
+   200,
+   "response"
+  ],
+  "zeplin.io": [
+   200,
+   "response"
+  ],
+  "zoom.us": [
+   200,
+   "response"
+  ],
+  "zube.io": [
+   200,
+   "response"
+  ],
+  "zulip.com": [
+   200,
+   "response"
+  ],
+  "zvuk.com": [
+   200,
+   "response"
+  ]
+ }
+}

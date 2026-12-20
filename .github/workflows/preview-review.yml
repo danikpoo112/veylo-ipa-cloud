@@ -1,10 +1,6 @@
 name: Review mobile previews
 on:
   workflow_dispatch:
-  pull_request:
-    types: [opened]
-    branches: [main]
-    paths: ['scripts/capture_previews.py']
 permissions:
   contents: read
 jobs:

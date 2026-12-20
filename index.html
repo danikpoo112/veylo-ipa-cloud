@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="VEYLO Store — каталог веб-приложений для iPhone.">
+<link rel="canonical" href="https://danikpoo112.github.io/veylo-ipa-cloud/">
+<meta property="og:title" content="VEYLO · Каталог веб-сервисов">
+<meta property="og:description" content="1 000 сайтов для работы, учёбы и отдыха. Найдите сервис по задаче или соберите свою подборку.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://danikpoo112.github.io/veylo-ipa-cloud/veylo-512.png">
 <link rel="manifest" href="./app.webmanifest">
 <link rel="apple-touch-icon" href="./veylo-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1121,6 +1126,70 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  #guideScene[data-step="1"] #phoneMock{transform:translateY(-5px)}
 }
 
+/* VEYLO 4 */
+:root{--accent4:#006850;--wash4:#def6ec;--sheet4:#fff}
+.dark{--accent4:#8ce4c5;--wash4:#193933;--sheet4:#181b20;--soft:#22272d;--line:#343c40;background:#101316}
+.hero.welcome{background:radial-gradient(ellipse at 98% -10%,#ffe8a5 0,transparent 46%),linear-gradient(115deg,#eefaf5,#bbf0de);border:1px solid #17846619;box-shadow:inset 0 1px 0 #ffffff65,0 12px 30px -20px #00685044}
+.dark .hero.welcome{background:radial-gradient(ellipse at 100% 0,#475d41,transparent 54%),linear-gradient(120deg,#162d2b,#17453a)}
+#intro h1{letter-spacing:-.052em}
+#shortcuts #openMap{color:var(--accent4);background:var(--wash4)}
+#showcase .promo{box-shadow:inset 0 1px 1px #ffffff38,inset 0 -36px 64px -40px #131c3435}
+#showcase #feature{background:radial-gradient(ellipse at 92% 23%,#35b1b8,transparent 55%),linear-gradient(128deg,#102632,#105758)}
+nav[aria-label]{width:min(calc(100% - 14px),590px);border-radius:26px;bottom:max(7px,env(safe-area-inset-bottom));padding:7px 4px;box-shadow:0 6px 22px #0728261c,0 0 0 1px #567a6e17;background:#fffffff5}
+.dark nav[aria-label]{background:#1b2226f5;border-color:#404849}
+nav[aria-label]::before{background:var(--wash4);border-radius:20px;top:6px}
+nav[aria-label] [aria-pressed=true],.dark nav[aria-label] [aria-pressed=true]{color:var(--accent4)}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#goalForm .options4{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0}
+#goalForm .options4 label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;letter-spacing:normal;font-weight:550}
+.options4 input{width:18px;height:18px;accent-color:var(--accent4)}
+#compare4,#follow4[aria-pressed=true]{background:var(--wash4);color:var(--accent4)}
+#compare4{margin-top:12px}
+#usage4,#week4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:16px 0 8px}
+#usage4 div,#week4 span{display:grid;gap:5px;text-align:center;border-radius:17px;padding:14px 0;background:var(--soft);font-size:12px}
+#usage4 b{font-size:24px;color:var(--accent4)}
+#week4{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#week4 span{border-radius:12px;font-size:11px;overflow-wrap:anywhere}
+.weekPanel{margin:12px 0;padding:14px;background:var(--sheet4);border:1px solid var(--line);border-radius:20px}
+.weekPanel summary{cursor:pointer;font-weight:650}
+.weekPanel p,#signalModal p,.mapRow small,#usageNote{font-size:13px;color:var(--muted);line-height:1.45}
+[data-flag=green]{--flag:#12966e}
+[data-flag=red]{--flag:#eb6648}
+[data-flag=gray]{--flag:#969da7}
+#week4 span:before,.mapRow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--flag);justify-self:center}
+#signalModal #status4{background:var(--wash4);color:var(--accent4);padding:16px;font-weight:650;border-radius:18px}
+#mapQuery,#mapMode,.cover4 select{max-width:100%;min-width:0;flex:1 1 124px;padding:10px;border-radius:15px;min-height:44px;font-size:15px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.mapRow{display:grid;width:100%;grid-template-columns:10px 1fr 1fr;gap:10px;align-items:center;text-align:left;border-bottom:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}
+.mapRow>small{text-align:right}
+.mapRow span{display:grid;gap:4px}
+.cover4,#pinnedGroup{--a:#0e4744;--b:#1a8970;background:radial-gradient(circle at 89% -68%,#ffffff4f 30%,transparent 31%),linear-gradient(110deg,var(--a),var(--b));border-radius:23px;padding:20px;color:white;margin:10px 0 16px}
+.cover4{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;overflow-wrap:anywhere}
+.cover4 select{flex:0 1 132px}
+:is(.cover4,#pinnedGroup)[data-color="1"]{--a:#863952;--b:#b24c25}
+:is(.cover4,#pinnedGroup)[data-color="2"]{--a:#4a3275;--b:#8463b1}
+:is(.cover4,#pinnedGroup)[data-color="3"]{--a:#1c3966;--b:#1a7398}
+:is(.cover4,#pinnedGroup)[data-color="4"]{--a:#1c1c24;--b:#525260}
+#pinnedGroup .railHead :is(h2,button){color:white}
+#pinnedGroup .strip button{background:var(--sheet4);color:var(--ink)}
+#newsFilters{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes v4enter{from{transform:translateY(7px);opacity:.55}to{transform:none;opacity:1}}
+ html:not(.calm) :is(#signalModal.open .modal-box,#week4 span,.cover4,#goalCards .matchCard,#layoutPrefs[open]){animation:v4enter .27s ease-out backwards}
+ html:not(.calm) #showcase .promo .cta{transition:transform .32s ease}
+ html:not(.calm) #showcase .promo.featured .cta{transform:translateX(4px)}
+ html:not(.calm) nav button svg{transition:transform .27s cubic-bezier(.2,.8,.25,1.3)}
+ html:not(.calm) nav [aria-pressed=true] svg{transform:translateY(-1px) scale(1.09)}
+ html:not(.calm) :is(.mapRow,.matchCard,.row,.related){transition:background-color .2s,transform .2s}
+ html:not(.calm) :is(.mapRow,.matchCard,.row,.related):active{transform:scale(.982)}
+}
+@media(hover:hover){.mapRow:hover,.row:hover,.matchCard:hover{background:var(--wash4)}}
+.mapRow .mapTrack{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px;max-width:145px}
+.mapTrack i{height:6px;border-radius:4px;background:var(--flag)}
+.mapTrack i[data-flag=gray]{opacity:.35}
+#signalModal #status4{line-height:1.55}
+#mapQuery{font-size:16px}
+#list4 .strip{display:flex;gap:12px;overflow-x:auto}
+#list4 .strip button{display:grid;justify-items:center;gap:8px;min-width:80px;font-size:13px;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="./store-icons.css">
 <link rel="stylesheet" href="./store-marks.css">
@@ -1282,12 +1351,12 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  </div>
 </section>
 <p id="voiceNote" role="status"></p><div id="hints" aria-label="Подсказки" hidden></div>
-<section id="taskShelf" hidden aria-labelledby="taskTitle"><form id="goalForm"><label for="goalText">VEYLO AI · Подбор по задаче</label><p>Локальный поиск по описаниям и примерам. Запрос остаётся на устройстве.</p><textarea id="goalText" required maxlength="200" rows="2" placeholder="Например, уменьшить размер фото для отправки"></textarea><div><button class="btn" type="submit">Подобрать</button><button type="button" id="goalDemo">Пример с фото</button></div><p id="goalStatus" role="status"></p><span id="modelTag"></span><div id="goalCards"></div></form><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Чем заменить YouTube?</button><button>Как сделать презентацию?</button></div></section>
+<section id="taskShelf" hidden aria-labelledby="taskTitle"><form id="goalForm"><label for="goalText">VEYLO AI · Подбор по задаче</label><p>Локальный поиск по описаниям и примерам. Запрос остаётся на устройстве.</p><textarea id="goalText" required maxlength="200" rows="2" placeholder="Например, уменьшить размер фото для отправки"></textarea><div class="options4"><label><input id="free4" type="checkbox"> Есть бесплатный доступ</label><label><input type="checkbox" id="ru4"> Сначала без VPN</label></div><div><button class="btn" type="submit">Подобрать</button><button type="button" id="goalDemo">Пример с фото</button></div><p id="goalStatus" role="status"></p><span id="modelTag"></span><div id="goalCards"></div><button hidden class="chip" id="compare4" type="button">Сравнить результаты</button></form><h2 id="taskTitle">Что хотите сделать?</h2><div id="ideas"></div><div id="phraseBar" aria-label="Примеры запросов"><button>Хочу обработать фотографию</button><button>Нужен бесплатный аналог Photoshop</button><button>Чем заменить YouTube?</button><button>Как сделать презентацию?</button></div></section>
 <section id="newsPage" hidden aria-label="Новости VEYLO">
  <button id="backToFeed" hidden>‹ Все новости</button>
  <div id="newsFilters" role="group" aria-label="Фильтр новостей">
   <button data-feed="all">Все</button><button data-feed="apps">Сервисы</button><button data-feed="saved">Избранное</button><button data-feed="veylo">VEYLO</button><button data-feed="new">Каталог</button>
-  <button data-feed="personal">Для вас</button><button data-feed="unread">Новые</button><button data-feed="pins">Сохранено</button>
+  <button data-feed="following">Подписки</button><button data-feed="personal">Для вас</button><button data-feed="unread">Новые</button><button data-feed="pins">Сохранено</button>
  </div>
  <p id="saveHint"></p>
  <div id="newsToolbar"><span id="newsCount" role="status"></span><button id="refreshNews">Обновить</button></div>
@@ -1298,10 +1367,10 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 </section>
 <section class="catalog" id="catalog" aria-label="Приложения">
  <div id="personalBar"><span>МОЯ ГЛАВНАЯ</span><button id="layoutOpen">Настроить ＋</button></div>
-<details id="layoutPrefs"><summary>Закрыть настройки</summary><p>Выберите разделы и закрепите коллекцию из избранного. Настройки сохранятся на этом устройстве.</p><div id="blockChoices"></div><label for="pinCollection">Коллекция под поиском</label><select id="pinCollection"></select><button id="resetLayout">Вернуть стандартный вид</button></details>
+<details id="layoutPrefs"><summary>Закрыть настройки</summary><p>Выберите разделы и закрепите коллекцию из избранного. Для переноса на другое устройство сохраните настройки в профиле.</p><div id="blockChoices"></div><label for="pinCollection">Коллекция под поиском</label><select id="pinCollection"></select><button id="resetLayout">Вернуть стандартный вид</button></details>
 <section id="pinnedGroup" hidden><div class="railHead"><h2 id="pinnedTitle"></h2><button id="pinnedOpen">Открыть →</button></div><div class="strip" id="pinnedStrip"></div></section>
 <div id="shortcuts">
- <button id="askNow">✦ Подобрать</button><button data-list="Топ недели">Топ недели</button>
+ <button id="askNow">✦ Подобрать</button><button id="openMap">◉ Карта сбоев</button><button id="openSets">Подборки людей</button><button data-list="Топ недели">Топ недели</button>
  <button data-list="Для вас">Для вас</button>
  <button data-list="Работает без VPN">Без VPN</button>
  <button id="setup">Установить VEYLO</button>
@@ -1439,6 +1508,14 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 <div class="modal" id="sectionModal" role="dialog" aria-modal="true" aria-label="Все разделы"><div class="modal-box">
 <div class="modal-head"><h3>Все разделы</h3><button data-close="sectionModal" class="close" aria-label="Закрыть разделы">×</button></div>
 <input type="search" id="findSection" placeholder="Категория, тема или сайт" aria-label="Найти раздел"><p id="noSection" hidden>Разделов не найдено</p><div id="allSections"></div></div></div>
+<div class="modal" id="setsModal" role="dialog" aria-modal="true" aria-label="Подборки людей"><div class="modal-box">
+<div class="modal-head"><h3>Подборки людей</h3><button data-close="setsModal" class="close" aria-label="Закрыть">×</button></div>
+<p class="muted">Последние 50 публикаций. Ваши списки идут первыми. Изменения в личных папках остаются приватными.</p>
+<div id="list4" role="status"></div></div></div><div class="modal" id="signalModal" role="dialog" aria-modal="true" aria-label="Карта сбоев"><div class="modal-box">
+<div class="modal-head"><h3>Карта сбоев</h3><button data-close="signalModal" class="close" aria-label="Закрыть">×</button></div>
+<p id="status4" role="status"></p><p class="muted">Сводка по сервисам за 7 дней. Красным отмечены проблемы сегодня, зелёным — доступ без VPN по данным VEYLO, серым — остальные сигналы. Полоски показывают историю от прошлых дней к сегодняшнему. Зелёная полоска — ответ узла, красная — сбой, серая — нет данных.</p>
+<div class="toolRow"><input type="search" id="mapQuery" aria-label="Найти на карте" placeholder="Поиск"><select id="mapMode" aria-label="Фильтр карты"><option value="all">Все сигналы</option><option value="issues">Проблемы</option><option value="saved">Избранное</option></select></div>
+<div id="map4"></div></div></div>
 <div class="modal" id="publicModal" role="dialog" aria-modal="true" aria-label="Подборка"><div class="modal-box">
 <div class="modal-head"><h3>Подборка по ссылке</h3><button data-close="publicModal" class="close" aria-label="Закрыть">×</button></div>
 <button id="saveList" class="btn">Добавить в избранное</button><div id="publicItems"></div></div></div>
@@ -1476,10 +1553,10 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
 <div id="identityText"><div id="accountEmail"></div><p>Аккаунт VEYLO</p></div>
 <div id="portrait"><label>Выбрать фото<input type="file" id="avatarFile" accept="image/*"></label><button class="chip" type="button" id="clearAvatar" hidden>Удалить фото</button></div></div>
  <div class="toolRow"><button class="chip" id="profileLayout">Моя главная</button><button class="chip" id="manageCollections">Мои коллекции</button></div>
-<div id="pushBox"><b>Push-уведомления</b><p id="pushStatus" role="status"></p><button id="pushChoice" type="button" class="btn secondary">Включить Push</button></div>
+<div id="usage4"></div><p class="muted" id="usageNote"></p><div id="pushBox"><b>Push-уведомления</b><p id="pushStatus" role="status"></p><button id="pushChoice" type="button" class="btn secondary">Включить Push</button></div>
 <div id="accountShelf"><button id="profileCount" type="button"></button><p id="profileNote" class="muted"></p>
  <button class="btn secondary" id="importSaved" hidden>Скопировать закладки гостя в аккаунт</button></div>
-<p class="muted">Сохраните аватар, текущую тему и настройку уведомлений для других устройств.</p>
+<p class="muted">Кнопка ниже сохранит в аккаунте аватар, тему, настройку уведомлений, интересы, главную, подписки на новости и обложки. История остаётся на устройстве.</p>
 <div class="toolRow"><button class="chip" id="syncPrefs" type="button">Сохранить настройки</button><button class="chip" type="button" id="retryPrefs">Загрузить из аккаунта</button></div><p role="status" id="prefsNote"></p>
  <button id="studioOpen" hidden class="btn">Управление VEYLO</button><button id="inbox" class="btn secondary" hidden>Заявки и модерация</button>
  <button class="btn secondary hidden" id="adminOpen">Архив IPA</button>
@@ -1536,7 +1613,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  const slugify=value=>String(value||'').toLowerCase().trim().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const supa=window.supabase?.createClient&&cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
  let session=null,adminRole=null,authMode='login',recoveryUser=null;
- function showModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
+ function showModal(id){if(id==='authModal'&&typeof profile4==='function')profile4();$(id).classList.add('open');document.body.style.overflow='hidden'}
  function closeModal(id){
  if(id==='detailModal'){
   cardTrail.length=0;
@@ -1551,7 +1628,7 @@ nav [data-tab=news].hasUpdates::after{content:'';position:absolute;top:3px;left:
  function status(el,message,type=''){el.textContent=message;el.className='form-status'+(type?' '+type:'')}
  async function refreshSession(){if(!supa)return;const {data}=await supa.auth.getSession();session=data.session;await updateAccountUI()}
  async function updateAccountUI(){
-  selectOwner();
+  selectOwner();profile4();
   $('accountOpen').textContent=session?'Аккаунт':'Войти';
   const recovering=!!recoveryUser;
   $('recoveryForm').classList.toggle('hidden',!recovering);
@@ -3218,6 +3295,7 @@ function syncUI(detailOnly=false){
 function selectOwner(){
  const id=session?.user.id||null;
  if(id===owner)return;
+ if($('setsModal').classList.contains('open'))closeModal('setsModal');
  pageToken++;
  if($('studioModal').classList.contains('open'))closeModal('studioModal');
  if($('businessModal').classList.contains('open'))closeModal('businessModal');
@@ -3624,6 +3702,196 @@ async function studio(task,payload={}){
  return data;
 }
 function countView(path){studio('view',{path}).catch(()=>{})}
+let digest4={days:[],releases:[]},prefRev=null;
+function follows(){return readingSet('follows')}
+function followCard(a){
+ const b=$('follow4');
+ const refresh=()=>{
+  const on=follows().has(a.path);
+  b.textContent=on?'✓ В подписках':'＋ Подписаться на новости';
+  b.setAttribute('aria-pressed',String(on));
+ };
+ b.onclick=()=>{
+  const list=follows();
+  if(list.has(a.path))list.delete(a.path);
+  else if(list.size>=100)return alert('Уже выбрано 100 сервисов.');
+  else list.add(a.path);
+  remember(readingKey('follows'),JSON.stringify([...list]));
+  refresh();paintInbox();
+ };
+ refresh();
+}
+function coverMap(){
+ try{return new Map(JSON.parse(local(readingKey('covers'))||'[]'))}catch{return new Map()}
+}
+const palettes=['Мята','Закат','Сирень','Океан','Графит'];
+function coverFor(name){
+ const n=coverMap().get(name);
+ return Number.isInteger(n)&&n>=0&&n<palettes.length?n:0;
+}
+function folderCover(f,bar){
+ const box=newsNode('div','cover4');
+ const select=newsNode('select','');
+ select.setAttribute('aria-label','Обложка коллекции');
+ palettes.forEach((v,i)=>select.add(new Option(v,''+i)));
+ select.value=String(coverFor(f.name));
+ const paint=()=>{box.dataset.color=select.value};
+ select.onchange=()=>{
+  const map=coverMap();map.set(f.name,+select.value);
+  remember(readingKey('covers'),JSON.stringify([...map]));paint();paintPinned();
+ };
+ paint();box.append(newsNode('strong','',f.name),select);bar.before(box);box.id='folderCover4';
+}
+function profile4(){
+ const box=$('usage4');
+ box.replaceChildren();
+ const seen=recent(),cats=new Map();
+ for(const path of seen){
+  const c=database.get(path)?.category;
+  if(c)cats.set(c,(cats.get(c)||0)+1);
+ }
+ for(const [title,count] of [['Недавние',seen.length],['Подписки',follows().size],['Папки',folders.length]]){
+  const el=newsNode('div','');el.append(newsNode('b','',count),newsNode('span','',title));box.append(el);
+ }
+ const top=[...cats].sort((a,b)=>b[1]-a[1])[0];
+ $('usageNote').textContent=top?'Чаще всего — '+top[0]+' · '+top[1]+' из '+seen.length+' последних разных сайтов на устройстве.':'Статистика основана на последних 30 разных сайтах на этом устройстве.';
+}
+function prefs4(){
+ return {layout:layout(),covers:[...coverMap()],interests:[...selectedInterests()],following:[...follows()]};
+}
+async function cloud4(ver,save=false,force=false){
+ const uid=owner;
+ if(!uid||ver!==preferencesVersion||!supa?.rpc)return;
+ if(save&&prefRev===null)throw Error('reload');
+ const {data,error}=await supa.rpc('store_settings4',save?{payload:prefs4(),expected:prefRev}:{});
+ if(uid!==owner||ver!==preferencesVersion)return;
+ if(error||!Number.isInteger(data?.rev))throw Error('reload');
+ prefRev=data.rev;
+ const p=data.prefs;
+ const key=readingKey('settingsRevision');
+ if(save)remember(key,String(data.rev));
+ if(!save&&p&&(force||local(key)!==String(data.rev))){
+  remember(key,String(data.rev));
+  const clean={};
+  for(const key of ['trends','mix','gallery','editorShelf','frontNews'])if(typeof p.layout?.[key]==='boolean')clean[key]=p.layout[key];
+  if(typeof p.layout?.pin==='string')clean.pin=p.layout.pin.slice(0,120);
+  const list=x=>Array.isArray(x)?x:[];
+  remember(homeKey(),JSON.stringify(clean));
+  remember(readingKey('covers'),JSON.stringify(list(p.covers).filter(v=>Array.isArray(v)&&typeof v[0]==='string'&&Number.isInteger(v[1]))));
+  remember(interestKey(),JSON.stringify(list(p.interests).filter(x=>interests.includes(x))));
+  remember(readingKey('follows'),JSON.stringify(list(p.following).filter(checkedPath).slice(0,100)));
+  updateLayout();profile4();renderApps();paintInbox();
+ }
+}
+async function releases4(){
+ if(!supa?.rpc)return [];
+ try{
+  const {data,error}=await Promise.race([supa.rpc('store_digest4'),new Promise(resolve=>setTimeout(()=>resolve({error:true}),3500))]);
+  if(error||!Array.isArray(data?.days)||!Array.isArray(data.releases))return [];
+  digest4=data;
+  if($('signalModal').classList.contains('open'))report4();
+  const posts=[];
+  for(const r of data.releases){
+   const app=database.get(r.path);
+   if(!app||app.hidden||!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/tag\/[\w.+-]+$/.test(r.url)||!Number.isFinite(Date.parse(r.released)))continue;
+   const d=new Date(Date.parse(r.released)+10800000).toISOString().slice(0,10);
+   const item={app:r.path,title:app.name+' · '+r.version,date:d,url:r.url,body:'В официальном репозитории опубликована версия '+r.version+'. Список изменений и инструкции по обновлению доступны по ссылке «Источник».',release:true};
+   if(validArticle(item))posts.push(item);
+  }
+  return posts;
+ }catch{return []}
+}
+function report4(){
+ const box=$('map4');box.replaceChildren();
+ const rows=services.filter(a=>!a.hidden);
+ const issues4=rows.filter(a=>problems?.[a.path]>=2||ruCheck(a)===false);
+ const days=pulse?.incidents||[],votes=stats?.rf||{};
+ const historical=new Set([...days.map(d=>d.path),...digest4.days.map(d=>d[0])]);
+ const list=rows.filter(a=>issues4.includes(a)||votes[a.path]?.[1]||ruCheck(a)!==null||historical.has(a.path));
+ $('status4').textContent=(problems==null?'Сводка сбоев недоступна':'Сигналы о проблемах сегодня · '+issues4.length)+' · '+(rows.some(a=>ruCheck(a)!==null)?'Сайтов с замером из РФ — '+rows.filter(a=>ruCheck(a)!==null).length:'Нет свежих замеров из РФ');
+ const q=normSearch($('mapQuery').value);
+ const mode=$('mapMode').value;
+ const filtered=list.filter(a=>(mode==='all'||(mode==='issues'?issues4.includes(a):saved.has(a.path)))&&normSearch(a.name+' '+a.path+' '+a.category).includes(q));
+ filtered.sort((a,b)=>Number(issues4.includes(b))-Number(issues4.includes(a))||a.name.localeCompare(b.name,'ru'));
+ for(const a of filtered){
+  const b=newsNode('button','mapRow');b.dataset.app=a.path;
+  const hit=issues4.includes(a);
+  b.dataset.flag=hit?'red':withoutVPN(a)?'green':'gray';
+  const details=newsNode('span','');
+  details.append(newsNode('b','',a.name),newsNode('small','',hit?'Есть сообщения о проблемах':region(a)));
+  const track=newsNode('span','mapTrack');
+  for(let i=6;i>=0;i--){
+   const day=new Date((localDay()-i)*86400000).toISOString().slice(0,10);
+   const sample=digest4.days.find(d=>d[0]===a.path&&d[1]===day);
+   const incident=days.some(d=>d.path===a.path&&d.day===day);
+   const cell=newsNode('i','');
+   const flag=incident||sample?.[3]||(i===0&&hit)?'red':sample?.[2]?'green':'gray';
+   cell.dataset.flag=flag;cell.title=day+' · '+({red:'Сбой',green:'Узел получил ответ',gray:'Нет данных'})[flag];
+   track.append(cell);
+  }
+  track.setAttribute('aria-label',[...track.children].map(c=>c.title).join(', '));
+  details.append(track);
+  b.append(details,newsNode('small','',hit?(ruCheck(a)===false?'Нет ответа с узла':('Сообщений · '+problems[a.path]))+' ›':rf(a)+' ›'));box.append(b);
+ }
+ if(!filtered.length)box.append(newsNode('p','muted','Нет данных по этому фильтру. Это не гарантирует доступность сайтов.'));
+}
+$('openMap').onclick=()=>{report4();showModal('signalModal');Promise.all([refreshPulse(),issues()]).then(report4)};
+$('mapQuery').oninput=report4;$('mapMode').onchange=report4;
+function week4(a){
+ const box=$('week4');
+ const now=localDay();
+ for(let i=6;i>=0;i--){
+  const date=new Date((now-i)*86400000).toISOString().slice(0,10);
+  const d=digest4.days.find(x=>x[0]===a.path&&x[1]===date);
+  const reports=pulse?.incidents?.find(x=>x.path===a.path&&x.day===date)?.reports||0;
+  const el=newsNode('span','');el.dataset.flag=reports||d?.[3]?'red':d?.[2]?'green':'gray';
+  const txt=reports?'! '+reports:d?d[2]+'/'+(d[2]+d[3]):'—';
+  el.append(newsNode('small','',date.slice(8)),newsNode('b','',txt));
+  box.append(el);
+ }
+}
+let galleryVersion4=0;
+async function sets4(op,body={}){
+ const {data,error}=await supa.rpc('store_sets4',{op,body});
+ if(error)throw error;
+ return data;
+}
+async function publish4(f){
+ if(!owner)return alert('Войдите в аккаунт, чтобы опубликовать подборку.');
+ const uid=owner,paths=f.paths.filter(p=>saved.has(p)&&database.has(p)&&!database.get(p).hidden);
+ if(paths.length<2||paths.length>20)return alert('Выберите папку с 2–20 сайтами.');
+ if(!confirm('Список и выбранная обложка станут видны всем в разделе «Подборки людей». Имя и название папки останутся скрытыми. Список можно снять с публикации, но переданные ссылки останутся у получателей.\n\n'+paths.map(p=>database.get(p).name).join(', ')+'\n\nОпубликовать?'))return;
+ try{
+  await sets4('publish',{paths,cover:coverFor(f.name)});
+  if(uid===owner)showSets4();
+ }catch{alert('Не удалось опубликовать. Проверьте соединение и список публикаций. Можно разместить до пяти разных подборок.')}
+}
+async function showSets4(){
+ const box=$('list4'),uid=owner,version=++galleryVersion4;
+ box.textContent='Загружаем подборки…';showModal('setsModal');
+ try{
+  const rows=await sets4('list');
+  if(version!==galleryVersion4||uid!==owner)return;
+  box.replaceChildren();
+  for(const row of rows){
+   const list=row.paths.map(p=>database.get(p)).filter(a=>a&&!a.hidden);
+   const item=newsNode('section','');
+   const title=newsNode('div','cover4',row.mine?'Моя публикация':'Подборка · '+list.length);
+   title.dataset.color=row.cover;item.append(title);
+   const strip4=newsNode('div','strip');strip(strip4,list);item.append(strip4);
+   const actions=newsNode('div','toolRow');
+   if(list.length)actions.append(action('Открыть список',()=>{closeModal('setsModal');sharedList(list.map(a=>a.path).join(','),row.cover)}));
+   if(row.mine)actions.append(action('Снять с публикации',async()=>{
+    if(!confirm('Убрать список из публичной галереи? Личная папка сохранится.'))return;
+    try{if(!await sets4('remove',{id:row.id}))throw Error();showSets4()}catch{alert('Не удалось убрать подборку. Повторите попытку.')}
+   }));
+   item.append(actions);box.append(item);
+  }
+  if(!rows.length)box.textContent='Пока нет публикаций. Войдите в аккаунт, соберите в избранном папку с 2–20 сайтами и выберите «Опубликовать».';
+ }catch{if(version===galleryVersion4)box.textContent='Подборки недоступны. Проверьте соединение и откройте раздел ещё раз.'}
+}
+$('openSets').onclick=showSets4;
+
 function historyKey(){return 'history.'+(owner||'guest')}
 function recent(){
  if(local('tracking')==='off')return [];
@@ -3712,18 +3980,18 @@ function drawJourneys(){
  }
 }
 function picks(){
- const paths=recent(),points=new Map(),topics=new Map(),wanted=selectedInterests();
+ const paths=recent(),following=follows(),points=new Map(),topics=new Map(),wanted=selectedInterests();
  for(const name of wanted)points.set(name,18);
- for(const [index,path] of [...new Set([...paths,...saved])].entries()){
+ for(const [index,path] of [...new Set([...paths,...saved,...following])].entries()){
   const a=database.get(path);
   if(!a||a.hidden)continue;
-  const score=saved.has(path)?5:Math.max(1,4-index);
+  const score=following.has(path)?7:saved.has(path)?5:Math.max(1,4-index);
   points.set(a.category,(points.get(a.category)||0)+score);
   topics.set(a.topic,(topics.get(a.topic)||0)+score);
  }
  const groups=new Map();
  for(const a of services){
-  if(!points.has(a.category)||paths.includes(a.path)||saved.has(a.path)||['www.tvtime.com','twist.com'].includes(a.path))continue;
+  if(!points.has(a.category)||following.has(a.path)||paths.includes(a.path)||saved.has(a.path)||['www.tvtime.com','twist.com'].includes(a.path))continue;
   if(!groups.has(a.category))groups.set(a.category,[]);
   groups.get(a.category).push(a);
  }
@@ -3884,6 +4152,7 @@ function paintChecks(){
  btn.setAttribute('aria-pressed',String(!!watch?.enabled));
  box.replaceChildren();
  const days=pulse?.incidents.filter(i=>i.path===path)||[];
+ if($('week4')&&database.has(path)){$('week4').replaceChildren();week4(database.get(path))}
  if(days.length){
   box.append(newsNode('b','','Сообщения о сбоях за неделю'));
   for(const d of days)box.append(newsNode('span','',d.day.split('-').reverse().join('.')+' · сообщений: '+d.reports));
@@ -3947,7 +4216,7 @@ function paintInbox(){
  const seen=readingSet('seen'),dismissed=readingSet('dismissed'),cards=[];
  if(enabled){
   for(const item of articles){
-   if(!saved.has(item.app)||!database.has(item.app)||database.get(item.app).hidden||seen.has(articleID(item)))continue;
+   if((!saved.has(item.app)&&!follows().has(item.app))||!database.has(item.app)||database.get(item.app).hidden||seen.has(articleID(item)))continue;
    const b=newsNode('button','',database.get(item.app).name+' · '+item.title);
    b.onclick=()=>openStory(item);cards.push(b);
   }
@@ -3980,7 +4249,7 @@ function paintInbox(){
 }
 $('dismissNews').onclick=()=>{
  const seen=readingSet('seen'),dismissed=readingSet('dismissed');
- for(const item of articles)if(saved.has(item.app))seen.add(articleID(item));
+ for(const item of articles)if(saved.has(item.app)||follows().has(item.app))seen.add(articleID(item));
  for(const d of pulse?.incidents||[])if(saved.has(d.path))dismissed.add(d.day+d.path);
  for(const [path,v] of Object.entries(watchState()))for(const i of v.log)dismissed.add(path+i.t);
  remember(readingKey('seen'),JSON.stringify([...seen]));
@@ -4486,13 +4755,14 @@ function paintAvatar(pic){
  $('clearAvatar').hidden=!avatar;
  $('avatarFile').value='';
 }
-async function accountPreferences(uid){
- const version=++preferencesVersion;
+async function accountPreferences(uid,force=false){
+ const version=++preferencesVersion;prefRev=null;
  paintAvatar('');$('prefsNote').textContent='';
  $('syncPrefs').disabled=true;
  if(!uid)return;
  try{
   const p=await plus('read');
+  if(version===preferencesVersion)await cloud4(version,false,force);
   if(version!==preferencesVersion||uid!==owner)return;
   if(typeof p.dark==='boolean'){
    paintAvatar(p.avatar);
@@ -4502,7 +4772,7 @@ async function accountPreferences(uid){
   $('syncPrefs').disabled=false;
  }catch{if(version===preferencesVersion)$('prefsNote').textContent='Настройки не загрузились. Повторите загрузку.'}
 }
-$('retryPrefs').onclick=()=>accountPreferences(owner);
+$('retryPrefs').onclick=()=>accountPreferences(owner,true);
 $('avatarFile').onchange=async e=>{
  const f=e.target.files[0],ver=preferencesVersion;
  if(!f)return;
@@ -4517,22 +4787,27 @@ $('syncPrefs').onclick=async()=>{
  const ver=preferencesVersion;
  $('syncPrefs').disabled=true;
  try{
+  await cloud4(ver,true);
+  if(ver!==preferencesVersion)return;
   await plus('save',{dark:document.documentElement.classList.contains('dark'),updates:$('updates').checked,avatar});
   if(ver===preferencesVersion)$('prefsNote').textContent='Сохранено. Другие устройства получат настройки при входе или обновлении.';
- }catch{if(ver===preferencesVersion)$('prefsNote').textContent='Не удалось сохранить. Повторите попытку.'}
+ }catch{if(ver===preferencesVersion)$('prefsNote').textContent='Не удалось сохранить все настройки. Загрузите их из аккаунта и повторите.'}
  finally{if(ver===preferencesVersion)$('syncPrefs').disabled=false}
 };
 function shareFolder(f){
  const paths=[...new Set(f.paths)].filter(p=>saved.has(p)&&database.has(p)&&!database.get(p).hidden);
  if(!paths.length)return alert('Сначала добавьте сервисы в папку.');
  const url=new URL(location.pathname,location.origin);
- url.searchParams.set('list',paths.join(','));
+ url.searchParams.set('list',paths.join(','));if(coverFor(f.name))url.searchParams.set('cover',coverFor(f.name));
  if(url.href.length>2000)return alert('Для короткой ссылки разделите подборку на несколько папок.');
  if(!confirm('Сервисы будут видны всем, у кого есть ссылка. Название папки и аккаунт останутся личными.\n\n'+paths.map(p=>database.get(p).name).join(', ')+'\n\nСоздать ссылку?'))return;
  if(navigator.share)navigator.share({title:'Подборка VEYLO',url:url.href}).catch(e=>{if(e.name!=='AbortError')prompt('Скопируйте ссылку',url.href)});
  else prompt('Скопируйте ссылку',url.href);
 }
-function sharedList(raw){
+function sharedList(raw,palette){
+ const cover=palette??new URLSearchParams(location.search).get('cover');
+ const title=$('publicModal').querySelector('h3');
+ title.className='cover4';title.dataset.color=/^[0-4]$/.test(cover)?cover:'0';
  const list=[...new Set(raw.split(','))].map(p=>database.get(p)).filter(a=>a&&!a.hidden);
  const box=$('publicItems');box.replaceChildren();
  if(!list.length)box.textContent='Сервисы из подборки недоступны.';
@@ -4661,9 +4936,14 @@ function ruCheck(a){
  if(!sample||sample[1]<2||Date.now()-Date.parse(sample[2])>21600000)return null;
  return sample[0]===true;
 }
-function accessFacts(a){
- const box=$('conditions');
- const terms={
+function terms4(a){return {
+  'app.diagrams.net':['Бесплатный редактор диаграмм','Без регистрации','https://www.drawio.com/'],
+  'www.desmos.com/calculator':['Бесплатный графический калькулятор','Построение графиков без входа','https://www.desmos.com/'],
+  'www.canva.com':['План Free и платные функции','Условия входа зависят от действия','https://www.canva.com/pricing/'],
+  'www.freecodecamp.org':['Бесплатные курсы по программированию','Для сохранения прогресса нужен аккаунт','https://www.freecodecamp.org/'],
+  'www.ilovepdf.com/ru':['Бесплатный доступ с ограничениями','Лимиты зависят от инструмента','https://www.ilovepdf.com/pricing'],
+  'cloudconvert.com':['Бесплатный план с лимитами','Условия для личных проектов указаны в тарифах','https://cloudconvert.com/pricing'],
+  'ezgif.com':['Бесплатные инструменты для GIF и видео','Для обработки нужен файл','https://ezgif.com/'],
   'www.photopea.com':['Есть бесплатный редактор и Premium','Основной редактор без входа','https://www.photopea.com/learn/'],
   'excalidraw.com':['Бесплатная доска, отдельный тариф Plus','Базовая доска без регистрации','https://excalidraw.com/'],
   'www.openstreetmap.org':['Бесплатный просмотр карты','Чтение без входа, для правок нужен аккаунт','https://www.openstreetmap.org/about'],
@@ -4673,7 +4953,9 @@ function accessFacts(a){
   'www.notion.com':['Есть тариф Free и платные планы','Для своего пространства нужен аккаунт','https://www.notion.com/pricing'],
   'www.figma.com':['Есть бесплатный план Starter','Для своих проектов нужен аккаунт','https://www.figma.com/pricing/'],
   'squoosh.app':['Бесплатное сжатие в браузере','Файл обрабатывается локально','https://github.com/GoogleChromeLabs/squoosh']
- }[a.path];
+ }[a.path]}
+function accessFacts(a){
+ const box=$('conditions'),terms=terms4(a);
  const values=terms||['Стоимость не подтверждена',a.category==='Банки'?'Для доступа к счёту нужен вход':'Условия регистрации не подтверждены',a.url.href];
  const plus=a.summary,minus=topicNotes[a.topic]?.[1]||'Уточните ограничения на сайте.';
  for(const [label,value] of [['Возможности',plus],['Ограничения темы',minus],['Стоимость',values[0]],['Доступ',values[1]]]){
@@ -4712,7 +4994,7 @@ function paintPinned(){
  const list=f?f.paths.filter(p=>saved.has(p)).map(p=>database.get(p)).filter(a=>a&&!a.hidden):[];
  $('pinnedGroup').hidden=!list.length;
  if(!list.length){$('pinnedStrip').replaceChildren();return}
- $('pinnedTitle').textContent=f.name;strip($('pinnedStrip'),list.slice(0,10));
+ $('pinnedGroup').dataset.color=coverFor(f.name);$('pinnedTitle').textContent=f.name;strip($('pinnedStrip'),list.slice(0,10));
  $('pinnedOpen').onclick=()=>{switchTab('saved');folderIndex=index;renderApps()};
 }
 $('pinCollection').onchange=e=>{remember(homeKey(),JSON.stringify({...layout(),pin:e.target.value}));paintPinned()};
@@ -4774,11 +5056,14 @@ async function runFinder(){
   const sim=d.words.reduce((sum,w)=>sum+(words.includes(w)?idf(w)**2:0),0)/d.norm*d.boost;
   if(sim>0)d.paths.forEach((path,i)=>add(path,sim/(1+i*.12)));
  }
- const alternatives=analogQuery(query)?.paths;
+ const names=query.replace(/^(сравни(ть)?|сравнение) +/,'').split(/ +(?:и|или|vs|против) +/);
+ const named=names.length>=2&&names.length<=3?names.map(n=>services.find(a=>!a.hidden&&[a.name,a.path,a.alias].some(v=>v&&normSearch(v)===n))?.path):[];
+ const compareNames=named.length>=2&&named.every(Boolean)&&new Set(named).size===named.length;
+ const alternatives=compareNames?named:analogQuery(query.replace(/ (без vpn|без впн|из россии)$/,'').replace(/бесплатн[а-я]* +/g,''))?.paths;
  if(alternatives)scores.clear();
  const direct=alternatives||tasks.find(([pattern])=>pattern.test(query))?.[1];
  if(direct)direct.forEach((path,i)=>add(path,100-i));
- const inferred=classify(query);
+ const inferred=classify(query.replace(/без vpn|без впн|из россии/g,''));
  const favorite=new Set(selectedInterests());
  if(!alternatives&&inferred!==null){
   for(const a of services)if(!a.hidden&&a.topic===inferred){
@@ -4787,22 +5072,38 @@ async function runFinder(){
   }
  }
  $('modelTag').textContent=alternatives?'Сравнение сервисов':inferred===null||direct?'Подбор по описанию и примерам':'Нейросеть VEYLO · '+cardTopics[inferred][0];
- const top=[...scores].sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const needFree=$('free4').checked,preferRU=$('ru4').checked||/без (впн|vpn)|из россии/.test(query);
+ const ranked=[...scores].filter(([p])=>!needFree||terms4(database.get(p)));
+ const top=ranked.sort(([x,a],[y,b])=>{
+  const delta=Number(withoutVPN(database.get(y)))-Number(withoutVPN(database.get(x)));
+  if(preferRU&&delta)return delta;
+  if(!compareNames&&/бесплат|без оплат/.test(query)){
+   const diff=Number(!!terms4(database.get(y)))-Number(!!terms4(database.get(x)));
+   if(diff)return diff;
+  }
+  return b-a||delta;
+ }).slice(0,4);
+ $('compare4').hidden=top.length<2;
+ $('compare4').onclick=()=>{
+  comparing=top.slice(0,3).map(t=>t[0]);compareBar();comparison();showModal('compareModal');
+ };
  const caveats=[];
  if(/бесплат|без оплат/.test(query))caveats.push('бесплатный доступ');
  if(/без (?:регистрац|вход|аккаунт)/.test(query))caveats.push('вход без регистрации');
  if(/айфон|iphone|ios/.test(query))caveats.push('совместимость с iPhone');
- $('goalStatus').textContent=!top.length?'Уточните действие и тип файла. Например, «склеить два PDF».':caveats.length?'Проверьте на сайте дополнительные условия — '+caveats.join(', ')+'.':'Подбор по вашей задаче. Откройте карточку для сравнения и отзывов.';
+ $('goalStatus').textContent=!top.length&&needFree?'Для этой задачи бесплатный доступ не подтверждён. Снимите фильтр или уточните запрос.':!top.length?'Уточните действие и тип файла. Например, «склеить два PDF».':caveats.length?'Проверьте на сайте дополнительные условия — '+caveats.join(', ')+'.':'Подбор по вашей задаче. Откройте карточку для сравнения и отзывов.';
  for(const [path] of top){
   const a=database.get(path),b=newsNode('button','matchCard');
   b.type='button';b.dataset.app=a.path;b.innerHTML=tile(a);
   const copy=newsNode('span','');copy.append(newsNode('b','',a.name+score(a)),newsNode('small','',a.summary));
+  if(terms4(a))copy.append(newsNode('small','',terms4(a)[0]));
   if(withoutVPN(a))copy.append(newsNode('small','',region(a)));
   b.append(copy,newsNode('span','','›'));out.append(b);
  }
 }
+for(const id of ['free4','ru4'])$(id).onchange=()=>{if($('goalText').value.trim())runFinder()};
 $('goalForm').onsubmit=e=>{e.preventDefault();runFinder()};
-$('goalText').oninput=()=>{queryVersion++;$('modelTag').textContent='';$('goalCards').replaceChildren();$('goalStatus').textContent=''};
+$('goalText').oninput=()=>{queryVersion++;$('compare4').hidden=true;$('modelTag').textContent='';$('goalCards').replaceChildren();$('goalStatus').textContent=''};
 $('goalDemo').onclick=()=>{$('goalText').value='Хочу бесплатно обработать фото на айфоне без регистрации';runFinder()};
 $('askNow').onclick=()=>{switchTab('search');$('goalText').focus()};
 
@@ -5055,7 +5356,7 @@ async function fetchFolders(){
   const data=id?await studio('folders'):{items:guestFolders(),version:0};
   if(ticket!==folderTicket||owner!==id)return;
   if(!Array.isArray(data.items))throw Error();
-  folders=data.items;folderVersion=data.version;folderOK=true;
+  folders=data.items;folderVersion=data.version;folderOK=true;profile4();
   if(folderIndex>=folders.length)folderIndex=-1;
  }catch{if(ticket===folderTicket){folderOK=false;folderIndex=-1}}
  if(ticket===folderTicket){updateLayout();renderApps();drawPicker()}
@@ -5075,6 +5376,9 @@ async function editFolders(change,selectIndex=folderIndex){
   }else localStorage.setItem('veylo.guestFolders',JSON.stringify(items));
   const pin=layout().pin,oldIndex=folders.findIndex(f=>f.name===pin);
   if(pin&&oldIndex>=0&&!items.some(f=>f.name===pin))remember(homeKey(),JSON.stringify({...layout(),pin:items.length===folders.length?items[oldIndex]?.name:''}));
+  const covers=coverMap();
+  const next=items.map((f,i)=>[f.name,covers.get(f.name)??(items.length===folders.length?covers.get(folders[i]?.name):0)??0]);
+  remember(readingKey('covers'),JSON.stringify(next));
   folders=items;folderIndex=selectIndex;updateLayout();
  }catch{
   if(ticket!==folderTicket)return;
@@ -5095,7 +5399,7 @@ function makeFolder(path){
  if(name)editFolders(items=>items.push({name,paths:path?[path]:[]}),path?folderIndex:folders.length);
 }
 function drawFolders(){
- const bar=$('folders');bar.hidden=section!=='saved';
+ $('folderCover4')?.remove();const bar=$('folders');bar.hidden=section!=='saved';
  if(bar.hidden)return;
  bar.replaceChildren();
  if(!folderOK){bar.append(action('Повторить загрузку папок',fetchFolders));return}
@@ -5104,6 +5408,8 @@ function drawFolders(){
  folders.forEach((f,i)=>select.add(new Option(f.name+' · '+f.paths.filter(p=>saved.has(p)&&!database.get(p)?.hidden).length,i)));
  select.value=folderIndex;select.onchange=()=>{folderIndex=Number(select.value);renderApps()};
  bar.append(select,action('+ Папка',()=>makeFolder()));
+ if(folderIndex>=0)folderCover(folders[folderIndex],bar);
+ if(folderIndex>=0&&owner)bar.append(action('Опубликовать',()=>publish4(folders[folderIndex])));
  if(folderIndex>=0)bar.append(action('Поделиться подборкой',()=>shareFolder(folders[folderIndex])),action('Переименовать',()=>{const name=folderName(folderIndex);if(name)editFolders(items=>{items[folderIndex].name=name})}),action('Удалить папку',()=>{
   if(confirm('Удалить папку? Закладки останутся в избранном.'))editFolders(items=>items.splice(folderIndex,1),-1);
  }));
@@ -5139,7 +5445,7 @@ function comparison(){
   const button=document.createElement('button');button.dataset.app=a.path;
   button.innerHTML=tile(a)+'<b>'+escapeHtml(a.name)+'</b>';table.append(button);
  }
- for(const [label,read] of [['Возможности',a=>a.summary],['Что откроется',a=>cardProfile(a)[1]],['Тема',a=>cardProfile(a)[0]],['Категория',a=>a.category],['Россия · 7 дней',a=>region(a)+' · '+rf(a)],['Оценки',a=>score(a).replace(/^ · /,'')||'Нет оценок'],['Сайт',a=>a.url.hostname]]){
+ for(const [label,read] of [['Возможности',a=>a.summary],['Стоимость',a=>terms4(a)?.[0]||'Уточните на сайте'],['Вход и доступ',a=>terms4(a)?.[1]||'Нет подтверждения'],['Что откроется',a=>cardProfile(a)[1]],['Тема',a=>cardProfile(a)[0]],['Категория',a=>a.category],['Россия · 7 дней',a=>region(a)+' · '+rf(a)],['Оценки',a=>score(a).replace(/^ · /,'')||'Нет оценок'],['Сайт',a=>a.url.hostname]]){
   const title=document.createElement('strong');title.textContent=label;table.append(title);
   for(const a of entries){const cell=document.createElement('span');cell.textContent=read(a);table.append(cell)}
  }
@@ -5152,8 +5458,10 @@ function comparison(){
 }
 $('compareOpen').onclick=()=>{comparison();showModal('compareModal')};
 $('compareClear').onclick=()=>{comparing=[];compareBar()};
-async function shareApp(a){
- const url=new URL(location.pathname,location.origin);url.searchParams.set('app',a.path);
+async function shareApp(a,preview=false){
+ const url=new URL(location.pathname,location.origin);
+ if(preview)url.pathname=new URL('./directory/'+a.path.replaceAll('/','_')+'.html',url).pathname;
+ else url.searchParams.set('app',a.path);
  try{
   if(navigator.share){await navigator.share({title:a.name+' · VEYLO',url:url.href});return}
   await navigator.clipboard.writeText(url.href);
@@ -5643,12 +5951,15 @@ async function fetchBulletin(){
   const response=await fetch('./news.json',{cache:'no-cache'});
   if(!response.ok)throw Error();
   const data=await response.json();
+  const extra=await releases4();
+  if(Array.isArray(data))for(const item of extra)if(!data.some(x=>x.url===item.url||storyPath(x)===storyPath(item)))data.push(item);
   if(!Array.isArray(data)||!data.every(validArticle)||new Set(data.map(storyPath)).size!==data.length)throw Error();
   articles=data.sort((a,b)=>b.date.localeCompare(a.date));newsReady=true;newsFetched=Date.now();
  }catch{newsError=true}
  finally{
   newsLoading=false;drawNews();highlights();
   const current=database.get($('cardTimeline')?.dataset.path);
+  if(current&&$('week4')){$('week4').replaceChildren();week4(current)}
   if(current)cardTimeline(current);
  }
 }
@@ -5855,7 +6166,7 @@ function drawNews(){
  const query=normSearch($('search').value);
  const source=feedFilter==='new'?fresh.filter(latest).map(a=>({app:a.path,title:a.name,body:a.summary})):articles;
  const pins=readingSet('pins'),seen=readingSet('seen');
- const interests=new Set(selectedInterests()),viewed=new Set(recent());
+ const following=follows(),interests=new Set(selectedInterests()),viewed=new Set(recent());
  for(const path of [...saved,...viewed]){
   const a=database.get(path);if(a&&!a.hidden)interests.add(a.category);
  }
@@ -5865,15 +6176,16 @@ function drawNews(){
   const a=database.get(item.app);
   if(item.app!=='veylo'&&(!a||a.hidden))return false;
   if(newsScope&&item.app!==newsScope)return false;
-  if(feedFilter==='personal'&&(!a||!interests.has(a.category)))return false;
+  if(feedFilter==='following'&&!following.has(item.app))return false;
+  if(feedFilter==='personal'&&(!a||(!following.has(item.app)&&!interests.has(a.category))))return false;
   if(feedFilter==='apps'&&!a||feedFilter==='saved'&&!saved.has(item.app)||feedFilter==='veylo'&&a)return false;
   return !query||normSearch([a?.name||'VEYLO',a?.alias,a?.category,item.title,item.body,item.app].join(' ')).includes(query);
  });
  if(feedFilter==='personal'){
-  const weight=item=>saved.has(item.app)?2:viewed.has(item.app)?1:0;
+  const weight=item=>following.has(item.app)?4:saved.has(item.app)?2:viewed.has(item.app)?1:0;
   selected.sort((x,y)=>weight(y)-weight(x));
  }
- $('saveHint').textContent=feedFilter==='personal'?'По интересам, избранному и истории в этом браузере.':feedFilter==='new'?'':'Статьи и отметки о прочтении сохраняются в этом браузере.';
+ $('saveHint').textContent=feedFilter==='following'?'Публикации выбранных сервисов · подписок '+following.size:feedFilter==='personal'?'По интересам, избранному и истории в этом браузере.':feedFilter==='new'?'':'Статьи и отметки о прочтении сохраняются в этом браузере.';
  $('saveHint').hidden=single||feedFilter==='new';
  if(single&&selected.length&&markFocused){
   markFocused=false;
@@ -5891,7 +6203,7 @@ function drawNews(){
  note.textContent=newsError?(newsReady?'Не удалось обновить ленту. Показаны предыдущие записи.':'Лента не загрузилась. Нажмите «Обновить».'):!navigator.onLine?'Без сети. Показаны сохранённые записи.':feedFilter==='new'?'Недавние пополнения каталога. Даты выхода функций смотрите в разделе «Сервисы».':'';
  note.hidden=!note.textContent;
  const box=$('newsItems');box.replaceChildren(...selected.slice(0,newsLimit).map(newsCard));
- if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',single?'Этой публикации нет в текущей ленте. Откройте все новости.':query?'Попробуйте другой запрос.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
+ if(!selected.length&&!newsLoading&&!newsError)box.append(newsNode('p','notice',single?'Этой публикации нет в текущей ленте. Откройте все новости.':query?'Попробуйте другой запрос.':feedFilter==='following'?'Новых публикаций нет. Подписаться на новости можно в карточке сервиса.':feedFilter==='pins'?'Нажмите «Сохранить» под статьёй, чтобы вернуться к ней позже.':feedFilter==='unread'?'Все статьи прочитаны.':feedFilter==='personal'?'Пока нет новостей по вашим темам. Выберите интересы на главной или добавьте сервис в избранное.':newsScope?'По этому сервису пока нет подтверждённых новостей.':feedFilter==='saved'?'Здесь появятся публикации о сервисах из вашего избранного.':'Публикаций не найдено. Измените запрос или выберите другой раздел.'));
  suggestStories(single?selected[0]:null);
  $('moreNews').hidden=selected.length<=newsLimit;
 }
@@ -6709,7 +7021,7 @@ function wireProfile(a){
   $('detailContent').querySelector('.cardTip').append(notes);
  }
 
- if(a.path==='twist.com'||cardProfile(a)[1]==='Архив сервиса')$('detailContent').querySelector('details:not(#conditionBox)').remove();
+ if(a.path==='twist.com'||cardProfile(a)[1]==='Архив сервиса')$('detailContent').querySelector('details:has(ol)').remove();
  $('copySite').onclick=async()=>{
   const note=$('shareNote');
   try{await navigator.clipboard.writeText(a.url.href);note.textContent='Адрес сайта скопирован';if(note.isConnected)$('copySite').textContent='Готово'}
@@ -6826,7 +7138,7 @@ function showService(a,back=false){
  ${bank?`<p class="notice">${guidance[a.path]||'Откроется интернет-банк.'} Перед входом проверьте адрес в Safari. Не продолжайте при предупреждении о сертификате.</p>`:''}
  <a class="btn launch" href="${a.url.href}" target="_blank" rel="noopener noreferrer">${kind==='Архив сервиса'?'Прочитать обращение':'Открыть сайт'}<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15L15 5M5 5H15V15"/></svg></a>
  <button class="btn secondary" data-save="${a.path}" aria-pressed="${saved.has(a.path)}">${saved.has(a.path)?'Убрать из избранного':'В избранное'}</button>
- <div class="toolRow"><button class="chip" id="addCompare">${comparing.includes(a.path)?'Убрать из сравнения':'Сравнить'}</button><button class="chip" id="shareApp">Поделиться</button></div>
+ <div class="toolRow"><button class="chip" id="addCompare">${comparing.includes(a.path)?'Убрать из сравнения':'Сравнить'}</button><button class="chip" id="shareApp">Поделиться</button><button class="chip" id="previewShare4">Ссылка с превью</button></div>
  <small id="shareNote" role="status"></small><div id="picker" data-path="${a.path}" hidden></div>
  <p class="muted" id="saveNote">Закладки хранятся в этом браузере.</p>
  ${year?`<p class="notice">В ${year} году приложение исчезло из App Store. Сейчас оно может быть доступно. <a class="evidence" href="https://${source}" target="_blank" rel="noopener noreferrer">Источник · ${source.startsWith('www.rbc.ru/')?'РБК':'Интерфакс'} ↗</a></p>`:''}
@@ -6839,15 +7151,19 @@ function showService(a,back=false){
  <p>${standaloneHint.has(a.path)?'На странице заявлен режим веб-приложения.':'Открытие без панели Safari зависит от iOS и настроек сайта.'} В режиме «Открыть как веб-приложение» значок запускается отдельно. Поддержка конкретной версии сайта на iPhone не проверена.</p>
  <ol><li>${safariGuide(a)}</li><li>Нажмите «Поделиться» → «На экран Домой».</li><li>Включите «Открыть как веб-приложение», если есть такой пункт, и нажмите «Добавить».</li></ol></details>
  <section id="cardTimeline" data-path="${a.path}" hidden></section>
+ <button type="button" class="btn secondary" id="follow4"></button>
+ <details class="weekPanel"><summary>Доступность за неделю</summary><div id="week4"></div><p>Дни по Москве. «!» — сообщения о сбоях, дробь — успешные ответы узла из всех проверок, прочерк — нет данных. Доступ может отличаться у разных операторов.</p></details>
  <button id="appNews">Новости сервиса <span aria-hidden="true">→</span></button>
  <div id="relatedCards"></div><div id="community"></div>`;
- wireProfile(a);enhanceCard(a);accessFacts(a);
+ wireProfile(a);enhanceCard(a);accessFacts(a);followCard(a);week4(a);
  $('appNews').onclick=()=>{closeModal('detailModal');openBulletin(a.path)};
  if(previous&&previous!==a.path&&$('detailModal').classList.contains('open')){
   animateOnce($('detailContent').querySelector('.summary'),[{opacity:.4,transform:'translateX('+(back?-20:20)+'px)'},{opacity:1,transform:'none'}]);
  }
  $('detailContent').querySelector('.launch').onclick=()=>{plus('click',{path:a.path}).catch(()=>{})};
  $('shareApp').onclick=()=>shareApp(a);
+ $('previewShare4').hidden=!!a.added||!originals.some(x=>x.path===a.path);
+ $('previewShare4').onclick=()=>shareApp(a,true);
  $('addCompare').onclick=()=>{
   if(comparing.includes(a.path))comparing=comparing.filter(p=>p!==a.path);
   else if(comparing.length<3)comparing.push(a.path);
@@ -6895,7 +7211,7 @@ function showService(a,back=false){
 }
 document.addEventListener('keydown',event=>{
  if(viewer.open)return;
- for(const id of ['compareModal','alertsModal','publicModal'])if(event.key==='Escape'&&$(id).classList.contains('open')){closeModal(id);return}
+ for(const id of ['compareModal','alertsModal','publicModal','signalModal','setsModal'])if(event.key==='Escape'&&$(id).classList.contains('open')){closeModal(id);return}
  if(event.key==='Escape'&&$('studioModal').classList.contains('open'))closeModal('studioModal');
  if(event.key==='Escape'&&$('interestModal').classList.contains('open'))return closeModal('interestModal');
  if(event.key==='Escape'&&$('sectionModal').classList.contains('open'))return closeModal('sectionModal');
@@ -6908,7 +7224,7 @@ document.addEventListener('click',event=>{
  if(tab==='news')return openBulletin();
  if(tab)return switchTab(tab);
  if(app){
-  for(const id of ['compareModal','alertsModal','publicModal'])if($(id).classList.contains('open'))closeModal(id);
+  for(const id of ['compareModal','alertsModal','publicModal','signalModal','setsModal'])if($(id).classList.contains('open'))closeModal(id);
   const opening=!$('detailModal').classList.contains('open');
   showService(database.get(app));
   if(event.isTrusted&&opening&&$('detailModal').classList.contains('open'))revealFromTile(button);

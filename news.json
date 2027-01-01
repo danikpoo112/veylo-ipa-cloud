@@ -202,6 +202,13 @@
     "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
   },
   {
+    "date": "2026-12-17",
+    "app": "monday.com",
+    "title": "В monday.com появился вход через Claude",
+    "body": "На странице входа можно выбрать Claude. Чтобы подключить рабочее пространство прямо в чате, добавьте плагин monday.com и подтвердите доступ. Бета-версия входа доступна на тарифах Claude Free, Pro, Max, Ultra и Team.",
+    "url": "https://monday.com/blog/updates/monday-claude-integration/"
+  },
+  {
     "date": "2026-12-16",
     "app": "kubernetes.io",
     "title": "Kubernetes 1.38 позволяет менять лимиты CPU и памяти без пересоздания пода",
@@ -262,6 +269,13 @@
     "url": "https://www.codewars.com/post/whats-new-on-codewars-kata-ranking-review"
   },
   {
+    "date": "2026-12-15",
+    "app": "www.onlyoffice.com",
+    "title": "В ONLYOFFICE Docs добавили более 40 языков интерфейса",
+    "body": "В версии 10.0.5 редактор сам расставляет интервалы между азиатскими символами и латиницей или цифрами. Обновление также включает 292 исправления безопасности и доступно для Docs Enterprise, Docs Developer и Cloud.",
+    "url": "https://www.onlyoffice.com/blog/2026/12/onlyoffice-docs-10-0-5"
+  },
+  {
     "date": "2026-12-14",
     "app": "fontawesome.com",
     "title": "Font Awesome запустил ежедневную игру в ребусы Iconeke",
@@ -281,6 +295,13 @@
     "title": "Postman запускает регулярные проверки запроса прямо из истории",
     "body": "Выберите Monitor Request у запроса в History. Postman сам создаст коллекцию и настроит монитор. По умолчанию он проверяет, что сервер вернул код 200 и ответил быстрее чем за 400 мс. Порог времени и ожидаемый статус можно изменить.",
     "url": "https://blog.postman.com/whats-new-in-postman-skills-over-mcp-monitors-oauth-2-0/"
+  },
+  {
+    "date": "2026-12-11",
+    "app": "www.mapillary.com",
+    "title": "На карте Mapillary появилась велоинфраструктура CyclOSM",
+    "body": "В веб-версии откройте меню слоёв и выберите CyclOSM в качестве базовой карты. Так можно сопоставить веломаршрут с уличными снимками. На дату объявления для мобильных приложений эту карту только планировали.",
+    "url": "https://forum.mapillary.com/t/new-cyclosm-basemap-for-cycling-biking/10931"
   },
   {
     "date": "2026-12-10",
@@ -439,6 +460,13 @@
     "url": "https://svelte.dev/blog/whats-new-in-svelte-december-2026"
   },
   {
+    "date": "2026-12-01",
+    "app": "www.jetbrains.com",
+    "title": "В Compose Multiplatform 1.13.0 стало проще встраивать элементы в экраны iOS",
+    "body": "Компоненты Compose теперь сообщают SwiftUI и UIKit, сколько места им нужно. Например, если текст переносится на несколько строк, контейнер может подстроить высоту под содержимое. Разработчику больше не нужно задавать её заранее.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/compose-multiplatform-1-13-0/"
+  },
+  {
     "date": "2026-11-30",
     "app": "www.lingq.com",
     "title": "В LingQ 7.0 перевод слова появляется прямо в тексте",
@@ -472,6 +500,13 @@
     "title": "В draw.io можно объединять линии связи в пучки",
     "body": "Выделите две или больше линий и выберите Bundle в контекстном меню. Там, где линии сближаются, они пойдут параллельно. Так проще проследить, например, кабели между стойками. Лучше всего функция работает с прямыми линиями или закреплёнными концами.",
     "url": "https://www.drawio.com/blog/new-connector-styles/"
+  },
+  {
+    "date": "2026-11-23",
+    "app": "www.figma.com/figjam",
+    "title": "Агент Figma научился собирать итоги обсуждения в FigJam",
+    "body": "Выделите стикеры на доске и нажмите Ask agent. Агент может сгруппировать идеи по темам и учесть комментарии при подготовке документа с решениями, открытыми вопросами и дальнейшими шагами. Черновик можно редактировать вместе с командой прямо на доске.",
+    "url": "https://www.figma.com/blog/introducing-figma-agent-in-figjam-and-slides/"
   },
   {
     "date": "2026-11-19",
